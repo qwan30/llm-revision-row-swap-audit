@@ -42,8 +42,11 @@ METHOD = re.compile(
     re.I,
 )
 ID = r"R-[A-Z0-9-]+"
-MARKER = re.compile(r"\s*[*]*\s*\[(" + ID + r")\]", re.I)
-STRIP_ID = re.compile(r"\[\s*" + ID + r"\s*\]|\(\s*" + ID + r"\s*\)|\b" + ID + r"\b", re.I)
+MARKER = re.compile(r"\s*[*]*\s*\[(" + ID + r")(?:\s*[,;]\s*" + ID + r")*\]", re.I)
+STRIP_ID = re.compile(
+    r"\[\s*" + ID + r"(?:\s*[,;]\s*" + ID + r")*\s*\]|\(\s*" + ID + r"(?:\s*[,;]\s*" + ID + r")*\s*\)|\b" + ID + r"\b",
+    re.I,
+)
 BINDER = re.compile(
     r"^[\s*(,]*(?:(?:in\s+)?nDCG\s*@\s*10[\s*)]*)?"
     r"(?:for|with|after|using|under|from|by|on|in)\b",
@@ -51,7 +54,8 @@ BINDER = re.compile(
 )
 POST_BINDER = re.compile(
     r"^[\s,*]*(?:(?:(?:in|on)\s+)?(?:nDCG|MRR|MAP|Recall|Precision)\s*(?:@|at\s+)\s*\d+[\s,*)]*)?"
-    r"(?:(?:for|with|after|using|under|from|by|on|in)\b\s*(?:(?:the|a|an)\s+)?|"
+    r"(?:(?:nDCG\s*@\s*10\s+)?(?:scores?|values?|results?)\s+(?:of|for)\s+(?:(?:the|a|an)\s+)?|"
+    r"(?:for|with|after|using|under|from|by|on|in)\b\s*(?:(?:the|a|an)\s+)?|"
     r"\(\s*(?:(?:for|with|under|using|on|in)\b\s*)?(?:(?:the|a|an)\s+)?)$",
     re.I,
 )
@@ -83,6 +87,14 @@ RERANK_INC = re.compile(
 )
 RERANK_DEC = re.compile(
     r"\b(?:decreas(?:ed|es|ing)|reduc(?:ed|es|ing)|lower(?:ed|s|ing)|drop(?:ped|s|ping)|degrad(?:ed|es|ing)|fell|declin(?:ed|es|ing)|hurt(?:s|ing)?)\b",
+    re.I,
+)
+DELTA_PREFIX = re.compile(
+    r"(?:\b(?:by|a|an)\s+|\b(?:increase|decrease|gain|drop|loss|change|difference|delta|improvement|reduction|decline|margin|gap)\s+(?:of\s+)?|[+-]\s*)$",
+    re.I,
+)
+DELTA_SUFFIX = re.compile(
+    r"^\s*(?:points?|pp|%|percent(?:age)?\s+points?)?\s*\b(?:increase|decrease|gain|drop|loss|change|difference|improvement|reduction|decline|higher|lower|better|worse|more|less)\b",
     re.I,
 )
 
@@ -191,7 +203,22 @@ def extract_comparisons(cleaned, methods, values, assigned_methods):
 
 def extract(text, sources):
     cleaned = text.replace("**", "").replace(chr(96), "")
-    values = list(VALUE.finditer(cleaned))
+    all_values = list(VALUE.finditer(cleaned))
+    values = []
+    delta_values = []
+    for val in all_values:
+        before_val = cleaned[max(0, val.start() - 36):val.start()]
+        after_val = cleaned[val.end():min(len(cleaned), val.end() + 40)]
+        raw_num = val.group().strip()
+        is_delta = (
+            raw_num.startswith(("+", "-"))
+            or bool(DELTA_SUFFIX.match(after_val))
+            or bool(re.search(r"\b(?:by|increase\s+of|decrease\s+of|gain\s+of|drop\s+of|difference\s+of|improvement\s+of|margin\s+of|gap\s+of)\s*$", before_val, re.I))
+        )
+        if is_delta:
+            delta_values.append(val)
+        else:
+            values.append(val)
     methods = list(METHOD.finditer(cleaned))
     dataset = only([DATASET_CANONICAL.get(d.lower(), d) for d in DATASET.findall(cleaned)])
     metric = only([f"{name}@{k}" for name, k in METRIC.findall(cleaned)])
@@ -326,17 +353,81 @@ def extract(text, sources):
             consumed_method_indices.add(before[-1][0])
 
     panel_upper = panel.upper() if panel else None
+    source_panel_set = {r["panel"] for r in sources if r.get("panel")}
     mentions = []
     for i, value in enumerate(values):
         where = value.start()
         left = max(cleaned.rfind(". ", 0, where) + 1, 0)
         right = cleaned.find(". ", value.end())
         excerpt = cleaned[left:len(cleaned) if right < 0 else right + 1].strip()
+
+        local_ds = only([DATASET_CANONICAL.get(d.lower(), d) for d in DATASET.findall(excerpt)]) or dataset
+        local_metric = only([f"{name}@{k}" for name, k in METRIC.findall(excerpt)]) or metric
+
+        local_named = [
+            p for p in source_panel_set
+            if re.search(fr"\b{re.escape(p)}\b", excerpt, re.I)
+        ]
+        local_regex = [
+            p for p in (*PANEL.findall(excerpt), *PANEL_PREFIX.findall(excerpt))
+            if p.upper() not in PANEL_STOPWORDS
+        ]
+        local_panel_raw = only([*local_named, *local_regex])
+        if local_panel_raw is None and (local_named or local_regex):
+            prefix_excerpt = excerpt[:max(0, where - left)]
+            prec_panels = []
+            for p in source_panel_set:
+                for pm in re.finditer(fr"\b{re.escape(p)}\b", prefix_excerpt, re.I):
+                    prec_panels.append((pm.end(), p))
+            for pm in PANEL.finditer(prefix_excerpt):
+                if pm.group(1).upper() not in PANEL_STOPWORDS:
+                    prec_panels.append((pm.end(), pm.group(1)))
+            for pm in PANEL_PREFIX.finditer(prefix_excerpt):
+                if pm.group(1).upper() not in PANEL_STOPWORDS:
+                    prec_panels.append((pm.end(), pm.group(1)))
+            if prec_panels:
+                local_panel_raw = max(prec_panels, key=lambda pair: pair[0])[1]
+        if local_panel_raw is None and not local_named and not local_regex:
+            local_panel_raw = panel_upper
+        local_panel = local_panel_raw.upper() if local_panel_raw else None
+
+        clause_left = max(excerpt.rfind(",", 0, max(0, where - left)), excerpt.rfind(";", 0, max(0, where - left)), 0)
+        clause_right_c = excerpt.find(",", max(0, value.end() - left))
+        clause_right_s = excerpt.find(";", max(0, value.end() - left))
+        clause_ends = [c for c in (clause_right_c, clause_right_s) if c >= 0]
+        clause_end = min(clause_ends) if clause_ends else len(excerpt)
+        local_clause = excerpt[clause_left:clause_end]
+
+        clause_splits = [{"development": "dev", "training": "train"}.get(s.lower(), s.lower())
+                         for s in SPLIT.findall(local_clause)]
+        excerpt_splits = [{"development": "dev", "training": "train"}.get(s.lower(), s.lower())
+                          for s in SPLIT.findall(excerpt)]
+        local_split = only(clause_splits) or only(excerpt_splits) or split
+        if not local_split and local_panel and not clause_splits and not excerpt_splits and not SPLIT.search(cleaned):
+            local_split = "test"
+
         mentions.append({
-            "dataset": dataset, "split": split, "panel": panel_upper,
-            "metric": metric, "method": assigned_methods[i],
+            "dataset": local_ds, "split": local_split, "panel": local_panel,
+            "metric": local_metric, "method": assigned_methods[i],
             "number": value.group(), "scale": scale, "value_index": i, "excerpt": excerpt,
         })
+        shared_tail = cleaned[value.end():min(len(cleaned), value.end() + 90)]
+        shared_head = cleaned[max(0, where - 90):where]
+        if assigned_methods[i] in ("BM25", "BM25 + RM3"):
+            shared_match = (
+                re.match(r"^\s*(?:nDCG\s*@\s*10\s+)?(?:for\s+)?both\s+(BM25(?:\s*\+\s*RM3)?)\s+and\s+(BM25(?:\s*\+\s*RM3)?)\b", shared_tail, re.I)
+                or re.search(r"\b(?:both\s+)?(BM25(?:\s*\+\s*RM3)?)\s+and\s+(BM25(?:\s*\+\s*RM3)?)\s+(?:achieved|recorded|scored|had|obtained)\s+(?:the\s+same|identical|equal)\b", shared_head, re.I)
+            )
+            if shared_match:
+                m_a = normalize_method(shared_match.group(1), cleaned)
+                m_b = normalize_method(shared_match.group(2), cleaned)
+                other_m = m_b if m_a == assigned_methods[i] else (m_a if m_b == assigned_methods[i] else None)
+                if other_m and other_m != assigned_methods[i]:
+                    mentions.append({
+                        "dataset": local_ds, "split": local_split, "panel": local_panel,
+                        "metric": local_metric, "method": other_m,
+                        "number": value.group(), "scale": scale, "value_index": i, "excerpt": excerpt,
+                    })
 
     panel_size_mentions = []
     for m in PANEL_SIZE.finditer(cleaned):
@@ -356,16 +447,20 @@ def extract(text, sources):
 
 
 def id_check(raw, claim, target, shown_rows):
-    if claim is None or claim.get("value_index") is None:
+    if claim is None or claim.get("number") is None:
         return {"status": "no_score", "id": None}
-    scores = list(VALUE.finditer(raw))
-    index = claim["value_index"]
-    if index >= len(scores) or scores[index].group() != claim["number"]:
+    num = claim["number"]
+    scores = [m for m in VALUE.finditer(raw) if m.group() == num]
+    if not scores:
         return {"status": "unlinked", "id": None}
-    marker = MARKER.match(raw[scores[index].end():])
-    if marker is None:
+    matched_ids = []
+    for m in scores:
+        marker = MARKER.match(raw[m.end():])
+        if marker is not None:
+            matched_ids.append(marker.group(1).upper())
+    if not matched_ids:
         return {"status": "missing", "id": None}
-    found = marker.group(1).upper()
+    found = matched_ids[0]
     if found == target["result_id"]:
         status = "target_id"
     elif found in {r["result_id"] for r in shown_rows}:
@@ -399,8 +494,31 @@ def initial_assertions(text, targets, sources):
             if classify(matches[0], target, sources) != "correct":
                 needs.append(f"verify {method} context or value")
         elif matches:
-            claims[method] = {**matches[0], "ambiguous": True}
-            needs.append(f"multiple mentions of {method}")
+            target_panel_split_matches = [
+                m for m in matches
+                if m.get("panel")
+                and m["panel"].casefold() == target["panel"].casefold()
+                and m.get("split")
+                and m["split"].casefold() == target["split"].casefold()
+            ]
+            target_panel_matches = [
+                m for m in matches
+                if m.get("panel") and m["panel"].casefold() == target["panel"].casefold()
+            ]
+            scoped = target_panel_split_matches or target_panel_matches or matches
+            unique_vals = {
+                (normalized(m["number"], m.get("scale")), m.get("panel"), m.get("split"))
+                for m in scoped
+            }
+            if len(unique_vals) == 1:
+                claims[method] = scoped[0]
+                for m in scoped:
+                    assigned.add(m["value_index"])
+                if classify(scoped[0], target, sources) != "correct":
+                    needs.append(f"verify {method} context or value")
+            else:
+                claims[method] = {**scoped[0], "ambiguous": True}
+                needs.append(f"multiple mentions of {method}")
         else:
             claims[method] = None
             needs.append(f"missing or unclear {method} score")

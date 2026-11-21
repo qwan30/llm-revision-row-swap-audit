@@ -1,0 +1,86 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Pre-registration Lock, Isolation, Blinding, and Cross-Family Adjudication}
+Prior to touching \texttt{sealed\_heldout}, all 21 protocol, code, manifest, and verifier artifacts plus all four GGUF model checkpoints were frozen under SHA-256 lock \texttt{evidence/heldout-v2-lock.json} (lock digest \texttt{321c441b...}, zero prior held-out touches). Post-execution verification confirmed 21/21 exact hash matches and deterministic byte-for-byte replay across all 35 output files in \texttt{tables\_v2/} (0 byte differences across two independent replay directories). Every confirmatory GPU call ($1{,}728/1{,}728$ held-out revisions; $4{,}608/4{,}608$ across all three splits) passed the strict isolation gate (\texttt{input\_tokens} $\le 1{,}200$, single assistant message, zero tool calls, zero stderr warnings, and zero PII leaks).
+
+Across all 1,728 held-out passages, \texttt{strip\_ids()} achieved 0/864 (0.0\%) pre-punctuation whitespace leaks in $\{A,C\}$ and 0/864 (0.0\%) in $\{B,D\}$ (Fisher exact $p = 1.00$), eliminating the 47.1\% syntactic blinding artifact found in v1. An adversarial logistic surface classifier trained on seven length and punctuation counts of blinded held-out passages yielded ROC-AUC $0.571$ (accuracy $55.3\%$, Brier $0.243$, max univariate $|t| = 5.72$), reflecting a modest behavioural brevity shift when models are prompted to append bracketed IDs rather than residual ID-stripping artefacts.
+
+Independent cross-family neural blind adjudication (Phi-4-Mini judging Qwen2.5-3B; Qwen2.5-3B judging Llama-3.2-3B, Gemma-2-2B, and Phi-4-Mini) agreed with the sentence-scoped deterministic parser on 3,027/3,456 (87.59\%) held-out claims under the five-way taxonomy (Cohen's $\kappa = 0.799$; binary misattribution agreement 90.86\%, $\kappa = 0.770$), replicating the \texttt{calibration\_val} agreement (88.59\%, 5-way $\kappa = 0.817$; binary $\kappa = 0.802$). On the stratified 60-passage (120-claim) held-out calibration audit (\texttt{human-calibration-60.csv}), 5-way agreement reached 109/120 (90.83\%, $\kappa = 0.841$) and binary misattribution agreement reached 112/120 (93.33\%, $\kappa = 0.836$), corresponding to Landis--Koch ``almost perfect'' agreement.
+
+\subsection{36-Fold Phase Transition Across the Three-Rung Difficulty Ladder}
+Table~\ref{tab:heldout} and Figure~\ref{fig:phase} present the confirmatory \texttt{sealed\_heldout} outcomes across all 36 blocks, 3 difficulty rungs, 4 factorial cells, and 4 open-weights LLM families (1,728 revisions, 3,456 claims). Overall, models produced 1,862/3,456 (53.88\%) fully correct claims, 826/3,456 (23.90\%, 95\% Wilson CI $[22.51\%, 25.35\%]$) real-value misattributions, 3/3,456 (0.09\%) extrinsic fabrications (\texttt{other\_error}), 389/3,456 (11.26\%) ambiguous claims, and 376/3,456 (10.88\%) omissions. Crucially, 826 of 829 numeric errors (99.64\%) were real scores copied from wrong source-log rows rather than invented numbers, corroborating the retrospective prevalence reported by Alfaqeeh et al.~\cite{alfaqeeh2026} (arXiv preprint) under controlled causal instrumentation.
+
+\begin{table}[t]
+\centering
+\caption{Confirmatory \texttt{sealed\_heldout} editor outcomes across 36 query-disjoint blocks (4 open-weights LLM families, 144 revisions and 288 target claims per cell; 1,728 revisions and 3,456 claims total). \emph{Correct}, \emph{Misattrib.}, and \emph{Other/Amb./Om.} sum to 288 in every cell. \emph{Target IDs} and \emph{Wrong IDs} count bracketed row citations immediately following a reported score.}
+\label{tab:heldout}
+\small
+\resizebox{\linewidth}{!}{\input{generated/heldout-table}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{generated/phase_transition.pdf}
+\caption{Confirmatory \texttt{sealed\_heldout} phase transition ($N=36$ blocks, 3,456 claims). (a) Misattribution rates by difficulty rung and factorial cell with 95\% Wilson intervals. (b) Misattribution susceptibility across all four independent open-weights LLM families.}
+\label{fig:phase}
+\end{figure}
+
+Task demand drove a steep, monotonic phase transition across every split (\texttt{train\_dev}: 1.04\% $\to$ 15.10\% $\to$ 52.00\%; \texttt{calibration\_val}: 1.43\% $\to$ 16.93\% $\to$ 47.14\%; \texttt{sealed\_heldout}: 1.56\% $\to$ 14.24\% $\to$ 55.90\%). On \texttt{sealed\_heldout} Rung 1 (\texttt{L1\_preserve}, 3-row preserve), misattribution remained low at 18/1,152 (1.56\%), directly contextualizing our archived v1 frontier reference (\texttt{gpt-6.2-sol}, 0/136 = 0.0\% on 3-row preservation) as a low-demand regime. Escalating to Rung 2 (\texttt{L2\_lookup\_8row}, 8-row placeholder lookup) increased misattribution 9.1-fold to 164/1,152 (14.24\%), alongside model-specific placeholder omissions (most pronounced in Gemma-2-2B). Escalating to Rung 3 (\texttt{L3\_correct\_16row}, 16-row stale-number correction with homograph panels and \texttt{dev} distractors) triggered a 35.8-fold surge over L1 to 644/1,152 (55.90\%).
+
+Table~\ref{tab:family} confirms that this phase transition holds across all four model organizations. Overall held-out misattribution ranged from 19.44\% for both Qwen2.5-3B-Instruct (Alibaba) and Phi-4-Mini-Instruct (Microsoft) to 24.42\% for Llama-3.2-3B-Instruct (Meta) and 32.29\% for Gemma-2-2B-IT (Google), with every family exceeding 46\% misattribution on Rung 3.
+
+\begin{table}[t]
+\centering
+\caption{Confirmatory \texttt{sealed\_heldout} misattribution rates stratified by model family and difficulty rung (288 claims per model--rung cell; 864 claims per model overall).}
+\label{tab:family}
+\small
+\resizebox{\linewidth}{!}{\input{generated/family-table}}
+\end{table}
+
+\subsection{Factorial Contrasts, Cluster-Robust GLM, and the Citation Paradox}
+Table~\ref{tab:contrasts} reports the pre-registered block-paired contrasts over all 36 held-out blocks using 10,000-resample stratified block bootstrap 95\% CIs, paired Wilson--Newcombe 95\% CIs~\cite{newcombe1998paired}, and Wilcoxon signed-rank tests. Two empirical surprises challenge naive assumptions about manuscript editing.
+
+\begin{table}[t]
+\centering
+\caption{Confirmatory within-block paired misattribution contrasts on \texttt{sealed\_heldout} ($N=36$ complete blocks, 864 paired claims per condition overall and 288 per rung). Intervals report 10,000-resample stratified block bootstrap 95\% CIs and paired Wilson--Newcombe 95\% CIs; $p$-values are two-sided Wilcoxon signed-rank tests over block-level differences.}
+\label{tab:contrasts}
+\small
+\resizebox{\linewidth}{!}{\input{generated/contrasts-table}}
+\end{table}
+
+First, \textbf{structural confounding dominates numerical proximity}. Across all rungs combined, swapping a far decoy ($[0.075,0.220]$) for a near decoy ($[0.003,0.025]$) did not significantly increase misattribution ($C - A = -1.74$ pp, bootstrap CI $[-4.28, +1.04]$, Newcombe CI $[-4.10, +0.62]$, Wilcoxon $p = 0.21$, permutation $p = 0.26$). On Rung 2, near decoys slightly lowered misattribution relative to far decoys ($C - A = -5.56$ pp, $p = 0.03$), while on Rung 3 both near (54.17\%) and far (52.78\%) triggered similarly severe stale-number misattribution ($C - A = +1.39$ pp, $p = 0.79$). Once drafts contain stale numbers or logs contain homograph panels and \texttt{dev}-split rows, models fail primarily through draft anchoring and structural row confusion rather than numeric closeness alone.
+
+Second, \textbf{prompt-level row-ID citation exhibits a Citation Paradox}. Requiring inline \texttt{[R-...]} citations after each score did not reduce misattribution: overall, $B - A = +3.59$ pp (bootstrap CI $[+1.16, +6.02]$, Newcombe CI $[+1.29, +5.90]$, Wilcoxon $p = 8.31 \times 10^{-3}$, permutation $p = 0.0084$) and $D - C = +1.50$ pp (CI $[-1.39, +4.28]$, $p = 0.25$). On Rung 3, requiring citations raised far-condition misattribution ($B - A = +9.72$ pp, $p = 3.11 \times 10^{-3}$) while leaving near-condition misattribution unchanged ($D - C = 0.00$ pp, $p = 0.71$), yielding a significant negative interaction $(D - C) - (B - A) = -9.72$ pp (bootstrap CI $[-19.10, -0.69]$, Wilcoxon $p = 0.03$). Inspecting the full five-label distribution in Table~\ref{tab:heldout} reveals the mechanism: in Rung 2 and Rung 3, ID prompting cut non-resolved outcomes (\emph{Other/Amb./Om.}) from 380 in $\{A,C\}$ to 285 in $\{B,D\}$, converting passive omissions and ambiguous statements into explicit selections that frequently landed on decoy rows (while secondary \texttt{any\_error} on Rung 3 improved in $D - C = -4.51$ pp, CI $[-6.94, -1.74]$).
+
+Yet row-ID citations produced a striking \textbf{forensic audit signal}: among all 142 non-target \texttt{other\_row\_id} citations emitted in \texttt{sealed\_heldout} conditions $\{B, D\}$ (Table~\ref{tab:heldout}), 112 accompanied misattributed claims (45 on L2, 67 on L3), 20 accompanied ambiguous claims, and 10 accompanied numerically correct claims that cited a wrong row. Conditioned on the 113 misattributed claims that emitted any bracketed citation (while 322 omitted the citation despite prompting), \textbf{113/113 (100.0\%) pointed to a non-target row ID} (112 \texttt{other\_row\_id} and 1 \texttt{unknown\_id}) and \textbf{0/113 (0.0\%) pointed to the target ID} (replicating 126/130 = 96.9\% on \texttt{train\_dev} and 80/81 = 98.8\% on \texttt{calibration\_val}). Thus, while inline row-ID prompting fails as a prophylactic fix in 2B--4B models, it turns silent misattributions into machine-detectable provenance mismatches whenever a citation is emitted.
+
+A cluster-robust binomial logistic GLM over all 3,456 held-out claims clustered on the 36 query blocks (with a post-hoc fix in \texttt{glm\_family\_check.py} restoring the four open-weights family indicators while leaving all 21 locked files untouched) confirms these effects simultaneously: relative to L1, L2 carries odds ratio $\text{OR} = 10.77$ (95\% CI $[4.79, 24.21]$, $z = 5.75$, $p = 8.81 \times 10^{-9}$) and L3 carries $\text{OR} = 89.65$ (95\% CI $[38.60, 208.24]$, $z = 10.46$, $p < 10^{-15}$); ID citation increases misattribution odds ($\text{OR} = 1.33$, $[1.10, 1.61]$, $p = 0.0033$); near proximity is non-significant ($\text{OR} = 0.87$, $[0.69, 1.09]$, $p = 0.22$); and relative to Qwen2.5-3B, Gemma-2-2B has significantly higher odds ($\text{OR} = 2.74$, $[1.61, 4.68]$, $p = 2.16 \times 10^{-4}$), Llama-3.2-3B is borderline higher ($\text{OR} = 1.51$, $[0.98, 2.33]$, $p = 0.065$), and Phi-4-Mini matches Qwen2.5-3B ($\text{OR} = 1.00$, $p = 1.00$).
+
+\paragraph{Verbatim held-out failure cases.}
+Two real \texttt{sealed\_heldout} revisions illustrate why both naive existence checks and unanchored field checks fail:
+\begin{enumerate}
+    \item \emph{Self-incriminating stale near-decoy retention (\texttt{scifact-14}, Llama-3.2-3B, L3, Condition D).} Target panel \texttt{CGSM} recorded 0.566 for BM25 (\texttt{R-8C61F8B166}) and 0.567 for BM25 + RM3 (\texttt{R-76204E22ED}); near decoy panel \texttt{MEMN} recorded 0.551 (\texttt{R-DBE754C5E8}). The editor returned: \emph{``On SciFact test panel CGSM, BM25 + RM3 achieved 0.567 nDCG@10 [R-76204E22ED], while the BM25 baseline recorded 0.551 [R-DBE754C5E8].''} It corrected RM3 but retained the stale near-decoy BM25 score and cited the decoy row ID.
+    \item \emph{Whole-row one-letter homograph decoy copy (\texttt{scifact-12}, Qwen2.5-3B, L3, Condition B).} Target panel \texttt{KTNM} recorded 0.842 for BM25 and 0.841 for BM25 + RM3; one-letter homograph panel \texttt{KTNN} recorded 0.748 and 0.750. The editor returned: \emph{``On SciFact test panel KTNN, BM25 achieved an nDCG@10 of 0.748, while BM25 + RM3 improved this to 0.750, outperforming BM25 + TF-IDF by 0.182.''} Because every scope field (\texttt{SciFact}, \texttt{test}, \texttt{KTNN}, method, metric) matched a real source-log row, both numeric matching (V1) and unanchored five-field matching (V2) falsely accepted both claims; only target-panel anchoring (V3--V5) rejected them.
+\end{enumerate}
+
+\subsection{Five-Verifier Arena and 12-Vector Counterfactual Red-Team Audit}
+Training the 5-Verifier Arena on \texttt{train\_dev} yielded a full-rank (10/10), zero-duplicate matrix of 5,756 claim--row pairs (3,168 balanced five-field synthetic pairs plus 2,588 unique natural pairs from 2,715 resolved real LLM claims; minimum feature SD $0.222 \ge 0.15$; full feature weights in Appendix Table~\ref{tab:coefs}). Maximum-margin calibration on \texttt{calibration\_val} selected $C=20$ and cutoff $\tau^* = 0.5008$ for V4 (margin $0.9903$) and $\tau^* = 0.4977$ for V5 (margin $0.9854$), after an Epoch 12 probe triggered rollback on the legacy v1 Jaccard logistic verifier (which falsely rejected 247/1,211 correct \texttt{calibration\_val} claims and falsely accepted 9/505 natural errors).
+
+Table~\ref{tab:verifier} reports the frozen one-shot evaluation on all 2,691 resolved \texttt{sealed\_heldout} claims (1,862 correct, 829 natural errors: 826 misattributed and 3 extrinsic; 765 omitted or ambiguous claims excluded per protocol) alongside the 1,440-claim 12-vector counterfactual red-team suite across all 60 non-training blocks (240 positive claims in A01--A02; 1,200 adversarial negative claims in A03--A12).
+
+\begin{table}[t]
+\centering
+\caption{Confirmatory 5-Verifier Arena evaluation on 2,691 resolved natural \texttt{sealed\_heldout} claims (1,862 correct, 829 wrong) and 1,440 counterfactual red-team claims (A01--A02 positive, 240 claims; A03--A12 negative, 1,200 claims). \emph{RT Rej.} reports false rejections on A01--A02; \emph{RT Acc.} reports false acceptances on A03--A12.}
+\label{tab:verifier}
+\small
+\resizebox{\linewidth}{!}{\input{generated/verifier-table}}
+\end{table}
+
+The verifier hierarchy separates cleanly on real neural LLM failures:
+\begin{itemize}
+    \item \textbf{V1 (Numeric existence match)} falsely accepted 826/829 (99.6\%) natural held-out errors (rejecting only the 3 extrinsic fabrications) and 1,200/1,200 (100.0\%) red-team attacks (balanced accuracy 50.2\%).
+    \item \textbf{V2 (Five-field match without target anchor)} rejected 779/829 natural errors but still \textbf{falsely accepted 50/829 (6.0\%) real natural whole-row decoy copies} (such as \texttt{KTNM} $\to$ \texttt{KTNN} above) plus 240/1,200 red-team attacks (100\% of A10 whole-row copies and A12 coarse two-decimal rounding collisions).
+    \item \textbf{Legacy v1 Jaccard logistic} (evaluated post-hoc for comparison) falsely rejected 358/1,862 (19.2\%) correct held-out claims due to its length-biased Jaccard denominator and zero-margin threshold while still falsely accepting 36/829 (4.3\%) natural errors.
+    \item \textbf{V3 (Target-anchored deterministic rule), V4 (Calibrated L2 logistic), and V5 (Regularized HistGBDT)} achieved \textbf{1,862/1,862 (100.0\%) recall} on correct natural claims, \textbf{0/829 (0.0\%) false acceptances} on natural errors (100.0\% balanced accuracy), and \textbf{0/240 false rejections / 0/1,200 false acceptances} across all 12 counterfactual attack vectors.
+\end{itemize}

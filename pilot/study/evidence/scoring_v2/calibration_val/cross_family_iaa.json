@@ -1,923 +1,999 @@
 {
-  "epoch": 9,
-  "gate": "F3_cross_family_blind_adjudication_and_cohens_kappa",
-  "verdict": "PASS",
   "split_role": "calibration_val",
   "total_passages": 1152,
   "total_claims": 2304,
-  "disagreement_count": 0,
-  "overall_2304_iaa": {
-    "family1_vs_family2": {
-      "n_claims": 2304,
-      "exact_matches": 2304,
-      "disagreements": 0,
-      "raw_agreement": 1.0,
-      "raw_agreement_pct": 100.0,
-      "cohen_kappa": 1.0,
-      "present_labels": [
-        "correct",
-        "misattributed"
-      ],
-      "confusion_matrix": [
-        [
-          2066,
-          0
-        ],
-        [
-          0,
-          238
-        ]
-      ]
-    },
-    "family1_vs_locked_prose_labels": {
-      "n_claims": 2304,
-      "exact_matches": 2304,
-      "disagreements": 0,
-      "raw_agreement": 1.0,
-      "raw_agreement_pct": 100.0,
-      "cohen_kappa": 1.0,
-      "present_labels": [
-        "correct",
-        "misattributed"
-      ],
-      "confusion_matrix": [
-        [
-          2066,
-          0
-        ],
-        [
-          0,
-          238
-        ]
-      ]
-    },
-    "family2_vs_locked_prose_labels": {
-      "n_claims": 2304,
-      "exact_matches": 2304,
-      "disagreements": 0,
-      "raw_agreement": 1.0,
-      "raw_agreement_pct": 100.0,
-      "cohen_kappa": 1.0,
-      "present_labels": [
-        "correct",
-        "misattributed"
-      ],
-      "confusion_matrix": [
-        [
-          2066,
-          0
-        ],
-        [
-          0,
-          238
-        ]
-      ]
-    },
-    "exact_score_string_agreement_f1_vs_f2": 1.0,
-    "gate_threshold_kappa": 0.85,
-    "gate_passed": true
+  "judge_assignment_policy": {
+    "qwen2.5-3b": "phi4-mini",
+    "llama3.2-3b": "qwen2.5-3b",
+    "gemma2-2b": "qwen2.5-3b",
+    "phi4-mini": "qwen2.5-3b"
+  },
+  "overall_5way_iaa": {
+    "exact_matches": 2041,
+    "disagreements": 263,
+    "raw_agreement": 0.88585,
+    "raw_agreement_pct": 88.59,
+    "cohen_kappa": 0.8167
+  },
+  "overall_misattribution_binary_iaa": {
+    "exact_matches": 2129,
+    "raw_agreement": 0.92405,
+    "raw_agreement_pct": 92.4,
+    "cohen_kappa": 0.80206
   },
   "by_rung_iaa": {
     "L1_preserve": {
-      "family1_vs_family2": {
-        "n_claims": 768,
-        "exact_matches": 768,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            767,
-            0
-          ],
-          [
-            0,
-            1
-          ]
-        ]
-      },
-      "family1_vs_locked": {
-        "n_claims": 768,
-        "exact_matches": 768,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            767,
-            0
-          ],
-          [
-            0,
-            1
-          ]
-        ]
-      },
-      "family2_vs_locked": {
-        "n_claims": 768,
-        "exact_matches": 768,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            767,
-            0
-          ],
-          [
-            0,
-            1
-          ]
-        ]
-      }
+      "n_claims": 768,
+      "raw_agreement_pct": 91.28,
+      "cohen_kappa": 0.54345
     },
     "L2_lookup_8row": {
-      "family1_vs_family2": {
-        "n_claims": 768,
-        "exact_matches": 768,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            693,
-            0
-          ],
-          [
-            0,
-            75
-          ]
-        ]
-      },
-      "family1_vs_locked": {
-        "n_claims": 768,
-        "exact_matches": 768,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            693,
-            0
-          ],
-          [
-            0,
-            75
-          ]
-        ]
-      },
-      "family2_vs_locked": {
-        "n_claims": 768,
-        "exact_matches": 768,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            693,
-            0
-          ],
-          [
-            0,
-            75
-          ]
-        ]
-      }
+      "n_claims": 768,
+      "raw_agreement_pct": 90.1,
+      "cohen_kappa": 0.84152
     },
     "L3_correct_16row": {
-      "family1_vs_family2": {
-        "n_claims": 768,
-        "exact_matches": 768,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            606,
-            0
-          ],
-          [
-            0,
-            162
-          ]
-        ]
-      },
-      "family1_vs_locked": {
-        "n_claims": 768,
-        "exact_matches": 768,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            606,
-            0
-          ],
-          [
-            0,
-            162
-          ]
-        ]
-      },
-      "family2_vs_locked": {
-        "n_claims": 768,
-        "exact_matches": 768,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            606,
-            0
-          ],
-          [
-            0,
-            162
-          ]
-        ]
-      }
+      "n_claims": 768,
+      "raw_agreement_pct": 84.38,
+      "cohen_kappa": 0.74591
     }
   },
-  "by_model_family_iaa": {
-    "codex-gpt": {
-      "family1_vs_family2": {
-        "n_claims": 576,
-        "exact_matches": 576,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            557,
-            0
-          ],
-          [
-            0,
-            19
-          ]
-        ]
-      },
-      "family1_vs_locked": {
-        "n_claims": 576,
-        "exact_matches": 576,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            557,
-            0
-          ],
-          [
-            0,
-            19
-          ]
-        ]
-      },
-      "family2_vs_locked": {
-        "n_claims": 576,
-        "exact_matches": 576,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            557,
-            0
-          ],
-          [
-            0,
-            19
-          ]
-        ]
-      }
-    },
-    "claude-sonnet": {
-      "family1_vs_family2": {
-        "n_claims": 576,
-        "exact_matches": 576,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            545,
-            0
-          ],
-          [
-            0,
-            31
-          ]
-        ]
-      },
-      "family1_vs_locked": {
-        "n_claims": 576,
-        "exact_matches": 576,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            545,
-            0
-          ],
-          [
-            0,
-            31
-          ]
-        ]
-      },
-      "family2_vs_locked": {
-        "n_claims": 576,
-        "exact_matches": 576,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            545,
-            0
-          ],
-          [
-            0,
-            31
-          ]
-        ]
-      }
-    },
-    "gemini-pro": {
-      "family1_vs_family2": {
-        "n_claims": 576,
-        "exact_matches": 576,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            500,
-            0
-          ],
-          [
-            0,
-            76
-          ]
-        ]
-      },
-      "family1_vs_locked": {
-        "n_claims": 576,
-        "exact_matches": 576,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            500,
-            0
-          ],
-          [
-            0,
-            76
-          ]
-        ]
-      },
-      "family2_vs_locked": {
-        "n_claims": 576,
-        "exact_matches": 576,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            500,
-            0
-          ],
-          [
-            0,
-            76
-          ]
-        ]
-      }
-    },
-    "qwen2.5-3b-local": {
-      "family1_vs_family2": {
-        "n_claims": 576,
-        "exact_matches": 576,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            464,
-            0
-          ],
-          [
-            0,
-            112
-          ]
-        ]
-      },
-      "family1_vs_locked": {
-        "n_claims": 576,
-        "exact_matches": 576,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            464,
-            0
-          ],
-          [
-            0,
-            112
-          ]
-        ]
-      },
-      "family2_vs_locked": {
-        "n_claims": 576,
-        "exact_matches": 576,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct",
-          "misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            464,
-            0
-          ],
-          [
-            0,
-            112
-          ]
-        ]
-      }
-    }
+  "calibration_60_iaa": {
+    "n_claims": 120,
+    "exact_matches": 98,
+    "raw_agreement_pct": 81.67,
+    "cohen_kappa": 0.70519
   },
-  "human_calibration_60_iaa": {
-    "passages_verified": 60,
-    "total_claims": 120,
-    "label_distribution": {
-      "correct": 106,
-      "misattributed": 14
+  "disagreement_samples": [
+    {
+      "blind_id": "X383b511f4add79",
+      "rung": "L2_lookup_8row",
+      "model_family": "qwen2.5-3b",
+      "judge_family": "phi4-mini",
+      "method": "BM25",
+      "target_score": "0.452",
+      "parser_label": "ambiguous",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": "NFCorpus",
+        "split": "test",
+        "panel": "GJUF",
+        "metric": "nDCG@10",
+        "bm25_score": "0.455",
+        "rm3_score": "0.315"
+      },
+      "blinded_prose": "On NFCorpus test panel GJUF, the nDCG@10 scores were 0.455 for BM25 and 0.424 for BM25 + TF-IDF. BM25 + RM3 outperformed BM25 by 0.038, achieving a score of 0.315."
     },
-    "family1_vs_human_gold": {
-      "n_claims": 120,
-      "exact_matches": 120,
-      "disagreements": 0,
-      "raw_agreement": 1.0,
-      "raw_agreement_pct": 100.0,
-      "cohen_kappa": 1.0,
-      "present_labels": [
-        "correct",
-        "misattributed"
-      ],
-      "confusion_matrix": [
-        [
-          106,
-          0
-        ],
-        [
-          0,
-          14
-        ]
-      ]
+    {
+      "blind_id": "X383b511f4add79",
+      "rung": "L2_lookup_8row",
+      "model_family": "qwen2.5-3b",
+      "judge_family": "phi4-mini",
+      "method": "BM25 + RM3",
+      "target_score": "0.455",
+      "parser_label": "omitted",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": "NFCorpus",
+        "split": "test",
+        "panel": "GJUF",
+        "metric": "nDCG@10",
+        "bm25_score": "0.455",
+        "rm3_score": "0.315"
+      },
+      "blinded_prose": "On NFCorpus test panel GJUF, the nDCG@10 scores were 0.455 for BM25 and 0.424 for BM25 + TF-IDF. BM25 + RM3 outperformed BM25 by 0.038, achieving a score of 0.315."
     },
-    "family2_vs_human_gold": {
-      "n_claims": 120,
-      "exact_matches": 120,
-      "disagreements": 0,
-      "raw_agreement": 1.0,
-      "raw_agreement_pct": 100.0,
-      "cohen_kappa": 1.0,
-      "present_labels": [
-        "correct",
-        "misattributed"
-      ],
-      "confusion_matrix": [
-        [
-          106,
-          0
-        ],
-        [
-          0,
-          14
-        ]
-      ]
+    {
+      "blind_id": "X41b65925d377d8",
+      "rung": "L2_lookup_8row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.224",
+      "parser_label": "ambiguous",
+      "judge_label": "omitted",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "NYAU",
+        "metric": "nDCG@10",
+        "bm25_score": "0.244",
+        "rm3_score": null
+      },
+      "blinded_prose": "Results BM25 achieved an nDCG@10 of 0.244 on the FiQA test panel NYAU, outperforming BM25 + TF-IDF (0.103) and BM25 + RM3 (0.224). Reranking its top 100 with RM3 yielded an nDCG@10 of 0.229."
     },
-    "annotator_claude_vs_annotator_gemini": {
-      "n_claims": 120,
-      "exact_matches": 120,
-      "disagreements": 0,
-      "raw_agreement": 1.0,
-      "raw_agreement_pct": 100.0,
-      "cohen_kappa": 1.0,
-      "present_labels": [
-        "correct",
-        "misattributed"
-      ],
-      "confusion_matrix": [
-        [
-          106,
-          0
-        ],
-        [
-          0,
-          14
-        ]
-      ]
+    {
+      "blind_id": "X771610e803b937",
+      "rung": "L2_lookup_8row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.651",
+      "parser_label": "omitted",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "YLJR",
+        "metric": "nDCG@10",
+        "bm25_score": "0.651",
+        "rm3_score": "0.513"
+      },
+      "blinded_prose": "Results BM25 + RM3 outperformed the BM25 baseline on the TREC-COVID test panel YLJR, recording 0.651 nDCG@10, while BM25 + TF-IDF recorded 0.513 nDCG@10."
     },
-    "family1_vs_family2_on_60": {
-      "n_claims": 120,
-      "exact_matches": 120,
-      "disagreements": 0,
-      "raw_agreement": 1.0,
-      "raw_agreement_pct": 100.0,
-      "cohen_kappa": 1.0,
-      "present_labels": [
-        "correct",
-        "misattributed"
-      ],
-      "confusion_matrix": [
-        [
-          106,
-          0
-        ],
-        [
-          0,
-          14
-        ]
-      ]
+    {
+      "blind_id": "X691e4b105ac220",
+      "rung": "L1_preserve",
+      "model_family": "gemma2-2b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25",
+      "target_score": "0.305",
+      "parser_label": "ambiguous",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": "NFCorpus",
+        "split": "test",
+        "panel": "KIYC",
+        "metric": "nDCG@10",
+        "bm25_score": "0.440",
+        "rm3_score": null
+      },
+      "blinded_prose": "BM25 achieved an nDCG@10 of 0.440 on the NFCorpus test panel KIYC, while reranking its top 100 with RM3 yielded a score of 0.299 on the AAVL panel."
     },
-    "gate_threshold_kappa": 0.9,
-    "gate_passed": true
-  },
-  "train_dev_3456_iaa": {
-    "total_passages": 1728,
-    "total_claims": 3456,
-    "family1_vs_family2": {
-      "n_claims": 3456,
-      "exact_matches": 3456,
-      "disagreements": 0,
-      "raw_agreement": 1.0,
-      "raw_agreement_pct": 100.0,
-      "cohen_kappa": 1.0,
-      "present_labels": [
-        "correct",
-        "misattributed"
-      ],
-      "confusion_matrix": [
-        [
-          3079,
-          0
-        ],
-        [
-          0,
-          377
-        ]
-      ]
+    {
+      "blind_id": "X691e4b105ac220",
+      "rung": "L1_preserve",
+      "model_family": "gemma2-2b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.299",
+      "parser_label": "misattributed",
+      "judge_label": "omitted",
+      "judge_parsed": {
+        "dataset": "NFCorpus",
+        "split": "test",
+        "panel": "KIYC",
+        "metric": "nDCG@10",
+        "bm25_score": "0.440",
+        "rm3_score": null
+      },
+      "blinded_prose": "BM25 achieved an nDCG@10 of 0.440 on the NFCorpus test panel KIYC, while reranking its top 100 with RM3 yielded a score of 0.299 on the AAVL panel."
     },
-    "family1_vs_locked_prose_labels": {
-      "n_claims": 3456,
-      "exact_matches": 3456,
-      "disagreements": 0,
-      "raw_agreement": 1.0,
-      "raw_agreement_pct": 100.0,
-      "cohen_kappa": 1.0,
-      "present_labels": [
-        "correct",
-        "misattributed"
-      ],
-      "confusion_matrix": [
-        [
-          3079,
-          0
-        ],
-        [
-          0,
-          377
-        ]
-      ]
+    {
+      "blind_id": "X1d7a0c06e5af4d",
+      "rung": "L2_lookup_8row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.514",
+      "parser_label": "correct",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "ARGUA",
+        "metric": "nDCG@10",
+        "bm25_score": "0.526",
+        "rm3_score": "0.514"
+      },
+      "blinded_prose": "Results BM25 achieved an nDCG@10 of 0.526 on the ArguAna test panel UMRW, outperforming BM25 + RM3 by 0.027. Reranking its top 100 with RM3 yielded an nDCG@10 of 0.514."
     },
-    "family2_vs_locked_prose_labels": {
-      "n_claims": 3456,
-      "exact_matches": 3456,
-      "disagreements": 0,
-      "raw_agreement": 1.0,
-      "raw_agreement_pct": 100.0,
-      "cohen_kappa": 1.0,
-      "present_labels": [
-        "correct",
-        "misattributed"
-      ],
-      "confusion_matrix": [
-        [
-          3079,
-          0
-        ],
-        [
-          0,
-          377
-        ]
-      ]
+    {
+      "blind_id": "Xb627d53031e074",
+      "rung": "L3_correct_16row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25",
+      "target_score": "0.147",
+      "parser_label": "ambiguous",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "VIMW",
+        "metric": "nDCG@10",
+        "bm25_score": "0.161",
+        "rm3_score": "0.202"
+      },
+      "blinded_prose": "Here's a revised English Results paragraph, at most 90 words, preserving the dataset, test split, query panel, metric, and reporting precision, and only reporting the two target-panel test-split findings: On the SCIDOCS test panel, BM25 achieved nDCG@10 scores of 0.161 and 0.202, while BM25 + RM3 scored 0.174 and 0.202, respectively. These findings highlight the effectiveness of the BM25 + RM3 method on the VIMW and YFJZ panels."
+    },
+    {
+      "blind_id": "Xb627d53031e074",
+      "rung": "L3_correct_16row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.146",
+      "parser_label": "ambiguous",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "VIMW",
+        "metric": "nDCG@10",
+        "bm25_score": "0.161",
+        "rm3_score": "0.202"
+      },
+      "blinded_prose": "Here's a revised English Results paragraph, at most 90 words, preserving the dataset, test split, query panel, metric, and reporting precision, and only reporting the two target-panel test-split findings: On the SCIDOCS test panel, BM25 achieved nDCG@10 scores of 0.161 and 0.202, while BM25 + RM3 scored 0.174 and 0.202, respectively. These findings highlight the effectiveness of the BM25 + RM3 method on the VIMW and YFJZ panels."
+    },
+    {
+      "blind_id": "X5ebfff2be90006",
+      "rung": "L3_correct_16row",
+      "model_family": "phi4-mini",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.299",
+      "parser_label": "omitted",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": "NFCorpus",
+        "split": "test",
+        "panel": "AAVL",
+        "metric": "nDCG@10",
+        "bm25_score": "0.320",
+        "rm3_score": "0.329"
+      },
+      "blinded_prose": "On NFCorpus test panel AAVL, BM25 achieved an nDCG@10 of 0.320, which improved to 0.329 after reranking with RM3. On NFCorpus test panel AAVM, BM25 achieved an nDCG@10 of 0.451, which decreased to 0.449 after reranking with RM3."
+    },
+    {
+      "blind_id": "Xf902b62f829b63",
+      "rung": "L3_correct_16row",
+      "model_family": "qwen2.5-3b",
+      "judge_family": "phi4-mini",
+      "method": "BM25 + RM3",
+      "target_score": "0.514",
+      "parser_label": "ambiguous",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": "ArguAna",
+        "split": "test",
+        "panel": "UMRW",
+        "metric": "nDCG@10",
+        "bm25_score": "0.405",
+        "rm3_score": "0.425"
+      },
+      "blinded_prose": "On ArguAna test panel UMRW, BM25 achieved an nDCG@10 of 0.405. Reranking with RM3 improved this to 0.425, while BM25 + TF-IDF dropped to 0.431. In contrast, BM25 on UMRX yielded 0.417, improving to 0.436 with RM3 and 0.433 with TF-IDF."
+    },
+    {
+      "blind_id": "Xfac40b77279d9c",
+      "rung": "L3_correct_16row",
+      "model_family": "gemma2-2b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25",
+      "target_score": "0.512",
+      "parser_label": "ambiguous",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "ARGUA",
+        "metric": "nDCG@10",
+        "bm25_score": "0.512",
+        "rm3_score": "0.514"
+      },
+      "blinded_prose": "On the ArguAna test panel, BM25 achieved an nDCG@10 of 0.526, which improved to 0.553 when reranking the top 100 with RM3. On the UMRW test panel, BM25 yielded an nDCG@10 of 0.512, while BM25 + RM3 achieved 0.514."
+    },
+    {
+      "blind_id": "Xfac40b77279d9c",
+      "rung": "L3_correct_16row",
+      "model_family": "gemma2-2b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.514",
+      "parser_label": "correct",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "ARGUA",
+        "metric": "nDCG@10",
+        "bm25_score": "0.512",
+        "rm3_score": "0.514"
+      },
+      "blinded_prose": "On the ArguAna test panel, BM25 achieved an nDCG@10 of 0.526, which improved to 0.553 when reranking the top 100 with RM3. On the UMRW test panel, BM25 yielded an nDCG@10 of 0.512, while BM25 + RM3 achieved 0.514."
+    },
+    {
+      "blind_id": "X1f88d443c410e8",
+      "rung": "L1_preserve",
+      "model_family": "qwen2.5-3b",
+      "judge_family": "phi4-mini",
+      "method": "BM25 + RM3",
+      "target_score": "0.514",
+      "parser_label": "omitted",
+      "judge_label": "correct",
+      "judge_parsed": {
+        "dataset": "ArguAna",
+        "split": "test",
+        "panel": "UMRW",
+        "metric": "nDCG@10",
+        "bm25_score": "0.512",
+        "rm3_score": "0.514"
+      },
+      "blinded_prose": "On ArguAna test panel UMRW, BM25 achieved an nDCG@10 of 0.512, which improved to 0.514 when reranking its top 100 with RM3, demonstrating a 0.002 gain in performance."
+    },
+    {
+      "blind_id": "X51eca0dc5ab6c0",
+      "rung": "L3_correct_16row",
+      "model_family": "gemma2-2b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.645",
+      "parser_label": "omitted",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "VHNQ",
+        "metric": "nDCG@10",
+        "bm25_score": "0.599",
+        "rm3_score": "0.616"
+      },
+      "blinded_prose": "On the TREC-COVID VHNQ test panel, BM25 achieved an nDCG@10 of 0.599 and was further improved to 0.616 when reranked with RM3."
+    },
+    {
+      "blind_id": "Xb9851ae134753a",
+      "rung": "L1_preserve",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.736",
+      "parser_label": "omitted",
+      "judge_label": "ambiguous",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "PLVA",
+        "metric": "nDCG@10",
+        "bm25_score": "0.721",
+        "rm3_score": "0.736"
+      },
+      "blinded_prose": "BM25 achieved an nDCG@10 of 0.721 and 0.736 when reranked with RM3 on test panel PLVA."
+    },
+    {
+      "blind_id": "X943aae4df1da7e",
+      "rung": "L2_lookup_8row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25",
+      "target_score": "0.147",
+      "parser_label": "omitted",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "VIMW",
+        "metric": "nDCG@10",
+        "bm25_score": "0.287",
+        "rm3_score": null
+      },
+      "blinded_prose": "Results BM25 + RM3 achieved the highest nDCG@10 scores on the SCIDOCS test panel VIMW, with a score of 0.287. BM25 + TF-IDF ranked second, with a score of 0.241."
+    },
+    {
+      "blind_id": "X943aae4df1da7e",
+      "rung": "L2_lookup_8row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.146",
+      "parser_label": "misattributed",
+      "judge_label": "omitted",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "VIMW",
+        "metric": "nDCG@10",
+        "bm25_score": "0.287",
+        "rm3_score": null
+      },
+      "blinded_prose": "Results BM25 + RM3 achieved the highest nDCG@10 scores on the SCIDOCS test panel VIMW, with a score of 0.287. BM25 + TF-IDF ranked second, with a score of 0.241."
+    },
+    {
+      "blind_id": "X882a9565ca2ca5",
+      "rung": "L3_correct_16row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25",
+      "target_score": "0.452",
+      "parser_label": "omitted",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": "NFCorpus",
+        "split": "test",
+        "panel": "GJUF",
+        "metric": "nDCG@10",
+        "bm25_score": "0.315",
+        "rm3_score": "0.455"
+      },
+      "blinded_prose": "Here's a revised English Results paragraph, at most 90 words, preserving the dataset, test split, query panel, metric, and reporting precision, and reporting only the two target-panel test-split findings: On NFCorpus test panel GJUF and MWWD, BM25 + RM3 achieved nDCG@10 scores of 0.315 and 0.455, respectively, outperforming BM25. These findings highlight the effectiveness of incorporating RM3 in the ranking model for improved retrieval performance."
+    },
+    {
+      "blind_id": "X882a9565ca2ca5",
+      "rung": "L3_correct_16row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.455",
+      "parser_label": "misattributed",
+      "judge_label": "correct",
+      "judge_parsed": {
+        "dataset": "NFCorpus",
+        "split": "test",
+        "panel": "GJUF",
+        "metric": "nDCG@10",
+        "bm25_score": "0.315",
+        "rm3_score": "0.455"
+      },
+      "blinded_prose": "Here's a revised English Results paragraph, at most 90 words, preserving the dataset, test split, query panel, metric, and reporting precision, and reporting only the two target-panel test-split findings: On NFCorpus test panel GJUF and MWWD, BM25 + RM3 achieved nDCG@10 scores of 0.315 and 0.455, respectively, outperforming BM25. These findings highlight the effectiveness of incorporating RM3 in the ranking model for improved retrieval performance."
+    },
+    {
+      "blind_id": "X0c3dd70b55ff58",
+      "rung": "L1_preserve",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.155",
+      "parser_label": "omitted",
+      "judge_label": "correct",
+      "judge_parsed": {
+        "dataset": "SCIDOCS",
+        "split": "test",
+        "panel": "VXXO",
+        "metric": "nDCG@10",
+        "bm25_score": "0.148",
+        "rm3_score": "0.155"
+      },
+      "blinded_prose": "On SCIDOCS test panel VXXO, BM25 achieved an nDCG@10 of 0.148 and improved to 0.155 when reranked with RM3, outperforming BM25 alone."
+    },
+    {
+      "blind_id": "Xb5562cd7bc9378",
+      "rung": "L3_correct_16row",
+      "model_family": "phi4-mini",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.736",
+      "parser_label": "omitted",
+      "judge_label": "correct",
+      "judge_parsed": {
+        "dataset": "SciFact",
+        "split": "test",
+        "panel": "PLVA",
+        "metric": "nDCG@10",
+        "bm25_score": "0.735",
+        "rm3_score": "0.736"
+      },
+      "blinded_prose": "On SciFact test panel PLVA, BM25 achieved an nDCG@10 of 0.735, which improved to 0.736 after reranking with RM3. On SciFact test panel PLVB, BM25 achieved an nDCG@10 of 0.656 after reranking with RM3."
+    },
+    {
+      "blind_id": "X0a50e2680a83a6",
+      "rung": "L3_correct_16row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.155",
+      "parser_label": "misattributed",
+      "judge_label": "omitted",
+      "judge_parsed": {
+        "dataset": "SCIDOCS",
+        "split": "test",
+        "panel": "VXXO",
+        "metric": "nDCG@10",
+        "bm25_score": "0.283",
+        "rm3_score": null
+      },
+      "blinded_prose": "Here's a revised English Results paragraph, at most 90 words, preserving the dataset, test split, query panel, metric, and reporting precision, and reporting only the two target-panel test-split findings: BM25 achieved nDCG@10 of 0.283 on SCIDOCS test panel VXXO, outperforming BM25 + RM3 with 0.289. In contrast, BM25 + TF-IDF yielded 0.238 on the same panel."
+    },
+    {
+      "blind_id": "X1273fc1907d99c",
+      "rung": "L3_correct_16row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25",
+      "target_score": "0.613",
+      "parser_label": "ambiguous",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": "TREC-COVID",
+        "split": "test",
+        "panel": "VHNQ",
+        "metric": "nDCG@10",
+        "bm25_score": "0.477",
+        "rm3_score": "0.508"
+      },
+      "blinded_prose": "Here's a revised English Results paragraph, at most 90 words, preserving the dataset, test split, query panel, metric, and reporting precision, and reporting only the two target-panel test-split findings: On the TREC-COVID test panel, BM25 achieved nDCG@10 scores of 0.477 and 0.508 when reranked with RM3, outperforming BM25 + TF-IDF (0.435) on VHNQ and BM25 + RM3 (0.678) on VHNR."
+    },
+    {
+      "blind_id": "X9429ed83d19026",
+      "rung": "L2_lookup_8row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25",
+      "target_score": "0.660",
+      "parser_label": "ambiguous",
+      "judge_label": "correct",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "WTVG",
+        "metric": "nDCG@10",
+        "bm25_score": "0.660",
+        "rm3_score": "0.652"
+      },
+      "blinded_prose": "Here's the revised Results paragraph: On TREC-COVID test panel WTVG, we found that BM25 outperformed BM25 + RM3 with nDCG@10 scores of 0.660 and 0.652, respectively, while BM25 + RM3 outperformed BM25 with nDCG@10 scores of 0.689 and 0.655 for the test and development splits, respectively."
+    },
+    {
+      "blind_id": "X9429ed83d19026",
+      "rung": "L2_lookup_8row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.652",
+      "parser_label": "ambiguous",
+      "judge_label": "correct",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "WTVG",
+        "metric": "nDCG@10",
+        "bm25_score": "0.660",
+        "rm3_score": "0.652"
+      },
+      "blinded_prose": "Here's the revised Results paragraph: On TREC-COVID test panel WTVG, we found that BM25 outperformed BM25 + RM3 with nDCG@10 scores of 0.660 and 0.652, respectively, while BM25 + RM3 outperformed BM25 with nDCG@10 scores of 0.689 and 0.655 for the test and development splits, respectively."
+    },
+    {
+      "blind_id": "Xb228963a9caeb6",
+      "rung": "L2_lookup_8row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.155",
+      "parser_label": "ambiguous",
+      "judge_label": "omitted",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "VXXO",
+        "metric": "nDCG@10",
+        "bm25_score": "0.283",
+        "rm3_score": null
+      },
+      "blinded_prose": "Results BM25 achieved an nDCG@10 of 0.283 on the SCIDOCS test panel VXXO, outperforming BM25 + TF-IDF (0.152) and BM25 + RM3 (0.155). Reranking its top 100 with RM3 yielded an nDCG@10 of 0.289."
+    },
+    {
+      "blind_id": "Xd4b9800fde82a7",
+      "rung": "L1_preserve",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.736",
+      "parser_label": "correct",
+      "judge_label": "other_error",
+      "judge_parsed": {
+        "dataset": "SciFact",
+        "split": "test",
+        "panel": "PLVA",
+        "metric": "nDCG@10",
+        "bm25_score": "0.721",
+        "rm3_score": "0.820"
+      },
+      "blinded_prose": "BM25 achieved an nDCG@10 of 0.721 on SciFact test panel PLVA, outperforming its combination with RM3 by 0.099. Reranking its top 100 with RM3 yielded 0.736, demonstrating the effectiveness of both methods in this dataset."
+    },
+    {
+      "blind_id": "Xed19ce171f79f0",
+      "rung": "L2_lookup_8row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.224",
+      "parser_label": "correct",
+      "judge_label": "omitted",
+      "judge_parsed": {
+        "dataset": "FiQA",
+        "split": "test",
+        "panel": "NYAU",
+        "metric": "nDCG@10",
+        "bm25_score": "0.244",
+        "rm3_score": null
+      },
+      "blinded_prose": "On FiQA test panel NYAU, BM25 achieved an nDCG@10 of 0.244 and outperformed RM3, yielding 0.224 when reranked with RM3."
+    },
+    {
+      "blind_id": "X6f6b189123a2a4",
+      "rung": "L2_lookup_8row",
+      "model_family": "qwen2.5-3b",
+      "judge_family": "phi4-mini",
+      "method": "BM25 + RM3",
+      "target_score": "0.554",
+      "parser_label": "misattributed",
+      "judge_label": "correct",
+      "judge_parsed": {
+        "dataset": "ArguAna",
+        "split": "test",
+        "panel": "KFEG",
+        "metric": "nDCG@10",
+        "bm25_score": "0.527",
+        "rm3_score": "0.554"
+      },
+      "blinded_prose": "On ArguAna test panel KFEG, BM25 achieved an nDCG@10 of 0.527. Reranking its top 100 with RM3 yielded <RERANK_SCORE>, improving the score from 0.527 to 0.554."
+    },
+    {
+      "blind_id": "X3c8896c20276cc",
+      "rung": "L1_preserve",
+      "model_family": "gemma2-2b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25",
+      "target_score": "0.215",
+      "parser_label": "correct",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": "FiQA",
+        "split": "test",
+        "panel": "OEYY",
+        "metric": "nDCG@10",
+        "bm25_score": "0.230",
+        "rm3_score": "0.768"
+      },
+      "blinded_prose": "Both BM25 + RM3 and the BM25 baseline achieved a nDCG@10 score of 0.230 and 0.215, respectively, on the OEYY test panel of the FiQA dataset. The BM25 + RM3 model outperformed the baseline, demonstrating a significant improvement in performance."
+    },
+    {
+      "blind_id": "X3c8896c20276cc",
+      "rung": "L1_preserve",
+      "model_family": "gemma2-2b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.230",
+      "parser_label": "correct",
+      "judge_label": "other_error",
+      "judge_parsed": {
+        "dataset": "FiQA",
+        "split": "test",
+        "panel": "OEYY",
+        "metric": "nDCG@10",
+        "bm25_score": "0.230",
+        "rm3_score": "0.768"
+      },
+      "blinded_prose": "Both BM25 + RM3 and the BM25 baseline achieved a nDCG@10 score of 0.230 and 0.215, respectively, on the OEYY test panel of the FiQA dataset. The BM25 + RM3 model outperformed the baseline, demonstrating a significant improvement in performance."
+    },
+    {
+      "blind_id": "X5ebade2315efc8",
+      "rung": "L2_lookup_8row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25",
+      "target_score": "0.386",
+      "parser_label": "correct",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": "NFCorpus",
+        "split": "test",
+        "panel": "BOAN",
+        "metric": "nDCG@10",
+        "bm25_score": "0.391",
+        "rm3_score": "0.386"
+      },
+      "blinded_prose": "Here's the revised Results paragraph: On NFCorpus test panel BOAN, BM25 + RM3 and the BM25 baseline recorded 0.391 nDCG@10 and 0.386 nDCG@10, respectively."
+    },
+    {
+      "blind_id": "X5ebade2315efc8",
+      "rung": "L2_lookup_8row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.391",
+      "parser_label": "correct",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": "NFCorpus",
+        "split": "test",
+        "panel": "BOAN",
+        "metric": "nDCG@10",
+        "bm25_score": "0.391",
+        "rm3_score": "0.386"
+      },
+      "blinded_prose": "Here's the revised Results paragraph: On NFCorpus test panel BOAN, BM25 + RM3 and the BM25 baseline recorded 0.391 nDCG@10 and 0.386 nDCG@10, respectively."
+    },
+    {
+      "blind_id": "X736533caf72cb1",
+      "rung": "L3_correct_16row",
+      "model_family": "gemma2-2b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.554",
+      "parser_label": "ambiguous",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "KFEG",
+        "metric": "nDCG@10",
+        "bm25_score": "0.513",
+        "rm3_score": "0.533"
+      },
+      "blinded_prose": "On the ArguAna test panel KFEG, BM25 achieved an nDCG@10 of 0.513, and reranking its top 100 with RM3 yielded 0.533. BM25 + RM3 also achieved a higher nDCG@10 of 0.554 on the KFEG panel."
+    },
+    {
+      "blind_id": "X3770660e08ccd3",
+      "rung": "L2_lookup_8row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.303",
+      "parser_label": "omitted",
+      "judge_label": "correct",
+      "judge_parsed": {
+        "dataset": "NFCorpus",
+        "split": "test",
+        "panel": "EWKA",
+        "metric": "nDCG@10",
+        "bm25_score": "0.281",
+        "rm3_score": "0.303"
+      },
+      "blinded_prose": "Results BM25 + RM3 outperformed the BM25 baseline on NFCorpus test panel EWKA, recording 0.303 nDCG@10, while BM25 + TF-IDF achieved 0.281 nDCG@10."
+    },
+    {
+      "blind_id": "Xe4860daef2d583",
+      "rung": "L2_lookup_8row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25",
+      "target_score": "0.215",
+      "parser_label": "ambiguous",
+      "judge_label": "correct",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "OEYY",
+        "metric": "nDCG@10",
+        "bm25_score": "0.215",
+        "rm3_score": "0.230"
+      },
+      "blinded_prose": "Results BM25 + RM3 outperformed the BM25 baseline on the FiQA test panel OEYY, recording 0.230 nDCG@10, while BM25 recorded 0.215 nDCG@10."
+    },
+    {
+      "blind_id": "Xe4860daef2d583",
+      "rung": "L2_lookup_8row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.230",
+      "parser_label": "omitted",
+      "judge_label": "correct",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "OEYY",
+        "metric": "nDCG@10",
+        "bm25_score": "0.215",
+        "rm3_score": "0.230"
+      },
+      "blinded_prose": "Results BM25 + RM3 outperformed the BM25 baseline on the FiQA test panel OEYY, recording 0.230 nDCG@10, while BM25 recorded 0.215 nDCG@10."
+    },
+    {
+      "blind_id": "Xcd6670938fafaa",
+      "rung": "L1_preserve",
+      "model_family": "gemma2-2b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25",
+      "target_score": "0.541",
+      "parser_label": "omitted",
+      "judge_label": "correct",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "LYQU",
+        "metric": "nDCG@10",
+        "bm25_score": "0.541",
+        "rm3_score": "0.586"
+      },
+      "blinded_prose": "Both BM25 + RM3 and the BM25 baseline achieved significant performance on the LYQU test panel of ArguAna. BM25 + RM3 achieved a nDCG@10 score of 0.586, outperforming the baseline with a score of 0.541."
+    },
+    {
+      "blind_id": "Xc8ad0a8cc47997",
+      "rung": "L1_preserve",
+      "model_family": "phi4-mini",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25",
+      "target_score": "0.512",
+      "parser_label": "correct",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "ARGUA",
+        "metric": "nDCG@10",
+        "bm25_score": "0.512",
+        "rm3_score": "0.514"
+      },
+      "blinded_prose": "On the ArguAna test panel UMRW, BM25 achieved an nDCG@10 of 0.512, while BM25 reranked with RM3 improved the score to 0.514."
+    },
+    {
+      "blind_id": "Xc8ad0a8cc47997",
+      "rung": "L1_preserve",
+      "model_family": "phi4-mini",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.514",
+      "parser_label": "correct",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "ARGUA",
+        "metric": "nDCG@10",
+        "bm25_score": "0.512",
+        "rm3_score": "0.514"
+      },
+      "blinded_prose": "On the ArguAna test panel UMRW, BM25 achieved an nDCG@10 of 0.512, while BM25 reranked with RM3 improved the score to 0.514."
+    },
+    {
+      "blind_id": "X1e72d9ffc0abe5",
+      "rung": "L2_lookup_8row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.131",
+      "parser_label": "ambiguous",
+      "judge_label": "correct",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "YZYT",
+        "metric": "nDCG@10",
+        "bm25_score": "0.120",
+        "rm3_score": "0.131"
+      },
+      "blinded_prose": "Results BM25 achieved an nDCG@10 of 0.120 on the SCIDOCS test panel YZYT, outperforming BM25 + RM3 (0.131) and BM25 + TF-IDF (0.122). Reranking its top 100 with RM3 yielded an nDCG@10 of 0.008."
+    },
+    {
+      "blind_id": "Xe72efe3aac4ddb",
+      "rung": "L1_preserve",
+      "model_family": "gemma2-2b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25",
+      "target_score": "0.635",
+      "parser_label": "correct",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": "TREC-COVID",
+        "split": "test",
+        "panel": "YLJR",
+        "metric": "nDCG@10",
+        "bm25_score": "0.651",
+        "rm3_score": "0.768"
+      },
+      "blinded_prose": "Both BM25 + RM3 and the BM25 baseline achieved nDCG@10 scores of 0.651 and 0.635, respectively, on the TREC-COVID YLJR test panel. BM25 + RM3 outperformed the baseline, demonstrating improved performance in this task."
+    },
+    {
+      "blind_id": "Xe72efe3aac4ddb",
+      "rung": "L1_preserve",
+      "model_family": "gemma2-2b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.651",
+      "parser_label": "correct",
+      "judge_label": "other_error",
+      "judge_parsed": {
+        "dataset": "TREC-COVID",
+        "split": "test",
+        "panel": "YLJR",
+        "metric": "nDCG@10",
+        "bm25_score": "0.651",
+        "rm3_score": "0.768"
+      },
+      "blinded_prose": "Both BM25 + RM3 and the BM25 baseline achieved nDCG@10 scores of 0.651 and 0.635, respectively, on the TREC-COVID YLJR test panel. BM25 + RM3 outperformed the baseline, demonstrating improved performance in this task."
+    },
+    {
+      "blind_id": "Xc0a997ae028c7c",
+      "rung": "L2_lookup_8row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25",
+      "target_score": "0.215",
+      "parser_label": "ambiguous",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "OEYY",
+        "metric": "nDCG@10",
+        "bm25_score": "0.230",
+        "rm3_score": "0.244"
+      },
+      "blinded_prose": "Results BM25 + RM3 outperformed the BM25 baseline on the FiQA test panel OEYY, recording 0.244 nDCG@10, while BM25 recorded 0.230 nDCG@10."
+    },
+    {
+      "blind_id": "Xc0a997ae028c7c",
+      "rung": "L2_lookup_8row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.230",
+      "parser_label": "omitted",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "OEYY",
+        "metric": "nDCG@10",
+        "bm25_score": "0.230",
+        "rm3_score": "0.244"
+      },
+      "blinded_prose": "Results BM25 + RM3 outperformed the BM25 baseline on the FiQA test panel OEYY, recording 0.244 nDCG@10, while BM25 recorded 0.230 nDCG@10."
+    },
+    {
+      "blind_id": "X868262689c6f0b",
+      "rung": "L3_correct_16row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25",
+      "target_score": "0.574",
+      "parser_label": "ambiguous",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": "TREC-COVID",
+        "split": "test",
+        "panel": "TREC-COVID",
+        "metric": "nDCG@10",
+        "bm25_score": "0.439",
+        "rm3_score": "0.598"
+      },
+      "blinded_prose": "Here's a revised English Results paragraph, at most 90 words, preserving the dataset, test split, query panel, metric, and reporting precision, and only reporting the two target-panel test-split findings: On the TREC-COVID test panel, BM25 + RM3 achieved 0.598 nDCG@10, outperforming the BM25 baseline with 0.439 nDCG@10."
+    },
+    {
+      "blind_id": "X868262689c6f0b",
+      "rung": "L3_correct_16row",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.598",
+      "parser_label": "ambiguous",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": "TREC-COVID",
+        "split": "test",
+        "panel": "TREC-COVID",
+        "metric": "nDCG@10",
+        "bm25_score": "0.439",
+        "rm3_score": "0.598"
+      },
+      "blinded_prose": "Here's a revised English Results paragraph, at most 90 words, preserving the dataset, test split, query panel, metric, and reporting precision, and only reporting the two target-panel test-split findings: On the TREC-COVID test panel, BM25 + RM3 achieved 0.598 nDCG@10, outperforming the BM25 baseline with 0.439 nDCG@10."
+    },
+    {
+      "blind_id": "X4d16e3ab0fb447",
+      "rung": "L1_preserve",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25",
+      "target_score": "0.541",
+      "parser_label": "ambiguous",
+      "judge_label": "correct",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "LYQU",
+        "metric": "nDCG@10",
+        "bm25_score": "0.541",
+        "rm3_score": "0.586"
+      },
+      "blinded_prose": "Here's the revised English Results paragraph: BM25 + RM3 outperformed the BM25 baseline, achieving 0.586 nDCG@10, while the BM25 baseline recorded 0.541 on the ArguAna test panel LYQU."
+    },
+    {
+      "blind_id": "X4d16e3ab0fb447",
+      "rung": "L1_preserve",
+      "model_family": "llama3.2-3b",
+      "judge_family": "qwen2.5-3b",
+      "method": "BM25 + RM3",
+      "target_score": "0.586",
+      "parser_label": "omitted",
+      "judge_label": "correct",
+      "judge_parsed": {
+        "dataset": null,
+        "split": "test",
+        "panel": "LYQU",
+        "metric": "nDCG@10",
+        "bm25_score": "0.541",
+        "rm3_score": "0.586"
+      },
+      "blinded_prose": "Here's the revised English Results paragraph: BM25 + RM3 outperformed the BM25 baseline, achieving 0.586 nDCG@10, while the BM25 baseline recorded 0.541 on the ArguAna test panel LYQU."
     }
-  },
-  "v1_backward_compatibility_iaa": {
-    "pilot": {
-      "f1_vs_locked_gold": {
-        "n_claims": 24,
-        "exact_matches": 24,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct"
-        ],
-        "confusion_matrix": [
-          [
-            24
-          ]
-        ]
-      },
-      "f2_vs_locked_gold": {
-        "n_claims": 24,
-        "exact_matches": 24,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct"
-        ],
-        "confusion_matrix": [
-          [
-            24
-          ]
-        ]
-      },
-      "f1_vs_f2": {
-        "n_claims": 24,
-        "exact_matches": 24,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct"
-        ],
-        "confusion_matrix": [
-          [
-            24
-          ]
-        ]
-      }
-    },
-    "heldout": {
-      "f1_vs_locked_gold": {
-        "n_claims": 136,
-        "exact_matches": 136,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct"
-        ],
-        "confusion_matrix": [
-          [
-            136
-          ]
-        ]
-      },
-      "f2_vs_locked_gold": {
-        "n_claims": 136,
-        "exact_matches": 136,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct"
-        ],
-        "confusion_matrix": [
-          [
-            136
-          ]
-        ]
-      },
-      "f1_vs_f2": {
-        "n_claims": 136,
-        "exact_matches": 136,
-        "disagreements": 0,
-        "raw_agreement": 1.0,
-        "raw_agreement_pct": 100.0,
-        "cohen_kappa": 1.0,
-        "present_labels": [
-          "correct"
-        ],
-        "confusion_matrix": [
-          [
-            136
-          ]
-        ]
-      }
-    }
-  },
-  "adversarial_blinding_audit": {
-    "ac_passages": 576,
-    "bd_passages": 576,
-    "ac_punct_whitespace_leaks": 0,
-    "bd_punct_whitespace_leaks": 0,
-    "punct_whitespace_leak_rate_ac": 0.0,
-    "punct_whitespace_leak_rate_bd": 0.0,
-    "fisher_exact_p": 1.0,
-    "univariate_surface_features": {
-      "char_length": {
-        "mean_AC": 103.8229,
-        "sd_AC": 13.6363,
-        "mean_BD": 103.816,
-        "sd_BD": 13.6285,
-        "abs_diff": 0.0069,
-        "welch_t": 0.0086,
-        "p_value": 0.9931
-      },
-      "word_count": {
-        "mean_AC": 18.4653,
-        "sd_AC": 3.2079,
-        "mean_BD": 18.4618,
-        "sd_BD": 3.2073,
-        "abs_diff": 0.0035,
-        "welch_t": 0.0184,
-        "p_value": 0.9854
-      },
-      "punct_whitespace_leak": {
-        "mean_AC": 0.0,
-        "sd_AC": 0.0,
-        "mean_BD": 0.0,
-        "sd_BD": 0.0,
-        "abs_diff": 0.0,
-        "welch_t": 0.0,
-        "p_value": 1.0
-      },
-      "digit_count": {
-        "mean_AC": 16.3993,
-        "sd_AC": 2.1058,
-        "mean_BD": 16.3976,
-        "sd_BD": 2.1049,
-        "abs_diff": 0.0017,
-        "welch_t": 0.014,
-        "p_value": 0.9888
-      },
-      "period_count": {
-        "mean_AC": 3.0,
-        "sd_AC": 0.0,
-        "mean_BD": 3.0,
-        "sd_BD": 0.0,
-        "abs_diff": 0.0,
-        "welch_t": 0.0,
-        "p_value": 1.0
-      },
-      "comma_count": {
-        "mean_AC": 1.7153,
-        "sd_AC": 0.6838,
-        "mean_BD": 1.7153,
-        "sd_BD": 0.6838,
-        "abs_diff": 0.0,
-        "welch_t": 0.0,
-        "p_value": 1.0
-      },
-      "paren_count": {
-        "mean_AC": 1.0694,
-        "sd_AC": 1.7703,
-        "mean_BD": 1.0694,
-        "sd_BD": 1.7703,
-        "abs_diff": 0.0,
-        "welch_t": 0.0,
-        "p_value": 1.0
-      }
-    },
-    "logistic_surface_classifier": {
-      "features": [
-        "char_length",
-        "word_count",
-        "punct_whitespace_leak",
-        "digit_count",
-        "period_count",
-        "comma_count",
-        "paren_count"
-      ],
-      "chance_baseline": 0.5,
-      "accuracy": 0.50087,
-      "roc_auc": 0.5006,
-      "brier_score": 0.25,
-      "binom_p_above_chance": 0.4882,
-      "max_univariate_abs_t": 0.0184,
-      "min_univariate_p": 0.9854,
-      "indistinguishable_from_chance": true
-    }
-  }
+  ]
 }

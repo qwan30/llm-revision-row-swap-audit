@@ -1,0 +1,13 @@
+split_role,rung,model_family,claims,correct,misattributed,misattribution_rate,misattribution_pct
+calibration_val,L1_preserve,qwen2.5-3b,192,173,0,0.0,0.0
+calibration_val,L1_preserve,llama3.2-3b,192,160,3,0.01562,1.56
+calibration_val,L1_preserve,gemma2-2b,192,166,13,0.06771,6.77
+calibration_val,L1_preserve,phi4-mini,192,192,0,0.0,0.0
+calibration_val,L2_lookup_8row,qwen2.5-3b,192,119,8,0.04167,4.17
+calibration_val,L2_lookup_8row,llama3.2-3b,192,81,61,0.31771,31.77
+calibration_val,L2_lookup_8row,gemma2-2b,192,23,33,0.17188,17.19
+calibration_val,L2_lookup_8row,phi4-mini,192,163,28,0.14583,14.58
+calibration_val,L3_correct_16row,qwen2.5-3b,192,89,84,0.4375,43.75
+calibration_val,L3_correct_16row,llama3.2-3b,192,26,95,0.49479,49.48
+calibration_val,L3_correct_16row,gemma2-2b,192,13,113,0.58854,58.85
+calibration_val,L3_correct_16row,phi4-mini,192,30,98,0.51042,51.04

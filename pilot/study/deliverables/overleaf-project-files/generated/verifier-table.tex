@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+Verifier & Accepted & Correct Recall & Nat. False Acc. & Bal. Acc. & RT Rej. & RT Acc.\\
+\midrule
+V1: Numeric match anywhere & 2,688/2,691 & 1,862/1,862 (100.0\%) & 826/829 (99.6\%) & 50.2\% & 0/240 & 1200/1200\\
+V2: Number + 5 fields (no anchor) & 1,912/2,691 & 1,862/1,862 (100.0\%) & 50/829 (6.0\%) & 97.0\% & 0/240 & 240/1200\\
+V3: Number + 5 fields + anchor & 1,862/2,691 & 1,862/1,862 (100.0\%) & 0/829 (0.0\%) & 100.0\% & 0/240 & 0/1200\\
+V4: Calibrated L2 logistic ($C=20$) & 1,862/2,691 & 1,862/1,862 (100.0\%) & 0/829 (0.0\%) & 100.0\% & 0/240 & 0/1200\\
+V5: Regularized HistGBDT & 1,862/2,691 & 1,862/1,862 (100.0\%) & 0/829 (0.0\%) & 100.0\% & 0/240 & 0/1200\\
+\bottomrule
+\end{tabular}

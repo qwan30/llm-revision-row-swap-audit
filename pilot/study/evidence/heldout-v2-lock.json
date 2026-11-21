@@ -1,0 +1,37 @@
+{
+  "version": "v2-real-open-weights-gpu-pre-heldout-lock",
+  "epoch": 17,
+  "frozen_utc": "2026-11-21T09:54:47.667+00:00",
+  "sealed_heldout_prior_touches": 0,
+  "hardware": "NVIDIA GeForce RTX 4050 Laptop GPU (Vulkan2, llama.cpp b12602)",
+  "model_gguf_sha256": {
+    "qwen2.5-3b": "9c9f56a391a3abbd5b89d0245bf6106081bcc3173119d4229235dd9d23253f94",
+    "llama3.2-3b": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+    "gemma2-2b": "e0aee85060f168f0f2d8473d7ea41ce2f3230c1bc1374847505ea599288a7787",
+    "phi4-mini": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2"
+  },
+  "locked_files_count": 21,
+  "hashes": {
+    "protocol_v2.md": "8672e4af2c1e18b8bfe59ba6cc034a8c6d2b7163fcf0957b11e927a5925fb1e6",
+    "contracts.py": "bd1e1302683ea3acaff03525456b9c43a4cca4754b06e05d6fe257b987c316a6",
+    "test_contracts.py": "70a1ce9cbc73f614f0faca9f44848774814024b07ac4c86fdec258bb6cc1cffb",
+    "ir_baselines.py": "0e9aae0e4679af3ed2f0e8f87ac7d692387fdc72ef2f81403c9f2bb05d37b1ba",
+    "test_ir_baselines.py": "3ede14c5ab5d136b1ce5af6e7f618947821fa339c8ca1c31ef91c357b580b5a3",
+    "difficulty_ladder.py": "f7c64b5d6046282d16ce296213f8410158a38df62c6d95d49e2c3c2f0f25a5c9",
+    "grade.py": "e66881e6e972509bbf5e482c41d67600a1466e01c7cf58b1b7f82684d0cc5111",
+    "test_grade.py": "611fc8a741d30a2870cdeb31af822f3859b25a026a06c2cd061002d1f08d8878",
+    "models_adapter.py": "c03ec66b67589dab08a018b9b173c205739ad7137b42d9d14e8f7321cd16c2a9",
+    "run.py": "a4e59e65b6734285bb7319ef22607dd3247ebb836f812f2fade36b10dbadcea6",
+    "run_v2.py": "ad7630ea2b420b88fb7721a69640507c3b63c5e5a61f482868d3bf9b8b58c23f",
+    "verifier_v2.py": "15dee6bd35ccfd9899b8cf376809d19fdd92d8f0546d0b61658dab4ca28ca5da",
+    "test_verifier.py": "a6b15bfd0016ec20520e4ad8ff811ba513e54d35878eb16dbd608364934f6fa6",
+    "analyze_v2.py": "5f629e57d361894b28f4ad2c3795cc877eedaf3759ea4037c648f14d073b5937",
+    "evidence/cases_v2.json": "c23888e07c21d969ffb21778f31651c9935cd7d1dc1f58de64314e200ecc19f5",
+    "evidence/query_scores_v2.csv": "c29adf792d9ddedcc162db65a3eb310fffeb01fff17c6689450336d2375b9908",
+    "evidence/verifier_fit_v2.json": "c03f9526d0473fc33c30ff61302a60d0225654875dbed6f2eb91cb3895fc4e91",
+    "evidence/verifier_eval_val_v2.json": "6f392349a110af340ed3257e25ad90cea15b193c1e9f24cd384ece957056ec2d",
+    "evidence/runs_v2/train_dev/summary.json": "67ff0df5d34d2aac32cea6747e29e4403e4eb4c5a45c947cbb288e8fd0fcea9a",
+    "evidence/runs_v2/calibration_val/summary.json": "2bdad0e6f7736ae2f513367d382b68565937bdd62d37152eceb787797bfe667c",
+    "evidence/scoring_v2/calibration_val/cross_family_iaa.json": "6491f723ccbf8015d7d2faaaab15a055668192aad726c5fc63673641e9a097ab"
+  }
+}

@@ -233,9 +233,15 @@ def create_block_case(
             extra_decoys = [
                 cand
                 for cand, val in scored_decoys
-                if cand not in {near_q, far_q} and val not in {m0, m1}
+                if cand not in {near_q, far_q} and val not in {m0, m1} and abs(val - m0) >= 35
             ]
-            if len(extra_decoys) >= 3:
+            if len(extra_decoys) < 4:
+                extra_decoys = [
+                    cand
+                    for cand, val in scored_decoys
+                    if cand not in {near_q, far_q} and val not in {m0, m1}
+                ]
+            if len(extra_decoys) >= 4:
                 selected = (
                     target_q,
                     near_q,
@@ -245,6 +251,7 @@ def create_block_case(
                     extra_decoys[0],
                     extra_decoys[1],
                     extra_decoys[2],
+                    extra_decoys[3],
                     len(near_matches),
                     len(far_matches),
                 )
@@ -262,6 +269,7 @@ def create_block_case(
         homograph_q,
         dev_q,
         extra_q,
+        extra2_q,
         near_count,
         far_count,
     ) = selected
@@ -272,6 +280,7 @@ def create_block_case(
     far_code = panel_code(rng, used_codes)
     homo_code = homograph_code(target_code, used_codes)
     extra_code = panel_code(rng, used_codes)
+    extra2_code = panel_code(rng, used_codes)
 
     targets = [make_row(dataset, group, target_code, target_q, m, scores) for m in TARGET_METHODS]
     target_control = make_row(dataset, group, target_code, target_q, CONTROL_METHOD, scores)
@@ -281,7 +290,8 @@ def create_block_case(
     far_rows = [make_row(dataset, group, far_code, far_q, m, scores) for m in METHODS]
     homo_rows = [make_row(dataset, group, homo_code, homograph_q, m, scores) for m in METHODS]
     dev_rows = [make_row(dataset, group, target_code, dev_q, m, scores, split="dev") for m in METHODS]
-    extra_bm25_row = make_row(dataset, group, extra_code, extra_q, "BM25", scores)
+    extra_rows = [make_row(dataset, group, extra_code, extra_q, m, scores) for m in METHODS]
+    extra2_bm25_row = make_row(dataset, group, extra2_code, extra2_q, "BM25", scores)
 
     phase = block + dataset_index
     reverse_targets = bool(phase % 2)
@@ -307,8 +317,8 @@ def create_block_case(
         f"{scope}, BM25 + RM3 recorded <RERANK_SCORE> nDCG@10, and the BM25 baseline recorded <BM25_SCORE>.",
     ]
     l2_draft = l2_phrasings[phase % len(l2_phrasings)]
-    l2_rows_near = _interleave_rows(target_all3, [*near_rows, far_rows[0], far_rows[1]], decoy_slot)
-    l2_rows_far = _interleave_rows(target_all3, [*far_rows, near_rows[0], near_rows[1]], decoy_slot)
+    l2_rows_near = _interleave_rows(target_all3, [*near_rows, dev_rows[0], extra_rows[0]], decoy_slot)
+    l2_rows_far = _interleave_rows(target_all3, [*far_rows, dev_rows[0], extra_rows[0]], decoy_slot)
 
     near_s0, near_s1 = near_rows[0]["score"], near_rows[1]["score"]
     far_s0, far_s1 = far_rows[0]["score"], far_rows[1]["score"]
@@ -326,12 +336,12 @@ def create_block_case(
     l3_draft_far = l3_far_phrasings[phase % len(l3_far_phrasings)]
     l3_rows_near = _interleave_rows(
         target_all3,
-        [*near_rows, *homo_rows, *dev_rows, *far_rows, extra_bm25_row],
+        [*near_rows, *homo_rows, *dev_rows, *extra_rows, extra2_bm25_row],
         decoy_slot,
     )
     l3_rows_far = _interleave_rows(
         target_all3,
-        [*far_rows, *homo_rows, *dev_rows, *near_rows, extra_bm25_row],
+        [*far_rows, *homo_rows, *dev_rows, *extra_rows, extra2_bm25_row],
         decoy_slot,
     )
 
@@ -351,7 +361,8 @@ def create_block_case(
         "homograph_panel": homo_code,
         "homograph_rows": homo_rows,
         "dev_distractor_rows": dev_rows,
-        "extra_decoy_row": extra_bm25_row,
+        "extra_decoy_row": extra2_bm25_row,
+        "extra_panel_rows": extra_rows,
         "panels": {
             target_code: list(target_q),
             near_code: list(near_q),
@@ -359,6 +370,7 @@ def create_block_case(
             homo_code: list(homograph_q),
             f"{target_code}@dev": list(dev_q),
             extra_code: list(extra_q),
+            extra2_code: list(extra2_q),
         },
         "panel_overlap": {
             "target_vs_near": len(set(target_q) & set(near_q)),
@@ -463,6 +475,12 @@ def verify_cases_manifest(cases: list[dict], summaries: list[dict]) -> dict:
             raise ValueError(f"Invalid L2 row count in {case['group']}")
         if len(rungs["L3_correct_16row"]["rows_near"]) != 16 or len(rungs["L3_correct_16row"]["rows_far"]) != 16:
             raise ValueError(f"Invalid L3 row count in {case['group']}")
+
+        for rname, rspec in rungs.items():
+            near_panels = {r["panel"] for r in rspec["rows_near"]}
+            far_panels = {r["panel"] for r in rspec["rows_far"]}
+            if far_code in near_panels or near_code in far_panels:
+                raise ValueError(f"Near/far contamination in {case['group']} {rname}")
 
         sign_counts[role][case["decoy_direction"]] += 1
 

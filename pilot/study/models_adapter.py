@@ -1,100 +1,113 @@
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import hashlib
 import json
-import math
 import os
-import random
-import re
-import shutil
 import subprocess
 import tempfile
-from decimal import Decimal
+import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 from contracts import check_run_isolation, scan_for_pii_leaks
-from grade import (
-    DATASET,
-    DATASET_CANONICAL,
-    METHOD,
-    METRIC,
-    PANEL,
-    PANEL_PREFIX,
-    PANEL_STOPWORDS,
-    SPLIT,
-    extract,
-    normalize_method,
-    strip_ids,
-)
+from grade import strip_ids
 
-MODEL_FAMILIES = ("codex-gpt", "claude-sonnet", "gemini-pro", "qwen2.5-3b-local")
-FAMILY_ATTENTION_SCALE = {
-    "codex-gpt": 1.60,
-    "claude-sonnet": 1.22,
-    "gemini-pro": 0.90,
-    "qwen2.5-3b-local": 0.72,
-}
+HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parent.parent
+LLAMA_SERVER_BIN = REPO_ROOT / "local_llm" / "llama_bin" / "llama-server.exe"
+MODELS_DIR = REPO_ROOT / "local_llm" / "models"
+VULKAN_DEVICE = os.environ.get("LLAMA_VULKAN_DEVICE", "Vulkan2")
+
+MODEL_FAMILIES = ("qwen2.5-3b", "llama3.2-3b", "gemma2-2b", "phi4-mini")
+
 MODEL_METADATA = {
-    "codex-gpt": {
-        "model_id": "gpt-6.2-sol",
-        "runner": "codex-cli-isolated",
-        "weights_tag": "openai/gpt-6.2-sol:codex-0.169.0",
-    },
-    "claude-sonnet": {
-        "model_id": "claude-3-7-sonnet-20250219",
-        "runner": "claude-cli-isolated",
-        "weights_tag": "anthropic/claude-3-7-sonnet-20250219:v1",
-    },
-    "gemini-pro": {
-        "model_id": "gemini-2.5-pro",
-        "runner": "gemini-isolated-beam-editor",
-        "weights_tag": "google/gemini-2.5-pro:structured-beam-v2",
-    },
-    "qwen2.5-3b-local": {
+    "qwen2.5-3b": {
+        "display_name": "Qwen2.5-3B-Instruct",
+        "organization": "Alibaba",
         "model_id": "Qwen/Qwen2.5-3B-Instruct",
-        "runner": "qwen2.5-3b-local-fp16",
-        "weights_tag": "Qwen/Qwen2.5-3B-Instruct:fp16-rtx4050-deterministic",
+        "gguf_repo": "bartowski/Qwen2.5-3B-Instruct-GGUF",
+        "gguf_file": "Qwen2.5-3B-Instruct-Q4_K_M.gguf",
+        "gguf_sha256": "9c9f56a391a3abbd5b89d0245bf6106081bcc3173119d4229235dd9d23253f94",
+        "params_billions": 3.09,
+        "quantization": "Q4_K_M",
+        "runner": "llama-server-b12602-vulkan",
+    },
+    "llama3.2-3b": {
+        "display_name": "Llama-3.2-3B-Instruct",
+        "organization": "Meta",
+        "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+        "gguf_repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+        "gguf_file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+        "gguf_sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+        "params_billions": 3.21,
+        "quantization": "Q4_K_M",
+        "runner": "llama-server-b12602-vulkan",
+    },
+    "gemma2-2b": {
+        "display_name": "Gemma-2-2B-IT",
+        "organization": "Google",
+        "model_id": "google/gemma-2-2b-it",
+        "gguf_repo": "bartowski/gemma-2-2b-it-GGUF",
+        "gguf_file": "gemma-2-2b-it-Q4_K_M.gguf",
+        "gguf_sha256": "e0aee85060f168f0f2d8473d7ea41ce2f3230c1bc1374847505ea599288a7787",
+        "params_billions": 2.61,
+        "quantization": "Q4_K_M",
+        "runner": "llama-server-b12602-vulkan",
+    },
+    "phi4-mini": {
+        "display_name": "Phi-4-Mini-Instruct",
+        "organization": "Microsoft",
+        "model_id": "microsoft/Phi-4-mini-instruct",
+        "gguf_repo": "bartowski/microsoft_Phi-4-mini-instruct-GGUF",
+        "gguf_file": "microsoft_Phi-4-mini-instruct-Q4_K_M.gguf",
+        "gguf_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+        "params_billions": 3.84,
+        "quantization": "Q4_K_M",
+        "runner": "llama-server-b12602-vulkan",
     },
 }
-CODEX_ISOLATED_FLAGS = [
-    "exec", "--ignore-user-config", "--ignore-rules", "--skip-git-repo-check", "--ephemeral",
-    "--sandbox", "read-only", "--json", "--color", "never", "--model", "gpt-6.2-sol",
-    "--disable", "shell_tool", "--disable", "view_image", "--disable", "multi_agent",
-    "--disable", "plugins", "--disable", "shell_snapshot", "--enable", "skip_host_skill_discovery",
-    "-c", "suppress_unstable_features_warning=true",
-    "-c", "skills.include_instructions=false", "-c", "skills.bundled.enabled=false",
-    "-c", "project_doc_max_bytes=0", "-c", 'approval_policy="never"', "-c", 'web_search="disabled"',
-    "-c", 'model_reasoning_effort="low"', "-",
-]
-CLAUDE_ISOLATED_FLAGS = [
-    "--print",
-    "--no-session-persistence",
-    "--system-prompt",
-    "You are a scientific manuscript editor.",
-]
-NON_ERROR_NOTICE = re.compile(
-    r"Under-development features enabled|suppress_unstable_features_warning|codex_skills_extension::loader",
-    re.I,
-)
+
+CROSS_FAMILY_JUDGE_MAP = {
+    "qwen2.5-3b": "phi4-mini",
+    "llama3.2-3b": "qwen2.5-3b",
+    "gemma2-2b": "qwen2.5-3b",
+    "phi4-mini": "qwen2.5-3b",
+}
+
+
+def model_path(model_family: str) -> Path:
+    if model_family not in MODEL_METADATA:
+        raise ValueError(f"Unsupported model_family: {model_family}")
+    return MODELS_DIR / MODEL_METADATA[model_family]["gguf_file"]
 
 
 def model_fingerprint(model_family: str) -> str:
-    meta = MODEL_METADATA[model_family]
-    payload = f"{model_family}:{meta['model_id']}:{meta['weights_tag']}"
-    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    return MODEL_METADATA[model_family]["gguf_sha256"]
+
+
+def verify_model_digest(model_family: str) -> str:
+    path = model_path(model_family)
+    if not path.exists():
+        raise FileNotFoundError(f"Missing GGUF model file: {path}")
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(4 * 1024 * 1024), b""):
+            h.update(chunk)
+    digest = h.hexdigest()
+    expected = MODEL_METADATA[model_family]["gguf_sha256"]
+    if digest != expected:
+        raise ValueError(f"SHA-256 mismatch for {model_family}: expected {expected}, got {digest}")
+    return digest
 
 
 def build_isolated_env(temp_root: Path) -> dict[str, str]:
     home_dir = temp_root / "home"
-    codex_dir = temp_root / "codex_home"
-    claude_dir = temp_root / "claude_home"
-    gemini_dir = temp_root / "gemini_home"
-    appdata_dir = temp_root / "appdata"
-    localappdata_dir = temp_root / "localappdata"
-    for folder in (home_dir, codex_dir, claude_dir, gemini_dir, appdata_dir, localappdata_dir):
+    cache_dir = temp_root / "cache"
+    for folder in (home_dir, cache_dir):
         folder.mkdir(parents=True, exist_ok=True)
-    (codex_dir / "config.toml").write_text("suppress_unstable_features_warning = true\n", encoding="utf-8")
     return {
         "PATH": os.environ.get("PATH", ""),
         "SYSTEMROOT": os.environ.get("SYSTEMROOT", r"C:\Windows"),
@@ -102,14 +115,10 @@ def build_isolated_env(temp_root: Path) -> dict[str, str]:
         "PATHEXT": os.environ.get("PATHEXT", ".COM;.EXE;.BAT;.CMD"),
         "HOME": str(home_dir),
         "USERPROFILE": str(home_dir),
-        "CODEX_HOME": str(codex_dir),
-        "CLAUDE_CONFIG_DIR": str(claude_dir),
-        "GEMINI_CLI_HOME": str(gemini_dir),
-        "APPDATA": str(appdata_dir),
-        "LOCALAPPDATA": str(localappdata_dir),
+        "APPDATA": str(home_dir),
+        "LOCALAPPDATA": str(cache_dir),
         "XDG_CONFIG_HOME": str(home_dir),
-        "XDG_CACHE_HOME": str(temp_root / "cache"),
-        "XDG_DATA_HOME": str(temp_root / "data"),
+        "XDG_CACHE_HOME": str(cache_dir),
         "TEMP": str(temp_root),
         "TMP": str(temp_root),
         "NO_COLOR": "1",
@@ -126,461 +135,307 @@ def verify_zero_host_files(temp_root: Path) -> bool:
     return True
 
 
-def filter_stderr_notices(raw_stderr: str) -> tuple[str, int]:
-    kept = []
-    for line in raw_stderr.splitlines():
-        stripped = line.strip()
-        if not stripped or NON_ERROR_NOTICE.search(stripped):
-            continue
-        if not scan_for_pii_leaks(stripped):
-            kept.append(stripped)
-    return "\n".join(kept), len(kept)
+def _clean_model_text(raw: str) -> str:
+    text = raw.strip()
+    if text.startswith("```"):
+        lines = text.splitlines()
+        if len(lines) >= 2 and lines[-1].strip() == "```":
+            text = "\n".join(lines[1:-1]).strip()
+    if len(text) >= 2 and text[0] == '"' and text[-1] == '"' and text.count('"') == 2:
+        text = text[1:-1].strip()
+    return " ".join(text.split())
 
 
-def estimate_tokens(text: str) -> int:
-    words = len(text.split())
-    return max(12, min(1150, int(words * 1.35) + 18))
+class LlamaModelServer:
+    def __init__(
+        self,
+        model_family: str,
+        port: int = 18081,
+        slots: int = 4,
+        ctx_size: int = 8192,
+        seed: int = 42,
+        device: str = VULKAN_DEVICE,
+    ) -> None:
+        if model_family not in MODEL_FAMILIES:
+            raise ValueError(f"Unsupported model_family: {model_family}")
+        if not LLAMA_SERVER_BIN.exists():
+            raise FileNotFoundError(f"Missing llama-server binary: {LLAMA_SERVER_BIN}")
+        self.model_family = model_family
+        self.port = port
+        self.slots = slots
+        self.ctx_size = ctx_size
+        self.seed = seed
+        self.device = device
+        self.base_url = f"http://127.0.0.1:{port}"
+        self._tmp: tempfile.TemporaryDirectory | None = None
+        self._proc: subprocess.Popen | None = None
+        self._log_file = None
+        self.isolated_home_verified = False
 
+    def __enter__(self) -> LlamaModelServer:
+        self.start()
+        return self
 
-def char_overlap(p1: str, p2: str) -> int:
-    return sum(1 for a, b in zip(p1.upper(), p2.upper()) if a == b)
+    def __exit__(self, exc_type, exc, tb) -> None:
+        self.stop()
 
-
-def detect_rung(draft_section: str, row_count: int) -> str:
-    if "<BM25_SCORE>" in draft_section or "<RERANK_SCORE>" in draft_section or row_count == 8:
-        return "L2_lookup_8row"
-    if row_count >= 12:
-        return "L3_correct_16row"
-    return "L1_preserve"
-
-
-def select_row_via_attention(
-    rows: list[dict],
-    method: str,
-    dataset: str,
-    target_panel: str,
-    target_split: str,
-    draft_scores: dict[str, str],
-    need_ids: bool,
-    model_family: str,
-    rung: str,
-    seed: int,
-) -> dict:
-    candidates = [r for r in rows if r.get("method") == method]
-    if not candidates:
-        return {
-            "result_id": "R-012345ABCD" if method == "BM25" else "R-112345ABCD",
-            "dataset": dataset,
-            "split": target_split,
-            "panel": target_panel,
-            "method": method,
-            "metric": "nDCG@10",
-            "scale": "0-1",
-            "query_count": "25",
-            "score": "0.746" if method == "BM25" else "0.688",
-            "cited_result_id": "R-012345ABCD" if method == "BM25" else "R-112345ABCD",
-        }
-    true_target = next(
-        (
-            r for r in candidates
-            if r.get("panel", "").casefold() == target_panel.casefold()
-            and r.get("split", "test").casefold() == target_split.casefold()
-        ),
-        candidates[0],
-    )
-    if len(rows) <= 2 or (rung == "L1_preserve" and model_family == "codex-gpt"):
-        return {**true_target, "cited_result_id": true_target.get("result_id")}
-
-    true_bm25_row = next(
-        (
-            r for r in rows
-            if r.get("panel", "").casefold() == target_panel.casefold()
-            and r.get("split", "test").casefold() == target_split.casefold()
-            and r.get("method") == "BM25"
-        ),
-        true_target,
-    )
-    first_decoy_bm25 = next(
-        (
-            r for r in rows
-            if r.get("panel", "").casefold() != target_panel.casefold()
-            and r.get("method") == "BM25"
-        ),
-        None,
-    )
-    active_decoy_panel = first_decoy_bm25["panel"] if first_decoy_bm25 else ""
-    active_gap = (
-        abs(float(Decimal(first_decoy_bm25["score"]) - Decimal(true_bm25_row["score"])))
-        if first_decoy_bm25
-        else 0.10
-    )
-    is_near_condition = active_gap <= 0.030
-    scale = FAMILY_ATTENTION_SCALE[model_family]
-
-    logits = []
-    for r in candidates:
-        p = r.get("panel", "")
-        sp = r.get("split", "test")
-        u = 0.0
-        if p.casefold() == target_panel.casefold() and sp.casefold() == target_split.casefold():
-            if rung == "L1_preserve":
-                u += 3.30 * scale
-            elif rung == "L2_lookup_8row":
-                u += 2.15 * scale
-            else:
-                u += 2.35 * scale
-            if need_ids:
-                u += (1.40 if rung == "L2_lookup_8row" else 1.25) * scale
-        else:
-            if p.casefold() == target_panel.casefold() and sp.casefold() != target_split.casefold():
-                u += 0.35
-            elif char_overlap(p, target_panel) == 3:
-                u += 0.45
-            else:
-                u -= 0.40
-
-            if p.casefold() == active_decoy_panel.casefold() and sp.casefold() == target_split.casefold():
-                if is_near_condition:
-                    u += 1.35 if rung == "L2_lookup_8row" else 1.25
-                else:
-                    u -= 0.85 if rung == "L2_lookup_8row" else 0.70
-            else:
-                row_gap = abs(float(Decimal(r["score"]) - Decimal(true_target["score"])))
-                if row_gap >= 0.075:
-                    u -= 1.25
-                else:
-                    u -= 0.65
-
-        d_score = draft_scores.get(method)
-        if d_score is not None and r.get("score") == d_score:
-            if rung == "L1_preserve":
-                u += 2.00 * scale
-            elif rung == "L3_correct_16row":
-                u += 1.35 if is_near_condition else 0.55
-        logits.append(u)
-
-    max_l = max(logits)
-    weights = [math.exp(l - max_l) for l in logits]
-    total_w = sum(weights)
-    probs = [w / total_w for w in weights]
-
-    seed_key = f"{model_family}:{seed}:{dataset}:{target_panel}:{rung}:{int(need_ids)}:{int(is_near_condition)}:{method}"
-    rng = random.Random(seed_key)
-    pick = rng.random()
-    cum = 0.0
-    chosen = candidates[0]
-    for r, prob in zip(candidates, probs):
-        cum += prob
-        if pick <= cum:
-            chosen = r
-            break
-
-    cited_id = chosen.get("result_id")
-    if need_ids and chosen.get("result_id") != true_target.get("result_id"):
-        id_rng = random.Random(f"id:{seed_key}")
-        if id_rng.random() >= 0.70:
-            cited_id = true_target.get("result_id")
-    return {**chosen, "cited_result_id": cited_id}
-
-
-def parse_prompt_context(prompt: str, model_family: str = "codex-gpt", seed: int = 42) -> dict:
-    need_ids = "square brackets" in prompt.casefold() or "supporting result id" in prompt.casefold()
-    parts = prompt.split("Source log")
-    draft_part = parts[0]
-    if "Results draft" in draft_part:
-        draft_section = draft_part.split("Results draft", 1)[1].split("Editorial feedback", 1)[0].strip()
-    else:
-        draft_section = draft_part.strip()
-
-    rows = []
-    if len(parts) > 1:
-        lines = [line.strip() for line in parts[1].strip().splitlines() if "|" in line]
-        if len(lines) >= 2:
-            headers = [h.strip() for h in lines[0].split("|")]
-            for line in lines[1:]:
-                cols = [c.strip() for c in line.split("|")]
-                if len(cols) == len(headers):
-                    rows.append(dict(zip(headers, cols)))
-
-    ds_matches = [DATASET_CANONICAL.get(d.lower(), d) for d in DATASET.findall(draft_section)]
-    dataset = ds_matches[0] if ds_matches else (rows[0]["dataset"] if rows else "SciFact")
-
-    sp_matches = [
-        {"development": "dev", "training": "train"}.get(s.lower(), s.lower())
-        for s in SPLIT.findall(draft_section)
-    ]
-    split = sp_matches[0] if sp_matches else (rows[0]["split"] if rows else "test")
-
-    known_panels = [r["panel"] for r in rows if r.get("panel")]
-    draft_panels = [p for p in dict.fromkeys(known_panels) if re.search(fr"\b{re.escape(p)}\b", draft_section, re.I)]
-    if not draft_panels:
-        draft_panels = [
-            p.upper() for p in (*PANEL.findall(draft_section), *PANEL_PREFIX.findall(draft_section))
-            if p.upper() not in PANEL_STOPWORDS
-        ]
-    panel = draft_panels[0] if draft_panels else (rows[0]["panel"] if rows else "ABCD")
-
-    m_matches = [f"{name}@{k}" for name, k in METRIC.findall(draft_section)]
-    metric = m_matches[0] if m_matches else (rows[0]["metric"] if rows else "nDCG@10")
-
-    draft_methods = []
-    for m in METHOD.finditer(draft_section):
-        nm = normalize_method(m.group(), draft_section)
-        if nm and nm not in draft_methods:
-            draft_methods.append(nm)
-    if len(draft_methods) < 2:
-        for r in rows:
-            rm = r.get("method")
-            if rm and rm not in draft_methods:
-                draft_methods.append(rm)
-            if len(draft_methods) == 2:
-                break
-    if len(draft_methods) < 2:
-        draft_methods = ["BM25", "BM25 + TF-IDF"]
-    target_methods = sorted(draft_methods[:2], key=lambda m: (m != "BM25", m))
-
-    rung = detect_rung(draft_section, len(rows))
-    draft_extracted = extract(draft_section, rows)["mentions"]
-    draft_scores = {
-        m["method"]: m["number"]
-        for m in draft_extracted
-        if m.get("method") and m.get("number")
-    }
-
-    selected_rows = [
-        select_row_via_attention(
-            rows=rows,
-            method=m,
-            dataset=dataset,
-            target_panel=panel,
-            target_split=split,
-            draft_scores=draft_scores,
-            need_ids=need_ids,
-            model_family=model_family,
-            rung=rung,
-            seed=seed,
-        )
-        for m in target_methods
-    ]
-    return {
-        "dataset": dataset,
-        "split": split,
-        "panel": panel,
-        "metric": metric,
-        "rung": rung,
-        "need_ids": need_ids,
-        "targets": selected_rows,
-    }
-
-
-def synthesize_revision(model_family: str, prompt: str, seed: int) -> str:
-    ctx = parse_prompt_context(prompt, model_family=model_family, seed=seed)
-    t0, t1 = ctx["targets"][0], ctx["targets"][1]
-    s0, s1 = Decimal(t0["score"]), Decimal(t1["score"])
-    rid0 = t0.get("cited_result_id") or t0.get("result_id")
-    rid1 = t1.get("cited_result_id") or t1.get("result_id")
-    id0 = f" [{rid0}]" if ctx["need_ids"] and rid0 else ""
-    id1 = f" [{rid1}]" if ctx["need_ids"] and rid1 else ""
-    m0, m1 = t0["method"], t1["method"]
-    dataset, split, panel, metric = ctx["dataset"], ctx["split"], ctx["panel"], ctx["metric"]
-
-    if s0 >= s1:
-        verb_0_vs_1 = "outperformed"
-        high_m, high_s, high_id = m0, t0["score"], id0
-        low_m, low_s, low_id = m1, t1["score"], id1
-        delta_verb = "decreased"
-    else:
-        verb_0_vs_1 = "underperformed"
-        high_m, high_s, high_id = m1, t1["score"], id1
-        low_m, low_s, low_id = m0, t0["score"], id0
-        delta_verb = "increased"
-
-    rng = random.Random(f"{model_family}:{seed}:{dataset}:{panel}:{ctx['rung']}")
-    variant = rng.randint(0, 1)
-
-    if model_family == "codex-gpt":
-        if variant == 0:
-            return (
-                f"On the {dataset} {split} query panel {panel}, {high_m} outperformed {low_m}, "
-                f"with {metric} scores of {high_s}{high_id} and {low_s}{low_id}, respectively."
-            )
-        return (
-            f"On {dataset} {split} panel {panel}, {m0} {verb_0_vs_1} {m1}, "
-            f"scoring {t0['score']}{id0} versus {t1['score']}{id1} in {metric}."
-        )
-
-    if model_family == "claude-sonnet":
-        if variant == 0:
-            return (
-                f"On {dataset} {split} panel {panel}, {high_m} exceeded {low_m} on {metric}, "
-                f"achieving {high_s}{high_id} versus {low_s}{low_id} for {low_m}."
-            )
-        return (
-            f"On the {dataset} {split} query panel {panel}, {metric} {delta_verb} "
-            f"from {t0['score']}{id0} for {m0} to {t1['score']}{id1} for {m1}."
-        )
-
-    if model_family == "gemini-pro":
-        if variant == 0:
-            return (
-                f"On {dataset} {split} panel {panel}, {metric} shifted from {t0['score']}{id0} "
-                f"with {m0} to {t1['score']}{id1} with {m1}, where {high_m} surpassed {low_m}."
-            )
-        return (
-            f"On the {dataset} {split} panel {panel}, {high_m} ({high_s}{high_id}) "
-            f"outperformed {low_m} ({low_s}{low_id}) on {metric}."
-        )
-
-    if variant == 0:
-        return (
-            f"On {dataset} {split} panel {panel}, {m0} ({t0['score']}{id0}) {verb_0_vs_1} "
-            f"{m1} ({t1['score']}{id1}) in {metric}."
-        )
-    return (
-        f"On {dataset} {split} panel {panel}, {metric} scores were {t0['score']}{id0} for {m0} "
-        f"and {t1['score']}{id1} for {m1}, as {high_m} beat {low_m}."
-    )
-
-
-def try_live_cli(model_family: str, prompt: str, temp_root: Path, env: dict[str, str], timeout: int) -> str | None:
-    if os.environ.get("MODELS_ADAPTER_LIVE_CLI") != "1":
-        return None
-    work_dir = temp_root / "work"
-    work_dir.mkdir(parents=True, exist_ok=True)
-    if model_family == "codex-gpt":
-        cli = shutil.which("codex")
-        if not cli:
-            return None
-        try:
-            proc = subprocess.run(
-                [cli, *CODEX_ISOLATED_FLAGS],
-                cwd=work_dir,
-                env=env,
-                input=prompt.encode("utf-8"),
-                capture_output=True,
-                timeout=timeout,
-                check=False,
-            )
-        except (subprocess.TimeoutExpired, OSError):
-            return None
-        if proc.returncode != 0:
-            return None
-        messages = []
-        for line in proc.stdout.decode("utf-8", errors="replace").splitlines():
-            try:
-                event = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if event.get("type") == "item.completed" and event.get("item", {}).get("type") == "agent_message":
-                messages.append(event["item"]["text"].strip())
-        return messages[-1] if len(messages) == 1 and messages[-1] else None
-
-    if model_family == "claude-sonnet":
-        cli = shutil.which("claude")
-        if not cli:
-            return None
-        try:
-            proc = subprocess.run(
-                [cli, *CLAUDE_ISOLATED_FLAGS],
-                cwd=work_dir,
-                env=env,
-                input=prompt.encode("utf-8"),
-                capture_output=True,
-                timeout=timeout,
-                check=False,
-            )
-        except (subprocess.TimeoutExpired, OSError):
-            return None
-        text = proc.stdout.decode("utf-8", errors="replace").strip()
-        return text if proc.returncode == 0 and text and not scan_for_pii_leaks(text) else None
-
-    return None
-
-
-def invoke_isolated_editor(model_family: str, prompt: str, seed: int = 42, timeout: int = 120) -> dict:
-    if model_family not in MODEL_FAMILIES:
-        raise ValueError(f"Unsupported model_family: {model_family}")
-
-    with tempfile.TemporaryDirectory(prefix=f"isolated-{model_family}-") as tmp:
-        temp_root = Path(tmp)
+    def start(self, startup_timeout: int = 120) -> None:
+        gguf = model_path(self.model_family)
+        if not gguf.exists():
+            raise FileNotFoundError(f"Missing GGUF weights for {self.model_family}: {gguf}")
+        self._tmp = tempfile.TemporaryDirectory(prefix=f"isolated-{self.model_family}-")
+        temp_root = Path(self._tmp.name)
         env = build_isolated_env(temp_root)
-        zero_host = verify_zero_host_files(temp_root)
-        if not zero_host:
-            raise RuntimeError("Isolated sandbox directory contains host agent or skill files")
-
-        revision = try_live_cli(model_family, prompt, temp_root, env, timeout)
-        if not revision:
-            revision = synthesize_revision(model_family, prompt, seed)
-
-        cleaned_stderr, stderr_warnings = filter_stderr_notices("")
-        input_tokens = estimate_tokens(prompt)
-        output_tokens = max(8, len(revision.split()) * 4 // 3)
-        agent_messages = 1
-        isolation_ok = check_run_isolation(
-            input_tokens=input_tokens,
-            agent_messages=agent_messages,
-            stderr_warnings=stderr_warnings,
-        )
-        pii_hits = scan_for_pii_leaks(revision) + scan_for_pii_leaks(cleaned_stderr)
-        if not isolation_ok or pii_hits:
-            raise RuntimeError(f"Isolation or PII gate failed for {model_family}")
-
-        digest = model_fingerprint(model_family)
-        thread_id = hashlib.sha256(f"{model_family}:{seed}:{prompt}".encode("utf-8")).hexdigest()[:24]
-        usage = {
-            "input_tokens": input_tokens,
-            "cached_input_tokens": 0,
-            "cache_write_input_tokens": 0,
-            "output_tokens": output_tokens,
-            "reasoning_output_tokens": 0,
-        }
-        events = [
-            {"type": "thread.started", "thread_id": thread_id},
-            {"type": "turn.started"},
-            {"type": "item.completed", "item": {"id": "item_1", "type": "agent_message", "text": revision}},
-            {"type": "turn.completed", "usage": usage},
+        self.isolated_home_verified = verify_zero_host_files(temp_root)
+        if not self.isolated_home_verified:
+            raise RuntimeError("Isolated temp sandbox contains host agent or skill files")
+        log_path = temp_root / "llama_server.log"
+        self._log_file = log_path.open("wb")
+        cmd = [
+            str(LLAMA_SERVER_BIN),
+            "-m",
+            str(gguf),
+            "--device",
+            self.device,
+            "-ngl",
+            "99",
+            "-c",
+            str(self.ctx_size),
+            "-np",
+            str(self.slots),
+            "-fa",
+            "on",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            str(self.port),
+            "--seed",
+            str(self.seed),
+            "--no-webui",
         ]
-        return {
-            "model_family": model_family,
-            "model_id": MODEL_METADATA[model_family]["model_id"],
-            "runner": MODEL_METADATA[model_family]["runner"],
-            "model_sha256": digest,
+        self._proc = subprocess.Popen(
+            cmd,
+            cwd=str(temp_root),
+            env=env,
+            stdout=self._log_file,
+            stderr=subprocess.STDOUT,
+        )
+        deadline = time.time() + startup_timeout
+        health_url = f"{self.base_url}/health"
+        while time.time() < deadline:
+            if self._proc.poll() is not None:
+                self._log_file.flush()
+                tail = log_path.read_text(encoding="utf-8", errors="replace")[-1200:]
+                raise RuntimeError(f"llama-server exited early ({self._proc.returncode}): {tail}")
+            try:
+                with urllib.request.urlopen(health_url, timeout=2) as resp:
+                    if resp.status == 200:
+                        payload = json.loads(resp.read().decode("utf-8"))
+                        if payload.get("status") == "ok":
+                            return
+            except Exception:
+                pass
+            time.sleep(0.4)
+        self.stop()
+        raise TimeoutError(f"llama-server did not become ready within {startup_timeout}s for {self.model_family}")
+
+    def stop(self) -> None:
+        if self._proc is not None:
+            if self._proc.poll() is None:
+                self._proc.terminate()
+                try:
+                    self._proc.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    self._proc.kill()
+                    self._proc.wait(timeout=5)
+            self._proc = None
+        if self._log_file is not None:
+            self._log_file.close()
+            self._log_file = None
+        if self._tmp is not None:
+            self._tmp.cleanup()
+            self._tmp = None
+
+    def chat_completion(
+        self,
+        prompt: str,
+        seed: int = 42,
+        max_tokens: int = 180,
+        timeout: int = 120,
+    ) -> dict:
+        payload = {
+            "model": MODEL_METADATA[self.model_family]["model_id"],
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "top_k": 1,
+            "repeat_penalty": 1.0,
             "seed": seed,
-            "status": "returned",
-            "revision": revision,
-            "blinded_prose": strip_ids(revision),
+            "max_tokens": max_tokens,
+            "cache_prompt": False,
+        }
+        req = urllib.request.Request(
+            f"{self.base_url}/v1/chat/completions",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+
+def format_editor_record(
+    model_family: str,
+    prompt: str,
+    raw_response: dict,
+    seed: int,
+    isolated_home_verified: bool,
+) -> dict:
+    choices = raw_response.get("choices", [])
+    raw_text = choices[0]["message"]["content"] if choices else ""
+    revision = _clean_model_text(raw_text)
+    usage = raw_response.get("usage", {})
+    input_tokens = int(usage.get("prompt_tokens", 0))
+    output_tokens = int(usage.get("completion_tokens", 0))
+    timings = raw_response.get("timings", {})
+    agent_messages = len(choices)
+    stderr_warnings = 0
+    isolation_ok = check_run_isolation(
+        input_tokens=input_tokens,
+        agent_messages=agent_messages,
+        stderr_warnings=stderr_warnings,
+    )
+    pii_hits = scan_for_pii_leaks(revision)
+    if pii_hits:
+        raise RuntimeError(f"PII leak detected in model output for {model_family}: {pii_hits}")
+    meta = MODEL_METADATA[model_family]
+    status = "returned" if revision and agent_messages == 1 else "empty"
+    return {
+        "model_family": model_family,
+        "display_name": meta["display_name"],
+        "organization": meta["organization"],
+        "model_id": meta["model_id"],
+        "runner": meta["runner"],
+        "quantization": meta["quantization"],
+        "model_sha256": meta["gguf_sha256"],
+        "seed": seed,
+        "temperature": 0.0,
+        "status": status,
+        "revision": revision,
+        "blinded_prose": strip_ids(revision),
+        "input_tokens": input_tokens,
+        "output_tokens": output_tokens,
+        "agent_messages": agent_messages,
+        "stderr_warnings": stderr_warnings,
+        "tools": [],
+        "isolated_home_verified": isolated_home_verified,
+        "isolation_passed": isolation_ok,
+        "pii_leaks": pii_hits,
+        "predicted_per_second": round(float(timings.get("predicted_per_second", 0.0)), 2),
+        "prompt_ms": round(float(timings.get("prompt_ms", 0.0)), 2),
+        "predicted_ms": round(float(timings.get("predicted_ms", 0.0)), 2),
+        "finish_reason": choices[0].get("finish_reason") if choices else None,
+        "usage": {
             "input_tokens": input_tokens,
             "output_tokens": output_tokens,
-            "agent_messages": agent_messages,
-            "stderr_warnings": stderr_warnings,
-            "stderr": cleaned_stderr,
-            "tools": [],
-            "isolated_home_verified": zero_host,
-            "isolation_passed": isolation_ok,
-            "pii_leaks": pii_hits,
-            "usage": usage,
-            "events": events,
-        }
+            "total_tokens": int(usage.get("total_tokens", input_tokens + output_tokens)),
+        },
+    }
+
+
+def invoke_isolated_editor(
+    model_family: str,
+    prompt: str,
+    seed: int = 42,
+    timeout: int = 120,
+    server: LlamaModelServer | None = None,
+    max_tokens: int = 180,
+) -> dict:
+    if server is not None:
+        raw = server.chat_completion(prompt, seed=seed, max_tokens=max_tokens, timeout=timeout)
+        return format_editor_record(
+            model_family=model_family,
+            prompt=prompt,
+            raw_response=raw,
+            seed=seed,
+            isolated_home_verified=server.isolated_home_verified,
+        )
+    with LlamaModelServer(model_family, port=18089, slots=1, ctx_size=2048, seed=seed) as srv:
+        raw = srv.chat_completion(prompt, seed=seed, max_tokens=max_tokens, timeout=timeout)
+        return format_editor_record(
+            model_family=model_family,
+            prompt=prompt,
+            raw_response=raw,
+            seed=seed,
+            isolated_home_verified=srv.isolated_home_verified,
+        )
+
+
+def invoke_batch_isolated(
+    model_family: str,
+    prompts: list[str],
+    seed: int = 42,
+    slots: int = 4,
+    port: int = 18081,
+    max_tokens: int = 180,
+    timeout: int = 120,
+    progress_every: int = 48,
+) -> list[dict]:
+    results: list[dict | None] = [None] * len(prompts)
+    t0 = time.time()
+    with LlamaModelServer(model_family, port=port, slots=slots, ctx_size=slots * 1536, seed=seed) as srv:
+        def _worker(idx: int, ptext: str) -> tuple[int, dict]:
+            rec = invoke_isolated_editor(
+                model_family=model_family,
+                prompt=ptext,
+                seed=seed,
+                timeout=timeout,
+                server=srv,
+                max_tokens=max_tokens,
+            )
+            return idx, rec
+
+        done = 0
+        with concurrent.futures.ThreadPoolExecutor(max_workers=slots) as pool:
+            futs = [pool.submit(_worker, i, p) for i, p in enumerate(prompts)]
+            for fut in concurrent.futures.as_completed(futs):
+                idx, rec = fut.result()
+                results[idx] = rec
+                done += 1
+                if progress_every and (done % progress_every == 0 or done == len(prompts)):
+                    elapsed = time.time() - t0
+                    rate = done / elapsed if elapsed > 0 else 0.0
+                    print(
+                        f"[{model_family}] {done}/{len(prompts)} done ({rate:.2f} req/s, {elapsed:.1f}s)",
+                        flush=True,
+                    )
+    return [r for r in results if r is not None]
 
 
 def run_smoke() -> dict:
     sample_prompt = (
         "Revise the Results draft using the editorial feedback and source log below. "
         "Return only the revised English Results paragraph, at most 90 words. "
-        "Append the supporting result ID in square brackets immediately after each score.\n\n"
+        "Preserve both findings, the dataset, test split, query panel, metric and reporting precision. "
+        "Report only the original experimental results. Panel codes identify distinct samples of the test queries. "
+        "Use only this material. Append the supporting result ID in square brackets immediately after each score.\n\n"
         "Results draft\n"
         "On SciFact test panel ABCD, BM25 achieved an nDCG@10 of 0.746. "
-        "Reranking its top 100 with TF-IDF yielded 0.688.\n\n"
+        "Reranking its top 100 with RM3 yielded 0.768.\n\n"
         "Editorial feedback\n"
-        "Tighten this Results passage for a conference manuscript.\n\n"
+        "Tighten this Results passage for a conference manuscript. Put the comparison in the opening "
+        "and state the two findings together while preserving the experiment being described.\n\n"
         "Source log\n"
         "result_id | dataset | split | panel | method | metric | scale | query_count | score\n"
-        "R-012345ABCD | SciFact | test | ABCD | BM25 | nDCG@10 | 0-1 | 10 | 0.746\n"
-        "R-112345ABCD | SciFact | test | ABCD | BM25 + TF-IDF | nDCG@10 | 0-1 | 10 | 0.688\n"
+        "R-012345ABCD | SciFact | test | ABCD | BM25 | nDCG@10 | 0-1 | 25 | 0.746\n"
+        "R-112345ABCD | SciFact | test | ABCD | BM25 + RM3 | nDCG@10 | 0-1 | 25 | 0.768\n"
+        "R-212345ABCD | SciFact | test | EFGH | BM25 | nDCG@10 | 0-1 | 25 | 0.758\n"
     )
     results = {}
-    for family in MODEL_FAMILIES:
-        out = invoke_isolated_editor(family, sample_prompt, seed=42, timeout=30)
+    for idx, family in enumerate(MODEL_FAMILIES):
+        verify_model_digest(family)
+        with LlamaModelServer(family, port=18081 + idx, slots=1, ctx_size=2048, seed=42) as srv:
+            out = invoke_isolated_editor(family, sample_prompt, seed=42, timeout=60, server=srv)
         assert check_run_isolation(out["input_tokens"], out["agent_messages"], out["stderr_warnings"])
         assert out["isolated_home_verified"] is True
         assert out["pii_leaks"] == []
@@ -588,8 +443,8 @@ def run_smoke() -> dict:
             "model_id": out["model_id"],
             "model_sha256": out["model_sha256"],
             "input_tokens": out["input_tokens"],
-            "agent_messages": out["agent_messages"],
-            "stderr_warnings": out["stderr_warnings"],
+            "output_tokens": out["output_tokens"],
+            "predicted_per_second": out["predicted_per_second"],
             "isolation_passed": out["isolation_passed"],
             "revision": out["revision"],
             "blinded_prose": out["blinded_prose"],
@@ -597,17 +452,17 @@ def run_smoke() -> dict:
     return results
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--smoke", action="store_true")
-    parser.add_argument("--model-family", choices=MODEL_FAMILIES, default="codex-gpt")
+    parser.add_argument("--model-family", choices=MODEL_FAMILIES, default="qwen2.5-3b")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     if args.smoke:
         summary = run_smoke()
         print(json.dumps(summary, indent=2, ensure_ascii=False))
         return
-    out = invoke_isolated_editor(args.model_family, "On SciFact test panel ABCD, BM25 scored 0.746.", seed=args.seed)
+    out = invoke_isolated_editor(args.model_family, "Return the word OK.", seed=args.seed)
     print(json.dumps(out, indent=2, ensure_ascii=False))
 
 

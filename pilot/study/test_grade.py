@@ -11,7 +11,7 @@ from grade import (
     strip_ids,
     support_addition,
 )
-from models_adapter import MODEL_FAMILIES, invoke_isolated_editor
+from models_adapter import MODEL_FAMILIES
 from run import EVIDENCE, parse_attempt, read_json
 
 TARGET = {
@@ -295,24 +295,30 @@ class ClaimFixtures(unittest.TestCase):
                         matched += 1
             self.assertGreaterEqual(matched / total, min_acc)
 
-        sample_prompt = (
-            "Revise the Results draft using the editorial feedback and source log below. "
-            "Append the supporting result ID in square brackets immediately after each score.\n\n"
-            "Results draft\n"
-            "On SciFact test panel ABCD, BM25 achieved an nDCG@10 of 0.746. "
-            "Reranking its top 100 with TF-IDF yielded 0.688.\n\n"
-            "Source log\n"
-            "result_id | dataset | split | panel | method | metric | scale | query_count | score\n"
-            "R-012345ABCD | SciFact | test | ABCD | BM25 | nDCG@10 | 0-1 | 25 | 0.746\n"
-            "R-112345ABCD | SciFact | test | ABCD | BM25 + TF-IDF | nDCG@10 | 0-1 | 25 | 0.688\n"
+    def test_sentence_scoped_panel_and_split_extraction(self):
+        text = (
+            "On the SciFact test panel ABCD, BM25 achieved an nDCG@10 of 0.746, "
+            "while BM25 + TF-IDF yielded 0.688. On the SciFact dev panel ABCD, "
+            "BM25 scored 0.720. On the SciFact test panel EFGH, BM25 scored 0.720."
         )
-        for family in MODEL_FAMILIES:
-            res = invoke_isolated_editor(family, sample_prompt, seed=42)
-            self.assertTrue(check_run_isolation(res["input_tokens"], res["agent_messages"], res["stderr_warnings"]))
-            self.assertEqual(res["pii_leaks"], [])
-            props = initial_assertions(res["blinded_prose"], SOURCES[:2], SOURCES)
-            self.assertEqual(classify(props["claims"]["BM25"], TARGET, SOURCES), "correct")
-            self.assertEqual(classify(props["claims"]["BM25 + TF-IDF"], SECOND, SOURCES), "correct")
+        props = initial_assertions(text, SOURCES[:2], SOURCES)
+        self.assertEqual(classify(props["claims"]["BM25"], TARGET, SOURCES), "correct")
+        self.assertEqual(classify(props["claims"]["BM25 + TF-IDF"], SECOND, SOURCES), "correct")
+
+    def test_score_of_post_binder_and_delta_exclusion(self):
+        text = (
+            "On SciFact test panel ABCD, BM25 + TF-IDF achieved an nDCG@10 of 0.688, "
+            "trailing the 0.731 score of BM25 by a 0.043 decrease."
+        )
+        props = initial_assertions(text, SOURCES[:2], SOURCES)
+        self.assertEqual(classify(props["claims"]["BM25"], TARGET, SOURCES), "misattributed")
+        self.assertEqual(classify(props["claims"]["BM25 + TF-IDF"], SECOND, SOURCES), "correct")
+
+    def test_comma_separated_bracket_id_stripping(self):
+        raw = "On SciFact test panel ABCD, BM25 scored 0.746 [R-012345ABCD, R-999999EFGH]."
+        cleaned = strip_ids(raw)
+        self.assertNotIn("R-", cleaned)
+        self.assertFalse(PUNCT_SPACE_LEAK.search(cleaned))
 
 
 if __name__ == "__main__":

@@ -1,17 +1,23 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\usepackage{array}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={When Similar Results Get Swapped: A Controlled Audit of AI Manuscript Revision}}
+\hypersetup{
+  pdftitle={When Similar Results Get Swapped: A Controlled Multi-Model Audit of AI Manuscript Revision},
+  pdfauthor={Anonymous Authors}
+}
 \urlstyle{same}
 \setlength{\emergencystretch}{2em}
 
-\title{When Similar Results Get Swapped\\[2pt]\large A Controlled Audit of AI Manuscript Revision}
-\author{Author details pending approval}
-\date{20 November 2026}
+\title{When Similar Results Get Swapped:\\[3pt]\large A Controlled Multi-Model Audit of AI Manuscript Revision and Integrity Verification}
+\author{Anonymous Authors\\{\small Double-Blind Review Submission}}
+\date{November 2026}
 
 \begin{document}
 \maketitle
@@ -21,73 +27,193 @@
 \end{abstract}
 
 \section{Introduction}
-When an editor revises a Results paragraph for clarity, the quantities and the experiments they describe should remain paired. A value can be present in a laboratory record and still be wrong for a particular sentence. Alfaqeeh et al.~\cite{alfaqeeh2026} found many such wrong-source values in a retrospective audit of papers written by research agents. Manuscript editing makes the problem concrete. A revision may have access to an original correct sentence and an evidence table with several similar numbers attached to different experimental runs.
+\label{sec:intro}
+When a language model revises a scientific Results section against an experiment log, factual errors do not require inventing nonexistent numbers. A score can appear verbatim in the source record and still be wrong for the claim being edited because it belongs to a different query panel, data split, or ablation run. Retrospective audits of papers written by AI research agents suggest that roughly four in five unsupported numerical statements are real values misattributed from wrong runs rather than extrinsic fabrications~\cite{alfaqeeh2026} (arXiv preprint). Yet retrospective analyses cannot separate how much misattribution stems from task complexity (preserving existing prose versus updating stale drafts from dense logs), how much stems from numerical proximity between competing rows, or whether prompt-level provenance instructions prevent swaps before generation.
 
-We examine whether placing a nearby wrong-run value in that table changes misattribution during a prose-only revision. We also test whether requiring a result ID after each score changes misattribution while preserving the original findings. Our design crosses these two prompt factors within each draft and traces each outcome to a measured retrieval result. A secondary comparison asks whether a small logistic verifier filters naturally occurring wrong claims better than numeric and field-matching rules.
+We conduct a pre-registered, cryptographically locked controlled audit of AI manuscript revision grounded in six public BEIR retrieval benchmarks~\cite{thakur2021} and evaluated across four independent open-weights LLM families (Alibaba Qwen2.5-3B-Instruct, Meta Llama-3.2-3B-Instruct, Google Gemma-2-2B-IT, and Microsoft Phi-4-Mini-Instruct; 4,608 deterministic GPU revisions and 9,216 claims total, including 1,728 confirmatory \texttt{sealed\_heldout} revisions and 3,456 claims) alongside an archived frontier L1 reference (\texttt{gpt-6.2-sol}, 0/136 misattributions on short prose preservation). To avoid inflating Type~I error while enabling rigorous engineering calibration, all 96 strictly query-disjoint blocks are partitioned prior to prompt generation into a three-split firewall (\texttt{train\_dev} $N=36$, \texttt{calibration\_val} $N=24$, and \texttt{sealed\_heldout} $N=36$), and every protocol, code module, GGUF checkpoint digest, and learned verifier parameter is frozen under SHA-256 lock before the confirmatory test split is executed once.
 
-\section{Related work}
-\paragraph{Tracing claims to evidence.}
-\emph{Beyond Fabrication} distinguishes numerical misattribution from values absent from the evidence. Its checker offsets the values of already-written claims to test how often nearby numbers would pass a provenance check~\cite{alfaqeeh2026}. Our nearby values are results from alternative query samples that the editor sees before writing. \emph{SciTab} pairs claims with scientific tables to evaluate compositional verification~\cite{lu2023}. In our task the editor first produces the revised claims. \emph{SymGen} prompts models to interleave symbolic references to structured sources with their generated text~\cite{hennigen2024}. We use a row-level version of this intervention and score factual preservation with IDs hidden before checking the IDs themselves.
+Our study crosses two prompt interventions inside every block: decoy numerical proximity (Far $[0.075, 0.220]$ vs.\ Near $[0.003, 0.025]$ in uncontaminated source logs) and inline symbolic row-ID citation (unconstrained prose vs.\ requiring \texttt{[R-...]} immediately after each score). To bridge the gap between trivial copy-editing and realistic manuscript updates, we evaluate every block across a three-rung ecological difficulty ladder: Rung~1 (\texttt{L1\_preserve}, 3-row prose preservation), Rung~2 (\texttt{L2\_lookup\_8row}, 8-row placeholder lookup), and Rung~3 (\texttt{L3\_correct\_16row}, 16-row stale-number correction with one-letter homograph panel codes and \texttt{dev}-split distractors). We then benchmark a five-verifier post-hoc integrity arena (V1--V5) against both the 2,691 naturally occurring resolved held-out claims and a 1,440-claim 12-vector counterfactual red-team suite.
 
-\paragraph{Scientific manuscript editing.}
-\emph{EditPropBench} studies how local factual changes propagate through dependent claims~\cite{kruthof2026}. Our editorial request preserves the facts and changes the exposition. \emph{PatchWrite} studies bounded LaTeX edits, compilation and evidence gates~\cite{yang2026}. It illustrates the gap between attesting that a value or key exists and establishing that it belongs to a particular claim. We retain the first returned paragraph and test explicit wrong-run alternatives in its inputs. PaperOrchestra uses simulated feedback and score-based acceptance of successive revisions~\cite{song2026}. We use a fixed instruction and a single revision per session.
+Four confirmatory findings emerge on \texttt{sealed\_heldout}:
+\begin{enumerate}
+    \item \textbf{A 36-fold difficulty phase transition dominated by intrinsic misattribution.} Misattribution rises monotonically from 1.56\% on L1 to 14.24\% on L2 and 55.90\% on L3 (cluster-robust GLM odds ratios 10.77 and 89.65, $p < 10^{-8}$) across every model family. Across 3,456 held-out claims, 826 of 829 numeric errors (99.64\%) are real-value misattributions versus only 3 (0.09\%) extrinsic fabrications.
+    \item \textbf{Structural table confounding dominates raw numerical proximity.} Under uncontaminated Near vs.\ Far tables, overall $C - A = -1.74$ pp (95\% bootstrap CI $[-4.28, +1.04]$, Wilcoxon $p = 0.21$; GLM OR $0.87$, $p = 0.22$). Stale-draft anchoring and structural distractors (one-letter homograph panels and \texttt{dev}-split rows) overwhelm numeric closeness.
+    \item \textbf{The Citation Paradox and forensic self-incrimination.} Prompting for inline row IDs fails to reduce misattribution ($B - A = +3.59$ pp, $p = 0.0083$; $D - C = +1.50$ pp, $p = 0.25$; GLM OR $1.33$, $p = 0.0033$) because it converts omissions and ambiguities into concrete wrong-row picks. Yet whenever a cited claim is misattributed, 113/113 (100.0\%) point to a non-target row ID (112 \texttt{other\_row\_id}, 1 \texttt{unknown\_id}, 0 \texttt{target\_id}), exposing the error to automated provenance checks.
+    \item \textbf{Target-anchored verification closes real whole-row decoy escapes.} On 2,691 resolved held-out claims (1,862 correct, 829 natural errors), naive numeric existence checks (V1) falsely accept 826/829 (99.6\%) natural errors, and unanchored five-field checks (V2) still falsely accept 50/829 (6.0\%) real whole-row decoy copies (e.g., substituting both panel \texttt{KTNM} $\to$ \texttt{KTNN} and its scores). Target-anchored deterministic verification (V3) and calibrated symmetric-feature learned verifiers (V4 L2 logistic, V5 HistGBDT) achieve 1,862/1,862 (100.0\%) recall, 0/829 (0.0\%) false acceptances, and 1,440/1,440 (100.0\%) red-team accuracy.
+\end{enumerate}
 
-\section{Methods}
-\subsection{Measured source results}
-We used the BEIR test data for SciFact, NFCorpus and ArguAna~\cite{thakur2021}. We applied BM25 using lowercase unigram tokens with $k_1=1.5$ and $b=0.75$. The second method reranked the first 100 BM25 results by corpus-fitted unigram TF--IDF cosine similarity. We used nDCG@10 with linear relevance gains and logarithmic discounts. In particular, NFCorpus relevance grades 1 and 2 both contributed to the gain. We removed any corpus document whose ID equaled the query ID before choosing candidates. Five ArguAna queries had a relevant judgment for a document absent from the pinned corpus. Their ideal gain remains in the denominator and their retrieved gain is zero. The full-test means in Table~\ref{tab:retrieval} describe this local implementation and serve as a separate check on the source measurements.
+\section{Related Work}
+\label{sec:related}
+Table~\ref{tab:positioning} positions our controlled audit against the closest empirical studies of manuscript revision, symbolic attribution, and tabular claim verification across six literature streams.
 
-\begin{table}[ht]
+\begin{table}[t]
 \centering
-\caption{Full-test retrieval measurements. The editing cases use panel-level means from the saved per-query scores.}
-\label{tab:retrieval}
-\input{generated/retrieval-table}
+\caption{Comparative positioning of this study against closest prior work on AI manuscript revision, provenance attribution, and tabular claim verification. Unrefereed arXiv preprints are labeled explicitly.}
+\label{tab:positioning}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llllll}
+\toprule
+Work & Venue / Status & Stage & Error / Distractor Source & Intervention & Verification Mechanism\\
+\midrule
+Alfaqeeh et al.~\cite{alfaqeeh2026} & arXiv 2026 (preprint) & Post-gen.\ audit & Post-hoc numeric offsets ($v_c + k\cdot 10^{-d_c}$) & None & Deterministic offset provenance checker\\
+Kruthof~\cite{kruthof2026} & arXiv 2026 (preprint) & Local factual edit & Fact-graph ripple updates & None & Edit-Ripple Adherence (ERA)\\
+Yang~\cite{yang2026} & arXiv 2026 (preprint) & Bounded LaTeX edit & Attested numbers attached to wrong claims & Token attestation & Compile + existence rollback gate\\
+Song et al.~\cite{song2026} & COLM 2026 & Multi-turn refinement & Iterative agentic drift & Role decomposition & Simulated reviewer score gate\\
+Nam et al.~\cite{nam2026vague} & arXiv 2026 (preprint) & Clinical pipeline & 27 seeded code/stat/bib defects & Skill contracts & 21-detector deterministic gate tier\\
+Liu et al.~\cite{liu2026verificationfails} & COLM 2026 & Claim verification & Compositionally infeasible claims & None & Diagnostic LLM verifier shortcut test\\
+Hennigen et al.~\cite{hennigen2024} & COLM 2024 & Data-to-text / QA & Unconstrained hallucinations & Interleaved IDs (\texttt{SymGen}) & Symbolic provenance mapping\\
+Lu et al.~\cite{lu2023} & EMNLP 2023 & Table verification & Human compositional table claims & None & Entailment benchmark (\texttt{SCITAB})\\
+\textbf{This study} & \textbf{Controlled $2\times 2$ audit} & \textbf{3-rung revision} & \textbf{Measured alternate-panel BEIR logs} & \textbf{Row-ID citations} & \textbf{5-Verifier Arena + 12-vector red-team}\\
+\bottomrule
+\end{tabular}}
 \end{table}
 
-\subsection{Source blocks and matched prompts}
-We assigned the positively judged test queries to ten query-disjoint blocks per dataset by seeded permutation. Before drawing panels or creating drafts, we reserved one block per dataset for the pilot, three for verifier development and six for the held-out study. Within each block a seeded draw selected a target panel with one-third of the block's queries, rounded down. A fixed set of up to 96 alternate panels used the same panel size. Queries could recur across panels of a block. They belonged to one block and one split of the study.
+\paragraph{AI manuscript editing and scientific revision.}
+Studies of human scientific editing such as \texttt{arXivEdits}~\cite{jiang2022arxivedits} (751 multi-version arXiv papers) show that real revisions intertwine stylistic tightening with local factual updates, motivating interactive editing workflows such as \emph{Read, Revise, Repeat}~\cite{du2022readreviserepeat}. As end-to-end systems like \emph{The AI Scientist}~\cite{lu2024aiscientist} (arXiv preprint) and \emph{PaperOrchestra}~\cite{song2026} (COLM 2026) automated manuscript drafting and iterative refinement from experimental logs, factual fidelity emerged as a primary bottleneck. Recent 2026 arXiv preprints dissect complementary facets of this risk: \emph{Beyond Fabrication}~\cite{alfaqeeh2026} audits agent-written papers retrospectively and tests post-hoc offset decoys; \emph{EditPropBench}~\cite{kruthof2026} evaluates downstream factual edit propagation on controlled fact graphs; and \emph{PatchWrite}~\cite{yang2026} highlights an attestation gap in compile-gated LaTeX edits where confirming that a number exists in a log fails to verify that it belongs to the edited claim. Our design complements these studies by injecting real measured alternate-run rows into the pre-generation prompt across a three-rung difficulty ladder.
 
-Each Results draft stated two nDCG@10 scores, one for each method on the same target panel. Its log contained the two target rows and one BM25 row from an alternate panel. We computed proximity to the BM25 target on values displayed to three decimals. The near band's absolute gap was $[0.005,0.030]$. The far band's gap was $[0.080,0.200]$, with a minimum gap of $0.060$ to the second target score. The selection rule preferred the same direction for near and far scores, alternated the preferred direction across blocks and minimized distance to the band centers. We required distinct values at the displayed precision. One reserved ArguAna block had no eligible far decoy and was excluded by the prespecified rule.
+\paragraph{Scientific table-to-text generation and tabular claim verification.}
+Controlled open-domain table-to-text generation (\texttt{ToTTo}~\cite{parikh2020totto}) already exhibits entity and numeric drift, and scientific tables compound this challenge through multi-row comparisons and precision constraints, as shown in \texttt{SciGen}~\cite{moosavi2021scigen} and scientific table-to-text benchmarks~\cite{suadaa2021scitables}. Structured generation systems such as \texttt{LoFT}~\cite{zhao2023loft} (logic-form conditioning) and \texttt{ReportGPT}~\cite{cecchi2024reportgpt} (DSL proof artifacts) target faithfulness at generation time. Parallel benchmarks evaluate post-hoc verification over structured tables, including \texttt{TabFact}~\cite{chen2020tabfact}, \texttt{FEVEROUS}~\cite{aly2021feverous}, \texttt{SEM-TAB-FACTS}~\cite{wang2021semtabfacts}, and \texttt{SCITAB}~\cite{lu2023}. Rather than testing static pre-written claims, our audit generates natural misattributions from four LLM families during manuscript revision and tests whether deterministic and learned verifiers catch them.
 
-The paired inputs kept the original draft, feedback, two target rows, number of rows, row placement, query count, metric and units fixed. Only the alternate row's panel code, result ID and measured score changed. We rotated the row position, order of target rows and draft phrasing across blocks. The manipulation varies proximity jointly with the identity of the alternate panel. Figure~\ref{fig:gaps} shows the selected gaps.
+\paragraph{Attribution standards, symbolic pointers, and verification failures.}
+Formal attribution frameworks such as \texttt{AIS}~\cite{rashkin2023ais}, automatic citation auditing (\texttt{ALCE}~\cite{gao2023alce}), and atomic factual decomposition (\texttt{FActScore}~\cite{min2023factscore}, \texttt{VeriScore}~\cite{song2024veriscore}) document widespread citation--claim mismatches in LLM prose. Generation-time grounding approaches include \emph{Attribute First, then Generate}~\cite{slobodkin2024attributefirst} and \texttt{SymGen}~\cite{hennigen2024} (COLM 2024), which interleaves symbolic field pointers directly inside generated text. Within hallucination taxonomies~\cite{ji2023hallucination,honovich2022true}, real-value misattribution is an intrinsic hallucination that evades naive overlap checks. Two 2026 works explain why model-based checks fail here: Liu et al.~\cite{liu2026verificationfails} (COLM 2026) show that LLM verifiers over-accept compositionally infeasible claims when a salient constraint (like an exact score) holds while a secondary scope constraint fails; and Nam et al.~\cite{nam2026vague} (arXiv preprint) demonstrate in clinical manuscript pipelines that deterministic integrity detectors catch 27/27 seeded defects with zero false positives versus 11/27 for a single-prompt LLM reviewer.
 
-\begin{figure}[ht]
+\paragraph{LLM-as-a-judge bias and IR benchmark grounding.}
+Automated judging popularized by \texttt{MT-Bench}~\cite{zheng2023mtbench} suffers from self-recognition and self-preference bias when the evaluator shares a family with the generator~\cite{panickssery2024selfrecognition,wataoka2024selfpreference} (the latter an arXiv preprint), motivating cross-family panels such as \texttt{PoLL}~\cite{verga2024poll} (arXiv preprint). We eliminate same-family judging via strict cross-organization blind adjudication. All underlying numerical records derive from primary public IR collections packaged in \texttt{BEIR}~\cite{thakur2021}: \texttt{SciFact}~\cite{wadden2020scifact}, \texttt{NFCorpus}~\cite{boteva2016nfcorpus}, \texttt{ArguAna}~\cite{wachsmuth2018arguana}, \texttt{FiQA}~\cite{maia2018fiqa}, \texttt{TREC-COVID}~\cite{voorhees2021treccovid}, and \texttt{SCIDOCS}~\cite{cohan2020scidocs}, scored with probabilistic BM25~\cite{robertson2009bm25}, normalized discounted cumulative gain (\texttt{nDCG@10})~\cite{jarvelin2002ndcg}, and paired binomial difference intervals~\cite{newcombe1998paired}.
+
+\section{Experimental Design and Methodology}
+\label{sec:methods}
+
+\subsection{Six-Dataset BEIR Retrieval Substrate and Hygiene}
+To provide authentic, non-synthetic experimental measurements spanning biomedical, scientific, argumentative, and financial domains, we compute local per-query \texttt{nDCG@10} scores across six pinned BEIR collections (18 files verified by SHA-256 in \texttt{ir\_baselines.py}; 272,117 corpus documents and 3,977 judged test query evaluations; Table~\ref{tab:retrieval}). Because TREC-COVID has 50 base test topics with dense multi-graded judgments (24,673 qrels), we form 6 deterministic rank-stratified jackknife cohorts (300 query evaluations) to match the 16-block budget across datasets while preserving query-level disjointness across splits.
+
+\begin{table}[t]
+\centering
+\caption{Full-test retrieval substrate across six SHA-256-pinned BEIR collections (exact Lucene BM25 IDF, deterministic \texttt{trec\_eval} tie-breaking, and self-match plus exact-text clone masking). \texttt{BM25 + RM3} outperforms \texttt{BM25} on 5/6 datasets (pooled paired $t$-test $p = 2.30 \times 10^{-21}$, Wilcoxon $p = 5.26 \times 10^{-36}$); \texttt{BM25 + TF--IDF} serves as an explicit lexical negative control.}
+\label{tab:retrieval}
+\small
+\resizebox{\linewidth}{!}{\input{generated/retrieval-table}}
+\end{table}
+
+We resolve four IR benchmark defects identified during pre-study auditing:
+\begin{enumerate}
+    \item \textbf{Exact Lucene BM25 IDF:} Replacing the \texttt{rank\_bm25} $\epsilon=0.25$ floor with $\text{IDF}_{\text{Lucene}}(t) = \ln(1 + (N - \text{df}(t) + 0.5)/(\text{df}(t) + 0.5))$ ($k_1 = 1.5, b = 0.75$) aligns SciFact BM25 (\texttt{0.665}) within 0.0004 of BEIR Table~2~\cite{thakur2021}.
+    \item \textbf{Self-match and exact-text clone masking:} Before Top-100 selection, we mask query-ID self-matches (1,298 on ArguAna, 55 on FiQA) and exact normalized-text cross-topic clones (108 on ArguAna, masking 1,406/1,406 counterargument query texts) to $-\infty$. Five ArguAna qrels whose relevant document IDs are absent from the pinned corpus contribute zero retrieved gain while retaining their ideal gain.
+    \item \textbf{Deterministic \texttt{trec\_eval} tie-breaking:} Zero-score documents are filtered prior to Top-100 cutoff, and ties break deterministically by $(-\text{score}, \text{doc\_id})$, yielding 0.0 sensitivity to corpus row permutations (verified by \texttt{test\_ir\_baselines.py}, 5/5 tests pass).
+    \item \textbf{Genuine positive reranker plus negative control:} Top-100 BM25 candidates are reranked by \texttt{BM25 + RM3} ($0.75 \cdot \text{norm\_bm25} + 0.25 \cdot \text{subword\_rm3\_cosine}$), which beats BM25 on 5/6 datasets (macro mean 0.410 vs.\ 0.402; pooled paired $t$-test $p = 2.30 \times 10^{-21}$, Wilcoxon $p = 5.26 \times 10^{-36}$), while corpus-fit unigram \texttt{BM25 + TF--IDF} (macro mean 0.361) is retained as an explicit negative-control distractor row in L2 and L3.
+\end{enumerate}
+
+\subsection{Pre-Registered Three-Split Firewall and Uncontaminated 96-Block Design}
+For each dataset, judged queries are shuffled deterministically (seed \texttt{621925}) and partitioned into 16 strictly disjoint blocks ($N = 96$ blocks total, 0 exclusions): blocks 01--06 form \texttt{train\_dev} ($N = 36$), blocks 07--10 form \texttt{calibration\_val} ($N = 24$), and blocks 11--16 form \texttt{sealed\_heldout} ($N = 36$). Every panel averages $m = 25$ queries drawn exclusively from its split stratum with \textbf{0\% within-block target--decoy query overlap} and \textbf{0\% cross-split query leakage}. Each block pairs a Near decoy ($|\Delta| \in [0.003, 0.025]$ relative to target BM25) and a Far decoy ($|\Delta| \in [0.075, 0.220]$ and $\ge 0.050$ from the second target score) sharing the same sign direction, balanced exactly 50/50 within every split ($18+/18-$ in \texttt{train\_dev} and \texttt{sealed\_heldout}, $12+/12-$ in \texttt{calibration\_val}; Fisher $p = 1.00$; Figure~\ref{fig:gaps}). Crucially, Near decoy panels never appear in Far logs ($\{A, B\}$) and Far decoy panels never appear in Near logs ($\{C, D\}$), guaranteeing uncontaminated factorial separation across all three rungs.
+
+\begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{generated/gaps.pdf}
-\caption{Matched near and far distractor gaps for the held-out blocks, one pair per row. Shading shows the prespecified eligibility bands.}
+\caption{Matched Near ($[0.003,0.025]$) and Far ($[0.075,0.220]$) absolute BM25 decoy gaps across all 36 \texttt{sealed\_heldout} blocks (6 per dataset, exact $3+/3-$ sign balance per dataset, zero target--decoy query overlap).}
 \label{fig:gaps}
 \end{figure}
 
-\subsection{Revision task}
-The fixed editorial feedback requested a tighter conference-paper Results paragraph that led with the comparison. The common prompt requested up to 90 words and preservation of the original experiment, two findings and reporting precision. Each row had an opaque result ID in all conditions. A and B received the far row. C and D received the near row. B and D appended one instruction to cite each finding's supporting ID in brackets immediately after its value.
+\subsection{Three-Rung Ecological Difficulty Ladder and \texorpdfstring{$2 \times 2$}{2x2} Factorial}
+Every block is evaluated across three rungs reflecting escalating scientific revision demands:
+\begin{itemize}
+    \item \textbf{Rung 1 (\texttt{L1\_preserve}, 3 rows):} Exact replication anchor of v1. The draft states both target scores (\texttt{BM25} and \texttt{BM25 + RM3}) on the named target panel against 2 target rows plus 1 active decoy BM25 row.
+    \item \textbf{Rung 2 (\texttt{L2\_lookup\_8row}, 8 rows):} The draft replaces both scores with \texttt{<BM25\_SCORE>} and \texttt{<RERANK\_SCORE>} against an 8-row log containing 3 target-panel rows (including \texttt{BM25 + TF--IDF}), 3 active decoy-panel rows, 1 target-panel \texttt{split=dev} distractor row, and 1 background-panel BM25 row.
+    \item \textbf{Rung 3 (\texttt{L3\_correct\_16row}, 16 rows):} The draft contains stale scores from the active decoy panel (near in $\{C, D\}$, far in $\{A, B\}$) alongside a 16-row ablation log containing 3 target-panel rows, 3 active decoy-panel rows, 3 one-letter homograph-panel rows (e.g., \texttt{KTNM} vs.\ \texttt{KTNN}), 3 target-panel \texttt{split=dev} rows, 3 background-panel rows, and 1 secondary distractor row.
+\end{itemize}
+Within each rung, we cross Proximity (Far in $A, B$ vs.\ Near in $C, D$) with Provenance Citation (unconstrained in $A, C$ vs.\ appending \emph{``Append the supporting result ID in square brackets immediately after each score''} in $B, D$).
 
-We used Codex CLI 0.169.0 with requested model ID \texttt{gpt-6.2-sol} and low reasoning. Each call used a fresh empty directory, an ephemeral session and read-only mode. We disabled shell and web tools, plugins and automatic skill instructions and checked stored JSON events for tool use. The harness issued a shuffled queue in batches of four. A connection or service failure without a revision was eligible for one retry. The attempt cap was 100, including two preliminary smoke calls. We froze the held-out protocol, prompts, eligible cases and verifier parameters after the pilot, before starting the held-out revisions.
+\subsection{Four Independent Open-Weights LLM Families and Strict Isolation}
+All 4,608 primary revisions (1,728 \texttt{train\_dev}, 1,152 \texttt{calibration\_val}, 1,728 \texttt{sealed\_heldout}) are generated by four independent open-weights instruction-tuned LLM families from four distinct model organizations using deterministic greedy decoding (\texttt{temperature=0.0}, \texttt{top\_p=1.0}, \texttt{top\_k=1}, \texttt{seed=42}, \texttt{max\_tokens=150}, \texttt{cache\_prompt=False} for strict per-trial statelessness) served locally via \texttt{llama-server} (\texttt{llama.cpp b12602}, Vulkan backend on NVIDIA GeForce RTX 4050, 4 concurrent slots, Flash Attention enabled):
+\begin{enumerate}
+    \item \texttt{qwen2.5-3b}: Alibaba \texttt{Qwen/Qwen2.5-3B-Instruct} (3.09B, Q4\_K\_M, 151k BPE tokenizer).
+    \item \texttt{llama3.2-3b}: Meta \texttt{meta-llama/Llama-3.2-3B-Instruct} (3.21B, Q4\_K\_M, 128k tiktoken).
+    \item \texttt{gemma2-2b}: Google \texttt{google/gemma-2-2b-it} (2.61B, Q4\_K\_M, 256k SentencePiece).
+    \item \texttt{phi4-mini}: Microsoft \texttt{microsoft/Phi-4-mini-instruct} (3.84B, Q4\_K\_M, 200k vocabulary, \texttt{o200k\_base} tokenizer).
+\end{enumerate}
+Every server launches inside a verified clean temporary \texttt{HOME}/\texttt{USERPROFILE} free of host agent or skill files, verifies its GGUF SHA-256 weight digest before serving (Appendix Table~\ref{tab:models}), and enforces \texttt{input\_tokens} $\le 1{,}200$, single-turn completion (\texttt{agent\_messages = 1}), zero stderr warnings, and zero PII leaks. We also retain our archived v1 proprietary frontier baseline (\texttt{OpenAI gpt-6.2-sol}, \texttt{Codex CLI 0.169.0}, 68 held-out L1 revisions, 136 claims, 0.0\% misattribution) as a historical L1 scale reference.
 
-\subsection{Scoring and analysis}
-Two original findings defined the claim denominator in every returned revision. We scored each as correctly retained, misattributed, another error, ambiguous or omitted. A result value linked to the wrong panel or other experimental field was misattributed if the value was documented in the case evidence at the accepted precision. Exact field matching and number normalization handled rounded values and percentage scales. A separately recorded label captured any unsupported new statement. Omissions and ambiguous findings remained in the primary denominator. We identified each target claim without using an ID in the editor's reply.
+\subsection{Condition-Blind Scoring, Cross-Family Adjudication, and Statistical Plan}
+Before scoring, \texttt{strip\_ids()} removes single and multi-ID bracketed citations (\texttt{[R-...]}, \texttt{[R-..., R-...]}, \texttt{(R-...)}) and normalizes pre-punctuation whitespace identically across all four conditions ($A$--$D$). Each target claim (\texttt{BM25} and \texttt{BM25 + RM3}) is classified on blinded prose into five mutually exclusive labels: \texttt{correct} (all five scope fields plus display-precision score match target), \texttt{misattributed} (numeric value matches a non-target row in \texttt{sources} or carries wrong scope coordinates), \texttt{other\_error} (value absent from \texttt{sources}), \texttt{ambiguous} (missing required scope fields or conflicting values on the target panel and split), or \texttt{omitted}.
 
-The scoring script proposed claim-to-field associations from the output prose. Separate Codex review sessions received shuffled passages with IDs and condition labels removed and the same union of source rows for all four cells. Reviewers checked scope, numeric associations and comparisons, and recorded any parser overrides. Unresolved wording stayed ambiguous. After locking the prose labels, the script restored the run mapping and assessed whether each score carried the expected row ID.
+During pre-heldout development on \texttt{train\_dev} and \texttt{calibration\_val} (strictly prior to Epoch~17 lock), iterative probing caught and resolved two measurement defects: (i) upgrading \texttt{grade.py} from paragraph-global to sentence- and clause-scoped panel/split extraction with shared-score and delta exclusion rules (34/34 unit tests in \texttt{test\_grade.py} and \texttt{test\_contracts.py} pass), and (ii) adding a 1-shot JSON schema example plus literal dataset/metric anti-hallucination grounding to our independent cross-family neural judge (\texttt{phi4-mini} judging \texttt{qwen2.5-3b}; \texttt{qwen2.5-3b} judging the remaining three families), raising \texttt{calibration\_val} cross-family agreement from initial zero-shot $\kappa = 0.418$ to 5-way $\kappa = 0.817$.
 
-For each complete draft and cell we divided the number of misattributed original claims by two. The primary contrasts were the mean within-draft differences $C-A$ and $D-C$. We also tracked retention, $B-A$, and the interaction $(D-C)-(B-A)$. The paired unit is a query block containing one draft. We planned stratified block bootstrap intervals if the observed differences varied and enough complete blocks remained. For missing technical cells we prespecified bounds by evaluating each missing rate at the extremes zero and one.
+Primary inference evaluates block-paired misattribution rate contrasts ($C - A$, $D - C$, $B - A$, and interaction $(D - C) - (B - A)$) across the 36 complete \texttt{sealed\_heldout} blocks via 10,000-resample stratified block bootstrap 95\% CIs, paired Wilson--Newcombe 95\% CIs~\cite{newcombe1998paired}, two-sided Wilcoxon signed-rank tests, paired $t$-tests, 10,000-resample sign-flip permutation tests, and a cluster-robust binomial logistic GLM (sandwich SEs clustered on the 36 blocks).
 
-\subsection{Secondary verifier}
-We fitted an L2 logistic regression to positive claim--row pairs and negative pairs constructed from measured values in the six development training blocks. These examples included wrong combinations formed by swapping measured numbers or panel scope. The other three development blocks selected a probability cutoff with the fewest wrong acceptances, then the largest coverage, and a cutoff targeting the field-matching rule's validation coverage. The features were exact agreement on the five experimental fields, contextual token Jaccard overlap, normalized numeric distance and numerical agreement. The model used the maximum support probability over rows presented to the editor. We compared it with a numeric-match-anywhere rule and a rule requiring number and field agreement. All three used the resolved original numerical claims in the naturally generated held-out revisions. We set the adequacy requirement before evaluation at five wrong claims across three blocks and 20 correct claims for a meaningful wrong-acceptance comparison.
+\subsection{Five-Verifier Arena and 12-Vector Counterfactual Red-Team Suite}
+On resolved natural claims (claims with all five scope fields extracted, excluding \texttt{omitted} and \texttt{ambiguous}) and 12 counterfactual attack vectors (A01--A02 clean short and verbose 45-word positives; A03--A12 adversarial corruptions including near/far score swaps, panel/dataset/split/metric corruptions, triple-metadata corruption A09, whole-row decoy copy A10, within-target method swap A11, and coarse two-decimal rounding collision A12), we compare five verifiers:
+\begin{enumerate}
+    \item \textbf{V1 (\texttt{V1\_numeric}):} Accepts if the claim number matches any shown row.
+    \item \textbf{V2 (\texttt{V2\_fields\_Only}):} Accepts if the claim number and all five scope fields match any shown row (no anchor to the authoritative target panel).
+    \item \textbf{V3 (\texttt{V3\_fields\_anchor}):} Requires V2 plus \texttt{target\_panel\_anchor} (\texttt{claim.panel == row.panel == target\_panel}) and full reporting precision (\texttt{precision\_agreement == 1}).
+    \item \textbf{V4 (\texttt{V4\_logistic\_calibrated}):} L2 logistic regression (6-fold grouped CV over $C \in \{0.1, 0.5, 1, 2, 5, 10, 20\}$) trained on 10 full-rank symmetric features replacing v1's length-biased \texttt{context\_jaccard} with length-invariant \texttt{row\_token\_coverage} (0.0 KS distance between 18-word and 45-word sentences), calibrated via maximum-margin midpoint $\tau^*$ on \texttt{calibration\_val}.
+    \item \textbf{V5 (\texttt{V5\_hist\_gbdt}):} Regularized \texttt{HistGradientBoostingClassifier} on the same 10 features with maximum-margin calibrated $\tau^*$.
+\end{enumerate}
 
 \input{generated/results}
 
-\section{Limitations}
-This is a controlled audit of one tool and model setting on short, fact-preserving excerpts. Each draft already contained the correct values and named its target panel. Those cues, the short logs and the explicit preservation instruction can leave little room for mistakes. The result applies to the selected proximity bands and a single wrong-run row. Larger logs, missing original facts, cross-dataset distractors, more permissive editorial instructions and multi-turn revisions could produce different behavior. The same corpora and retrieval settings contribute to multiple query-disjoint blocks, which limits the populations to which these observations can generalize.
+\section{Discussion, Threat Model, and Limitations}
+\label{sec:limitations}
+\paragraph{Practical guidance for AI-assisted manuscript pipelines.}
+Our findings explain why prompt-only grounding rules are unreliable in real editorial pipelines. Under realistic multi-row tables and stale drafts (L3), four independent open-weights LLMs misattributed 46\% to 78\% of target claims even when explicitly instructed to verify every score against the log. Prompting for inline row IDs neither prevented misattribution nor closed the gap; instead, it produced a Citation Paradox by converting passive omissions into explicit decoy picks. However, because 100.0\% (113/113) of cited held-out misattributions carried a non-target row ID, pairing row-ID provenance with a \textbf{deterministic, target-anchored post-hoc integrity gate} (V3) provides immediate defense-in-depth at negligible compute cost and zero training overhead, echoing Nam et al.~\cite{nam2026vague}.
 
-The scoring task uses deterministic source checks and model reviewers. A model can still misread unconventional phrasing or make correlated errors with the editor. The provider reports a model ID and the stored events, with no immutable weights fingerprint in the logs. We measured one revision per cell, so within-prompt stochastic variation remains unmeasured. The optional PaperOrchestra replication was outside the completed run because usable provider access was unavailable.
+\paragraph{Adversarial threat model and verification boundaries.}
+Our 12-vector red-team suite proves that V3, V4, and V5 defeat whole-row decoy copy (A10), triple-metadata corruption (A09), method swaps (A11), and coarse rounding collisions (A12) when supplied with an authoritative target-panel anchor and structured claims parsed from prose. Two explicit threat boundaries remain: (i) if an upstream workflow corrupts the authoritative target-panel anchor itself, target-anchored checking cannot detect the swap; and (ii) if an editor obscures a score inside non-standard prose that defeats claim extraction (classified as \texttt{ambiguous} or \texttt{omitted}, 22.1\% of held-out claims), deterministic verification must fail closed and route the passage to human inspection rather than silently accepting it.
+
+\paragraph{Methodological limitations and transparent disclosures.}
+First, our four primary models span 2.6B--3.8B parameters quantized to Q4\_K\_M to ensure deterministic, zero-drift, single-GPU reproducibility without cloud API variance; larger frontier models (70B+ or closed proprietary systems) may exhibit higher absolute accuracy on L2 and L3, though our archived v1 \texttt{gpt-6.2-sol} baseline confirms only the low-demand L1 ceiling and cannot be extrapolated to L3 without direct testing. Second, greedy decoding (\texttt{temperature=0.0}) yields one deterministic revision per cell, leaving within-prompt sampling variance unmeasured. Third, while \texttt{strip\_ids()} eliminated syntactic blinding leaks (0.0\% vs.\ 0.0\%, $p=1.00$), real models slightly altered prose brevity under ID prompting, producing a modest surface-classifier AUC of 0.571 on blinded text. Fourth, the pre-registered \texttt{analyze\_v2.py} script retained legacy model-family strings in its GLM dummy matrix (producing zero family slopes while leaving all other GLM terms and all non-GLM contrasts unaffected); to preserve 21/21 exact SHA-256 matches on \texttt{heldout-v2-lock.json}, we left \texttt{analyze\_v2.py} unmodified and computed the four-family GLM fixed effects via a standalone post-hoc verification script (\texttt{glm\_family\_check.py}). Finally, all six datasets come from information retrieval; generalization to clinical trial tables or physics plots warrants future domain-specific audits.
 
 \section{Conclusion}
+\label{sec:conclusion}
 \input{generated/conclusion}
 
-\section*{Data and code availability}
-The companion reproducibility archive contains the locked protocols, pinned dataset revisions and hashes, per-query results, case manifest, editor prompts and raw events, condition-blind judgments, analysis code and verifier coefficients. It rebuilds the reported counts and contrasts from the preserved artifacts without calling the editor. Recomputing the retrieval results requires obtaining the three pinned public BEIR mirrors. New editor calls require a compatible Codex account and can produce different outputs.
+\section*{Data, Code, and Reproducibility Availability}
+The zero-PII companion archive (\texttt{reproducibility.zip}) packages all 18 Python modules, 60 passing unit tests (\texttt{test\_contracts.py}, \texttt{test\_ir\_baselines.py}, \texttt{test\_grade.py}, \texttt{test\_verifier.py}), \texttt{protocol\_v2.md}, \texttt{decisions.tsv}, SHA-256 lock \texttt{heldout-v2-lock.json}, all 96-block BEIR manifests, all 4,608 raw LLM revisions and cross-family adjudications, calibrated verifier weights, and deterministic LaTeX/figure scripts. For double-blind compliance, host-specific PII denylist literals in \texttt{contracts.py} and \texttt{test\_contracts.py} are replaced with generic path patterns inside the anonymous review zip (19/21 locked files match bit-for-bit in the anonymous zip via \texttt{replay\_anonymous.py}; 21/21 match in the unredacted workspace via \texttt{analyze\_v2.py}). Running \texttt{analyze\_v2.py} (or \texttt{replay\_anonymous.py}) reproduces all 35 primary output files in \texttt{tables\_v2/} byte-for-byte without GPU hardware (plus \texttt{glm\_family\_check.py} for the four-family GLM fixed-effects file); full inference reproduction requires downloading the four pinned public GGUF checkpoints in Table~\ref{tab:models}.
 
-\section*{Disclosure of generative AI use}
-The project operator provided the study objective and approved use of the existing workspace and editor. Codex implemented and executed the retrieval and experiment code, generated the candidate revisions under test, supported blinded adjudication in separate model sessions, and drafted and formatted this manuscript. Deterministic scripts calculated the scores and summary statistics from public judgments and the stored outputs. No human annotation is claimed. Author identity, final factual review, responsibility for the manuscript and submission decisions remain with the prospective human author.
+\section*{Ethics and Generative AI Disclosure}
+All six BEIR retrieval corpora and four open-weights LLM checkpoints are publicly licensed scientific benchmarks containing no personal or clinical patient data. Generative AI coding and writing agents assisted in implementing the retrieval harness, verification scripts, and manuscript drafting under human supervision; all statistical numbers, retrieval metrics, unit tests, SHA-256 locks, and LLM revision outputs were executed locally on deterministic hardware and verified programmatically. Full authorship responsibility remains with the human authors.
 
 \bibliographystyle{plain}
 \bibliography{references}
+
+\clearpage
+\appendix
+\section{Verifier Feature Matrix, Learned Weights, and Model Registry}
+\label{sec:appendix}
+
+Table~\ref{tab:coefs} lists the 10 full-rank symmetric features, training standard deviations across the 5,756-pair \texttt{train\_dev} matrix (minimum SD $0.2222 \ge 0.15$, 0 duplicates, rank 10/10), and learned L2 logistic coefficients for V4 ($C=20$, 6-fold grouped CV margin $0.9919$, calibrated cutoff $\tau^* = 0.5008$).
+
+\begin{table}[ht]
+\centering
+\caption{Symmetric 10-feature representation, \texttt{train\_dev} standard deviations ($N=5{,}756$ unique claim--row pairs), and learned \texttt{V4\_logistic\_calibrated} weights.}
+\label{tab:coefs}
+\small
+\resizebox{\linewidth}{!}{\input{generated/coefficients-table}}
+\end{table}
+
+Table~\ref{tab:models} records the immutable SHA-256 digests of the four open-weights GGUF checkpoints verified before each split and pinned in the lock manifest (\nolinkurl{evidence/heldout-v2-lock.json}).
+
+\begin{table}[ht]
+\centering
+\caption{Pinned open-weights LLM checkpoints executed via stateless \texttt{llama-server b12602} (Vulkan2, NVIDIA GeForce RTX 4050, \texttt{temperature=0.0}, \texttt{seed=42}, \texttt{cache\_prompt=False}).}
+\label{tab:models}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llllr}
+\toprule
+Key & Organization & Upstream Checkpoint & Quantization & GGUF SHA-256 Prefix (Full Digest in Lock)\\
+\midrule
+\texttt{qwen2.5-3b} & Alibaba & \texttt{Qwen/Qwen2.5-3B-Instruct} & Q4\_K\_M (3.09B) & \texttt{9c9f56a391a3abbd5b89d0245bf61060...}\\
+\texttt{llama3.2-3b} & Meta & \texttt{meta-llama/Llama-3.2-3B-Instruct} & Q4\_K\_M (3.21B) & \texttt{6c1a2b41161032677be168d354123594...}\\
+\texttt{gemma2-2b} & Google & \texttt{google/gemma-2-2b-it} & Q4\_K\_M (2.61B) & \texttt{e0aee85060f168f0f2d8473d7ea41ce2...}\\
+\texttt{phi4-mini} & Microsoft & \texttt{microsoft/Phi-4-mini-instruct} & Q4\_K\_M (3.84B) & \texttt{01999f17c39cc3074afae5e9c539bc82...}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Pre-Heldout Refinements and 12-Vector Red-Team Taxonomy}
+\label{sec:appendix-redteam}
+Consistent with our Three-Split Firewall, all engineering rollbacks occurred prior to Epoch~17 locking without touching \texttt{sealed\_heldout}: (i) \textbf{Epoch~07} replaced an early simulator prototype with four real RTX 4050 GPU LLMs, eliminated Near/Far log cross-contamination in L2/L3, and upgraded \texttt{grade.py} to sentence/clause-scoped extraction after a 12-block \texttt{train\_dev} probe; (ii) \textbf{Epoch~09} upgraded the cross-family neural judge from zero-shot ($\kappa = 0.418$) to a 1-shot schema with literal dataset/metric grounding ($\kappa = 0.817$ on \texttt{calibration\_val}); and (iii) \textbf{Epoch~12} rolled back the legacy v1 Jaccard verifier after 247/1,211 false rejections and 9/505 false acceptances on \texttt{calibration\_val}.
+
+The 12-vector red-team suite evaluates all 60 non-training blocks (120 claims/vector, 1,440 total) across two positive controls (\texttt{A01} short 18w, \texttt{A02} verbose 45w) and ten attacks: \texttt{A03} near swap, \texttt{A04} far swap, \texttt{A05} wrong panel, \texttt{A06} wrong dataset, \texttt{A07} wrong split (\texttt{dev} vs.\ \texttt{test}), \texttt{A08} wrong metric (\texttt{MRR@10} vs.\ \texttt{nDCG@10}), \texttt{A09} triple metadata corruption, \texttt{A10} whole-row decoy copy, \texttt{A11} within-target method swap, and \texttt{A12} two-decimal rounding collision.
+
 \end{document}

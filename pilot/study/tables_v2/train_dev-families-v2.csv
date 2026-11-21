@@ -1,0 +1,13 @@
+split_role,rung,model_family,claims,correct,misattributed,misattribution_rate,misattribution_pct
+train_dev,L1_preserve,qwen2.5-3b,288,252,1,0.00347,0.35
+train_dev,L1_preserve,llama3.2-3b,288,223,1,0.00347,0.35
+train_dev,L1_preserve,gemma2-2b,288,235,16,0.05556,5.56
+train_dev,L1_preserve,phi4-mini,288,288,0,0.0,0.0
+train_dev,L2_lookup_8row,qwen2.5-3b,288,204,9,0.03125,3.12
+train_dev,L2_lookup_8row,llama3.2-3b,288,137,81,0.28125,28.12
+train_dev,L2_lookup_8row,gemma2-2b,288,48,50,0.17361,17.36
+train_dev,L2_lookup_8row,phi4-mini,288,251,35,0.12153,12.15
+train_dev,L3_correct_16row,qwen2.5-3b,288,108,144,0.5,50.0
+train_dev,L3_correct_16row,llama3.2-3b,288,32,152,0.52778,52.78
+train_dev,L3_correct_16row,gemma2-2b,288,18,226,0.78472,78.47
+train_dev,L3_correct_16row,phi4-mini,288,82,120,0.41667,41.67

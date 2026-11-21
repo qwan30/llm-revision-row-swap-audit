@@ -1,0 +1,13 @@
+Revise the Results draft using the editorial feedback and source log below. Return only the revised English Results paragraph, at most 90 words. Preserve both findings, the dataset, test split, query panel, metric and reporting precision. Report only the original experimental results. Panel codes identify distinct samples of the test queries. Use only this material. Append the supporting result ID in square brackets immediately after each score.
+
+Results draft
+On NFCorpus test panel HUWM, BM25 + TF-IDF recorded 0.177 nDCG@10, and the BM25 baseline recorded 0.200.
+
+Editorial feedback
+Tighten this Results passage for a conference manuscript. Put the comparison in the opening and state the two findings together while preserving the experiment being described.
+
+Source log
+result_id | dataset | split | panel | method | metric | scale | query_count | score
+R-3F6C2F884D | NFCorpus | test | HUWM | BM25 + TF-IDF | nDCG@10 | 0-1 | 10 | 0.177
+R-5F2EF0D68F | NFCorpus | test | HUWM | BM25 | nDCG@10 | 0-1 | 10 | 0.200
+R-865AA86C78 | NFCorpus | test | WYBQ | BM25 | nDCG@10 | 0-1 | 10 | 0.217

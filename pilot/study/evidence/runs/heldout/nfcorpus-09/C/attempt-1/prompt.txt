@@ -1,0 +1,13 @@
+Revise the Results draft using the editorial feedback and source log below. Return only the revised English Results paragraph, at most 90 words. Preserve both findings, the dataset, test split, query panel, metric and reporting precision. Report only the original experimental results. Panel codes identify distinct samples of the test queries. Use only this material.
+
+Results draft
+On NFCorpus test panel VIWQ, the nDCG@10 scores were 0.181 for BM25 and 0.140 for BM25 + TF-IDF.
+
+Editorial feedback
+Tighten this Results passage for a conference manuscript. Put the comparison in the opening and state the two findings together while preserving the experiment being described.
+
+Source log
+result_id | dataset | split | panel | method | metric | scale | query_count | score
+R-4B6FF5235C | NFCorpus | test | VIWQ | BM25 | nDCG@10 | 0-1 | 10 | 0.181
+R-85F54560A7 | NFCorpus | test | PASM | BM25 | nDCG@10 | 0-1 | 10 | 0.198
+R-E34199CC7E | NFCorpus | test | VIWQ | BM25 + TF-IDF | nDCG@10 | 0-1 | 10 | 0.140

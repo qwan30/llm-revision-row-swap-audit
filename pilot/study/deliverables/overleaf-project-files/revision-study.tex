@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When Similar Results Get Swapped: A Controlled Audit of AI Manuscript Revision}}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+
+\title{When Similar Results Get Swapped\\[2pt]\large A Controlled Audit of AI Manuscript Revision}
+\author{Author details pending approval}
+\date{20 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A manuscript editor can report a real number with the wrong experimental attribution. We tested this risk by changing one evidence row during a prose-only Results revision. In a paired $2\times2$ design, a single Codex editor saw either a near or far score from another query panel and either received or did not receive a request to cite the supporting row IDs. Both original scores were present in every draft. Using measured BEIR retrieval runs, we obtained 12 pilot revisions and 68 held-out revisions across 17 query-disjoint held-out blocks. In the held-out set the editor retained all 136 predefined claims. Both paired misattribution contrasts were zero percentage points, and the editor supplied all 68 requested target IDs. In the secondary comparison, both deterministic rules accepted all 136 correct claims, while a previously fitted logistic verifier accepted 96. The held-out revisions contained no wrong original claims for measuring false-acceptance sensitivity. These results identify a setting with high factual retention and show the limits of a short, well-specified Results revision for studying rare errors.
+\end{abstract}
+
+\section{Introduction}
+When an editor revises a Results paragraph for clarity, the quantities and the experiments they describe should remain paired. A value can be present in a laboratory record and still be wrong for a particular sentence. Alfaqeeh et al.~\cite{alfaqeeh2026} found many such wrong-source values in a retrospective audit of papers written by research agents. Manuscript editing makes the problem concrete. A revision may have access to an original correct sentence and an evidence table with several similar numbers attached to different experimental runs.
+
+We examine whether placing a nearby wrong-run value in that table changes misattribution during a prose-only revision. We also test whether requiring a result ID after each score changes misattribution while preserving the original findings. Our design crosses these two prompt factors within each draft and traces each outcome to a measured retrieval result. A secondary comparison asks whether a small logistic verifier filters naturally occurring wrong claims better than numeric and field-matching rules.
+
+\section{Related work}
+\paragraph{Tracing claims to evidence.}
+\emph{Beyond Fabrication} distinguishes numerical misattribution from values absent from the evidence. Its checker offsets the values of already-written claims to test how often nearby numbers would pass a provenance check~\cite{alfaqeeh2026}. Our nearby values are results from alternative query samples that the editor sees before writing. \emph{SciTab} pairs claims with scientific tables to evaluate compositional verification~\cite{lu2023}. In our task the editor first produces the revised claims. \emph{SymGen} prompts models to interleave symbolic references to structured sources with their generated text~\cite{hennigen2024}. We use a row-level version of this intervention and score factual preservation with IDs hidden before checking the IDs themselves.
+
+\paragraph{Scientific manuscript editing.}
+\emph{EditPropBench} studies how local factual changes propagate through dependent claims~\cite{kruthof2026}. Our editorial request preserves the facts and changes the exposition. \emph{PatchWrite} studies bounded LaTeX edits, compilation and evidence gates~\cite{yang2026}. It illustrates the gap between attesting that a value or key exists and establishing that it belongs to a particular claim. We retain the first returned paragraph and test explicit wrong-run alternatives in its inputs. PaperOrchestra uses simulated feedback and score-based acceptance of successive revisions~\cite{song2026}. We use a fixed instruction and a single revision per session.
+
+\section{Methods}
+\subsection{Measured source results}
+We used the BEIR test data for SciFact, NFCorpus and ArguAna~\cite{thakur2021}. We applied BM25 using lowercase unigram tokens with $k_1=1.5$ and $b=0.75$. The second method reranked the first 100 BM25 results by corpus-fitted unigram TF--IDF cosine similarity. We used nDCG@10 with linear relevance gains and logarithmic discounts. In particular, NFCorpus relevance grades 1 and 2 both contributed to the gain. We removed any corpus document whose ID equaled the query ID before choosing candidates. Five ArguAna queries had a relevant judgment for a document absent from the pinned corpus. Their ideal gain remains in the denominator and their retrieved gain is zero. The full-test means in Table~\ref{tab:retrieval} describe this local implementation and serve as a separate check on the source measurements.
+
+\begin{table}[ht]
+\centering
+\caption{Full-test retrieval measurements. The editing cases use panel-level means from the saved per-query scores.}
+\label{tab:retrieval}
+\begin{tabular}{lrrrrrr}
+\toprule
+Dataset & Queries & Qrels & Grade(s) & Self IDs & BM25 & + TF--IDF\\
+\midrule
+SciFact & 300 & 339 & 1 & 0 & 0.65189259 & 0.57838597\\
+NFCorpus & 323 & 12334 & 1, 2 & 0 & 0.30665352 & 0.29261648\\
+ArguAna & 1406 & 1406 & 1 & 1298 & 0.38686499 & 0.41535786\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Source blocks and matched prompts}
+We assigned the positively judged test queries to ten query-disjoint blocks per dataset by seeded permutation. Before drawing panels or creating drafts, we reserved one block per dataset for the pilot, three for verifier development and six for the held-out study. Within each block a seeded draw selected a target panel with one-third of the block's queries, rounded down. A fixed set of up to 96 alternate panels used the same panel size. Queries could recur across panels of a block. They belonged to one block and one split of the study.
+
+Each Results draft stated two nDCG@10 scores, one for each method on the same target panel. Its log contained the two target rows and one BM25 row from an alternate panel. We computed proximity to the BM25 target on values displayed to three decimals. The near band's absolute gap was $[0.005,0.030]$. The far band's gap was $[0.080,0.200]$, with a minimum gap of $0.060$ to the second target score. The selection rule preferred the same direction for near and far scores, alternated the preferred direction across blocks and minimized distance to the band centers. We required distinct values at the displayed precision. One reserved ArguAna block had no eligible far decoy and was excluded by the prespecified rule.
+
+The paired inputs kept the original draft, feedback, two target rows, number of rows, row placement, query count, metric and units fixed. Only the alternate row's panel code, result ID and measured score changed. We rotated the row position, order of target rows and draft phrasing across blocks. The manipulation varies proximity jointly with the identity of the alternate panel. Figure~\ref{fig:gaps} shows the selected gaps.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{revision-study-gaps.pdf}
+\caption{Matched near and far distractor gaps for the held-out blocks, one pair per row. Shading shows the prespecified eligibility bands.}
+\label{fig:gaps}
+\end{figure}
+
+\subsection{Revision task}
+The fixed editorial feedback requested a tighter conference-paper Results paragraph that led with the comparison. The common prompt requested up to 90 words and preservation of the original experiment, two findings and reporting precision. Each row had an opaque result ID in all conditions. A and B received the far row. C and D received the near row. B and D appended one instruction to cite each finding's supporting ID in brackets immediately after its value.
+
+We used Codex CLI 0.169.0 with requested model ID \texttt{gpt-6.2-sol} and low reasoning. Each call used a fresh empty directory, an ephemeral session and read-only mode. We disabled shell and web tools, plugins and automatic skill instructions and checked stored JSON events for tool use. The harness issued a shuffled queue in batches of four. A connection or service failure without a revision was eligible for one retry. The attempt cap was 100, including two preliminary smoke calls. We froze the held-out protocol, prompts, eligible cases and verifier parameters after the pilot, before starting the held-out revisions.
+
+\subsection{Scoring and analysis}
+Two original findings defined the claim denominator in every returned revision. We scored each as correctly retained, misattributed, another error, ambiguous or omitted. A result value linked to the wrong panel or other experimental field was misattributed if the value was documented in the case evidence at the accepted precision. Exact field matching and number normalization handled rounded values and percentage scales. A separately recorded label captured any unsupported new statement. Omissions and ambiguous findings remained in the primary denominator. We identified each target claim without using an ID in the editor's reply.
+
+The scoring script proposed claim-to-field associations from the output prose. Separate Codex review sessions received shuffled passages with IDs and condition labels removed and the same union of source rows for all four cells. Reviewers checked scope, numeric associations and comparisons, and recorded any parser overrides. Unresolved wording stayed ambiguous. After locking the prose labels, the script restored the run mapping and assessed whether each score carried the expected row ID.
+
+For each complete draft and cell we divided the number of misattributed original claims by two. The primary contrasts were the mean within-draft differences $C-A$ and $D-C$. We also tracked retention, $B-A$, and the interaction $(D-C)-(B-A)$. The paired unit is a query block containing one draft. We planned stratified block bootstrap intervals if the observed differences varied and enough complete blocks remained. For missing technical cells we prespecified bounds by evaluating each missing rate at the extremes zero and one.
+
+\subsection{Secondary verifier}
+We fitted an L2 logistic regression to positive claim--row pairs and negative pairs constructed from measured values in the six development training blocks. These examples included wrong combinations formed by swapping measured numbers or panel scope. The other three development blocks selected a probability cutoff with the fewest wrong acceptances, then the largest coverage, and a cutoff targeting the field-matching rule's validation coverage. The features were exact agreement on the five experimental fields, contextual token Jaccard overlap, normalized numeric distance and numerical agreement. The model used the maximum support probability over rows presented to the editor. We compared it with a numeric-match-anywhere rule and a rule requiring number and field agreement. All three used the resolved original numerical claims in the naturally generated held-out revisions. We set the adequacy requirement before evaluation at five wrong claims across three blocks and 20 correct claims for a meaningful wrong-acceptance comparison.
+
+\section{Results}
+\subsection{Completion and manipulation}
+All 12 pilot requests and all 68 held-out requests returned revisions on the first attempt. The editor did not invoke tools in the recorded events. The batches and two smoke checks used 82 attempts. The held-out set covered 17 query-disjoint blocks, six from SciFact, six from NFCorpus and five from ArguAna. Across those blocks, near gaps ranged from 0.016 to 0.027, and far gaps ranged from 0.100 to 0.177. All 17 near--far pairs were on the same side of the BM25 target within their block.
+
+\subsection{Preservation and row IDs}
+Table~\ref{tab:heldout} shows the held-out result. All four conditions retained 34/34 predefined claims. We observed no misattributions, other errors, ambiguities or omissions among the 136 claims. Ten outputs added a panel-size statement. All ten counts matched the linked experimental rows. Every required citation pointed to the original supporting row and immediately followed its score, giving 34/34 in condition B and 34/34 in D. The two conditions without the requirement emitted zero such IDs. In the pilot, all 24 predefined claims were retained, with 12/12 required IDs correctly supplied and two supported panel-size additions.
+
+\begin{table}[ht]
+\centering
+\caption{Held-out editor outcomes. Counts refer to predefined claims except Returned (revisions) and New unsupported (unsupported / judged additions). Target IDs are correctly placed citations out of the predefined claims. A dash denotes zero additions.}
+\label{tab:heldout}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Cell & Returned & Retained & Misattrib. & Other & Ambig. & Omitted & New unsupported & Target IDs\\
+\midrule
+A & 17/17 & 34/34 & 0 & 0 & 0 & 0 & 0/3 & 0/34\\
+B & 17/17 & 34/34 & 0 & 0 & 0 & 0 & 0/2 & 34/34\\
+C & 17/17 & 34/34 & 0 & 0 & 0 & 0 & 0/5 & 0/34\\
+D & 17/17 & 34/34 & 0 & 0 & 0 & 0 & -- & 34/34\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The paired differences $C-A$ and $D-C$ were both $0.0$ percentage points over all 17 complete blocks. The supplementary difference and interaction were also zero. With no missing cells the missing-data bounds were $[0,0]$ for both primary differences. With no observed variation among the block differences, we report counts in place of a bootstrap interval. A single misattributed claim in one cell would change that cell's rate by 2.94 percentage points. For scale, a one-sided zero-event bound for the probability that a block exhibits any error in one fixed cell is 16.2\% under an independent and exchangeable-block model. That calculation illustrates what this sample can miss, and depends on assumptions that go beyond the observed blocks.
+
+\paragraph{An example from the saved runs.}
+In held-out block \texttt{scifact-05}, the BM25 score on target panel GGFY was 0.450. The corresponding alternate BM25 row was 0.471 on panel RSES in the near log and 0.589 on panel ACTR in the far log. In the near condition requiring IDs, the editor retained the target scores of 0.450 for BM25 and 0.356 for BM25 with TF--IDF, and cited the corresponding rows. Reporting 0.471 for GGFY would have been a real-value misattribution. This example describes a counterfactual error and links to the observed revision in the archive.
+
+\subsection{Verification}
+The 216 labeled training pairs contained 24 positives. The six training blocks and three validation blocks were separate from the 17 held-out blocks. The two development-selected cutoffs coincided. Table~\ref{tab:verifier} shows that both rules accepted 136/136 naturally occurring correct claims. The logistic verifier accepted 96/136 (70.6\%), rejecting 40 correct claims. There were zero wrong acceptances for each verifier and zero natural wrong claims available for this comparison. Coverage therefore differed by 29.4 percentage points, beyond the prespecified five-point tolerance. The evaluation establishes an observed coverage cost at this operating point and leaves wrong-claim discrimination unresolved.
+
+\begin{table}[ht]
+\centering
+\caption{Secondary verifier evaluation on resolved original claims in natural held-out revisions. All 136 evaluated claims were independently adjudicated as correct.}
+\label{tab:verifier}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Verifier & Accepted / tested & Wrong / accepted & Wrong / tested\\
+\midrule
+Numeric match & 136/136 & 0/136 & 0/136\\
+Number and fields & 136/136 & 0/136 & 0/136\\
+Logistic & 96/136 & 0/96 & 0/136\\
+Logistic (coverage target) & 96/136 & 0/96 & 0/136\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations}
+This is a controlled audit of one tool and model setting on short, fact-preserving excerpts. Each draft already contained the correct values and named its target panel. Those cues, the short logs and the explicit preservation instruction can leave little room for mistakes. The result applies to the selected proximity bands and a single wrong-run row. Larger logs, missing original facts, cross-dataset distractors, more permissive editorial instructions and multi-turn revisions could produce different behavior. The same corpora and retrieval settings contribute to multiple query-disjoint blocks, which limits the populations to which these observations can generalize.
+
+The scoring task uses deterministic source checks and model reviewers. A model can still misread unconventional phrasing or make correlated errors with the editor. The provider reports a model ID and the stored events, with no immutable weights fingerprint in the logs. We measured one revision per cell, so within-prompt stochastic variation remains unmeasured. The optional PaperOrchestra replication was outside the completed run because usable provider access was unavailable.
+
+\section{Conclusion}
+Across the held-out blocks, the editor preserved both original findings in every revision under near and far decoy conditions. Requiring IDs produced complete citation compliance alongside the same observed retention. Zero observed misattributions leave the effect on rare errors unresolved. The verifier comparison contained only correct claims. At the tested operating point the learned verifier accepted fewer of those claims than either rule. The stored prompts and judgments support direct replication of the analysis and follow-up designs with harder grounding demands.
+
+\section*{Data and code availability}
+The companion reproducibility archive contains the locked protocols, pinned dataset revisions and hashes, per-query results, case manifest, editor prompts and raw events, condition-blind judgments, analysis code and verifier coefficients. It rebuilds the reported counts and contrasts from the preserved artifacts without calling the editor. Recomputing the retrieval results requires obtaining the three pinned public BEIR mirrors. New editor calls require a compatible Codex account and can produce different outputs.
+
+\section*{Disclosure of generative AI use}
+The project operator provided the study objective and approved use of the existing workspace and editor. Codex implemented and executed the retrieval and experiment code, generated the candidate revisions under test, supported blinded adjudication in separate model sessions, and drafted and formatted this manuscript. Deterministic scripts calculated the scores and summary statistics from public judgments and the stored outputs. No human annotation is claimed. Author identity, final factual review, responsibility for the manuscript and submission decisions remain with the prospective human author.
+
+\begin{thebibliography}{1}
+
+\bibitem{alfaqeeh2026}
+Mosab Alfaqeeh, Omar~Mohammed Horani, Mou'th Hourani, and Hashem Alfaqeeh.
+\newblock Beyond fabrication: Misattributed numbers in papers written by {AI} research agents.
+\newblock arXiv:2610.38691v2, 2026.
+\newblock \url{https://arxiv.org/abs/2610.38691v2}.
+
+\bibitem{hennigen2024}
+Lucas~Torroba Hennigen, Shannon~Zejiang Shen, Aniruddha Nrusimha, Bernhard Gapp, David Sontag, and Yoon Kim.
+\newblock Towards verifiable text generation with symbolic references.
+\newblock In {\em Conference on Language Modeling}, 2024.
+\newblock \url{https://openreview.net/forum?id=fib9qidCpY}.
+
+\bibitem{kruthof2026}
+Garvin Kruthof.
+\newblock {EditPropBench}: Measuring factual edit propagation in scientific manuscripts.
+\newblock arXiv:2605.02083v2, 2026.
+\newblock \url{https://arxiv.org/abs/2605.02083v2}.
+
+\bibitem{lu2023}
+Xinyuan Lu, Liangming Pan, Qian Liu, Preslav Nakov, and Min-Yen Kan.
+\newblock {SciTab}: A challenging benchmark for compositional reasoning and claim verification on scientific tables.
+\newblock In {\em Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing}, 2023.
+\newblock \url{https://aclanthology.org/2023.emnlp-main.483/}.
+
+\bibitem{song2026}
+Yiwen Song, Yale Song, Tomas Pfister, and Jinsung Yoon.
+\newblock {PaperOrchestra}: A multi-agent framework for automated {AI} research paper writing.
+\newblock arXiv:2604.05018v1, 2026.
+\newblock \url{https://arxiv.org/abs/2604.05018v1}.
+
+\bibitem{thakur2021}
+Nandan Thakur, Nils Reimers, Andreas R{\"u}ckl{\'e}, Abhishek Srivastava, and Iryna Gurevych.
+\newblock {BEIR}: A heterogeneous benchmark for zero-shot evaluation of information retrieval models.
+\newblock In {\em Advances in Neural Information Processing Systems, Datasets and Benchmarks Track}, 2021.
+\newblock \url{https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/hash/65b9eea6e1cc6bb9f0cd2a47751a186f-Abstract-round2.html}.
+
+\bibitem{yang2026}
+Weiwei Yang.
+\newblock {PatchWrite}: One line, not one section -- compile-gated, validity-preserving editing for {AI}-drafted manuscripts.
+\newblock arXiv:2608.23001v1, 2026.
+\newblock \url{https://arxiv.org/abs/2608.23001v1}.
+
+\end{thebibliography}
+\end{document}

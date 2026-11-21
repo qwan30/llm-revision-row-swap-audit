@@ -1,0 +1,108 @@
+{
+  "frozen_utc": "2026-11-20T15:02:58.307+00:00",
+  "phase": "pilot",
+  "model": "gpt-6.2-sol",
+  "cli_version": "codex-cli 0.169.0",
+  "flags": [
+    "exec",
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--skip-git-repo-check",
+    "--ephemeral",
+    "--sandbox",
+    "read-only",
+    "--json",
+    "--color",
+    "never",
+    "--model",
+    "gpt-6.2-sol",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "view_image",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "plugins",
+    "--disable",
+    "shell_snapshot",
+    "--enable",
+    "skip_host_skill_discovery",
+    "-c",
+    "skills.include_instructions=false",
+    "-c",
+    "skills.bundled.enabled=false",
+    "-c",
+    "project_doc_max_bytes=0",
+    "-c",
+    "approval_policy=\"never\"",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-"
+  ],
+  "order": [
+    [
+      "scifact-01",
+      "D"
+    ],
+    [
+      "nfcorpus-01",
+      "B"
+    ],
+    [
+      "scifact-01",
+      "A"
+    ],
+    [
+      "arguana-01",
+      "C"
+    ],
+    [
+      "arguana-01",
+      "A"
+    ],
+    [
+      "nfcorpus-01",
+      "C"
+    ],
+    [
+      "arguana-01",
+      "B"
+    ],
+    [
+      "scifact-01",
+      "B"
+    ],
+    [
+      "nfcorpus-01",
+      "D"
+    ],
+    [
+      "nfcorpus-01",
+      "A"
+    ],
+    [
+      "arguana-01",
+      "D"
+    ],
+    [
+      "scifact-01",
+      "C"
+    ]
+  ],
+  "seed": 290617,
+  "attempt_limit_including_smokes": 100,
+  "revision_word_limit": 90,
+  "hashes": {
+    "design.md": "3dba043f69aae2c6641b05bee3f3b2022851b4bfbaf14cf35d8544ca4f12d839",
+    "build.py": "4326ad2253b205db95891d10116c391053eeb40202aad7c5d033064d17a29a7e",
+    "run.py": "a4e59e65b6734285bb7319ef22607dd3247ebb836f812f2fade36b10dbadcea6",
+    "grade.py": "8466d7744e630e57b0c7d323516588ff653b2376e38d31c577be7b571376e199",
+    "test_grade.py": "a4bb0015318d2125befca1804a798c8683126e0af52195e83e3052273ea60bf7",
+    "evidence/cases.json": "566f50580bb8a0e4fa592250777efbfde60e5933fe1da949cb1f294b21f39fc8",
+    "evidence/query-scores.csv": "0654f727566daf05c2972dfd15e4a1985a4ce516cba7810474179848a803192b",
+    "evidence/smoke/attempt-2/attempt.json": "bdd38b4233048319ebd655fa2afc9d52fc1eb34c7445c3e195a7d857a8936c50"
+  }
+}

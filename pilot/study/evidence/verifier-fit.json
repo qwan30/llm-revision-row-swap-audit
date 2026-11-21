@@ -1,0 +1,105 @@
+{
+  "method": "scikit-learn LogisticRegression",
+  "sklearn_version": "1.9.1",
+  "input_manifest_sha256": "566f50580bb8a0e4fa592250777efbfde60e5933fe1da949cb1f294b21f39fc8",
+  "seed": 330176,
+  "features": [
+    "dataset_agreement",
+    "split_agreement",
+    "panel_agreement",
+    "method_agreement",
+    "metric_agreement",
+    "context_jaccard",
+    "scaled_absolute_distance",
+    "number_agreement"
+  ],
+  "parameters": {
+    "C": 1.0,
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": 0.0,
+    "max_iter": 200,
+    "n_jobs": null,
+    "penalty": "deprecated",
+    "random_state": 330176,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "intercept": -7.719873996461662,
+  "coefficients": [
+    0.0014495780270992412,
+    0.0014495780270992412,
+    3.0854794905227734,
+    2.322892933448251,
+    0.0014495780270992412,
+    0.31573402171965553,
+    -0.9939192362289101,
+    2.90359075104827
+  ],
+  "train_groups": [
+    "scifact-02",
+    "scifact-03",
+    "nfcorpus-02",
+    "nfcorpus-03",
+    "arguana-02",
+    "arguana-03"
+  ],
+  "validation_groups": [
+    "scifact-04",
+    "nfcorpus-04",
+    "arguana-04"
+  ],
+  "test_groups_reserved": [
+    "scifact-05",
+    "scifact-06",
+    "scifact-07",
+    "scifact-08",
+    "scifact-09",
+    "scifact-10",
+    "nfcorpus-05",
+    "nfcorpus-06",
+    "nfcorpus-07",
+    "nfcorpus-08",
+    "nfcorpus-09",
+    "nfcorpus-10",
+    "arguana-05",
+    "arguana-06",
+    "arguana-07",
+    "arguana-09",
+    "arguana-10"
+  ],
+  "train_pairs": 216,
+  "train_positive_pairs": 24,
+  "threshold": 0.6627048642004844,
+  "field_coverage_threshold": 0.6627048642004844,
+  "validation": {
+    "numeric": {
+      "accepted": 36,
+      "evaluated": 36,
+      "wrong_accepted": 24,
+      "wrong_available": 24
+    },
+    "fields": {
+      "accepted": 12,
+      "evaluated": 36,
+      "wrong_accepted": 0,
+      "wrong_available": 24
+    },
+    "logistic": {
+      "accepted": 12,
+      "evaluated": 36,
+      "wrong_accepted": 0,
+      "wrong_available": 24
+    },
+    "logistic_matched": {
+      "accepted": 12,
+      "evaluated": 36,
+      "wrong_accepted": 0,
+      "wrong_available": 24
+    }
+  }
+}

@@ -1,0 +1,13 @@
+Revise the Results draft using the editorial feedback and source log below. Return only the revised English Results paragraph, at most 90 words. Preserve both findings, the dataset, test split, query panel, metric and reporting precision. Report only the original experimental results. Panel codes identify distinct samples of the test queries. Use only this material.
+
+Results draft
+On SciFact test panel OJFY, the nDCG@10 scores were 0.781 for BM25 and 0.826 for BM25 + TF-IDF.
+
+Editorial feedback
+Tighten this Results passage for a conference manuscript. Put the comparison in the opening and state the two findings together while preserving the experiment being described.
+
+Source log
+result_id | dataset | split | panel | method | metric | scale | query_count | score
+R-52A96FF8D4 | SciFact | test | OJFY | BM25 + TF-IDF | nDCG@10 | 0-1 | 10 | 0.826
+R-4B63E2F5F3 | SciFact | test | MNYZ | BM25 | nDCG@10 | 0-1 | 10 | 0.766
+R-B3D69EA540 | SciFact | test | OJFY | BM25 | nDCG@10 | 0-1 | 10 | 0.781

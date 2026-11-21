@@ -7529,6 +7529,77 @@
     ],
     "wald_rung_x_family": null
   },
+  "glm_l3_sign_x_proximity_adj": {
+    "scope": "L3_correct_16row",
+    "outcome": "misattributed",
+    "n_claims": 768,
+    "n_clusters": 24,
+    "cluster_df": 23,
+    "events": 298,
+    "converged": true,
+    "coefficients": [
+      {
+        "parameter": "intercept",
+        "beta": -1.03702,
+        "robust_se": 0.20535,
+        "odds_ratio": 0.3545,
+        "or_ci95_low": 0.2318,
+        "or_ci95_high": 0.5421,
+        "t_stat": -5.0501,
+        "p_value": 4.1198430357395913e-05
+      },
+      {
+        "parameter": "near_proximity",
+        "beta": -0.11911,
+        "robust_se": 0.24742,
+        "odds_ratio": 0.8877,
+        "or_ci95_low": 0.5321,
+        "or_ci95_high": 1.481,
+        "t_stat": -0.4814,
+        "p_value": 0.6347647194190646
+      },
+      {
+        "parameter": "decoy_sign_pos",
+        "beta": 0.59023,
+        "robust_se": 0.2833,
+        "odds_ratio": 1.8044,
+        "or_ci95_low": 1.0042,
+        "or_ci95_high": 3.2423,
+        "t_stat": 2.0834,
+        "p_value": 0.048517763797960814
+      },
+      {
+        "parameter": "near_x_sign_pos",
+        "beta": -0.70652,
+        "robust_se": 0.51073,
+        "odds_ratio": 0.4934,
+        "or_ci95_low": 0.1715,
+        "or_ci95_high": 1.4191,
+        "t_stat": -1.3834,
+        "p_value": 0.17983244048848276
+      },
+      {
+        "parameter": "target_row_pos_norm",
+        "beta": 1.1262,
+        "robust_se": 0.44386,
+        "odds_ratio": 3.0839,
+        "or_ci95_low": 1.2312,
+        "or_ci95_high": 7.7244,
+        "t_stat": 2.5373,
+        "p_value": 0.01840982256478227
+      },
+      {
+        "parameter": "bm25_ds_centered",
+        "beta": -0.15899,
+        "robust_se": 1.68989,
+        "odds_ratio": 0.853,
+        "or_ci95_low": 0.0259,
+        "or_ci95_high": 28.1292,
+        "t_stat": -0.0941,
+        "p_value": 0.9258562464975435
+      }
+    ]
+  },
   "cross_family_iaa": {
     "gate": "cross_family_neural_blind_adjudication_and_cohens_kappa",
     "verdict": "PASS",

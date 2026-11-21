@@ -8,9 +8,11 @@ if str(HERE) not in sys.path:
 
 from analyze_v2 import (
     adjust_pvalues,
+    compute_detailed_contrasts,
     exact_integer_wilcoxon,
     fit_cluster_robust_logistic_glm,
     paired_sign_flip_permutation_p,
+    wilson_newcombe_paired_ci,
 )
 from models_adapter import MODEL_FAMILIES
 
@@ -110,6 +112,32 @@ class AnalyzeStatsTest(unittest.TestCase):
         self.assertEqual(g_err["outcome"], "any_error")
         self.assertTrue(any(c["parameter"] == "target_row_pos_norm" for c in g_fe["coefficients"]))
         self.assertTrue(any(c["parameter"].startswith("dataset_") for c in g_fe["coefficients"]))
+
+    def test_detailed_contrasts_bootstrap_and_wilson_newcombe(self):
+        block_rates = {}
+        block_ds = {}
+        datasets = ("SciFact", "NFCorpus", "ArguAna", "FiQA", "SCIDOCS", "Quora")
+        flags = {c: [] for c in ("A", "B", "C", "D")}
+        for b in range(18):
+            g = f"g-{b:02d}"
+            block_ds[g] = datasets[b % 6]
+            a_val = 0.25 if b % 2 == 0 else 0.50
+            b_val = 0.25 if b % 3 == 0 else 0.50
+            c_val = 0.125 if b % 2 == 0 else 0.25
+            d_val = c_val
+            block_rates[g] = {"A": a_val, "B": b_val, "C": c_val, "D": d_val}
+            for cond, val in block_rates[g].items():
+                ones = int(round(val * 8))
+                flags[cond].extend([1] * ones + [0] * (8 - ones))
+        out = compute_detailed_contrasts(block_rates, block_ds, flags, seed=42)
+        self.assertEqual(len(out), 4)
+        ca = next(x for x in out if x["contrast"] == "C - A")
+        self.assertLess(ca["estimate_pp"], 0.0)
+        self.assertGreater(ca["design_effect"], 0.0)
+        self.assertLess(ca["bootstrap95_pp"][0], ca["bootstrap95_pp"][1])
+        self.assertLess(ca["cluster_t95_pp"][0], ca["cluster_t95_pp"][1])
+        wn = wilson_newcombe_paired_ci(flags["C"], flags["A"])
+        self.assertLess(wn[0], wn[1])
 
 
 if __name__ == "__main__":

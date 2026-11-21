@@ -151,9 +151,8 @@ def extract_symmetric_features(claim: dict, row: dict, target_scope: dict) -> li
     value = normalized(claim.get("number", ""), claim.get("scale"))
     row_dec = Decimal(str(row["score"]))
     expected_precision = int(row.get("precision", max(0, -row_dec.as_tuple().exponent)))
-    tol = Decimal(5).scaleb(-(expected_precision + 1))
     distance = min(1.0, 10.0 * abs(float(value) - float(row["score"]))) if value.is_finite() else 1.0
-    num_agree = int(value.is_finite() and abs(value - row_dec) <= tol)
+    num_agree = int(value.is_finite() and value == row_dec)
     actual_precision = max(0, -value.as_tuple().exponent) if value.is_finite() else -1
     prec_agree = int(value.is_finite() and actual_precision >= expected_precision)
     return [*agreements, scope_anchor, coverage, distance, num_agree, prec_agree]
@@ -807,7 +806,7 @@ def fit_arena(fit_path: Path | None = None, manifest_path: Path | None = None, i
     v5_cal = select_calibrated_threshold(v5_val_neg, v5_val_pos)
 
     arena = {
-        "version": "v3-5verifier-full-scope-passage-arena",
+        "version": "v3.2-6verifier-full-scope-passage-arena",
         "sklearn_version": sklearn.__version__,
         "input_manifest_sha256": sha(manifest),
         "seed": SEED,
@@ -1093,7 +1092,12 @@ def evaluate_arena(
         for method, label in scored["labels"].items():
             claim = scored["claims"].get(method)
             judge_lbl = judge_info["labels"].get(method) if (judge_info and judge_info.get("labels")) else None
-            is_unresolved = label in {"omitted", "ambiguous"} or not claim or any(not claim.get(k) for k in FIELDS)
+            is_unresolved = (
+                not claim
+                or bool(claim.get("ambiguous"))
+                or not claim.get("number")
+                or any(not claim.get(k) for k in FIELDS)
+            )
             if is_unresolved:
                 excluded_unresolved += 1
                 verdict = arena_claim_decisions(None, rows, target_scope, arena)

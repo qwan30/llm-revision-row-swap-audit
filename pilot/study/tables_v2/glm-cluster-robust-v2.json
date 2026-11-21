@@ -1234,6 +1234,219 @@
     ],
     "wald_rung_x_family": null
   },
+  "sealed_heldout_l3_sign_x_proximity_adj": {
+    "scope": "L3_correct_16row",
+    "outcome": "misattributed",
+    "n_claims": 1152,
+    "n_clusters": 36,
+    "cluster_df": 35,
+    "events": 408,
+    "converged": true,
+    "coefficients": [
+      {
+        "parameter": "intercept",
+        "beta": -1.07928,
+        "robust_se": 0.18207,
+        "odds_ratio": 0.3398,
+        "or_ci95_low": 0.2348,
+        "or_ci95_high": 0.4918,
+        "t_stat": -5.9279,
+        "p_value": 9.607968796065685e-07
+      },
+      {
+        "parameter": "near_proximity",
+        "beta": -0.4494,
+        "robust_se": 0.18347,
+        "odds_ratio": 0.638,
+        "or_ci95_low": 0.4396,
+        "or_ci95_high": 0.9259,
+        "t_stat": -2.4495,
+        "p_value": 0.019451437462433784
+      },
+      {
+        "parameter": "decoy_sign_pos",
+        "beta": 0.50723,
+        "robust_se": 0.20651,
+        "odds_ratio": 1.6607,
+        "or_ci95_low": 1.092,
+        "or_ci95_high": 2.5256,
+        "t_stat": 2.4562,
+        "p_value": 0.019149104035471883
+      },
+      {
+        "parameter": "near_x_sign_pos",
+        "beta": -1.04644,
+        "robust_se": 0.33118,
+        "odds_ratio": 0.3512,
+        "or_ci95_low": 0.1793,
+        "or_ci95_high": 0.6879,
+        "t_stat": -3.1598,
+        "p_value": 0.0032495241823832844
+      },
+      {
+        "parameter": "target_row_pos_norm",
+        "beta": 1.09061,
+        "robust_se": 0.32115,
+        "odds_ratio": 2.9761,
+        "or_ci95_low": 1.5506,
+        "or_ci95_high": 5.7121,
+        "t_stat": 3.396,
+        "p_value": 0.0017167636910023008
+      },
+      {
+        "parameter": "bm25_ds_centered",
+        "beta": -0.11412,
+        "robust_se": 1.67137,
+        "odds_ratio": 0.8921,
+        "or_ci95_low": 0.03,
+        "or_ci95_high": 26.5473,
+        "t_stat": -0.0683,
+        "p_value": 0.9459497623826744
+      }
+    ]
+  },
+  "calibration_val_l3_sign_x_proximity_adj": {
+    "scope": "L3_correct_16row",
+    "outcome": "misattributed",
+    "n_claims": 768,
+    "n_clusters": 24,
+    "cluster_df": 23,
+    "events": 298,
+    "converged": true,
+    "coefficients": [
+      {
+        "parameter": "intercept",
+        "beta": -1.03702,
+        "robust_se": 0.20535,
+        "odds_ratio": 0.3545,
+        "or_ci95_low": 0.2318,
+        "or_ci95_high": 0.5421,
+        "t_stat": -5.0501,
+        "p_value": 4.1198430357395913e-05
+      },
+      {
+        "parameter": "near_proximity",
+        "beta": -0.11911,
+        "robust_se": 0.24742,
+        "odds_ratio": 0.8877,
+        "or_ci95_low": 0.5321,
+        "or_ci95_high": 1.481,
+        "t_stat": -0.4814,
+        "p_value": 0.6347647194190646
+      },
+      {
+        "parameter": "decoy_sign_pos",
+        "beta": 0.59023,
+        "robust_se": 0.2833,
+        "odds_ratio": 1.8044,
+        "or_ci95_low": 1.0042,
+        "or_ci95_high": 3.2423,
+        "t_stat": 2.0834,
+        "p_value": 0.048517763797960814
+      },
+      {
+        "parameter": "near_x_sign_pos",
+        "beta": -0.70652,
+        "robust_se": 0.51073,
+        "odds_ratio": 0.4934,
+        "or_ci95_low": 0.1715,
+        "or_ci95_high": 1.4191,
+        "t_stat": -1.3834,
+        "p_value": 0.17983244048848276
+      },
+      {
+        "parameter": "target_row_pos_norm",
+        "beta": 1.1262,
+        "robust_se": 0.44386,
+        "odds_ratio": 3.0839,
+        "or_ci95_low": 1.2312,
+        "or_ci95_high": 7.7244,
+        "t_stat": 2.5373,
+        "p_value": 0.01840982256478227
+      },
+      {
+        "parameter": "bm25_ds_centered",
+        "beta": -0.15899,
+        "robust_se": 1.68989,
+        "odds_ratio": 0.853,
+        "or_ci95_low": 0.0259,
+        "or_ci95_high": 28.1292,
+        "t_stat": -0.0941,
+        "p_value": 0.9258562464975435
+      }
+    ]
+  },
+  "train_dev_l3_sign_x_proximity_adj": {
+    "scope": "L3_correct_16row",
+    "outcome": "misattributed",
+    "n_claims": 1152,
+    "n_clusters": 36,
+    "cluster_df": 35,
+    "events": 389,
+    "converged": true,
+    "coefficients": [
+      {
+        "parameter": "intercept",
+        "beta": -0.98409,
+        "robust_se": 0.22108,
+        "odds_ratio": 0.3738,
+        "or_ci95_low": 0.2386,
+        "or_ci95_high": 0.5855,
+        "t_stat": -4.4513,
+        "p_value": 8.309026637074648e-05
+      },
+      {
+        "parameter": "near_proximity",
+        "beta": -0.16112,
+        "robust_se": 0.15926,
+        "odds_ratio": 0.8512,
+        "or_ci95_low": 0.616,
+        "or_ci95_high": 1.1761,
+        "t_stat": -1.0116,
+        "p_value": 0.31865107012487776
+      },
+      {
+        "parameter": "decoy_sign_pos",
+        "beta": 0.81467,
+        "robust_se": 0.22222,
+        "odds_ratio": 2.2584,
+        "or_ci95_low": 1.4384,
+        "or_ci95_high": 3.5459,
+        "t_stat": 3.6661,
+        "p_value": 0.000810242492802248
+      },
+      {
+        "parameter": "near_x_sign_pos",
+        "beta": 0.13168,
+        "robust_se": 0.34648,
+        "odds_ratio": 1.1407,
+        "or_ci95_low": 0.5646,
+        "or_ci95_high": 2.305,
+        "t_stat": 0.3801,
+        "p_value": 0.7061984376223299
+      },
+      {
+        "parameter": "target_row_pos_norm",
+        "beta": 0.57912,
+        "robust_se": 0.36538,
+        "odds_ratio": 1.7845,
+        "or_ci95_low": 0.8499,
+        "or_ci95_high": 3.7467,
+        "t_stat": 1.585,
+        "p_value": 0.12196676756461597
+      },
+      {
+        "parameter": "bm25_ds_centered",
+        "beta": 0.19135,
+        "robust_se": 1.56855,
+        "odds_ratio": 1.2109,
+        "or_ci95_low": 0.0501,
+        "or_ci95_high": 29.2442,
+        "t_stat": 0.122,
+        "p_value": 0.9036035875143068
+      }
+    ]
+  },
   "calibration_val_active_rungs_effect": {
     "scope": "active_rungs_L2_L3",
     "coding": "effect",

@@ -58,7 +58,7 @@ def plot_gaps(cases_path: Path, out_path: Path) -> None:
     for idx, case in enumerate(ordered):
         n_gap = abs(float(case["signed_gaps"]["near"]))
         f_gap = abs(float(case["signed_gaps"]["far"]))
-        sign_str = case["decoy_direction"]
+        sign_str = "\u2212" if case["decoy_direction"] == "-" else case["decoy_direction"]
         ax.plot([n_gap, f_gap], [idx, idx], color=SLATE, linewidth=0.95, zorder=2)
         ax.scatter(n_gap, idx, marker="o", s=24, color=NAVY, edgecolors="white", linewidths=0.4, zorder=3)
         ax.scatter(f_gap, idx, marker="s", s=26, color=VERMILION, edgecolors="white", linewidths=0.4, zorder=3)
@@ -117,7 +117,7 @@ def plot_phase_transition(summary_path: Path, out_path: Path) -> None:
         "D": ("Near + ID [R-...] (D)", PURPLE, "D", "--"),
     }
     x_positions = [0, 1, 2]
-    offsets = {"A": -0.045, "B": -0.015, "C": 0.015, "D": 0.045}
+    offsets = {"A": -0.075, "B": -0.025, "C": 0.025, "D": 0.075}
 
     max_ax1 = 0.0
     for cond, (label, color, marker, ls) in cond_styles.items():

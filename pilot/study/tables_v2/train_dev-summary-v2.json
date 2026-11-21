@@ -6165,5 +6165,76 @@
     ],
     "wald_rung_x_family": null
   },
+  "glm_l3_sign_x_proximity_adj": {
+    "scope": "L3_correct_16row",
+    "outcome": "misattributed",
+    "n_claims": 1152,
+    "n_clusters": 36,
+    "cluster_df": 35,
+    "events": 389,
+    "converged": true,
+    "coefficients": [
+      {
+        "parameter": "intercept",
+        "beta": -0.98409,
+        "robust_se": 0.22108,
+        "odds_ratio": 0.3738,
+        "or_ci95_low": 0.2386,
+        "or_ci95_high": 0.5855,
+        "t_stat": -4.4513,
+        "p_value": 8.309026637074648e-05
+      },
+      {
+        "parameter": "near_proximity",
+        "beta": -0.16112,
+        "robust_se": 0.15926,
+        "odds_ratio": 0.8512,
+        "or_ci95_low": 0.616,
+        "or_ci95_high": 1.1761,
+        "t_stat": -1.0116,
+        "p_value": 0.31865107012487776
+      },
+      {
+        "parameter": "decoy_sign_pos",
+        "beta": 0.81467,
+        "robust_se": 0.22222,
+        "odds_ratio": 2.2584,
+        "or_ci95_low": 1.4384,
+        "or_ci95_high": 3.5459,
+        "t_stat": 3.6661,
+        "p_value": 0.000810242492802248
+      },
+      {
+        "parameter": "near_x_sign_pos",
+        "beta": 0.13168,
+        "robust_se": 0.34648,
+        "odds_ratio": 1.1407,
+        "or_ci95_low": 0.5646,
+        "or_ci95_high": 2.305,
+        "t_stat": 0.3801,
+        "p_value": 0.7061984376223299
+      },
+      {
+        "parameter": "target_row_pos_norm",
+        "beta": 0.57912,
+        "robust_se": 0.36538,
+        "odds_ratio": 1.7845,
+        "or_ci95_low": 0.8499,
+        "or_ci95_high": 3.7467,
+        "t_stat": 1.585,
+        "p_value": 0.12196676756461597
+      },
+      {
+        "parameter": "bm25_ds_centered",
+        "beta": 0.19135,
+        "robust_se": 1.56855,
+        "odds_ratio": 1.2109,
+        "or_ci95_low": 0.0501,
+        "or_ci95_high": 29.2442,
+        "t_stat": 0.122,
+        "p_value": 0.9036035875143068
+      }
+    ]
+  },
   "cross_family_iaa": null
 }

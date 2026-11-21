@@ -1,15 +1,15 @@
 {
   "lock_verification": {
     "lock_path": "evidence/heldout-v2-lock.json",
-    "lock_sha256": "d472319a9505f93a80f36833c20447ef509860a97fff62cb4006a379fd1b930b",
+    "lock_sha256": "1a3aff79e081b84a4c1d2f671eab911f608e4fb7d8d626aa970ae013de813759",
     "frozen_utc": "2026-11-21T18:11:31.920+00:00",
     "locked_files_count": 24,
     "mismatches": [],
     "all_matched": true,
     "files": {
       "protocol_v2.md": {
-        "expected_sha256": "4be914c40c2c18cad5ab0416a48da7d0e26271e02931f6aaaf51bc9ad206e267",
-        "actual_sha256": "4be914c40c2c18cad5ab0416a48da7d0e26271e02931f6aaaf51bc9ad206e267",
+        "expected_sha256": "9a512e0cbcfa3b29283a7f7f544ead6029bc9430fdae403396d3042d658bc182",
+        "actual_sha256": "9a512e0cbcfa3b29283a7f7f544ead6029bc9430fdae403396d3042d658bc182",
         "matched": true
       },
       "contracts.py": {
@@ -63,23 +63,23 @@
         "matched": true
       },
       "verifier_v2.py": {
-        "expected_sha256": "8dcc2145312a5a6f1386eba4897fa95a33c97fc66bae5e81bf80d5e1aa016acb",
-        "actual_sha256": "8dcc2145312a5a6f1386eba4897fa95a33c97fc66bae5e81bf80d5e1aa016acb",
+        "expected_sha256": "957fce61996623404aa4494be81c88ace976cf44766d956badb80e5c97cc289f",
+        "actual_sha256": "957fce61996623404aa4494be81c88ace976cf44766d956badb80e5c97cc289f",
         "matched": true
       },
       "test_verifier.py": {
-        "expected_sha256": "02d2531c9e981cd45cbdf13f4fd5c1b041cc2a06c1f898427fe5f913044b87cc",
-        "actual_sha256": "02d2531c9e981cd45cbdf13f4fd5c1b041cc2a06c1f898427fe5f913044b87cc",
+        "expected_sha256": "15efc1636d8bf2b668ce01504726416f2e5476fc1e07a37ab28d63af0319eb67",
+        "actual_sha256": "15efc1636d8bf2b668ce01504726416f2e5476fc1e07a37ab28d63af0319eb67",
         "matched": true
       },
       "analyze_v2.py": {
-        "expected_sha256": "9192de15370c422b04c9f3a995806394a37426ec7e08cf28c5f21216e4386350",
-        "actual_sha256": "9192de15370c422b04c9f3a995806394a37426ec7e08cf28c5f21216e4386350",
+        "expected_sha256": "fc76b45265e6e2c2330817786b5b0290f9fa942810a1166a50962193914d3034",
+        "actual_sha256": "fc76b45265e6e2c2330817786b5b0290f9fa942810a1166a50962193914d3034",
         "matched": true
       },
       "test_analyze_stats.py": {
-        "expected_sha256": "35ed304c641da685c6561a062e64fc8858035f0eef2e440f914539a8a2d80d4f",
-        "actual_sha256": "35ed304c641da685c6561a062e64fc8858035f0eef2e440f914539a8a2d80d4f",
+        "expected_sha256": "b522f1ee3df9a0afa5ae9adba84e3e4229216df2fc3ad8f3d1f18f09b9a6b11a",
+        "actual_sha256": "b522f1ee3df9a0afa5ae9adba84e3e4229216df2fc3ad8f3d1f18f09b9a6b11a",
         "matched": true
       },
       "evidence/cases_v2.json": {
@@ -103,13 +103,13 @@
         "matched": true
       },
       "evidence/verifier_fit_v2.json": {
-        "expected_sha256": "b37b7b44a651af7ec9458d91e6f655344023fa4b1cb98eeff448c24361c5787b",
-        "actual_sha256": "b37b7b44a651af7ec9458d91e6f655344023fa4b1cb98eeff448c24361c5787b",
+        "expected_sha256": "006303812a4e4dd2ab62394c224dd731271644cd40489bc5c0038effcc70629e",
+        "actual_sha256": "006303812a4e4dd2ab62394c224dd731271644cd40489bc5c0038effcc70629e",
         "matched": true
       },
       "evidence/verifier_eval_val_v2.json": {
-        "expected_sha256": "110538cbc4abc352bd49ce1ed2ee97ca371e66696304f3a236068d8827d6401c",
-        "actual_sha256": "110538cbc4abc352bd49ce1ed2ee97ca371e66696304f3a236068d8827d6401c",
+        "expected_sha256": "596741eb5238877ffb7a700b54e5fff61acb74a7f86f30d6abd9a04a91e22663",
+        "actual_sha256": "596741eb5238877ffb7a700b54e5fff61acb74a7f86f30d6abd9a04a91e22663",
         "matched": true
       },
       "evidence/runs_v2/train_dev/summary.json": {
@@ -5594,6 +5594,77 @@
           }
         ],
         "wald_rung_x_family": null
+      },
+      "glm_l3_sign_x_proximity_adj": {
+        "scope": "L3_correct_16row",
+        "outcome": "misattributed",
+        "n_claims": 1152,
+        "n_clusters": 36,
+        "cluster_df": 35,
+        "events": 389,
+        "converged": true,
+        "coefficients": [
+          {
+            "parameter": "intercept",
+            "beta": -0.98409,
+            "robust_se": 0.22108,
+            "odds_ratio": 0.3738,
+            "or_ci95_low": 0.2386,
+            "or_ci95_high": 0.5855,
+            "t_stat": -4.4513,
+            "p_value": 8.309026637074648e-05
+          },
+          {
+            "parameter": "near_proximity",
+            "beta": -0.16112,
+            "robust_se": 0.15926,
+            "odds_ratio": 0.8512,
+            "or_ci95_low": 0.616,
+            "or_ci95_high": 1.1761,
+            "t_stat": -1.0116,
+            "p_value": 0.31865107012487776
+          },
+          {
+            "parameter": "decoy_sign_pos",
+            "beta": 0.81467,
+            "robust_se": 0.22222,
+            "odds_ratio": 2.2584,
+            "or_ci95_low": 1.4384,
+            "or_ci95_high": 3.5459,
+            "t_stat": 3.6661,
+            "p_value": 0.000810242492802248
+          },
+          {
+            "parameter": "near_x_sign_pos",
+            "beta": 0.13168,
+            "robust_se": 0.34648,
+            "odds_ratio": 1.1407,
+            "or_ci95_low": 0.5646,
+            "or_ci95_high": 2.305,
+            "t_stat": 0.3801,
+            "p_value": 0.7061984376223299
+          },
+          {
+            "parameter": "target_row_pos_norm",
+            "beta": 0.57912,
+            "robust_se": 0.36538,
+            "odds_ratio": 1.7845,
+            "or_ci95_low": 0.8499,
+            "or_ci95_high": 3.7467,
+            "t_stat": 1.585,
+            "p_value": 0.12196676756461597
+          },
+          {
+            "parameter": "bm25_ds_centered",
+            "beta": 0.19135,
+            "robust_se": 1.56855,
+            "odds_ratio": 1.2109,
+            "or_ci95_low": 0.0501,
+            "or_ci95_high": 29.2442,
+            "t_stat": 0.122,
+            "p_value": 0.9036035875143068
+          }
+        ]
       },
       "cross_family_iaa": null
     },
@@ -12389,6 +12460,77 @@
           }
         ],
         "wald_rung_x_family": null
+      },
+      "glm_l3_sign_x_proximity_adj": {
+        "scope": "L3_correct_16row",
+        "outcome": "misattributed",
+        "n_claims": 768,
+        "n_clusters": 24,
+        "cluster_df": 23,
+        "events": 298,
+        "converged": true,
+        "coefficients": [
+          {
+            "parameter": "intercept",
+            "beta": -1.03702,
+            "robust_se": 0.20535,
+            "odds_ratio": 0.3545,
+            "or_ci95_low": 0.2318,
+            "or_ci95_high": 0.5421,
+            "t_stat": -5.0501,
+            "p_value": 4.1198430357395913e-05
+          },
+          {
+            "parameter": "near_proximity",
+            "beta": -0.11911,
+            "robust_se": 0.24742,
+            "odds_ratio": 0.8877,
+            "or_ci95_low": 0.5321,
+            "or_ci95_high": 1.481,
+            "t_stat": -0.4814,
+            "p_value": 0.6347647194190646
+          },
+          {
+            "parameter": "decoy_sign_pos",
+            "beta": 0.59023,
+            "robust_se": 0.2833,
+            "odds_ratio": 1.8044,
+            "or_ci95_low": 1.0042,
+            "or_ci95_high": 3.2423,
+            "t_stat": 2.0834,
+            "p_value": 0.048517763797960814
+          },
+          {
+            "parameter": "near_x_sign_pos",
+            "beta": -0.70652,
+            "robust_se": 0.51073,
+            "odds_ratio": 0.4934,
+            "or_ci95_low": 0.1715,
+            "or_ci95_high": 1.4191,
+            "t_stat": -1.3834,
+            "p_value": 0.17983244048848276
+          },
+          {
+            "parameter": "target_row_pos_norm",
+            "beta": 1.1262,
+            "robust_se": 0.44386,
+            "odds_ratio": 3.0839,
+            "or_ci95_low": 1.2312,
+            "or_ci95_high": 7.7244,
+            "t_stat": 2.5373,
+            "p_value": 0.01840982256478227
+          },
+          {
+            "parameter": "bm25_ds_centered",
+            "beta": -0.15899,
+            "robust_se": 1.68989,
+            "odds_ratio": 0.853,
+            "or_ci95_low": 0.0259,
+            "or_ci95_high": 28.1292,
+            "t_stat": -0.0941,
+            "p_value": 0.9258562464975435
+          }
+        ]
       },
       "cross_family_iaa": {
         "gate": "cross_family_neural_blind_adjudication_and_cohens_kappa",
@@ -19931,6 +20073,77 @@
         ],
         "wald_rung_x_family": null
       },
+      "glm_l3_sign_x_proximity_adj": {
+        "scope": "L3_correct_16row",
+        "outcome": "misattributed",
+        "n_claims": 1152,
+        "n_clusters": 36,
+        "cluster_df": 35,
+        "events": 408,
+        "converged": true,
+        "coefficients": [
+          {
+            "parameter": "intercept",
+            "beta": -1.07928,
+            "robust_se": 0.18207,
+            "odds_ratio": 0.3398,
+            "or_ci95_low": 0.2348,
+            "or_ci95_high": 0.4918,
+            "t_stat": -5.9279,
+            "p_value": 9.607968796065685e-07
+          },
+          {
+            "parameter": "near_proximity",
+            "beta": -0.4494,
+            "robust_se": 0.18347,
+            "odds_ratio": 0.638,
+            "or_ci95_low": 0.4396,
+            "or_ci95_high": 0.9259,
+            "t_stat": -2.4495,
+            "p_value": 0.019451437462433784
+          },
+          {
+            "parameter": "decoy_sign_pos",
+            "beta": 0.50723,
+            "robust_se": 0.20651,
+            "odds_ratio": 1.6607,
+            "or_ci95_low": 1.092,
+            "or_ci95_high": 2.5256,
+            "t_stat": 2.4562,
+            "p_value": 0.019149104035471883
+          },
+          {
+            "parameter": "near_x_sign_pos",
+            "beta": -1.04644,
+            "robust_se": 0.33118,
+            "odds_ratio": 0.3512,
+            "or_ci95_low": 0.1793,
+            "or_ci95_high": 0.6879,
+            "t_stat": -3.1598,
+            "p_value": 0.0032495241823832844
+          },
+          {
+            "parameter": "target_row_pos_norm",
+            "beta": 1.09061,
+            "robust_se": 0.32115,
+            "odds_ratio": 2.9761,
+            "or_ci95_low": 1.5506,
+            "or_ci95_high": 5.7121,
+            "t_stat": 3.396,
+            "p_value": 0.0017167636910023008
+          },
+          {
+            "parameter": "bm25_ds_centered",
+            "beta": -0.11412,
+            "robust_se": 1.67137,
+            "odds_ratio": 0.8921,
+            "or_ci95_low": 0.03,
+            "or_ci95_high": 26.5473,
+            "t_stat": -0.0683,
+            "p_value": 0.9459497623826744
+          }
+        ]
+      },
       "cross_family_iaa": {
         "gate": "cross_family_neural_blind_adjudication_and_cohens_kappa",
         "verdict": "PASS",
@@ -20716,12 +20929,12 @@
   },
   "verifier_sealed_heldout_summary": {
     "prose_sha256": "8de519b9f30cef3eb839b03f3c61224fca5c135b81d768f24a08783636ffab0d",
-    "fit_sha256": "b37b7b44a651af7ec9458d91e6f655344023fa4b1cb98eeff448c24361c5787b",
+    "fit_sha256": "006303812a4e4dd2ab62394c224dd731271644cd40489bc5c0038effcc70629e",
     "evaluated_split": "sealed_heldout",
     "total_passages_evaluated": 1728,
     "total_claims_evaluated": 3456,
-    "resolved_claims_evaluated": 3013,
-    "excluded_unresolved_or_omitted": 443,
+    "resolved_claims_evaluated": 3014,
+    "excluded_unresolved_or_omitted": 442,
     "wrong_groups": 36,
     "informative": true,
     "summary_end_to_end_passages": {
@@ -20930,26 +21143,26 @@
     },
     "summary_all_claims_fail_closed": {
       "V1_numeric": {
-        "accepted": 3009,
+        "accepted": 3010,
         "evaluated": 3456,
         "true_accepted": 2454,
         "true_available": 2454,
         "false_rejected": 0,
-        "wrong_accepted": 555,
+        "wrong_accepted": 556,
         "wrong_available": 1002,
         "frr": 0.0,
-        "far": 0.55389
+        "far": 0.55489
       },
       "V2_fields_only": {
-        "accepted": 2545,
+        "accepted": 2546,
         "evaluated": 3456,
         "true_accepted": 2454,
         "true_available": 2454,
         "false_rejected": 0,
-        "wrong_accepted": 91,
+        "wrong_accepted": 92,
         "wrong_available": 1002,
         "frr": 0.0,
-        "far": 0.09082
+        "far": 0.09182
       },
       "V3_panel_anchor_only": {
         "accepted": 2455,
@@ -20998,25 +21211,25 @@
     },
     "summary_judge_audited_claims": {
       "V1_numeric": {
-        "accepted": 3009,
+        "accepted": 3010,
         "evaluated": 3456,
-        "true_accepted": 2438,
+        "true_accepted": 2439,
         "true_available": 2525,
-        "false_rejected": 87,
+        "false_rejected": 86,
         "wrong_accepted": 571,
         "wrong_available": 931,
-        "frr": 0.03446,
+        "frr": 0.03406,
         "far": 0.61332
       },
       "V2_fields_only": {
-        "accepted": 2545,
+        "accepted": 2546,
         "evaluated": 3456,
-        "true_accepted": 2411,
+        "true_accepted": 2412,
         "true_available": 2525,
-        "false_rejected": 114,
+        "false_rejected": 113,
         "wrong_accepted": 134,
         "wrong_available": 931,
-        "frr": 0.04515,
+        "frr": 0.04475,
         "far": 0.14393
       },
       "V3_panel_anchor_only": {
@@ -21066,68 +21279,68 @@
     },
     "summary": {
       "V1_numeric": {
-        "accepted": 3009,
-        "evaluated": 3013,
+        "accepted": 3010,
+        "evaluated": 3014,
         "true_accepted": 2454,
         "true_available": 2454,
         "false_rejected": 0,
-        "wrong_accepted": 555,
-        "wrong_available": 559,
+        "wrong_accepted": 556,
+        "wrong_available": 560,
         "frr": 0.0,
-        "far": 0.99284
+        "far": 0.99286
       },
       "V2_fields_only": {
-        "accepted": 2545,
-        "evaluated": 3013,
+        "accepted": 2546,
+        "evaluated": 3014,
         "true_accepted": 2454,
         "true_available": 2454,
         "false_rejected": 0,
-        "wrong_accepted": 91,
-        "wrong_available": 559,
+        "wrong_accepted": 92,
+        "wrong_available": 560,
         "frr": 0.0,
-        "far": 0.16279
+        "far": 0.16429
       },
       "V3_panel_anchor_only": {
         "accepted": 2455,
-        "evaluated": 3013,
+        "evaluated": 3014,
         "true_accepted": 2454,
         "true_available": 2454,
         "false_rejected": 0,
         "wrong_accepted": 1,
-        "wrong_available": 559,
+        "wrong_available": 560,
         "frr": 0.0,
         "far": 0.00179
       },
       "V4_full_scope_passage_gate": {
         "accepted": 2454,
-        "evaluated": 3013,
+        "evaluated": 3014,
         "true_accepted": 2454,
         "true_available": 2454,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 559,
+        "wrong_available": 560,
         "frr": 0.0,
         "far": 0.0
       },
       "V5_calibrated_logistic": {
         "accepted": 2454,
-        "evaluated": 3013,
+        "evaluated": 3014,
         "true_accepted": 2454,
         "true_available": 2454,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 559,
+        "wrong_available": 560,
         "frr": 0.0,
         "far": 0.0
       },
       "V5_plus_passage_gate": {
         "accepted": 2454,
-        "evaluated": 3013,
+        "evaluated": 3014,
         "true_accepted": 2454,
         "true_available": 2454,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 559,
+        "wrong_available": 560,
         "frr": 0.0,
         "far": 0.0
       }
@@ -21203,26 +21416,26 @@
       },
       "L2_lookup_8row": {
         "V1_numeric": {
-          "accepted": 1097,
+          "accepted": 1098,
           "evaluated": 1152,
           "true_accepted": 989,
           "true_available": 989,
           "false_rejected": 0,
-          "wrong_accepted": 108,
+          "wrong_accepted": 109,
           "wrong_available": 163,
           "frr": 0.0,
-          "far": 0.66258
+          "far": 0.66871
         },
         "V2_fields_only": {
-          "accepted": 998,
+          "accepted": 999,
           "evaluated": 1152,
           "true_accepted": 989,
           "true_available": 989,
           "false_rejected": 0,
-          "wrong_accepted": 9,
+          "wrong_accepted": 10,
           "wrong_available": 163,
           "frr": 0.0,
-          "far": 0.05521
+          "far": 0.06135
         },
         "V3_panel_anchor_only": {
           "accepted": 989,
@@ -21409,68 +21622,68 @@
       },
       "L2_lookup_8row": {
         "V1_numeric": {
-          "accepted": 1097,
-          "evaluated": 1098,
+          "accepted": 1098,
+          "evaluated": 1099,
           "true_accepted": 989,
           "true_available": 989,
           "false_rejected": 0,
-          "wrong_accepted": 108,
-          "wrong_available": 109,
+          "wrong_accepted": 109,
+          "wrong_available": 110,
           "frr": 0.0,
-          "far": 0.99083
+          "far": 0.99091
         },
         "V2_fields_only": {
-          "accepted": 998,
-          "evaluated": 1098,
+          "accepted": 999,
+          "evaluated": 1099,
           "true_accepted": 989,
           "true_available": 989,
           "false_rejected": 0,
-          "wrong_accepted": 9,
-          "wrong_available": 109,
+          "wrong_accepted": 10,
+          "wrong_available": 110,
           "frr": 0.0,
-          "far": 0.08257
+          "far": 0.09091
         },
         "V3_panel_anchor_only": {
           "accepted": 989,
-          "evaluated": 1098,
+          "evaluated": 1099,
           "true_accepted": 989,
           "true_available": 989,
           "false_rejected": 0,
           "wrong_accepted": 0,
-          "wrong_available": 109,
+          "wrong_available": 110,
           "frr": 0.0,
           "far": 0.0
         },
         "V4_full_scope_passage_gate": {
           "accepted": 989,
-          "evaluated": 1098,
+          "evaluated": 1099,
           "true_accepted": 989,
           "true_available": 989,
           "false_rejected": 0,
           "wrong_accepted": 0,
-          "wrong_available": 109,
+          "wrong_available": 110,
           "frr": 0.0,
           "far": 0.0
         },
         "V5_calibrated_logistic": {
           "accepted": 989,
-          "evaluated": 1098,
+          "evaluated": 1099,
           "true_accepted": 989,
           "true_available": 989,
           "false_rejected": 0,
           "wrong_accepted": 0,
-          "wrong_available": 109,
+          "wrong_available": 110,
           "frr": 0.0,
           "far": 0.0
         },
         "V5_plus_passage_gate": {
           "accepted": 989,
-          "evaluated": 1098,
+          "evaluated": 1099,
           "true_accepted": 989,
           "true_available": 989,
           "false_rejected": 0,
           "wrong_accepted": 0,
-          "wrong_available": 109,
+          "wrong_available": 110,
           "frr": 0.0,
           "far": 0.0
         }
@@ -21547,26 +21760,26 @@
     "by_model_family": {
       "llama3.1-8b": {
         "V1_numeric": {
-          "accepted": 746,
+          "accepted": 747,
           "evaluated": 864,
           "true_accepted": 624,
           "true_available": 624,
           "false_rejected": 0,
-          "wrong_accepted": 122,
+          "wrong_accepted": 123,
           "wrong_available": 240,
           "frr": 0.0,
-          "far": 0.50833
+          "far": 0.5125
         },
         "V2_fields_only": {
-          "accepted": 667,
+          "accepted": 668,
           "evaluated": 864,
           "true_accepted": 624,
           "true_available": 624,
           "false_rejected": 0,
-          "wrong_accepted": 43,
+          "wrong_accepted": 44,
           "wrong_available": 240,
           "frr": 0.0,
-          "far": 0.17917
+          "far": 0.18333
         },
         "V3_panel_anchor_only": {
           "accepted": 624,

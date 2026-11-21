@@ -307,11 +307,6 @@ def compute_detailed_contrasts(
         g for g, obs in block_cond_rates.items()
         if len(obs) == 4 and all(v is not None for v in obs.values())
     )
-    strata = [
-        [g for g in complete if block_datasets[g] == ds]
-        for ds in DATA
-        if any(block_datasets[g] == ds for g in complete)
-    ]
     out = []
     for name, weights in CONTRASTS.items():
         by_group = {g: sum(block_cond_rates[g][c] * w for c, w in weights.items()) for g in complete}
@@ -567,6 +562,110 @@ def fit_cluster_robust_logistic_glm(
         "converged": bool(opt.success or np.linalg.norm(grad_neg_log_lik(beta_hat)) < 1e-4),
         "coefficients": coef_rows,
         "wald_rung_x_family": wald_interaction,
+    }
+
+
+def fit_l3_sign_x_proximity_adj_glm(claim_records: list[dict], cases_by_group: dict[str, dict]) -> dict:
+    rows = [r for r in claim_records if r["rung"] == "L3_correct_16row"]
+    y = np.asarray([1.0 if r["label"] == "misattributed" else 0.0 for r in rows], dtype=float)
+    groups = [r["group"] for r in rows]
+    unique_groups = sorted(set(groups))
+    g_map = {g: idx for idx, g in enumerate(unique_groups)}
+    g_idx = np.asarray([g_map[g] for g in groups], dtype=int)
+
+    bm25_by_group = {}
+    by_ds: dict[str, list[float]] = {}
+    for g, case in cases_by_group.items():
+        val = next(float(t["score"]) for t in case["targets"] if t["method"] == "BM25")
+        bm25_by_group[g] = val
+        by_ds.setdefault(case["dataset"], []).append(val)
+    ds_mean = {d: float(np.mean(vals)) for d, vals in by_ds.items()}
+
+    feature_names = [
+        "intercept",
+        "near_proximity",
+        "decoy_sign_pos",
+        "near_x_sign_pos",
+        "target_row_pos_norm",
+        "bm25_ds_centered",
+    ]
+    x_mat = np.asarray(
+        [
+            [
+                1.0,
+                0.5 if r["condition"] in ("C", "D") else -0.5,
+                0.5 if cases_by_group[r["group"]]["decoy_direction"] == "+" else -0.5,
+                (0.5 if r["condition"] in ("C", "D") else -0.5)
+                * (0.5 if cases_by_group[r["group"]]["decoy_direction"] == "+" else -0.5),
+                float(r.get("target_row_pos_norm", 0.0)),
+                bm25_by_group[r["group"]] - ds_mean[r["dataset"]],
+            ]
+            for r in rows
+        ],
+        dtype=float,
+    )
+    n_obs, n_params = x_mat.shape
+    l2_pen = 1e-4
+
+    def neg_log_lik(beta: np.ndarray) -> float:
+        logits = np.clip(x_mat @ beta, -30.0, 30.0)
+        return float(-np.sum(y * logits - np.logaddexp(0.0, logits)) + 0.5 * l2_pen * np.sum(beta[1:] ** 2))
+
+    def grad_neg_log_lik(beta: np.ndarray) -> np.ndarray:
+        logits = np.clip(x_mat @ beta, -30.0, 30.0)
+        probs = 1.0 / (1.0 + np.exp(-logits))
+        grad = -(x_mat.T @ (y - probs))
+        reg_grad = np.zeros_like(beta)
+        reg_grad[1:] = l2_pen * beta[1:]
+        return grad + reg_grad
+
+    opt = optimize.minimize(
+        neg_log_lik,
+        np.zeros(n_params, dtype=float),
+        jac=grad_neg_log_lik,
+        method="BFGS",
+        options={"gtol": 1e-8, "maxiter": 600},
+    )
+    beta_hat = opt.x
+    probs = 1.0 / (1.0 + np.exp(-np.clip(x_mat @ beta_hat, -30.0, 30.0)))
+    hess = (x_mat.T * (probs * (1.0 - probs))) @ x_mat
+    reg_mat = np.eye(n_params) * l2_pen
+    reg_mat[0, 0] = 0.0
+    bread = np.linalg.inv(hess + reg_mat)
+    n_clusters = len(unique_groups)
+    meat = np.zeros((n_params, n_params), dtype=float)
+    for cid in range(n_clusters):
+        mask = g_idx == cid
+        score_c = x_mat[mask].T @ (y[mask] - probs[mask])
+        meat += np.outer(score_c, score_c)
+    scale = (n_clusters / max(1, n_clusters - 1)) * ((n_obs - 1) / max(1, n_obs - n_params))
+    cov_cr1 = scale * (bread @ meat @ bread)
+    se = np.sqrt(np.maximum(np.diag(cov_cr1), 1e-18))
+    df_cluster = max(1, n_clusters - 1)
+    t_crit = float(stats.t.ppf(0.975, df=df_cluster))
+    coef_rows = []
+    for name, b, s in zip(feature_names, beta_hat, se):
+        t_stat = float(b / s)
+        p_val = float(2.0 * stats.t.sf(abs(t_stat), df=df_cluster))
+        coef_rows.append({
+            "parameter": name,
+            "beta": round(float(b), 5),
+            "robust_se": round(float(s), 5),
+            "odds_ratio": round(float(math.exp(b)), 4),
+            "or_ci95_low": round(float(math.exp(b - t_crit * s)), 4),
+            "or_ci95_high": round(float(math.exp(b + t_crit * s)), 4),
+            "t_stat": round(t_stat, 4),
+            "p_value": p_val,
+        })
+    return {
+        "scope": "L3_correct_16row",
+        "outcome": "misattributed",
+        "n_claims": n_obs,
+        "n_clusters": n_clusters,
+        "cluster_df": df_cluster,
+        "events": int(np.sum(y)),
+        "converged": bool(opt.success or np.linalg.norm(grad_neg_log_lik(beta_hat)) < 1e-4),
+        "coefficients": coef_rows,
     }
 
 
@@ -1334,6 +1433,7 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
     glm_any_err_active = fit_cluster_robust_logistic_glm(
         claim_rows, active_rungs_only=True, coding="effect", outcome_key="any_error"
     )
+    glm_l3_sign_x_prox_adj = fit_l3_sign_x_proximity_adj_glm(claim_rows, cases_by_group)
 
     iaa_result = None
     if split_role in ("calibration_val", "sealed_heldout"):
@@ -1405,6 +1505,7 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
         "glm_active_with_row_pos": glm_active_row_pos,
         "glm_any_error_all_effect": glm_any_err_all,
         "glm_any_error_active_effect": glm_any_err_active,
+        "glm_l3_sign_x_proximity_adj": glm_l3_sign_x_prox_adj,
         "cross_family_iaa": iaa_result,
     }
 
@@ -1470,6 +1571,9 @@ def run_full_analysis(out_dir: Path, write_canonical_verifier_eval: bool = True)
             "sealed_heldout_active_with_row_pos": splits_out["sealed_heldout"]["glm_active_with_row_pos"],
             "sealed_heldout_any_error_all_effect": splits_out["sealed_heldout"]["glm_any_error_all_effect"],
             "sealed_heldout_any_error_active_effect": splits_out["sealed_heldout"]["glm_any_error_active_effect"],
+            "sealed_heldout_l3_sign_x_proximity_adj": splits_out["sealed_heldout"]["glm_l3_sign_x_proximity_adj"],
+            "calibration_val_l3_sign_x_proximity_adj": splits_out["calibration_val"]["glm_l3_sign_x_proximity_adj"],
+            "train_dev_l3_sign_x_proximity_adj": splits_out["train_dev"]["glm_l3_sign_x_proximity_adj"],
             "calibration_val_active_rungs_effect": splits_out["calibration_val"]["glm_active_rungs_effect"],
             "train_dev_active_rungs_effect": splits_out["train_dev"]["glm_active_rungs_effect"],
         },
@@ -1537,7 +1641,8 @@ def main() -> None:
     parser.add_argument("--skip-replay-check", action="store_true")
     args = parser.parse_args()
 
-    master = run_full_analysis(args.out, write_canonical_verifier_eval=True)
+    is_canonical_out = args.out.resolve() == (HERE / "tables_v2").resolve()
+    master = run_full_analysis(args.out, write_canonical_verifier_eval=is_canonical_out)
     replay_audit = None
     if not args.skip_replay_check:
         replay_audit = verify_deterministic_replay(args.out)

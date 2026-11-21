@@ -116,7 +116,7 @@ def build_reproducibility_zip(out_zip: Path) -> dict:
             "retrieval measurements (SciFact, NFCorpus, ArguAna, FiQA, SCIDOCS, Quora), 96-block "
             "three-rung case manifest, four-family open-weights LLM revision logs (Qwen2.5-7B-Instruct, "
             "Llama-3.1-8B-Instruct, Mistral-7B-Instruct-v0.3, Phi-4-Mini-Instruct), pure cross-family "
-            "blind adjudication records, 5-verifier arena parameters, statistical analysis scripts, "
+            "blind adjudication records, 6-verifier arena parameters, statistical analysis scripts, "
             "generated tables, figures, and LaTeX manuscript sources.\n\n"
             "## Deterministic Analysis Replay (No GPU Required)\n"
             "```bash\n"

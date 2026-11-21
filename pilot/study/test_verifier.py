@@ -84,11 +84,21 @@ class VerifierV3ArenaTest(unittest.TestCase):
         f_2dp = extract_symmetric_features({**row, "number": "0.45", "excerpt": "0.45"}, row, scope)
         f_3dp = extract_symmetric_features({**row, "number": "0.450", "excerpt": "0.450"}, row, scope)
         f_4dp = extract_symmetric_features({**row, "number": "0.4500", "excerpt": "0.4500"}, row, scope)
+        f_4dp_fab4 = extract_symmetric_features({**row, "number": "0.4504", "excerpt": "0.4504"}, row, scope)
+        f_4dp_fab5 = extract_symmetric_features({**row, "number": "0.4505", "excerpt": "0.4505"}, row, scope)
         f_pct = extract_symmetric_features({**row, "number": "45.0%", "excerpt": "45.0%"}, row, scope)
         self.assertEqual(f_2dp[FEATURES.index("precision_agreement")], 0)
         self.assertEqual(f_3dp[FEATURES.index("precision_agreement")], 1)
         self.assertEqual(f_4dp[FEATURES.index("precision_agreement")], 1)
+        self.assertEqual(f_4dp[FEATURES.index("number_agreement")], 1)
+        self.assertEqual(f_4dp_fab4[FEATURES.index("number_agreement")], 0)
+        self.assertEqual(f_4dp_fab5[FEATURES.index("number_agreement")], 0)
         self.assertEqual(f_pct[FEATURES.index("precision_agreement")], 1)
+        for bad_num in ("0.4504", "0.4505"):
+            dec = arena_claim_decisions({**row, "number": bad_num, "excerpt": bad_num}, [row], scope, self.arena)
+            self.assertFalse(dec["V4_full_scope_passage_gate"])
+            self.assertFalse(dec["V5_calibrated_logistic"])
+            self.assertFalse(dec["V5_plus_passage_gate"])
 
     def test_03_training_matrix_full_rank_zero_duplicates_and_nondegenerate_sds(self):
         stats = self.arena["training_matrix_stats"]
@@ -128,7 +138,7 @@ class VerifierV3ArenaTest(unittest.TestCase):
                 else:
                     self.assertEqual(v4["false_acceptance_rate"], 0.0)
 
-    def test_07_a15_directional_inversion_caught_by_v4_only(self):
+    def test_07_a15_directional_inversion_caught_by_passage_gated_verifiers(self):
         a15 = self.redteam_val["vectors"]["A15_directional_inversion_passage"]
         self.assertEqual(a15["unit"], "passage")
         self.assertEqual(a15["verifiers"]["V3_panel_anchor_only"]["false_acceptance_rate"], 1.0)

@@ -1,11 +1,11 @@
 {
   "prose_sha256": "8de519b9f30cef3eb839b03f3c61224fca5c135b81d768f24a08783636ffab0d",
-  "fit_sha256": "b37b7b44a651af7ec9458d91e6f655344023fa4b1cb98eeff448c24361c5787b",
+  "fit_sha256": "006303812a4e4dd2ab62394c224dd731271644cd40489bc5c0038effcc70629e",
   "evaluated_split": "sealed_heldout",
   "total_passages_evaluated": 1728,
   "total_claims_evaluated": 3456,
-  "resolved_claims_evaluated": 3013,
-  "excluded_unresolved_or_omitted": 443,
+  "resolved_claims_evaluated": 3014,
+  "excluded_unresolved_or_omitted": 442,
   "wrong_groups": 36,
   "informative": true,
   "summary_end_to_end_passages": {
@@ -214,26 +214,26 @@
   },
   "summary_all_claims_fail_closed": {
     "V1_numeric": {
-      "accepted": 3009,
+      "accepted": 3010,
       "evaluated": 3456,
       "true_accepted": 2454,
       "true_available": 2454,
       "false_rejected": 0,
-      "wrong_accepted": 555,
+      "wrong_accepted": 556,
       "wrong_available": 1002,
       "frr": 0.0,
-      "far": 0.55389
+      "far": 0.55489
     },
     "V2_fields_only": {
-      "accepted": 2545,
+      "accepted": 2546,
       "evaluated": 3456,
       "true_accepted": 2454,
       "true_available": 2454,
       "false_rejected": 0,
-      "wrong_accepted": 91,
+      "wrong_accepted": 92,
       "wrong_available": 1002,
       "frr": 0.0,
-      "far": 0.09082
+      "far": 0.09182
     },
     "V3_panel_anchor_only": {
       "accepted": 2455,
@@ -282,25 +282,25 @@
   },
   "summary_judge_audited_claims": {
     "V1_numeric": {
-      "accepted": 3009,
+      "accepted": 3010,
       "evaluated": 3456,
-      "true_accepted": 2438,
+      "true_accepted": 2439,
       "true_available": 2525,
-      "false_rejected": 87,
+      "false_rejected": 86,
       "wrong_accepted": 571,
       "wrong_available": 931,
-      "frr": 0.03446,
+      "frr": 0.03406,
       "far": 0.61332
     },
     "V2_fields_only": {
-      "accepted": 2545,
+      "accepted": 2546,
       "evaluated": 3456,
-      "true_accepted": 2411,
+      "true_accepted": 2412,
       "true_available": 2525,
-      "false_rejected": 114,
+      "false_rejected": 113,
       "wrong_accepted": 134,
       "wrong_available": 931,
-      "frr": 0.04515,
+      "frr": 0.04475,
       "far": 0.14393
     },
     "V3_panel_anchor_only": {
@@ -350,68 +350,68 @@
   },
   "summary": {
     "V1_numeric": {
-      "accepted": 3009,
-      "evaluated": 3013,
+      "accepted": 3010,
+      "evaluated": 3014,
       "true_accepted": 2454,
       "true_available": 2454,
       "false_rejected": 0,
-      "wrong_accepted": 555,
-      "wrong_available": 559,
+      "wrong_accepted": 556,
+      "wrong_available": 560,
       "frr": 0.0,
-      "far": 0.99284
+      "far": 0.99286
     },
     "V2_fields_only": {
-      "accepted": 2545,
-      "evaluated": 3013,
+      "accepted": 2546,
+      "evaluated": 3014,
       "true_accepted": 2454,
       "true_available": 2454,
       "false_rejected": 0,
-      "wrong_accepted": 91,
-      "wrong_available": 559,
+      "wrong_accepted": 92,
+      "wrong_available": 560,
       "frr": 0.0,
-      "far": 0.16279
+      "far": 0.16429
     },
     "V3_panel_anchor_only": {
       "accepted": 2455,
-      "evaluated": 3013,
+      "evaluated": 3014,
       "true_accepted": 2454,
       "true_available": 2454,
       "false_rejected": 0,
       "wrong_accepted": 1,
-      "wrong_available": 559,
+      "wrong_available": 560,
       "frr": 0.0,
       "far": 0.00179
     },
     "V4_full_scope_passage_gate": {
       "accepted": 2454,
-      "evaluated": 3013,
+      "evaluated": 3014,
       "true_accepted": 2454,
       "true_available": 2454,
       "false_rejected": 0,
       "wrong_accepted": 0,
-      "wrong_available": 559,
+      "wrong_available": 560,
       "frr": 0.0,
       "far": 0.0
     },
     "V5_calibrated_logistic": {
       "accepted": 2454,
-      "evaluated": 3013,
+      "evaluated": 3014,
       "true_accepted": 2454,
       "true_available": 2454,
       "false_rejected": 0,
       "wrong_accepted": 0,
-      "wrong_available": 559,
+      "wrong_available": 560,
       "frr": 0.0,
       "far": 0.0
     },
     "V5_plus_passage_gate": {
       "accepted": 2454,
-      "evaluated": 3013,
+      "evaluated": 3014,
       "true_accepted": 2454,
       "true_available": 2454,
       "false_rejected": 0,
       "wrong_accepted": 0,
-      "wrong_available": 559,
+      "wrong_available": 560,
       "frr": 0.0,
       "far": 0.0
     }
@@ -487,26 +487,26 @@
     },
     "L2_lookup_8row": {
       "V1_numeric": {
-        "accepted": 1097,
+        "accepted": 1098,
         "evaluated": 1152,
         "true_accepted": 989,
         "true_available": 989,
         "false_rejected": 0,
-        "wrong_accepted": 108,
+        "wrong_accepted": 109,
         "wrong_available": 163,
         "frr": 0.0,
-        "far": 0.66258
+        "far": 0.66871
       },
       "V2_fields_only": {
-        "accepted": 998,
+        "accepted": 999,
         "evaluated": 1152,
         "true_accepted": 989,
         "true_available": 989,
         "false_rejected": 0,
-        "wrong_accepted": 9,
+        "wrong_accepted": 10,
         "wrong_available": 163,
         "frr": 0.0,
-        "far": 0.05521
+        "far": 0.06135
       },
       "V3_panel_anchor_only": {
         "accepted": 989,
@@ -693,68 +693,68 @@
     },
     "L2_lookup_8row": {
       "V1_numeric": {
-        "accepted": 1097,
-        "evaluated": 1098,
+        "accepted": 1098,
+        "evaluated": 1099,
         "true_accepted": 989,
         "true_available": 989,
         "false_rejected": 0,
-        "wrong_accepted": 108,
-        "wrong_available": 109,
+        "wrong_accepted": 109,
+        "wrong_available": 110,
         "frr": 0.0,
-        "far": 0.99083
+        "far": 0.99091
       },
       "V2_fields_only": {
-        "accepted": 998,
-        "evaluated": 1098,
+        "accepted": 999,
+        "evaluated": 1099,
         "true_accepted": 989,
         "true_available": 989,
         "false_rejected": 0,
-        "wrong_accepted": 9,
-        "wrong_available": 109,
+        "wrong_accepted": 10,
+        "wrong_available": 110,
         "frr": 0.0,
-        "far": 0.08257
+        "far": 0.09091
       },
       "V3_panel_anchor_only": {
         "accepted": 989,
-        "evaluated": 1098,
+        "evaluated": 1099,
         "true_accepted": 989,
         "true_available": 989,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 109,
+        "wrong_available": 110,
         "frr": 0.0,
         "far": 0.0
       },
       "V4_full_scope_passage_gate": {
         "accepted": 989,
-        "evaluated": 1098,
+        "evaluated": 1099,
         "true_accepted": 989,
         "true_available": 989,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 109,
+        "wrong_available": 110,
         "frr": 0.0,
         "far": 0.0
       },
       "V5_calibrated_logistic": {
         "accepted": 989,
-        "evaluated": 1098,
+        "evaluated": 1099,
         "true_accepted": 989,
         "true_available": 989,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 109,
+        "wrong_available": 110,
         "frr": 0.0,
         "far": 0.0
       },
       "V5_plus_passage_gate": {
         "accepted": 989,
-        "evaluated": 1098,
+        "evaluated": 1099,
         "true_accepted": 989,
         "true_available": 989,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 109,
+        "wrong_available": 110,
         "frr": 0.0,
         "far": 0.0
       }
@@ -831,26 +831,26 @@
   "by_model_family": {
     "llama3.1-8b": {
       "V1_numeric": {
-        "accepted": 746,
+        "accepted": 747,
         "evaluated": 864,
         "true_accepted": 624,
         "true_available": 624,
         "false_rejected": 0,
-        "wrong_accepted": 122,
+        "wrong_accepted": 123,
         "wrong_available": 240,
         "frr": 0.0,
-        "far": 0.50833
+        "far": 0.5125
       },
       "V2_fields_only": {
-        "accepted": 667,
+        "accepted": 668,
         "evaluated": 864,
         "true_accepted": 624,
         "true_available": 624,
         "false_rejected": 0,
-        "wrong_accepted": 43,
+        "wrong_accepted": 44,
         "wrong_available": 240,
         "frr": 0.0,
-        "far": 0.17917
+        "far": 0.18333
       },
       "V3_panel_anchor_only": {
         "accepted": 624,

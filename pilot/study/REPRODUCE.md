@@ -4,15 +4,17 @@ This directory contains the complete, double-blind, self-contained code, pre-reg
 
 ## 1. Deterministic Unit Tests & Confirmatory Replay (No GPU Required)
 
-All 65 unit tests (61 offline without raw BEIR corpus downloads), cryptographic pre-registration verification (`24/24` bit-for-bit SHA-256 match across all locked files), statistical contrasts, cluster-robust GLMs, 5-fold out-of-fold blinding audits, 6-verifier arena and end-to-end raw-prose 16-vector red-team evaluations, tables, and figures replay deterministically from the recorded evidence:
+All 66 unit tests (62 offline without raw BEIR corpus downloads), cryptographic pre-registration verification (`24/24` bit-for-bit SHA-256 match across all locked files), statistical contrasts, cluster-robust GLMs, 5-fold out-of-fold blinding audits, 6-verifier arena and end-to-end raw-prose 16-vector red-team evaluations, tables, and figures replay deterministically from the recorded evidence (`tables_v2/` is the canonical harmonized analysis source; `verifier-heldout-v2.json` retains `summary_judge_audited_passages` as a backwards-compatible alias of `summary_pure_judge_passages`):
 
 ```bash
 cd pilot/study
-python -m unittest test_contracts.py test_ir_baselines.py test_grade.py test_verifier.py test_analyze_stats.py -v
+python -m unittest test_contracts.py test_grade.py test_verifier.py test_analyze_stats.py -v
 python analyze_v2.py --out tables_v2
 python render_tables_v2.py --out paper/generated --tables tables_v2
 python plot_v2.py --cases evidence/cases_v2.json --summary tables_v2/sealed_heldout-summary-v2.json --out-dir paper/generated
 ```
+
+(When raw BEIR corpora are downloaded under `<repo_root>/datasets/beir/<slug>/` two levels above `pilot/study/`, also run `python -m unittest test_ir_baselines.py -v` for all 66/66 tests.)
 
 `analyze_v2.py` performs an automatic double clean-room replay check confirming `0` byte differences across every CSV, JSON, and audit artifact in `tables_v2/` and verifies `lock_all_matched = True` against `evidence/heldout-v2-lock.json`.
 

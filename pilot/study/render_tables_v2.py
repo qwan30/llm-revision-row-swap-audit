@@ -69,6 +69,18 @@ def wilson_ci_pct(k: int, n: int, z: float = 1.959963984540054) -> tuple[float, 
     return max(0.0, (center - half) * 100.0), min(100.0, (center + half) * 100.0)
 
 
+def fmt_num(val: float, decimals: int = 2, signed: bool = True) -> str:
+    v = 0.0 if abs(val) < 1e-9 else val
+    s = f"{v:+.{decimals}f}" if signed else f"{v:.{decimals}f}"
+    return f"${s}$"
+
+
+def fmt_ci(lo: float, hi: float, decimals: int = 2) -> str:
+    l_v = 0.0 if abs(lo) < 1e-9 else lo
+    h_v = 0.0 if abs(hi) < 1e-9 else hi
+    return f"$[{l_v:+.{decimals}f},\\; {h_v:+.{decimals}f}]$"
+
+
 def fmt_p(p: float) -> str:
     if p <= 0.0:
         return "$<10^{-16}$"
@@ -145,7 +157,7 @@ def render(out_dir: Path, tables_dir: Path = TABLES_V2) -> None:
     cells_by_key = {(r["rung"], r["condition"]): r for r in held["cells"]}
 
     held_rows: list[list[str] | str] = []
-    tot_clm = tot_cor = tot_mis = tot_non = tot_tid = tot_oid = 0
+    tot_clm = tot_cor = tot_mis = tot_non = tot_tid = tot_oid = tot_bd_clm = 0
     for r_idx, rung in enumerate(RUNGS):
         for cond in ("A", "B", "C", "D"):
             c_obj = cells_by_key[(rung, cond)]
@@ -164,9 +176,11 @@ def render(out_dir: Path, tables_dir: Path = TABLES_V2) -> None:
             tot_non += non_res
             tot_tid += tid
             tot_oid += oid
+            if cond in ("B", "D"):
+                tot_bd_clm += clm
             r_label = RUNG_SHORT[rung] if cond == "A" else ""
-            tid_str = f"{tid}/{clm}" if cond in ("B", "D") else f"0/{clm}"
-            oid_str = str(oid) if cond in ("B", "D") else "0"
+            tid_str = f"{tid}/{clm}" if cond in ("B", "D") else "--"
+            oid_str = str(oid) if cond in ("B", "D") else "--"
             held_rows.append([
                 r_label,
                 cond,
@@ -193,7 +207,7 @@ def render(out_dir: Path, tables_dir: Path = TABLES_V2) -> None:
         f"[{tot_lo:.2f}, {tot_hi:.2f}]",
         f"{tot_err_pct:.2f}\\%",
         f"{tot_non:,}",
-        f"{tot_tid:,}/1,728",
+        f"{tot_tid:,}/{tot_bd_clm:,}",
         str(tot_oid),
     ])
     write_tex_table(
@@ -260,20 +274,33 @@ def render(out_dir: Path, tables_dir: Path = TABLES_V2) -> None:
             contrast_rows.append([
                 s_label if c_idx == 0 else "",
                 f"${c_obj['contrast']}$",
-                f"{c_obj['estimate_pp']:+.2f} pp",
-                f"[{b_lo:+.2f}, {b_hi:+.2f}]",
-                f"[{t_lo:+.2f}, {t_hi:+.2f}]",
+                f"{fmt_num(float(c_obj['estimate_pp']))} pp",
+                fmt_ci(float(b_lo), float(b_hi)),
+                fmt_ci(float(t_lo), float(t_hi)),
                 f"{c_obj['design_effect']:.2f}",
                 fmt_p(float(c_obj["wilcoxon_p"])),
+                fmt_p(float(c_obj["permutation_p"])),
                 fmt_p(float(c_obj["holm_perm_p"])),
+                fmt_p(float(c_obj["bh_fdr_perm_q"])),
             ])
         if s_idx < len(strata) - 1:
             contrast_rows.append(r"\midrule")
 
     write_tex_table(
         out_dir / "contrasts-table.tex",
-        "llrrrrrr",
-        ["Stratum ($B=36$)", "Contrast", "Est.", "10k Boot 95\\% CI", "Cluster $t_{35}$ CI", "DEFF", "Wilcoxon $p$", "Holm $p$"],
+        "llrrrrrrrr",
+        [
+            "Stratum ($B=36$)",
+            "Contrast",
+            "Est.",
+            "10k Boot 95\\% CI",
+            "Cluster $t_{35}$ CI",
+            "DEFF",
+            "Wilc.\\ $p$",
+            "Perm.\\ $p$",
+            "Holm $p$",
+            "BH $q$",
+        ],
         contrast_rows,
     )
 
@@ -295,11 +322,11 @@ def render(out_dir: Path, tables_dir: Path = TABLES_V2) -> None:
             continue
         glm_rows.append([
             param_labels.get(c["parameter"], c["parameter"].replace("_", r"\_")),
-            f"{c['beta']:+.3f}",
+            fmt_num(float(c["beta"]), 3),
             f"{c['robust_se']:.3f}",
             f"{c['odds_ratio']:.2f}",
             f"[{c['or_ci95_low']:.2f}, {c['or_ci95_high']:.2f}]",
-            f"{c['t_stat']:+.2f}",
+            fmt_num(float(c["t_stat"]), 2),
             fmt_p(float(c["p_value"])),
         ])
     wald = glm_rxf["wald_rung_x_family"]
@@ -323,7 +350,6 @@ def render(out_dir: Path, tables_dir: Path = TABLES_V2) -> None:
     ver_eval = json.loads((tables_dir / "verifier-heldout-v2.json").read_text(encoding="utf-8"))
     v_fit = json.loads((EVIDENCE / "verifier_fit_v2.json").read_text(encoding="utf-8"))
     rt_e2e = ver_eval["redteam_16_vector_e2e_prose"]["vectors"]
-    rt_struct = ver_eval["redteam_16_vector"]["vectors"]
     pos_keys = ("A01_clean_positive_short", "A02_clean_positive_verbose_45w", "A16_exact_4decimal_positive")
     neg_core = (
         "A03_wrong_number_near_decoy", "A04_wrong_number_far_decoy", "A05_wrong_panel_decoy",
@@ -350,9 +376,9 @@ def render(out_dir: Path, tables_dir: Path = TABLES_V2) -> None:
 
         ver_rows.append([
             v_label,
-            f"{ep['false_rejected']}/{ep['true_available']} | {ep['wrong_accepted']}/{ep['wrong_available']}",
-            f"{jp['false_rejected']}/{jp['true_available']} | {jp['wrong_accepted']}/{jp['wrong_available']}",
-            f"{jc['false_rejected']}/{jc['true_available']} | {jc['wrong_accepted']}/{jc['wrong_available']}",
+            f"{ep['false_rejected']:,}/{ep['true_available']:,} | {ep['wrong_accepted']:,}/{ep['wrong_available']:,}",
+            f"{jp['false_rejected']:,}/{jp['true_available']:,} | {jp['wrong_accepted']:,}/{jp['wrong_available']:,}",
+            f"{jc['false_rejected']:,}/{jc['true_available']:,} | {jc['wrong_accepted']:,}/{jc['wrong_available']:,}",
             f"{pos_rej}/{pos_tot}",
             f"{core_fa}/{core_tot}",
             f"{sc_fa}/{sc_tot}",
@@ -364,13 +390,13 @@ def render(out_dir: Path, tables_dir: Path = TABLES_V2) -> None:
         "lrrrrrrr",
         [
             "Verifier",
-            "Det.\\ Pass.\\ (FR|FA)",
-            "Pure Judge Pass.\\ (FR|FA)",
-            "Pure Judge Claims (FR|FA)",
-            "Prose Pos FR",
-            "A03--12 FA",
-            "A13--14 FA",
-            "A15 FA",
+            r"\shortstack[r]{Det.\ Pass.\\(FR $|$ FA)}",
+            r"\shortstack[r]{Pure Judge Pass.\\(FR $|$ FA)}",
+            r"\shortstack[r]{Pure Judge Claims\\(FR $|$ FA)}",
+            r"\shortstack[r]{Prose\\Pos FR}",
+            r"\shortstack[r]{A03--12\\FA}",
+            r"\shortstack[r]{A13--14\\FA}",
+            r"\shortstack[r]{A15\\FA}",
         ],
         ver_rows,
     )
@@ -391,36 +417,53 @@ def render(out_dir: Path, tables_dir: Path = TABLES_V2) -> None:
         rt_rows,
     )
 
-    sec_rows: list[list[str] | str] = []
-    sec_blocks = [
+    def build_sec_rows(blocks: list[tuple[str, list[dict]]]) -> list[list[str] | str]:
+        rows_out: list[list[str] | str] = []
+        for s_idx, (s_lbl, clist) in enumerate(blocks):
+            for c_idx, co in enumerate(clist):
+                t_lo, t_hi = co["cluster_t95_pp"]
+                rows_out.append([
+                    s_lbl if c_idx == 0 else "",
+                    f"${co['contrast']}$",
+                    f"{fmt_num(float(co['estimate_pp']))} pp",
+                    fmt_ci(float(t_lo), float(t_hi)),
+                    fmt_p(float(co["wilcoxon_p"])),
+                    fmt_p(float(co["permutation_p"])),
+                    fmt_p(float(co["holm_perm_p"])),
+                    fmt_p(float(co["bh_fdr_perm_q"])),
+                ])
+            if s_idx < len(blocks) - 1:
+                rows_out.append(r"\midrule")
+        return rows_out
+
+    sec_any_blocks = [
         ("Parser any\\_error (Overall)", held["secondary_any_error_contrasts"]["overall"]),
         ("Parser any\\_error (L1)", held["secondary_any_error_contrasts"]["by_rung"]["L1_preserve"]),
         ("Parser any\\_error (L2)", held["secondary_any_error_contrasts"]["by_rung"]["L2_lookup_8row"]),
         ("Parser any\\_error (L3)", held["secondary_any_error_contrasts"]["by_rung"]["L3_correct_16row"]),
-        ("Pure Judge misattrib. (Overall)", held["judge_only_contrast_sensitivity"]["overall_contrasts"]),
-        ("Pure Judge misattrib. (L3)", held["judge_only_contrast_sensitivity"]["rung_contrasts"]["L3_correct_16row"]),
         ("Pure Judge any\\_error (Overall)", held["judge_only_any_error_contrast_sensitivity"]["overall_contrasts"]),
+        ("Pure Judge any\\_error (L1)", held["judge_only_any_error_contrast_sensitivity"]["rung_contrasts"]["L1_preserve"]),
+        ("Pure Judge any\\_error (L2)", held["judge_only_any_error_contrast_sensitivity"]["rung_contrasts"]["L2_lookup_8row"]),
         ("Pure Judge any\\_error (L3)", held["judge_only_any_error_contrast_sensitivity"]["rung_contrasts"]["L3_correct_16row"]),
     ]
-    for s_idx, (s_lbl, clist) in enumerate(sec_blocks):
-        for c_idx, co in enumerate(clist):
-            t_lo, t_hi = co["cluster_t95_pp"]
-            sec_rows.append([
-                s_lbl if c_idx == 0 else "",
-                f"${co['contrast']}$",
-                f"{co['estimate_pp']:+.2f} pp",
-                f"[{t_lo:+.2f}, {t_hi:+.2f}]",
-                fmt_p(float(co["wilcoxon_p"])),
-                fmt_p(float(co["holm_perm_p"])),
-                fmt_p(float(co["bh_fdr_perm_q"])),
-            ])
-        if s_idx < len(sec_blocks) - 1:
-            sec_rows.append(r"\midrule")
     write_tex_table(
         out_dir / "secondary-contrasts-table.tex",
-        "llrrrrr",
-        ["Endpoint / Stratum ($B=36$)", "Contrast", "Est.", "Cluster $t_{35}$ CI", "Wilcoxon $p$", "Holm $p$", "BH $q$"],
-        sec_rows,
+        "llrrrrrr",
+        ["Endpoint / Stratum ($B=36$)", "Contrast", "Est.", "Cluster $t_{35}$ CI", "Wilc.\\ $p$", "Perm.\\ $p$", "Holm $p$", "BH $q$"],
+        build_sec_rows(sec_any_blocks),
+    )
+
+    sec_jmis_blocks = [
+        ("Pure Judge misattrib.\\ (Overall)", held["judge_only_contrast_sensitivity"]["overall_contrasts"]),
+        ("Pure Judge misattrib.\\ (L1)", held["judge_only_contrast_sensitivity"]["rung_contrasts"]["L1_preserve"]),
+        ("Pure Judge misattrib.\\ (L2)", held["judge_only_contrast_sensitivity"]["rung_contrasts"]["L2_lookup_8row"]),
+        ("Pure Judge misattrib.\\ (L3)", held["judge_only_contrast_sensitivity"]["rung_contrasts"]["L3_correct_16row"]),
+    ]
+    write_tex_table(
+        out_dir / "secondary-judge-table.tex",
+        "llrrrrrr",
+        ["Endpoint / Stratum ($B=36$)", "Contrast", "Est.", "Cluster $t_{35}$ CI", "Wilc.\\ $p$", "Perm.\\ $p$", "Holm $p$", "BH $q$"],
+        build_sec_rows(sec_jmis_blocks),
     )
 
     cs_rows: list[list[str] | str] = []
@@ -443,10 +486,10 @@ def render(out_dir: Path, tables_dir: Path = TABLES_V2) -> None:
             f"{rc['L1_preserve'][0]/rc['L1_preserve'][1]*100:.2f}\\%",
             f"{rc['L2_lookup_8row'][0]/rc['L2_lookup_8row'][1]*100:.2f}\\%",
             f"{rc['L3_correct_16row'][0]/rc['L3_correct_16row'][1]*100:.2f}\\%",
-            f"{ov_m['C - A']:+.2f} pp",
-            f"{ov_m['D - C']:+.2f} pp",
-            f"{ov_e['D - C']:+.2f} pp",
-            f"{ov_e['B - A']:+.2f} pp",
+            f"{fmt_num(ov_m['C - A'])} pp",
+            f"{fmt_num(ov_m['D - C'])} pp",
+            f"{fmt_num(ov_e['D - C'])} pp",
+            f"{fmt_num(ov_e['B - A'])} pp",
         ])
     write_tex_table(
         out_dir / "cross-split-table.tex",
@@ -469,10 +512,10 @@ def render(out_dir: Path, tables_dir: Path = TABLES_V2) -> None:
         "panel_agreement": "Claim panel matches candidate row panel",
         "method_agreement": "Claim method matches candidate row method",
         "metric_agreement": "Exact metric match (nDCG@10 vs.\\ MRR@10)",
-        "target_scope_anchor": "Claim and row match full authoritative target scope (dataset, test, panel, metric, method)",
+        "target_scope_anchor": "Candidate row matches full authoritative target scope (dataset, test, panel, metric, allowed method)",
         "row_token_coverage": "Symmetric row-token recall in claim (length-invariant)",
         "scaled_absolute_distance": "Scaled numeric gap $\\min(1, |v_{\\text{claim}} - v_{\\text{row}}| / 0.1)$",
-        "number_agreement": "Numeric equality at row precision ($\\le 0.5 \\times 10^{-p}$)",
+        "number_agreement": "Exact decimal equality between normalized claim and row score ($v_{\\text{claim}} = v_{\\text{row}}$)",
         "precision_agreement": "Claim decimal places $p_{\\text{claim}} \\ge p_{\\text{row}}$ (at least 3 decimals)",
     }
     coef_rows: list[list[str] | str] = []
@@ -483,16 +526,16 @@ def render(out_dir: Path, tables_dir: Path = TABLES_V2) -> None:
             fr"\texttt{{{fname_tex}}}",
             feat_desc[fname],
             f"{sd_val:.4f}",
-            f"{float(w_val):+.4f}",
+            fmt_num(float(w_val), 4),
         ])
     coef_rows.append(r"\midrule")
     intercept = float(v_fit["models"]["V5_calibrated_logistic"]["intercept"])
     thresh = float(v_fit["models"]["V5_calibrated_logistic"]["threshold"])
     coef_rows.append([
         r"Intercept $\beta_0$ / Cutoff $\tau^*$",
-        f"L2 $C={best_c_str}$, 6-fold CV margin ${cv_margin:.4f}$, cutoff $\\tau^* = {thresh:.4f}$",
-        "Rank 10/10",
-        f"{intercept:+.4f}",
+        f"Rank 10/10, L2 $C={best_c_str}$, 6-fold CV margin ${cv_margin:.4f}$, cutoff $\\tau^* = {thresh:.4f}$",
+        "--",
+        fmt_num(intercept, 4),
     ])
     write_tex_table(
         out_dir / "coefficients-table.tex",

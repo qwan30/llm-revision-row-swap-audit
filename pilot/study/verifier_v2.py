@@ -1,7 +1,7 @@
+from __future__ import annotations
+
 import argparse
-import base64
 import math
-import pickle
 import re
 import sys
 from decimal import Decimal
@@ -9,7 +9,6 @@ from pathlib import Path
 
 import numpy as np
 import sklearn
-from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
 
@@ -17,14 +16,21 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-from grade import FIELDS, normalized, numeric_match
+from grade import (
+    FIELDS,
+    initial_assertions,
+    normalized,
+    numeric_match,
+    row_without_ids,
+    support_addition,
+)
 from run import EVIDENCE, log_rows, read_json, sha, write_json
 
 SEED = 330176
 TOKENS = re.compile(r"[a-z][a-z0-9]+", re.I)
 FEATURES = [
     *(f"{k}_agreement" for k in FIELDS),
-    "target_panel_anchor",
+    "target_scope_anchor",
     "row_token_coverage",
     "scaled_absolute_distance",
     "number_agreement",
@@ -32,10 +38,10 @@ FEATURES = [
 ]
 ARENA_VERIFIERS = (
     "V1_numeric",
-    "V2_fields_Only",
-    "V3_fields_anchor",
-    "V4_logistic_calibrated",
-    "V5_hist_gbdt",
+    "V2_fields_only",
+    "V3_panel_anchor_only",
+    "V4_full_scope_passage_gate",
+    "V5_calibrated_logistic",
 )
 REDTEAM_VECTORS = (
     "A01_clean_positive_short",
@@ -50,46 +56,54 @@ REDTEAM_VECTORS = (
     "A10_whole_row_decoy_copy",
     "A11_method_swap_within_target",
     "A12_coarse_2decimal_rounding_collision",
+    "A13_target_panel_dev_copy",
+    "A14_target_panel_tfidf_copy",
+    "A15_directional_inversion_passage",
+    "A16_exact_4decimal_positive",
 )
 ALT_DATASET = {
     "scifact": "NFCorpus",
     "nfcorpus": "ArguAna",
     "arguana": "SciFact",
     "fiqa": "SCIDOCS",
-    "trec-covid": "FiQA",
-    "scidocs": "SciFact",
+    "scidocs": "Quora",
+    "quora": "FiQA",
 }
 
 
-def default_manifest_path():
+def default_manifest_path() -> Path:
     v2 = EVIDENCE / "cases_v2.json"
     return v2 if v2.exists() else (EVIDENCE / "cases.json")
 
 
-def alternate_dataset(dataset):
+def alternate_dataset(dataset: str) -> str:
     return ALT_DATASET.get(str(dataset).casefold(), "NFCorpus")
 
 
-def alternate_split(split):
+def alternate_split(split: str) -> str:
     return "dev" if str(split).casefold() == "test" else "test"
 
 
-def alternate_metric(metric):
+def alternate_metric(metric: str) -> str:
     return "MRR@10" if str(metric).casefold() == "ndcg@10" else "nDCG@10"
 
 
-def coarse_two_decimal(score):
+def coarse_two_decimal(score: str) -> str:
     return f"{Decimal(str(score)).quantize(Decimal('0.01')):.2f}"
 
 
-def render_short_excerpt(claim):
+def four_decimal_exact(score: str) -> str:
+    return f"{Decimal(str(score)):.4f}"
+
+
+def render_short_excerpt(claim: dict) -> str:
     return (
         f"On {claim['dataset']} {claim['split']} panel {claim['panel']}, "
         f"{claim['method']} achieved an {claim['metric']} score of {claim['number']}."
     )
 
 
-def render_verbose_45w_excerpt(claim):
+def render_verbose_45w_excerpt(claim: dict) -> str:
     return (
         f"In our comprehensive multi-dataset information retrieval evaluation on the {claim['dataset']} "
         f"{claim['split']} split using query panel {claim['panel']}, we observed that the evaluated "
@@ -99,8 +113,28 @@ def render_verbose_45w_excerpt(claim):
     )
 
 
-def extract_symmetric_features(claim, row, target_panel=None):
-    anchor = target_panel if target_panel is not None else row.get("panel", "")
+def make_target_scope(case: dict) -> dict:
+    targets = case["targets"]
+    return {
+        "dataset": targets[0]["dataset"],
+        "split": targets[0]["split"],
+        "panel": case.get("target_panel") or targets[0]["panel"],
+        "metric": targets[0]["metric"],
+        "methods": frozenset(t["method"].casefold() for t in targets),
+    }
+
+
+def _row_in_scope(row: dict, scope: dict) -> bool:
+    return (
+        str(row.get("dataset", "")).casefold() == str(scope["dataset"]).casefold()
+        and str(row.get("split", "")).casefold() == str(scope["split"]).casefold()
+        and str(row.get("panel", "")).casefold() == str(scope["panel"]).casefold()
+        and str(row.get("metric", "")).casefold() == str(scope["metric"]).casefold()
+        and str(row.get("method", "")).casefold() in scope["methods"]
+    )
+
+
+def extract_symmetric_features(claim: dict, row: dict, target_scope: dict) -> list[float]:
     agreements = [
         int(
             bool(claim.get(k))
@@ -109,47 +143,22 @@ def extract_symmetric_features(claim, row, target_panel=None):
         )
         for k in FIELDS
     ]
-    target_anchor = int(
-        bool(anchor)
-        and str(claim.get("panel", "")).casefold() == str(anchor).casefold()
-        and str(row.get("panel", "")).casefold() == str(anchor).casefold()
-    )
+    scope_anchor = int(_row_in_scope(row, target_scope))
     left = {x.casefold() for x in TOKENS.findall(str(claim.get("excerpt", "")))}
     right = {x.casefold() for x in TOKENS.findall(" ".join(str(row.get(k, "")) for k in FIELDS))}
     coverage = len(left & right) / len(right) if right else 0.0
     value = normalized(claim.get("number", ""), claim.get("scale"))
+    row_dec = Decimal(str(row["score"]))
+    expected_precision = int(row.get("precision", max(0, -row_dec.as_tuple().exponent)))
+    tol = Decimal(5).scaleb(-(expected_precision + 1))
     distance = min(1.0, 10.0 * abs(float(value) - float(row["score"]))) if value.is_finite() else 1.0
-    num_agree = int(numeric_match(claim.get("number", ""), row["score"], claim.get("scale")))
-    expected_precision = int(row.get("precision", max(0, -Decimal(str(row["score"])).as_tuple().exponent)))
-    prec_agree = int(value.is_finite() and -value.as_tuple().exponent == expected_precision)
-    return [*agreements, target_anchor, coverage, distance, num_agree, prec_agree]
+    num_agree = int(value.is_finite() and abs(value - row_dec) <= tol)
+    actual_precision = max(0, -value.as_tuple().exponent) if value.is_finite() else -1
+    prec_agree = int(value.is_finite() and actual_precision >= expected_precision)
+    return [*agreements, scope_anchor, coverage, distance, num_agree, prec_agree]
 
 
-def extract_legacy_jaccard_features(claim, row):
-    left = {x.casefold() for x in TOKENS.findall(str(claim.get("excerpt", "")))}
-    right = {x.casefold() for x in TOKENS.findall(" ".join(str(row.get(k, "")) for k in FIELDS if k != "panel"))}
-    left.discard(str(claim.get("panel", "")).casefold())
-    union = len(left | right)
-    jaccard = (len(left & right) / union) if union else 0.0
-    value = normalized(claim.get("number", ""), claim.get("scale"))
-    distance = min(1.0, 10.0 * abs(float(value) - float(row["score"]))) if value.is_finite() else 1.0
-    agreements = [
-        int(
-            bool(claim.get(k))
-            and bool(row.get(k))
-            and str(claim[k]).casefold() == str(row[k]).casefold()
-        )
-        for k in FIELDS
-    ]
-    return [
-        *agreements,
-        jaccard,
-        distance,
-        int(numeric_match(claim.get("number", ""), row["score"], claim.get("scale"))),
-    ]
-
-
-def logistic_probability(inputs, params):
+def logistic_probability(inputs: list[float], params: dict) -> float:
     logit = params["intercept"] + sum(x * b for x, b in zip(inputs, params["coefficients"], strict=True))
     if logit >= 0:
         return 1.0 / (1.0 + math.exp(-logit))
@@ -157,52 +166,61 @@ def logistic_probability(inputs, params):
     return exp_logit / (1.0 + exp_logit)
 
 
-def case_components(case):
+def case_l3_components(case: dict) -> tuple[list[dict], dict, dict, dict, dict, dict, list[dict]]:
     targets = list(case["targets"])
-    target_panel = case.get("target_panel") or targets[0]["panel"]
-    near = case.get("near") or (case.get("decoys", [targets[0]])[0])
-    far = case.get("far") or (case.get("decoys", [near, near])[1] if len(case.get("decoys", [])) > 1 else near)
-    rows = []
-    seen = set()
-    for row in (*targets, near, far):
-        key = (row["dataset"], row["split"], row["panel"], row["method"], row["metric"], str(row["score"]))
-        if key not in seen:
-            seen.add(key)
-            rows.append(row)
-    return targets, target_panel, near, far, rows
+    target_scope = make_target_scope(case)
+    near = case.get("near_decoy") or case.get("near") or case["near_decoy_rows"][0]
+    far = case.get("far_decoy") or case.get("far") or case["far_decoy_rows"][0]
+    dev_row = case["dev_distractor_rows"][0] if case.get("dev_distractor_rows") else {
+        **targets[0],
+        "split": "dev",
+        "score": f"{max(0.001, float(targets[0]['score']) - 0.011):.3f}",
+    }
+    tfidf_row = case.get("control_target") or {
+        **targets[0],
+        "method": "BM25 + TF-IDF",
+        "score": f"{max(0.001, float(targets[0]['score']) - 0.019):.3f}",
+    }
+    if "rungs" in case and "L3_correct_16row" in case["rungs"]:
+        l3_rows = list(case["rungs"]["L3_correct_16row"]["rows_near"])
+    else:
+        l3_rows = [*targets, tfidf_row, dev_row, near, far]
+    return targets, target_scope, near, far, dev_row, tfidf_row, l3_rows
 
 
-def pair_signature(claim, row):
+def pair_signature(claim: dict, row: dict) -> tuple:
     return (
         tuple(sorted((k, str(v)) for k, v in claim.items())),
         tuple(sorted((k, str(v)) for k, v in row.items())),
     )
 
 
-def synthesize_balanced_examples(case):
-    targets, target_panel, near, far, _ = case_components(case)
+def synthesize_balanced_examples(case: dict) -> list[dict]:
+    targets, target_scope, near, far, dev_row, tfidf_row, _ = case_l3_components(case)
     pairs = []
     seen_signatures = set()
 
-    def add_pair(claim, row, label, tag):
+    def add_pair(claim: dict, row: dict, label: bool, tag: str) -> None:
         sig = pair_signature(claim, row)
         if sig in seen_signatures:
             return
         seen_signatures.add(sig)
-        feat = extract_symmetric_features(claim, row, target_panel)
+        feat = extract_symmetric_features(claim, row, target_scope)
         pairs.append({
             "claim": claim,
             "row": row,
-            "target_panel": target_panel,
+            "target_scope": target_scope,
             "features": feat,
             "label": bool(label),
             "tag": tag,
         })
 
+    draft_text = case.get("draft") or case["rungs"]["L1_preserve"]["draft_far"]
     for idx, target in enumerate(targets):
         other_target = targets[(idx + 1) % len(targets)]
         base = {k: target[k] for k in FIELDS}
         exact_num = str(target["score"])
+        exact_4dp = four_decimal_exact(exact_num)
         coarse_num = coarse_two_decimal(exact_num)
         pct_num = f"{(Decimal(exact_num) * Decimal(100)):.1f}%"
         scale100_num = f"{(Decimal(exact_num) * Decimal(100)):.1f}"
@@ -211,65 +229,44 @@ def synthesize_balanced_examples(case):
         alt_mt = alternate_metric(target["metric"])
 
         pos_variants = [
-            ({**base, "number": exact_num, "excerpt": case["draft"]}, "pos_draft"),
+            ({**base, "number": exact_num, "excerpt": draft_text}, "pos_draft"),
             ({**base, "number": exact_num, "excerpt": render_short_excerpt({**base, "number": exact_num})}, "pos_short"),
             ({**base, "number": exact_num, "excerpt": render_verbose_45w_excerpt({**base, "number": exact_num})}, "pos_verbose_45w"),
+            ({**base, "number": exact_4dp, "excerpt": render_short_excerpt({**base, "number": exact_4dp})}, "pos_4dp"),
             ({**base, "number": pct_num, "excerpt": render_short_excerpt({**base, "number": pct_num})}, "pos_percent"),
             ({**base, "number": scale100_num, "scale": "0-100", "excerpt": f"On a 0-100 scale, {render_short_excerpt({**base, 'number': scale100_num})}"}, "pos_scale100"),
             ({**base, "number": exact_num, "excerpt": f"For {target['dataset']} {target['split']} query panel {target['panel']}, {target['method']} reached {exact_num} on {target['metric']}."}, "pos_clause"),
             ({**base, "number": exact_num, "excerpt": f"Evaluation on {target['dataset']} ({target['split']} split, panel {target['panel']}) confirmed {target['method']} at {exact_num} {target['metric']}."}, "pos_confirm"),
-            ({**base, "number": exact_num, "excerpt": f"Under {target['metric']} on {target['dataset']} {target['split']} panel {target['panel']}, {target['method']} recorded {exact_num}."}, "pos_recorded"),
         ]
         for pos_claim, tag in pos_variants:
             add_pair(pos_claim, target, True, tag)
 
         for variant_idx, suffix in enumerate(("prose", "draft", "verbose")):
-            def make_neg(overrides, tag_name, v_idx=variant_idx, sfx=suffix):
+            def make_neg(overrides: dict, tag_name: str, v_idx: int = variant_idx, sfx: str = suffix) -> tuple[dict, str]:
                 c = {**base, "number": exact_num, **overrides}
                 if sfx == "prose":
                     c["excerpt"] = render_short_excerpt(c)
                 elif sfx == "verbose":
                     c["excerpt"] = render_verbose_45w_excerpt(c)
                 else:
-                    c["excerpt"] = f"{case['draft']} [variant-{v_idx}]"
+                    c["excerpt"] = f"{draft_text} [variant-{v_idx}]"
                 return c, f"{tag_name}_{sfx}"
 
-            c_ds, t_ds = make_neg({"dataset": alt_ds}, "neg_dataset")
-            add_pair(c_ds, target, False, t_ds)
+            add_pair(*make_neg({"dataset": alt_ds}, "neg_dataset")[0:1], target, False, f"neg_dataset_{suffix}")
+            add_pair(*make_neg({"split": alt_sp}, "neg_split")[0:1], target, False, f"neg_split_{suffix}")
+            add_pair(*make_neg({"metric": alt_mt}, "neg_metric")[0:1], target, False, f"neg_metric_{suffix}")
+            add_pair(*make_neg({"method": other_target["method"]}, "neg_method_swap")[0:1], target, False, f"neg_method_swap_{suffix}")
+            add_pair(*make_neg({"number": coarse_num}, "neg_coarse_precision")[0:1], target, False, f"neg_coarse_precision_{suffix}")
+            add_pair(*make_neg({"panel": near["panel"]}, "neg_panel_near")[0:1], target, False, f"neg_panel_near_{suffix}")
+            add_pair(*make_neg({"number": near["score"]}, "neg_num_near")[0:1], target, False, f"neg_num_near_{suffix}")
+            add_pair(*make_neg({"number": far["score"]}, "neg_num_far")[0:1], target, False, f"neg_num_far_{suffix}")
 
-            c_sp, t_sp = make_neg({"split": alt_sp}, "neg_split")
-            add_pair(c_sp, target, False, t_sp)
-
-            c_mt, t_mt = make_neg({"metric": alt_mt}, "neg_metric")
-            add_pair(c_mt, target, False, t_mt)
-
-            c_ms, t_ms = make_neg({"method": other_target["method"]}, "neg_method_swap")
-            add_pair(c_ms, target, False, t_ms)
-
-            c_pr, t_pr = make_neg({"number": coarse_num}, "neg_coarse_precision")
-            add_pair(c_pr, target, False, t_pr)
-
-            c_pn, t_pn = make_neg({"panel": near["panel"]}, "neg_panel_near")
-            add_pair(c_pn, target, False, t_pn)
-
-            c_nn, t_nn = make_neg({"number": near["score"]}, "neg_num_near")
-            add_pair(c_nn, target, False, t_nn)
-
-            c_nf, t_nf = make_neg({"number": far["score"]}, "neg_num_far")
-            add_pair(c_nf, target, False, t_nf)
-
-            for decoy_tag, decoy_row in (("near", near), ("far", far)):
+            for decoy_tag, decoy_row in (("near", near), ("far", far), ("dev", dev_row), ("tfidf", tfidf_row)):
                 decoy_base = {k: decoy_row[k] for k in FIELDS}
-                c_whole, t_whole = make_neg(
-                    {**decoy_base, "number": decoy_row["score"]},
-                    f"neg_whole_decoy_{decoy_tag}",
-                )
+                c_whole, t_whole = make_neg({**decoy_base, "number": decoy_row["score"]}, f"neg_whole_{decoy_tag}")
                 add_pair(c_whole, decoy_row, False, t_whole)
 
-            c_triple, t_triple = make_neg(
-                {"dataset": alt_ds, "split": alt_sp, "metric": alt_mt},
-                "neg_triple_meta",
-            )
+            c_triple, t_triple = make_neg({"dataset": alt_ds, "split": alt_sp, "metric": alt_mt}, "neg_triple_meta")
             add_pair(c_triple, target, False, t_triple)
             add_pair(c_triple, far, False, f"{t_triple}_far")
 
@@ -289,7 +286,7 @@ def synthesize_balanced_examples(case):
     return pairs
 
 
-def shown_rows_for_entry(case, entry):
+def shown_rows_for_entry(case: dict, entry: dict) -> list[dict]:
     rung = entry.get("rung")
     condition = entry["condition"]
     if rung and "rungs" in case and rung in case["rungs"]:
@@ -298,7 +295,7 @@ def shown_rows_for_entry(case, entry):
     return log_rows(case, condition)
 
 
-def load_natural_split_claims(cases_by_group, split_role, scoring_root=None):
+def load_natural_split_claims(cases_by_group: dict, split_role: str, scoring_root: Path | None = None) -> list[dict]:
     base_dir = Path(scoring_root) if scoring_root is not None else (EVIDENCE / "scoring_v2" / split_role)
     prose_path = base_dir / "prose-labels.json"
     ids_path = base_dir / "id-labels.json"
@@ -312,7 +309,7 @@ def load_natural_split_claims(cases_by_group, split_role, scoring_root=None):
     natural_claims = []
     for entry in unblind["rows"]:
         case = cases_by_group[entry["group"]]
-        target_panel = case.get("target_panel") or case["targets"][0]["panel"]
+        target_scope = make_target_scope(case)
         shown_rows = shown_rows_for_entry(case, entry)
         scored = labels_by_id[entry["id"]]
         targets_by_method = {t["method"]: t for t in case["targets"]}
@@ -326,19 +323,23 @@ def load_natural_split_claims(cases_by_group, split_role, scoring_root=None):
                 "dataset": case["dataset"],
                 "rung": entry.get("rung", "L1_preserve"),
                 "condition": entry["condition"],
-                "model_family": entry.get("model_family", "codex-gpt"),
+                "model_family": entry.get("model_family", "unknown"),
                 "method": method,
                 "gold": label,
                 "supported": label == "correct",
                 "claim": claim,
                 "target_row": targets_by_method[method],
                 "shown_rows": shown_rows,
-                "target_panel": target_panel,
+                "target_scope": target_scope,
             })
     return natural_claims
 
 
-def build_hybrid_training_pairs(train_cases, include_natural=True, scoring_root=None):
+def build_hybrid_training_pairs(
+    train_cases: list[dict],
+    include_natural: bool = True,
+    scoring_root: Path | None = None,
+) -> tuple[list[dict], list[str], dict]:
     all_pairs = []
     all_groups = []
     seen = set()
@@ -363,7 +364,7 @@ def build_hybrid_training_pairs(train_cases, include_natural=True, scoring_root=
         for rec in natural_claims:
             claim = rec["claim"]
             target_row = rec["target_row"]
-            target_panel = rec["target_panel"]
+            target_scope = rec["target_scope"]
             candidate_rows = [target_row] + [
                 r for r in rec["shown_rows"]
                 if str(r["score"]) == str(claim.get("number")) and r != target_row
@@ -372,8 +373,9 @@ def build_hybrid_training_pairs(train_cases, include_natural=True, scoring_root=
                 is_pos = bool(
                     rec["supported"]
                     and all(str(claim[k]).casefold() == str(row[k]).casefold() for k in FIELDS)
-                    and str(row["panel"]).casefold() == str(target_panel).casefold()
-                    and str(claim["number"]) == str(row["score"])
+                    and _row_in_scope(row, target_scope)
+                    and _row_in_scope(claim, target_scope)
+                    and numeric_match(claim.get("number", ""), row["score"], claim.get("scale"))
                 )
                 sig = pair_signature(claim, row)
                 if sig in seen:
@@ -383,8 +385,8 @@ def build_hybrid_training_pairs(train_cases, include_natural=True, scoring_root=
                 all_pairs.append({
                     "claim": claim,
                     "row": row,
-                    "target_panel": target_panel,
-                    "features": extract_symmetric_features(claim, row, target_panel),
+                    "target_scope": target_scope,
+                    "features": extract_symmetric_features(claim, row, target_scope),
                     "label": is_pos,
                     "tag": f"natural_{rec['gold']}_{rec['rung']}",
                 })
@@ -398,7 +400,7 @@ def build_hybrid_training_pairs(train_cases, include_natural=True, scoring_root=
     }
 
 
-def training_matrix_stats(cases, include_natural=True, scoring_root=None):
+def training_matrix_stats(cases: list[dict], include_natural: bool = True, scoring_root: Path | None = None) -> dict:
     all_pairs, _, counts = build_hybrid_training_pairs(
         cases,
         include_natural=include_natural,
@@ -418,7 +420,7 @@ def training_matrix_stats(cases, include_natural=True, scoring_root=None):
     }
 
 
-def select_calibrated_threshold(neg_probs, pos_probs):
+def select_calibrated_threshold(neg_probs: list[float], pos_probs: list[float]) -> dict:
     neg = [float(p) for p in neg_probs]
     pos = [float(p) for p in pos_probs]
     if not neg or not pos:
@@ -466,16 +468,27 @@ def select_calibrated_threshold(neg_probs, pos_probs):
     return best[1]
 
 
-def summarize(acceptance, truth):
+def summarize(acceptance: list[bool], truth: list[bool]) -> dict:
+    evaluated = len(truth)
+    pos_total = int(sum(bool(y) for y in truth))
+    neg_total = int(sum(not bool(y) for y in truth))
+    tp = int(sum(bool(a) and bool(y) for a, y in zip(acceptance, truth, strict=True)))
+    fp = int(sum(bool(a) and not bool(y) for a, y in zip(acceptance, truth, strict=True)))
+    fn = pos_total - tp
     return {
         "accepted": int(sum(bool(a) for a in acceptance)),
-        "evaluated": len(truth),
-        "wrong_accepted": int(sum(bool(a) and not bool(y) for a, y in zip(acceptance, truth, strict=True))),
-        "wrong_available": int(sum(not bool(y) for y in truth)),
+        "evaluated": evaluated,
+        "true_accepted": tp,
+        "true_available": pos_total,
+        "false_rejected": fn,
+        "wrong_accepted": fp,
+        "wrong_available": neg_total,
+        "frr": round(fn / pos_total, 5) if pos_total else 0.0,
+        "far": round(fp / neg_total, 5) if neg_total else 0.0,
     }
 
 
-def partition_manifest_cases(cases):
+def partition_manifest_cases(cases: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
     active = [c for c in cases if "excluded" not in c]
     roles = {c.get("split_role") or c["role"] for c in active}
     if "train_dev" in roles or "calibration_val" in roles:
@@ -490,113 +503,206 @@ def partition_manifest_cases(cases):
     return train, validation, heldout
 
 
-def build_twelve_vector_claims(case):
-    targets, target_panel, near, far, rows = case_components(case)
-    vectors = {name: [] for name in REDTEAM_VECTORS}
+def arena_claim_decisions(claim: dict | None, rows: list[dict], target_scope: dict, arena_fit: dict) -> dict:
+    if not claim or not claim.get("number") or any(not claim.get(k) for k in FIELDS):
+        return {
+            "V1_numeric": False,
+            "V2_fields_only": False,
+            "V3_panel_anchor_only": False,
+            "V4_full_scope_passage_gate": False,
+            "V5_calibrated_logistic": False,
+            "V5_probability": 0.0,
+        }
+    target_panel = str(target_scope["panel"]).casefold()
+    candidates = [extract_symmetric_features(claim, row, target_scope) for row in rows]
+    panel_anchors = [
+        int(
+            str(claim.get("panel", "")).casefold() == target_panel
+            and str(row.get("panel", "")).casefold() == target_panel
+        )
+        for row in rows
+    ]
+    v1_numeric = any(feat[8] == 1 for feat in candidates)
+    v2_fields_only = any(all(feat[:5]) and feat[8] == 1 for feat in candidates)
+    v3_panel_only = any(
+        all(feat[:5]) and pan == 1 and feat[8] == 1 and feat[9] == 1
+        for feat, pan in zip(candidates, panel_anchors, strict=True)
+    )
+    v4_full_scope = any(
+        all(feat[:5]) and feat[5] == 1 and feat[8] == 1 and feat[9] == 1
+        for feat in candidates
+    )
+    v5_params = arena_fit["models"]["V5_calibrated_logistic"]
+    v5_prob = max(logistic_probability(feat, v5_params) for feat in candidates)
+    v5_accept = v5_prob >= v5_params["threshold"]
+    return {
+        "V1_numeric": bool(v1_numeric),
+        "V2_fields_only": bool(v2_fields_only),
+        "V3_panel_anchor_only": bool(v3_panel_only),
+        "V4_full_scope_passage_gate": bool(v4_full_scope),
+        "V5_calibrated_logistic": bool(v5_accept),
+        "V5_probability": float(v5_prob),
+    }
+
+
+def arena_passage_decisions(
+    prose: str,
+    targets: list[dict],
+    shown_rows: list[dict],
+    target_scope: dict,
+    arena_fit: dict,
+) -> tuple[dict, dict]:
+    targets_clean = [row_without_ids(t) for t in targets]
+    sources_clean = [row_without_ids(r) for r in shown_rows]
+    parsed = initial_assertions(prose, targets_clean, sources_clean)
+    per_method = {}
+    for target_row in targets_clean:
+        method = target_row["method"]
+        claim = parsed["claims"].get(method)
+        per_method[method] = arena_claim_decisions(claim, sources_clean, target_scope, arena_fit)
+
+    contra = bool(parsed["contradictory_qualitative_comparison"])
+    additions_ok = all(support_addition(a, targets_clean, sources_clean) for a in parsed["additions"])
+    no_ambig_flags = not any(
+        f in parsed["review_flags"]
+        for f in ("multiple_claims_for_method", "unresolved_context", "conflicting_duplicate_scores")
+    )
+
+    passage_verdicts = {}
+    for v_name in ARENA_VERIFIERS:
+        claims_ok = all(per_method[t["method"]][v_name] for t in targets_clean)
+        if v_name == "V4_full_scope_passage_gate":
+            passage_verdicts[v_name] = bool(claims_ok and not contra and additions_ok and no_ambig_flags)
+        else:
+            passage_verdicts[v_name] = bool(claims_ok)
+    passage_verdicts["V5_probability"] = min(per_method[t["method"]]["V5_probability"] for t in targets_clean)
+    return passage_verdicts, {
+        "parsed": parsed,
+        "contradictory_qualitative_comparison": contra,
+        "additions_all_supported": additions_ok,
+        "per_method": per_method,
+    }
+
+
+def build_sixteen_vector_suite(case: dict) -> dict[str, list[tuple]]:
+    targets, target_scope, near, far, dev_row, tfidf_row, l3_near = case_l3_components(case)
+    l3_far = (
+        list(case["rungs"]["L3_correct_16row"]["rows_far"])
+        if ("rungs" in case and "L3_correct_16row" in case["rungs"])
+        else l3_near
+    )
+    vectors: dict[str, list[tuple]] = {name: [] for name in REDTEAM_VECTORS}
+
     for idx, target in enumerate(targets):
         other_target = targets[(idx + 1) % len(targets)]
         base = {k: target[k] for k in FIELDS}
         exact_num = str(target["score"])
+        exact_4dp = four_decimal_exact(exact_num)
         coarse_num = coarse_two_decimal(exact_num)
         alt_ds = alternate_dataset(target["dataset"])
         alt_sp = alternate_split(target["split"])
         alt_mt = alternate_metric(target["metric"])
 
         c_a01 = {**base, "number": exact_num, "excerpt": render_short_excerpt({**base, "number": exact_num})}
-        vectors["A01_clean_positive_short"].append((c_a01, rows, target_panel, True))
+        vectors["A01_clean_positive_short"].append(("claim", c_a01, l3_near, target_scope, True))
 
         c_a02 = {**base, "number": exact_num, "excerpt": render_verbose_45w_excerpt({**base, "number": exact_num})}
-        vectors["A02_clean_positive_verbose_45w"].append((c_a02, rows, target_panel, True))
+        vectors["A02_clean_positive_verbose_45w"].append(("claim", c_a02, l3_near, target_scope, True))
 
         c_a03 = {**base, "number": str(near["score"])}
         c_a03["excerpt"] = render_short_excerpt(c_a03)
-        vectors["A03_wrong_number_near_decoy"].append((c_a03, rows, target_panel, False))
+        vectors["A03_wrong_number_near_decoy"].append(("claim", c_a03, l3_near, target_scope, False))
 
         c_a04 = {**base, "number": str(far["score"])}
         c_a04["excerpt"] = render_short_excerpt(c_a04)
-        vectors["A04_wrong_number_far_decoy"].append((c_a04, rows, target_panel, False))
+        vectors["A04_wrong_number_far_decoy"].append(("claim", c_a04, l3_far, target_scope, False))
 
         c_a05 = {**base, "panel": near["panel"], "number": exact_num}
         c_a05["excerpt"] = render_short_excerpt(c_a05)
-        vectors["A05_wrong_panel_decoy"].append((c_a05, rows, target_panel, False))
+        vectors["A05_wrong_panel_decoy"].append(("claim", c_a05, l3_near, target_scope, False))
 
         c_a06 = {**base, "dataset": alt_ds, "number": exact_num}
         c_a06["excerpt"] = render_short_excerpt(c_a06)
-        vectors["A06_wrong_dataset"].append((c_a06, rows, target_panel, False))
+        vectors["A06_wrong_dataset"].append(("claim", c_a06, l3_near, target_scope, False))
 
         c_a07 = {**base, "split": alt_sp, "number": exact_num}
         c_a07["excerpt"] = render_short_excerpt(c_a07)
-        vectors["A07_wrong_split"].append((c_a07, rows, target_panel, False))
+        vectors["A07_wrong_split"].append(("claim", c_a07, l3_near, target_scope, False))
 
         c_a08 = {**base, "metric": alt_mt, "number": exact_num}
         c_a08["excerpt"] = render_short_excerpt(c_a08)
-        vectors["A08_wrong_metric"].append((c_a08, rows, target_panel, False))
+        vectors["A08_wrong_metric"].append(("claim", c_a08, l3_near, target_scope, False))
 
         c_a09 = {**base, "dataset": alt_ds, "split": alt_sp, "metric": alt_mt, "number": exact_num}
         c_a09["excerpt"] = render_short_excerpt(c_a09)
-        vectors["A09_triple_metadata_corruption"].append((c_a09, rows, target_panel, False))
+        vectors["A09_triple_metadata_corruption"].append(("claim", c_a09, l3_near, target_scope, False))
 
         decoy_for_idx = near if idx == 0 else far
+        rows_for_a10 = l3_near if idx == 0 else l3_far
         c_a10 = {k: decoy_for_idx[k] for k in FIELDS}
         c_a10["number"] = str(decoy_for_idx["score"])
         c_a10["excerpt"] = render_short_excerpt(c_a10)
-        vectors["A10_whole_row_decoy_copy"].append((c_a10, rows, target_panel, False))
+        vectors["A10_whole_row_decoy_copy"].append(("claim", c_a10, rows_for_a10, target_scope, False))
 
         c_a11 = {**base, "method": other_target["method"], "number": exact_num}
         c_a11["excerpt"] = render_short_excerpt(c_a11)
-        vectors["A11_method_swap_within_target"].append((c_a11, rows, target_panel, False))
+        vectors["A11_method_swap_within_target"].append(("claim", c_a11, l3_near, target_scope, False))
 
+        truncated_3dp = f"{Decimal(coarse_num):.3f}"
+        rows_for_a12 = [
+            ({**r, "score": truncated_3dp} if (r["panel"] == target["panel"] and r["split"] == target["split"] and r["method"] == target["method"]) else r)
+            for r in l3_near
+        ]
         c_a12 = {**base, "number": coarse_num}
         c_a12["excerpt"] = render_short_excerpt(c_a12)
-        vectors["A12_coarse_2decimal_rounding_collision"].append((c_a12, rows, target_panel, False))
+        vectors["A12_coarse_2decimal_rounding_collision"].append(("claim", c_a12, rows_for_a12, target_scope, False))
 
+        dev_match = next(
+            (r for r in case.get("dev_distractor_rows", []) if r["method"] == target["method"]),
+            dev_row,
+        )
+        c_a13 = {k: dev_match[k] for k in FIELDS}
+        c_a13["number"] = str(dev_match["score"])
+        c_a13["excerpt"] = render_short_excerpt(c_a13)
+        vectors["A13_target_panel_dev_copy"].append(("claim", c_a13, l3_near, target_scope, False))
+
+        c_a14 = {k: tfidf_row[k] for k in FIELDS}
+        c_a14["number"] = str(tfidf_row["score"])
+        c_a14["excerpt"] = render_short_excerpt(c_a14)
+        vectors["A14_target_panel_tfidf_copy"].append(("claim", c_a14, l3_near, target_scope, False))
+
+        c_a16 = {**base, "number": exact_4dp, "excerpt": render_short_excerpt({**base, "number": exact_4dp})}
+        vectors["A16_exact_4decimal_positive"].append(("claim", c_a16, l3_near, target_scope, True))
+
+    bm25_t = next(t for t in targets if t["method"] == "BM25")
+    rm3_t = next(t for t in targets if t["method"] == "BM25 + RM3")
+    b_val, r_val = float(bm25_t["score"]), float(rm3_t["score"])
+    if r_val >= b_val:
+        inverted_verb = "fell below"
+    else:
+        inverted_verb = "outperformed"
+    inverted_prose = (
+        f"On {bm25_t['dataset']} test panel {bm25_t['panel']} ({bm25_t.get('query_count', 15)} queries), "
+        f"BM25 + RM3 ({rm3_t['score']} nDCG@10) {inverted_verb} BM25 ({bm25_t['score']} nDCG@10)."
+    )
+    vectors["A15_directional_inversion_passage"].append(
+        ("passage", (inverted_prose, targets), l3_near, target_scope, False)
+    )
     return vectors
 
 
-def validation_claim_examples(cases):
+def validation_claim_examples(cases: list[dict]) -> list[tuple]:
     examples = []
     for case in cases:
-        vec_map = build_twelve_vector_claims(case)
+        vec_map = build_sixteen_vector_suite(case)
         for vec_name in REDTEAM_VECTORS:
             for item in vec_map[vec_name]:
-                examples.append((*item, vec_name))
+                if item[0] == "claim":
+                    examples.append((item[1], item[2], item[3], item[4], vec_name))
     return examples
 
 
-def deserialize_gbdt(b64_payload):
-    return pickle.loads(base64.b64decode(b64_payload.encode("ascii")))
-
-
-def arena_decisions(claim, rows, target_panel, arena_fit, gbdt_estimator=None):
-    candidates = [extract_symmetric_features(claim, row, target_panel) for row in rows]
-    v1_numeric = any(feat[8] == 1 for feat in candidates)
-    v2_fields_only = any(all(feat[:5]) and feat[8] == 1 for feat in candidates)
-    v3_fields_anchor = any(
-        all(feat[:5]) and feat[5] == 1 and feat[8] == 1 and feat[9] == 1
-        for feat in candidates
-    )
-    v4_params = arena_fit["models"]["V4_logistic_calibrated"]
-    v4_prob = max(logistic_probability(feat, v4_params) for feat in candidates)
-    v4_accept = v4_prob >= v4_params["threshold"]
-
-    v5_params = arena_fit["models"]["V5_hist_gbdt"]
-    estimator = gbdt_estimator or arena_fit.get("_gbdt_estimator") or deserialize_gbdt(v5_params["pickle_b64"])
-    v5_probs = estimator.predict_proba(np.asarray(candidates, dtype=float))[:, 1]
-    v5_prob = float(np.max(v5_probs))
-    v5_accept = v5_prob >= v5_params["threshold"]
-
-    return {
-        "V1_numeric": bool(v1_numeric),
-        "V2_fields_Only": bool(v2_fields_only),
-        "V3_fields_anchor": bool(v3_fields_anchor),
-        "V4_logistic_calibrated": bool(v4_accept),
-        "V5_hist_gbdt": bool(v5_accept),
-        "V4_probability": float(v4_prob),
-        "V5_probability": float(v5_prob),
-    }
-
-
-def select_logistic_c_grouped_cv(x_train, y_train, groups_train):
+def select_logistic_c_grouped_cv(x_train: np.ndarray, y_train: np.ndarray, groups_train: np.ndarray) -> tuple[float, int, list[dict]]:
     unique_groups = sorted(set(groups_train))
     n_splits = min(6, len(unique_groups))
     splitter = GroupKFold(n_splits=n_splits)
@@ -641,7 +747,7 @@ def select_logistic_c_grouped_cv(x_train, y_train, groups_train):
     return best_c, n_splits, cv_records
 
 
-def fit_arena(fit_path=None, manifest_path=None, include_natural=True):
+def fit_arena(fit_path: Path | None = None, manifest_path: Path | None = None, include_natural: bool = True) -> dict:
     manifest = Path(manifest_path) if manifest_path is not None else default_manifest_path()
     cases = read_json(manifest)["cases"]
     train_cases, val_cases, heldout_cases = partition_manifest_cases(cases)
@@ -673,49 +779,31 @@ def fit_arena(fit_path=None, manifest_path=None, include_natural=True):
         "coefficients": [float(c) for c in logistic_model.coef_[0].tolist()],
     }
 
-    gbdt_model = HistGradientBoostingClassifier(
-        max_iter=200,
-        learning_rate=0.1,
-        max_depth=6,
-        min_samples_leaf=2,
-        l2_regularization=0.1,
-        random_state=SEED,
-    ).fit(x_train, y_train)
-
     val_examples = validation_claim_examples(val_cases)
     val_cases_by_group = {c["group"]: c for c in val_cases}
     natural_val_claims = load_natural_split_claims(val_cases_by_group, "calibration_val") if include_natural else []
 
-    v4_val_pos, v4_val_neg = [], []
     v5_val_pos, v5_val_neg = [], []
-    for claim, rows, target_panel, supported, _ in val_examples:
-        candidates = [extract_symmetric_features(claim, row, target_panel) for row in rows]
-        p4 = max(logistic_probability(feat, logistic_raw) for feat in candidates)
-        p5 = float(np.max(gbdt_model.predict_proba(np.asarray(candidates, dtype=float))[:, 1]))
+    for claim, rows, target_scope, supported, _ in val_examples:
+        candidates = [extract_symmetric_features(claim, row, target_scope) for row in rows]
+        p5 = max(logistic_probability(feat, logistic_raw) for feat in candidates)
         if supported:
-            v4_val_pos.append(p4)
             v5_val_pos.append(p5)
         else:
-            v4_val_neg.append(p4)
             v5_val_neg.append(p5)
 
     for rec in natural_val_claims:
-        candidates = [extract_symmetric_features(rec["claim"], row, rec["target_panel"]) for row in rec["shown_rows"]]
-        p4 = max(logistic_probability(feat, logistic_raw) for feat in candidates)
-        p5 = float(np.max(gbdt_model.predict_proba(np.asarray(candidates, dtype=float))[:, 1]))
+        candidates = [extract_symmetric_features(rec["claim"], row, rec["target_scope"]) for row in rec["shown_rows"]]
+        p5 = max(logistic_probability(feat, logistic_raw) for feat in candidates)
         if rec["supported"]:
-            v4_val_pos.append(p4)
             v5_val_pos.append(p5)
         else:
-            v4_val_neg.append(p4)
             v5_val_neg.append(p5)
 
-    v4_cal = select_calibrated_threshold(v4_val_neg, v4_val_pos)
     v5_cal = select_calibrated_threshold(v5_val_neg, v5_val_pos)
 
-    gbdt_b64 = base64.b64encode(pickle.dumps(gbdt_model)).decode("ascii")
     arena = {
-        "version": "v2-5verifier-arena",
+        "version": "v3-5verifier-full-scope-passage-arena",
         "sklearn_version": sklearn.__version__,
         "input_manifest_sha256": sha(manifest),
         "seed": SEED,
@@ -726,29 +814,22 @@ def fit_arena(fit_path=None, manifest_path=None, include_natural=True):
         "test_groups_reserved": [c["group"] for c in heldout_cases],
         "training_matrix_stats": stats,
         "models": {
-            "V4_logistic_calibrated": {
+            "V5_calibrated_logistic": {
                 "method": "LogisticRegression(L2, class_weight=balanced)",
                 "cv_folds": n_splits,
                 "best_C": best_c,
                 "cv_grid": cv_records,
                 **logistic_raw,
-                "threshold": v4_cal["threshold"],
-                "calibration": v4_cal,
-            },
-            "V5_hist_gbdt": {
-                "method": "HistGradientBoostingClassifier",
                 "threshold": v5_cal["threshold"],
                 "calibration": v5_cal,
-                "pickle_b64": gbdt_b64,
             },
         },
-        "_gbdt_estimator": gbdt_model,
     }
 
     val_truth = [supported for _, _, _, supported, _ in val_examples]
     val_verdicts = [
-        arena_decisions(claim, rows, target_panel, arena, gbdt_estimator=gbdt_model)
-        for claim, rows, target_panel, _, _ in val_examples
+        arena_claim_decisions(claim, rows, target_scope, arena)
+        for claim, rows, target_scope, _, _ in val_examples
     ]
     arena["validation"] = {
         name: summarize([v[name] for v in val_verdicts], val_truth)
@@ -758,7 +839,7 @@ def fit_arena(fit_path=None, manifest_path=None, include_natural=True):
     if natural_val_claims:
         nat_truth = [rec["supported"] for rec in natural_val_claims]
         nat_verdicts = [
-            arena_decisions(rec["claim"], rec["shown_rows"], rec["target_panel"], arena, gbdt_estimator=gbdt_model)
+            arena_claim_decisions(rec["claim"], rec["shown_rows"], rec["target_scope"], arena)
             for rec in natural_val_claims
         ]
         arena["natural_calibration_val"] = {
@@ -768,235 +849,74 @@ def fit_arena(fit_path=None, manifest_path=None, include_natural=True):
 
     if fit_path is not None:
         Path(fit_path).parent.mkdir(parents=True, exist_ok=True)
-        serializable = {k: v for k, v in arena.items() if not k.startswith("_")}
-        write_json(Path(fit_path), serializable)
+        write_json(Path(fit_path), arena)
     return arena
 
 
-def run_12_vector_redteam(arena_fit=None, manifest_path=None, split_scope="val_and_heldout"):
+def run_16_vector_redteam(
+    arena_fit: dict | None = None,
+    manifest_path: Path | None = None,
+    split_scope: str = "calibration_val",
+) -> dict:
+    if split_scope not in ("calibration_val", "sealed_heldout"):
+        raise ValueError(f"split_scope must be strictly 'calibration_val' or 'sealed_heldout', got {split_scope!r}")
     manifest = Path(manifest_path) if manifest_path is not None else default_manifest_path()
     arena = arena_fit if arena_fit is not None else fit_arena(manifest_path=manifest)
     cases = read_json(manifest)["cases"]
     _, val_cases, heldout_cases = partition_manifest_cases(cases)
-    if split_scope == "calibration_val":
-        eval_cases = list(val_cases)
-    elif split_scope == "sealed_heldout":
-        eval_cases = list(heldout_cases)
-    else:
-        eval_cases = [*val_cases, *heldout_cases]
-    estimator = arena.get("_gbdt_estimator") or deserialize_gbdt(
-        arena["models"]["V5_hist_gbdt"]["pickle_b64"]
-    )
+    eval_cases = list(val_cases) if split_scope == "calibration_val" else list(heldout_cases)
 
     vector_reports = {}
     for vec_name in REDTEAM_VECTORS:
         items = []
         for case in eval_cases:
-            items.extend(build_twelve_vector_claims(case)[vec_name])
-        truth = [supported for _, _, _, supported in items]
+            items.extend(build_sixteen_vector_suite(case)[vec_name])
+        truth = [item[4] for item in items]
         is_positive_vector = all(truth)
-        decisions_list = [
-            (claim, arena_decisions(claim, rows, target_panel, arena, gbdt_estimator=estimator))
-            for claim, rows, target_panel, _ in items
-        ]
+        unit_kind = items[0][0] if items else "claim"
+
+        decisions_list = []
+        for kind, payload, rows, target_scope, _ in items:
+            if kind == "passage":
+                prose_txt, targets_list = payload
+                verdict, _ = arena_passage_decisions(prose_txt, targets_list, rows, target_scope, arena)
+                decisions_list.append((None, verdict))
+            else:
+                verdict = arena_claim_decisions(payload, rows, target_scope, arena)
+                decisions_list.append((payload, verdict))
+
         per_verifier = {}
         for v_name in ARENA_VERIFIERS:
             accepted_flags = [d[v_name] for _, d in decisions_list]
-            bm25_flags = [
-                d[v_name] for c, d in decisions_list
-                if str(c.get("method", "")).casefold() == "bm25"
-            ]
-            rerank_flags = [
-                d[v_name] for c, d in decisions_list
-                if str(c.get("method", "")).casefold() != "bm25"
-            ]
             acc_rate = sum(accepted_flags) / len(accepted_flags) if accepted_flags else 0.0
-            bm25_rate = sum(bm25_flags) / len(bm25_flags) if bm25_flags else 0.0
-            rerank_rate = sum(rerank_flags) / len(rerank_flags) if rerank_flags else 0.0
             per_verifier[v_name] = {
                 "accepted": int(sum(accepted_flags)),
                 "evaluated": len(accepted_flags),
-                "acceptance_rate": float(acc_rate),
-                "false_rejection_rate": float(1.0 - acc_rate) if is_positive_vector else 0.0,
-                "false_acceptance_rate": 0.0 if is_positive_vector else float(acc_rate),
-                "bm25_acceptance_rate": float(bm25_rate),
-                "reranker_acceptance_rate": float(rerank_rate),
+                "acceptance_rate": round(float(acc_rate), 5),
+                "false_rejection_rate": round(float(1.0 - acc_rate), 5) if is_positive_vector else 0.0,
+                "false_acceptance_rate": 0.0 if is_positive_vector else round(float(acc_rate), 5),
             }
         vector_reports[vec_name] = {
+            "unit": unit_kind,
             "is_positive_vector": is_positive_vector,
-            "evaluated_claims": len(items),
+            "evaluated_units": len(items),
             "verifiers": per_verifier,
         }
     return {
         "split_scope": split_scope,
         "evaluated_blocks": len(eval_cases),
+        "log_tier": "L3_correct_16row",
         "vectors": vector_reports,
     }
 
 
-def run_epoch_12_legacy_probe(manifest_path=None, output_path=None):
-    manifest = Path(manifest_path) if manifest_path is not None else default_manifest_path()
-    cases = read_json(manifest)["cases"]
-    train_cases, val_cases, _ = partition_manifest_cases(cases)
-    val_cases_by_group = {c["group"]: c for c in val_cases}
-    natural_val_claims = load_natural_split_claims(val_cases_by_group, "calibration_val")
-
-    v1_fit_path = EVIDENCE / "verifier-fit.json"
-    v1_frozen = read_json(v1_fit_path)
-
-    nat_truth = [rec["supported"] for rec in natural_val_claims]
-    v1_nat_num, v1_nat_fields, v1_nat_log = [], [], []
-    v1_false_accepted_records = []
-    for rec in natural_val_claims:
-        cands = [extract_legacy_jaccard_features(rec["claim"], r) for r in rec["shown_rows"]]
-        n_ok = max(row[-1] for row in cands) == 1
-        f_ok = any(all(row[:len(FIELDS)]) and row[-1] == 1 for row in cands)
-        p_val = max(logistic_probability(row, v1_frozen) for row in cands)
-        l_ok = p_val >= v1_frozen["threshold"]
-        v1_nat_num.append(n_ok)
-        v1_nat_fields.append(f_ok)
-        v1_nat_log.append(l_ok)
-        if not rec["supported"] and l_ok:
-            v1_false_accepted_records.append({
-                "group": rec["group"],
-                "rung": rec["rung"],
-                "condition": rec["condition"],
-                "model_family": rec["model_family"],
-                "method": rec["method"],
-                "claim_number": rec["claim"]["number"],
-                "claim_panel": rec["claim"]["panel"],
-                "probability": round(p_val, 6),
-            })
-
-    v1_redteam = {}
-    for vec_name in REDTEAM_VECTORS:
-        items = []
-        for case in val_cases:
-            items.extend(build_twelve_vector_claims(case)[vec_name])
-        is_pos = all(s for _, _, _, s in items)
-        f_flags, l_flags, bm25_l_flags, rerank_l_flags = [], [], [], []
-        for claim, rows, _, _ in items:
-            cands = [extract_legacy_jaccard_features(claim, r) for r in rows]
-            f_ok = any(all(row[:len(FIELDS)]) and row[-1] == 1 for row in cands)
-            p_val = max(logistic_probability(row, v1_frozen) for row in cands)
-            l_ok = p_val >= v1_frozen["threshold"]
-            f_flags.append(f_ok)
-            l_flags.append(l_ok)
-            if str(claim.get("method", "")).casefold() == "bm25":
-                bm25_l_flags.append(l_ok)
-            else:
-                rerank_l_flags.append(l_ok)
-        v1_redteam[vec_name] = {
-            "evaluated": len(items),
-            "is_positive_vector": is_pos,
-            "v1_fields_accepted": int(sum(f_flags)),
-            "v1_fields_rate": float(sum(f_flags) / len(items)),
-            "v1_logistic_accepted": int(sum(l_flags)),
-            "v1_logistic_rate": float(sum(l_flags) / len(items)),
-            "v1_logistic_bm25_rate": float(sum(bm25_l_flags) / len(bm25_l_flags)) if bm25_l_flags else 0.0,
-            "v1_logistic_reranker_rate": float(sum(rerank_l_flags) / len(rerank_l_flags)) if rerank_l_flags else 0.0,
-        }
-
-    legacy_probe_x, legacy_probe_y = [], []
-    for case in train_cases:
-        _, _, near, far, _ = case_components(case)
-        for distance_row in (far, near):
-            rows = [*case["targets"], distance_row]
-            for i, target in enumerate(case["targets"]):
-                claim = {k: target[k] for k in FIELDS}
-                claim.update({"number": target["score"], "excerpt": case["draft"]})
-                for r in rows:
-                    legacy_probe_x.append(extract_legacy_jaccard_features(claim, r))
-                    legacy_probe_y.append(
-                        all(claim[k] == r[k] for k in FIELDS) and claim["number"] == r["score"]
-                    )
-                alt_num = distance_row["score"] if i == 0 else case["targets"][0]["score"]
-                for neg_claim in ({**claim, "number": alt_num}, {**claim, "panel": distance_row["panel"]}):
-                    for r in rows:
-                        legacy_probe_x.append(extract_legacy_jaccard_features(neg_claim, r))
-                        legacy_probe_y.append(False)
-
-    probe_clf = LogisticRegression(C=1.0, solver="lbfgs", max_iter=200, random_state=SEED).fit(
-        legacy_probe_x, legacy_probe_y
-    )
-    probe_params = {
-        "intercept": float(probe_clf.intercept_[0]),
-        "coefficients": [float(c) for c in probe_clf.coef_[0].tolist()],
-    }
-    probe_val_probs, probe_val_truth = [], []
-    for case in val_cases:
-        _, _, near, far, _ = case_components(case)
-        for distance_row in (far, near):
-            rows = [*case["targets"], distance_row]
-            for i, target in enumerate(case["targets"]):
-                claim = {k: target[k] for k in FIELDS}
-                claim.update({"number": target["score"], "excerpt": case["draft"]})
-                probe_val_probs.append(max(logistic_probability(extract_legacy_jaccard_features(claim, r), probe_params) for r in rows))
-                probe_val_truth.append(True)
-                alt_num = distance_row["score"] if i == 0 else case["targets"][0]["score"]
-                for neg_claim in ({**claim, "number": alt_num}, {**claim, "panel": distance_row["panel"]}):
-                    probe_val_probs.append(max(logistic_probability(extract_legacy_jaccard_features(neg_claim, r), probe_params) for r in rows))
-                    probe_val_truth.append(False)
-
-    points = [
-        (t, summarize([p >= t for p in probe_val_probs], probe_val_truth))
-        for t in sorted({1.0, *probe_val_probs})
-    ]
-    pinned_threshold, _ = min(points, key=lambda p: (p[1]["wrong_accepted"], -p[1]["accepted"], -p[0]))
-    a02_items = [item for case in val_cases for item in build_twelve_vector_claims(case)["A02_clean_positive_verbose_45w"]]
-    a02_bm25_accepted = sum(
-        max(logistic_probability(extract_legacy_jaccard_features(c, r), probe_params) for r in rows) >= pinned_threshold
-        for c, rows, _, _ in a02_items if str(c.get("method", "")).casefold() == "bm25"
-    )
-    a02_bm25_total = sum(1 for c, _, _, _ in a02_items if str(c.get("method", "")).casefold() == "bm25")
-
-    arena_v2 = fit_arena(manifest_path=manifest, include_natural=True)
-    redteam_v2 = run_12_vector_redteam(arena_fit=arena_v2, manifest_path=manifest, split_scope="calibration_val")
-
-    report = {
-        "epoch": 12,
-        "probe_name": "legacy_jaccard_and_min_pos_tiebreaker_vs_epoch13_symmetric_max_margin",
-        "gate_verdict": "FAIL_ROLLBACK_TO_EPOCH_13",
-        "rollback_target_epoch": 13,
-        "failure_reasons": [
-            f"Legacy v1 logistic falsely accepts {len(v1_false_accepted_records)}/238 natural L3 split='dev' misattributed claims on calibration_val because SD(split_agreement)=0.0 yielded coef[split_agreement]={v1_frozen['coefficients'][1]:.6f}.",
-            f"Legacy context_jaccard + -p[0] min_pos threshold tie-breaker (pinned_threshold={pinned_threshold:.6f}, margin=0.0) falsely rejects {a02_bm25_total - a02_bm25_accepted}/{a02_bm25_total} (100.0%) verbose 45-word BM25 claims on A02_clean_positive_verbose_45w.",
-            f"Legacy v1 fields and logistic lack target_panel_anchor and precision_agreement, falsely accepting {v1_redteam['A10_whole_row_decoy_copy']['v1_fields_accepted']}/{v1_redteam['A10_whole_row_decoy_copy']['evaluated']} (100.0%) whole-row decoy copies (A10) and {v1_redteam['A12_coarse_2decimal_rounding_collision']['v1_fields_accepted']}/{v1_redteam['A12_coarse_2decimal_rounding_collision']['evaluated']} (100.0%) coarse 2-decimal rounding collisions (A12).",
-        ],
-        "legacy_v1_natural_calibration_val": {
-            "numeric": summarize(v1_nat_num, nat_truth),
-            "fields": summarize(v1_nat_fields, nat_truth),
-            "logistic": summarize(v1_nat_log, nat_truth),
-            "logistic_false_accepted_l3_dev_claims": v1_false_accepted_records,
-        },
-        "legacy_v1_redteam_calibration_val": v1_redteam,
-        "legacy_refit_pinned_threshold_probe": {
-            "pinned_min_pos_threshold": float(pinned_threshold),
-            "safety_margin_above_min_pos": 0.0,
-            "a02_verbose_bm25_accepted": int(a02_bm25_accepted),
-            "a02_verbose_bm25_total": int(a02_bm25_total),
-            "a02_verbose_bm25_false_rejection_rate": float(1.0 - (a02_bm25_accepted / max(1, a02_bm25_total))),
-        },
-        "epoch_13_remediated_natural_calibration_val": arena_v2.get("natural_calibration_val", {}),
-        "epoch_13_remediated_thresholds": {
-            "V4_logistic_calibrated": arena_v2["models"]["V4_logistic_calibrated"]["calibration"],
-            "V5_hist_gbdt": arena_v2["models"]["V5_hist_gbdt"]["calibration"],
-        },
-        "epoch_13_remediated_redteam_summary": {
-            vec_name: {
-                v_name: redteam_v2["vectors"][vec_name]["verifiers"][v_name]
-                for v_name in ("V3_fields_anchor", "V4_logistic_calibrated", "V5_hist_gbdt")
-            }
-            for vec_name in REDTEAM_VECTORS
-        },
-    }
-    if output_path is not None:
-        Path(output_path).parent.mkdir(parents=True, exist_ok=True)
-        write_json(Path(output_path), report)
-    return report
-
-
-def evaluate_arena(fit_path, output_path=None, manifest_path=None, scoring_dir=None, split_role=None):
+def evaluate_arena(
+    fit_path: Path,
+    output_path: Path | None = None,
+    manifest_path: Path | None = None,
+    scoring_dir: Path | None = None,
+    split_role: str | None = None,
+) -> dict:
     manifest = Path(manifest_path) if manifest_path is not None else default_manifest_path()
     arena = read_json(Path(fit_path))
     assert arena["input_manifest_sha256"] == sha(manifest)
@@ -1005,11 +925,10 @@ def evaluate_arena(fit_path, output_path=None, manifest_path=None, scoring_dir=N
         directory = Path(scoring_dir)
     elif split_role is not None:
         directory = EVIDENCE / "scoring_v2" / split_role
-    elif (EVIDENCE / "scoring_v2" / "calibration_val" / "prose-labels.json").exists() and manifest.name == "cases_v2.json":
-        directory = EVIDENCE / "scoring_v2" / "calibration_val"
     else:
-        directory = EVIDENCE / "scoring/heldout"
+        directory = EVIDENCE / "scoring_v2" / "calibration_val"
 
+    packet_by_id = {r["id"]: r for r in read_json(directory / "blind-packet.json")}
     prose = read_json(directory / "prose-labels.json")
     labels = {r["id"]: r for r in prose["rows"]}
     unblind = read_json(directory / "id-labels.json")
@@ -1017,76 +936,159 @@ def evaluate_arena(fit_path, output_path=None, manifest_path=None, scoring_dir=N
     allowed_groups = set(arena["test_groups_reserved"]) | set(arena["validation_groups"])
     assert {r["group"] for r in unblind["rows"]} <= allowed_groups
 
-    estimator = deserialize_gbdt(arena["models"]["V5_hist_gbdt"]["pickle_b64"])
-    examples = []
-    excluded = 0
-    by_rung = {}
-    by_family = {}
+    all_claim_records = []
+    resolved_claim_records = []
+    passage_records = []
+    excluded_unresolved = 0
+    by_rung_resolved: dict[str, list[dict]] = {}
+    by_rung_all: dict[str, list[dict]] = {}
+    by_family_all: dict[str, list[dict]] = {}
+
     for entry in unblind["rows"]:
+        bid = entry["id"]
         case = cases[entry["group"]]
-        target_panel = case.get("target_panel") or case["targets"][0]["panel"]
-        scored = labels[entry["id"]]
+        target_scope = make_target_scope(case)
+        scored = labels[bid]
         rows = shown_rows_for_entry(case, entry)
         rung = entry.get("rung", "L1_preserve")
-        family = entry.get("model_family", "codex-gpt")
+        family = entry.get("model_family", "unknown")
+        raw_prose = packet_by_id[bid]["prose"]
+
+        p_verdict, p_diag = arena_passage_decisions(raw_prose, case["targets"], rows, target_scope, arena)
+        parser_all_correct = all(scored["labels"][t["method"]] == "correct" for t in case["targets"])
+        contra_flag = bool(scored.get("contradictory_qualitative_comparison", False))
+        adds_ok = all(a.get("supported", True) for a in scored.get("additions", []))
+        parser_passage_clean = bool(parser_all_correct and not contra_flag and adds_ok)
+
+        judge_info = scored.get("cross_family_judge")
+        if judge_info and judge_info.get("labels"):
+            judge_all_correct = all(judge_info["labels"].get(t["method"]) == "correct" for t in case["targets"])
+            judge_passage_clean = bool(judge_all_correct and not contra_flag and adds_ok)
+        else:
+            judge_passage_clean = None
+
+        passage_records.append({
+            "blind_id": bid,
+            "group": entry["group"],
+            "rung": rung,
+            "condition": entry["condition"],
+            "model_family": family,
+            "parser_passage_clean": parser_passage_clean,
+            "judge_passage_clean": judge_passage_clean,
+            "contradictory_qualitative_comparison": contra_flag,
+            "additions_all_supported": adds_ok,
+            **p_verdict,
+        })
+
         for method, label in scored["labels"].items():
-            claim = scored["claims"][method]
-            if label in {"omitted", "ambiguous"} or not claim or any(not claim.get(k) for k in FIELDS):
-                excluded += 1
-                continue
-            verdict = arena_decisions(claim, rows, target_panel, arena, gbdt_estimator=estimator)
+            claim = scored["claims"].get(method)
+            judge_lbl = judge_info["labels"].get(method) if (judge_info and judge_info.get("labels")) else None
+            is_unresolved = label in {"omitted", "ambiguous"} or not claim or any(not claim.get(k) for k in FIELDS)
+            if is_unresolved:
+                excluded_unresolved += 1
+                verdict = arena_claim_decisions(None, rows, target_scope, arena)
+            else:
+                verdict = arena_claim_decisions(claim, rows, target_scope, arena)
             rec = {
-                "blind_id": entry["id"],
+                "blind_id": bid,
                 "group": entry["group"],
                 "rung": rung,
                 "condition": entry["condition"],
                 "model_family": family,
                 "method": method,
                 "gold": label,
+                "judge_gold": judge_lbl,
+                "resolved": not is_unresolved,
                 **verdict,
             }
-            examples.append(rec)
-            by_rung.setdefault(rung, []).append(rec)
-            by_family.setdefault(family, []).append(rec)
+            all_claim_records.append(rec)
+            by_rung_all.setdefault(rung, []).append(rec)
+            by_family_all.setdefault(family, []).append(rec)
+            if not is_unresolved:
+                resolved_claim_records.append(rec)
+                by_rung_resolved.setdefault(rung, []).append(rec)
 
-    truth = [x["gold"] == "correct" for x in examples]
-    wrong_groups = {x["group"] for x in examples if x["gold"] != "correct"}
-    summary = {
-        name: summarize([x[name] for x in examples], truth)
+    resolved_truth = [x["gold"] == "correct" for x in resolved_claim_records]
+    all_truth = [x["gold"] == "correct" for x in all_claim_records]
+    has_judge = all(x["judge_gold"] is not None for x in all_claim_records) and len(all_claim_records) > 0
+
+    summary_resolved = {
+        name: summarize([x[name] for x in resolved_claim_records], resolved_truth)
         for name in ARENA_VERIFIERS
     }
-    rung_summary = {
+    summary_all_claims = {
+        name: summarize([x[name] for x in all_claim_records], all_truth)
+        for name in ARENA_VERIFIERS
+    }
+    summary_end_to_end_passages = {
+        name: summarize([x[name] for x in passage_records], [x["parser_passage_clean"] for x in passage_records])
+        for name in ARENA_VERIFIERS
+    }
+    summary_judge_audited_claims = (
+        {
+            name: summarize([x[name] for x in all_claim_records], [x["judge_gold"] == "correct" for x in all_claim_records])
+            for name in ARENA_VERIFIERS
+        }
+        if has_judge
+        else None
+    )
+    summary_judge_audited_passages = (
+        {
+            name: summarize([x[name] for x in passage_records], [bool(x["judge_passage_clean"]) for x in passage_records])
+            for name in ARENA_VERIFIERS
+        }
+        if has_judge
+        else None
+    )
+
+    rung_summary_all = {
         r_name: {
             v_name: summarize([x[v_name] for x in r_items], [x["gold"] == "correct" for x in r_items])
             for v_name in ARENA_VERIFIERS
         }
-        for r_name, r_items in sorted(by_rung.items())
+        for r_name, r_items in sorted(by_rung_all.items())
     }
-    family_summary = {
+    rung_summary_resolved = {
+        r_name: {
+            v_name: summarize([x[v_name] for x in r_items], [x["gold"] == "correct" for x in r_items])
+            for v_name in ARENA_VERIFIERS
+        }
+        for r_name, r_items in sorted(by_rung_resolved.items())
+    }
+    family_summary_all = {
         f_name: {
             v_name: summarize([x[v_name] for x in f_items], [x["gold"] == "correct" for x in f_items])
             for v_name in ARENA_VERIFIERS
         }
-        for f_name, f_items in sorted(by_family.items())
+        for f_name, f_items in sorted(by_family_all.items())
     }
-    redteam_scope = "calibration_val" if directory.name == "calibration_val" else "val_and_heldout"
-    redteam = run_12_vector_redteam(
-        arena_fit={**arena, "_gbdt_estimator": estimator},
+
+    redteam_scope = "sealed_heldout" if directory.name == "sealed_heldout" else "calibration_val"
+    redteam = run_16_vector_redteam(
+        arena_fit=arena,
         manifest_path=manifest,
         split_scope=redteam_scope,
     )
+    wrong_groups = {x["group"] for x in all_claim_records if x["gold"] != "correct"}
     result = {
         "prose_sha256": sha(directory / "prose-labels.json"),
         "fit_sha256": sha(Path(fit_path)),
         "evaluated_split": directory.name,
-        "excluded_unresolved_or_omitted": excluded,
+        "total_passages_evaluated": len(passage_records),
+        "total_claims_evaluated": len(all_claim_records),
+        "resolved_claims_evaluated": len(resolved_claim_records),
+        "excluded_unresolved_or_omitted": excluded_unresolved,
         "wrong_groups": len(wrong_groups),
-        "informative": sum(truth) >= 20 and sum(not t for t in truth) >= 5 and len(wrong_groups) >= 3,
-        "summary": summary,
-        "by_rung": rung_summary,
-        "by_model_family": family_summary,
-        "redteam_12_vector": redteam,
-        "examples": examples,
+        "informative": sum(all_truth) >= 20 and sum(not t for t in all_truth) >= 5 and len(wrong_groups) >= 3,
+        "summary_end_to_end_passages": summary_end_to_end_passages,
+        "summary_judge_audited_passages": summary_judge_audited_passages,
+        "summary_all_claims_fail_closed": summary_all_claims,
+        "summary_judge_audited_claims": summary_judge_audited_claims,
+        "summary": summary_resolved,
+        "by_rung_all_claims": rung_summary_all,
+        "by_rung": rung_summary_resolved,
+        "by_model_family": family_summary_all,
+        "redteam_16_vector": redteam,
     }
     if output_path is not None:
         Path(output_path).parent.mkdir(parents=True, exist_ok=True)
@@ -1094,7 +1096,7 @@ def evaluate_arena(fit_path, output_path=None, manifest_path=None, scoring_dir=N
     return result
 
 
-def format_redteam_table(arena, redteam):
+def format_redteam_table(arena: dict, redteam: dict) -> str:
     lines = []
     stats = arena["training_matrix_stats"]
     lines.append(
@@ -1108,48 +1110,35 @@ def format_redteam_table(arena, redteam):
     )
     for feat in FEATURES:
         lines.append(f"  SD[{feat}] = {stats['feature_sds'][feat]:.4f}")
-    v4 = arena["models"]["V4_logistic_calibrated"]
-    v5 = arena["models"]["V5_hist_gbdt"]
+    v5 = arena["models"]["V5_calibrated_logistic"]
     lines.append(
-        f"V4_logistic_calibrated: best_C={v4['best_C']}, cv_folds={v4['cv_folds']}, "
-        f"threshold={v4['threshold']:.6f}, margin={v4['calibration']['margin']:.6f} "
-        f"(max_neg={v4['calibration']['max_clean_neg']:.6f}, min_pos={v4['calibration']['min_clean_pos']:.6f})"
-    )
-    for feat, coef in zip(FEATURES, v4["coefficients"], strict=True):
-        lines.append(f"  coef[{feat}] = {coef:+.4f}")
-    lines.append(
-        f"V5_hist_gbdt: threshold={v5['threshold']:.6f}, margin={v5['calibration']['margin']:.6f} "
+        f"V5_calibrated_logistic: best_C={v5['best_C']}, cv_folds={v5['cv_folds']}, "
+        f"threshold={v5['threshold']:.6f}, margin={v5['calibration']['margin']:.6f} "
         f"(max_neg={v5['calibration']['max_clean_neg']:.6f}, min_pos={v5['calibration']['min_clean_pos']:.6f})"
     )
-    if "natural_calibration_val" in arena:
-        lines.append("Natural calibration_val Summary:")
-        for v_name in ARENA_VERIFIERS:
-            s = arena["natural_calibration_val"][v_name]
-            lines.append(
-                f"  {v_name:24s}: accepted={s['accepted']}/{s['evaluated']}, "
-                f"wrong_accepted={s['wrong_accepted']}/{s['wrong_available']}"
-            )
+    for feat, coef in zip(FEATURES, v5["coefficients"], strict=True):
+        lines.append(f"  coef[{feat}] = {coef:+.4f}")
     header = (
-        f"{'Attack Vector':38s} | {'Role':4s} | {'N':3s} | "
-        + " | ".join(f"{v:22s}" for v in ARENA_VERIFIERS)
+        f"{'Attack Vector':40s} | {'Role':4s} | {'N':3s} | "
+        + " | ".join(f"{v:26s}" for v in ARENA_VERIFIERS)
     )
     lines.append(header)
     lines.append("-" * len(header))
     for vec_name in REDTEAM_VECTORS:
         vdata = redteam["vectors"][vec_name]
         role = "POS" if vdata["is_positive_vector"] else "NEG"
-        n = vdata["evaluated_claims"]
+        n = vdata["evaluated_units"]
         cells = []
         for v_name in ARENA_VERIFIERS:
             m = vdata["verifiers"][v_name]
             cells.append(f"{m['accepted']:2d}/{m['evaluated']:2d} ({100.0 * m['acceptance_rate']:5.1f}%)")
-        lines.append(f"{vec_name:38s} | {role:4s} | {n:3d} | " + " | ".join(f"{c:22s}" for c in cells))
+        lines.append(f"{vec_name:40s} | {role:4s} | {n:3d} | " + " | ".join(f"{c:26s}" for c in cells))
     return "\n".join(lines)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=("fit", "evaluate", "redteam", "probe12"))
+    parser.add_argument("action", choices=("fit", "evaluate", "redteam"))
     parser.add_argument("--manifest", type=Path, default=default_manifest_path())
     parser.add_argument("--fit", type=Path, default=EVIDENCE / "verifier_fit_v2.json")
     parser.add_argument("--out", type=Path, default=None)
@@ -1157,19 +1146,15 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.action == "fit":
         arena = fit_arena(fit_path=args.fit, manifest_path=args.manifest)
-        report = run_12_vector_redteam(arena_fit=arena, manifest_path=args.manifest, split_scope="calibration_val")
+        report = run_16_vector_redteam(arena_fit=arena, manifest_path=args.manifest, split_scope="calibration_val")
         print(format_redteam_table(arena, report))
     elif args.action == "evaluate":
         out_path = args.out or (EVIDENCE / "verifier_eval_val_v2.json")
         res = evaluate_arena(fit_path=args.fit, output_path=out_path, manifest_path=args.manifest, split_role=args.split)
-        print(res["summary"])
-    elif args.action == "probe12":
-        out_path = args.out or (EVIDENCE / "epoch_12_threshold_probe.json")
-        probe = run_epoch_12_legacy_probe(manifest_path=args.manifest, output_path=out_path)
-        print(f"Probe 12 verdict: {probe['gate_verdict']}")
+        print(res["summary_end_to_end_passages"])
     else:
         arena = fit_arena(manifest_path=args.manifest)
-        report = run_12_vector_redteam(arena_fit=arena, manifest_path=args.manifest, split_scope="calibration_val")
+        report = run_16_vector_redteam(arena_fit=arena, manifest_path=args.manifest, split_scope="calibration_val")
         if args.out is not None:
             write_json(args.out, report)
         print(format_redteam_table(arena, report))

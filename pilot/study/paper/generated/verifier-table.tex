@@ -1,11 +1,11 @@
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{lrrrrrrr}
 \toprule
-Verifier & Accepted & Correct Recall & Nat. False Acc. & Bal. Acc. & RT Rej. & RT Acc.\\
+Verifier & E2E Passages (FR|FA) & Judge Passages (FR|FA) & All Claims FA & Pos FR & A03--12 FA & A13--14 FA & A15 FA\\
 \midrule
-V1: Numeric match anywhere & 2,688/2,691 & 1,862/1,862 (100.0\%) & 826/829 (99.6\%) & 50.2\% & 0/240 & 1200/1200\\
-V2: Number + 5 fields (no anchor) & 1,912/2,691 & 1,862/1,862 (100.0\%) & 50/829 (6.0\%) & 97.0\% & 0/240 & 240/1200\\
-V3: Number + 5 fields + anchor & 1,862/2,691 & 1,862/1,862 (100.0\%) & 0/829 (0.0\%) & 100.0\% & 0/240 & 0/1200\\
-V4: Calibrated L2 logistic ($C=20$) & 1,862/2,691 & 1,862/1,862 (100.0\%) & 0/829 (0.0\%) & 100.0\% & 0/240 & 0/1200\\
-V5: Regularized HistGBDT & 1,862/2,691 & 1,862/1,862 (100.0\%) & 0/829 (0.0\%) & 100.0\% & 0/240 & 0/1200\\
+V1: Numeric match anywhere & 0/957 | 540/771 & 18/971 | 544/757 & 551/1019 (54.1\%) & 0/216 & 720/720 & 144/144 & 36/36\\
+V2: Number + 5 fields (unanchored) & 0/957 | 240/771 & 18/971 | 244/757 & 94/1019 (9.2\%) & 0/216 & 144/720 & 144/144 & 36/36\\
+V3: Panel-only anchor (L1-safe) & 0/957 | 196/771 & 19/971 | 201/757 & 1/1019 (0.1\%) & 0/216 & 0/720 & 144/144 & 36/36\\
+V4: Full-scope + passage gate (ours) & 0/957 | 0/771 & 19/971 | 5/757 & 0/1019 (0.0\%) & 0/216 & 0/720 & 0/144 & 0/36\\
+V5: Calibrated L2 logistic baseline & 0/957 | 196/771 & 19/971 | 201/757 & 0/1019 (0.0\%) & 0/216 & 0/720 & 0/144 & 36/36\\
 \bottomrule
 \end{tabular}

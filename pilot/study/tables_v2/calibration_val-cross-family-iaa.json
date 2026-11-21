@@ -1,20 +1,19 @@
 {
-  "epoch": 9,
-  "gate": "F3_cross_family_neural_blind_adjudication_and_cohens_kappa",
+  "gate": "cross_family_neural_blind_adjudication_and_cohens_kappa",
   "verdict": "PASS",
   "split_role": "calibration_val",
   "total_passages": 1152,
   "total_claims": 2304,
-  "disagreement_count_5way": 263,
-  "disagreement_count_binary": 175,
+  "disagreement_count_5way": 203,
+  "disagreement_count_binary": 95,
   "overall_iaa": {
     "parser_vs_cross_family_neural_judge_5way": {
       "n_claims": 2304,
-      "exact_matches": 2041,
-      "disagreements": 263,
-      "raw_agreement": 0.885851,
-      "raw_agreement_pct": 88.59,
-      "cohen_kappa": 0.816704,
+      "exact_matches": 2101,
+      "disagreements": 203,
+      "raw_agreement": 0.911892,
+      "raw_agreement_pct": 91.19,
+      "cohen_kappa": 0.810818,
       "present_labels": [
         "ambiguous",
         "correct",
@@ -24,75 +23,75 @@
       ],
       "confusion_matrix": [
         [
-          142,
-          22,
-          67,
-          5,
-          0
-        ],
-        [
+          196,
+          49,
+          36,
           0,
-          1180,
-          42,
-          7,
-          6
-        ],
-        [
-          0,
-          16,
-          506,
-          13,
           1
         ],
         [
-          9,
-          35,
-          35,
-          213,
-          3
+          30,
+          1545,
+          7,
+          0,
+          0
+        ],
+        [
+          16,
+          34,
+          351,
+          1,
+          0
+        ],
+        [
+          6,
+          19,
+          1,
+          6,
+          2
         ],
         [
           0,
+          1,
           0,
-          1,
-          1,
-          0
+          0,
+          3
         ]
       ]
     },
     "parser_vs_cross_family_neural_judge_binary": {
       "n_claims": 2304,
-      "exact_matches": 2129,
-      "disagreements": 175,
-      "raw_agreement": 0.924045,
-      "raw_agreement_pct": 92.4,
-      "cohen_kappa": 0.80206,
+      "exact_matches": 2209,
+      "disagreements": 95,
+      "raw_agreement": 0.958767,
+      "raw_agreement_pct": 95.88,
+      "cohen_kappa": 0.855877,
       "present_labels": [
         "misattributed",
         "not_misattributed"
       ],
       "confusion_matrix": [
         [
-          506,
-          30
+          351,
+          51
         ],
         [
-          145,
-          1623
+          44,
+          1858
         ]
       ]
     },
-    "exact_score_string_agreement": 0.835069
+    "exact_score_string_agreement": 0.915365
   },
   "by_rung_iaa": {
     "L1_preserve": {
       "5way": {
         "n_claims": 768,
-        "exact_matches": 701,
-        "disagreements": 67,
-        "raw_agreement": 0.91276,
-        "raw_agreement_pct": 91.28,
-        "cohen_kappa": 0.543449,
+        "exact_matches": 658,
+        "disagreements": 110,
+        "raw_agreement": 0.856771,
+        "raw_agreement_pct": 85.68,
+        "cohen_kappa": 0.652995,
         "present_labels": [
           "ambiguous",
           "correct",
@@ -102,61 +101,61 @@
         ],
         "confusion_matrix": [
           [
-            17,
-            2,
-            8,
+            104,
+            14,
+            25,
             0,
-            0
+            1
           ],
           [
-            0,
-            665,
-            22,
-            0,
-            4
-          ],
-          [
-            0,
-            3,
-            9,
-            4,
-            0
-          ],
-          [
-            5,
-            18,
-            1,
             10,
+            537,
+            5,
+            0,
             0
           ],
           [
-            0,
-            0,
-            0,
-            0,
+            4,
+            21,
+            11,
+            1,
             0
+          ],
+          [
+            6,
+            19,
+            1,
+            4,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            2
           ]
         ]
       },
       "binary_misattribution": {
         "n_claims": 768,
-        "exact_matches": 730,
-        "disagreements": 38,
-        "raw_agreement": 0.950521,
-        "raw_agreement_pct": 95.05,
-        "cohen_kappa": 0.300613,
+        "exact_matches": 711,
+        "disagreements": 57,
+        "raw_agreement": 0.925781,
+        "raw_agreement_pct": 92.58,
+        "cohen_kappa": 0.239525,
         "present_labels": [
           "misattributed",
           "not_misattributed"
         ],
         "confusion_matrix": [
           [
-            9,
-            7
+            11,
+            26
           ],
           [
             31,
-            721
+            700
           ]
         ]
       }
@@ -164,75 +163,53 @@
     "L2_lookup_8row": {
       "5way": {
         "n_claims": 768,
-        "exact_matches": 692,
-        "disagreements": 76,
-        "raw_agreement": 0.901042,
-        "raw_agreement_pct": 90.1,
-        "cohen_kappa": 0.841522,
+        "exact_matches": 751,
+        "disagreements": 17,
+        "raw_agreement": 0.977865,
+        "raw_agreement_pct": 97.79,
+        "cohen_kappa": 0.888244,
         "present_labels": [
           "ambiguous",
           "correct",
-          "misattributed",
-          "omitted",
-          "other_error"
+          "misattributed"
         ],
         "confusion_matrix": [
           [
-            0,
             13,
-            10,
-            2,
+            8,
+            0
+          ],
+          [
+            5,
+            676,
             0
           ],
           [
             0,
-            369,
-            14,
-            3,
-            0
-          ],
-          [
-            0,
-            6,
-            123,
-            1,
-            0
-          ],
-          [
-            0,
-            12,
-            10,
-            200,
-            3
-          ],
-          [
-            0,
-            0,
-            1,
-            1,
-            0
+            4,
+            62
           ]
         ]
       },
       "binary_misattribution": {
         "n_claims": 768,
-        "exact_matches": 726,
-        "disagreements": 42,
-        "raw_agreement": 0.945312,
-        "raw_agreement_pct": 94.53,
-        "cohen_kappa": 0.820903,
+        "exact_matches": 764,
+        "disagreements": 4,
+        "raw_agreement": 0.994792,
+        "raw_agreement_pct": 99.48,
+        "cohen_kappa": 0.965912,
         "present_labels": [
           "misattributed",
           "not_misattributed"
         ],
         "confusion_matrix": [
           [
-            123,
-            7
+            62,
+            4
           ],
           [
-            35,
-            603
+            0,
+            702
           ]
         ]
       }
@@ -240,11 +217,11 @@
     "L3_correct_16row": {
       "5way": {
         "n_claims": 768,
-        "exact_matches": 648,
-        "disagreements": 120,
-        "raw_agreement": 0.84375,
-        "raw_agreement_pct": 84.38,
-        "cohen_kappa": 0.745906,
+        "exact_matches": 692,
+        "disagreements": 76,
+        "raw_agreement": 0.901042,
+        "raw_agreement_pct": 90.1,
+        "cohen_kappa": 0.838752,
         "present_labels": [
           "ambiguous",
           "correct",
@@ -254,303 +231,75 @@
         ],
         "confusion_matrix": [
           [
-            125,
-            7,
-            49,
-            3,
+            79,
+            27,
+            11,
+            0,
+            0
+          ],
+          [
+            15,
+            332,
+            2,
+            0,
+            0
+          ],
+          [
+            12,
+            9,
+            278,
+            0,
             0
           ],
           [
             0,
-            146,
-            6,
-            4,
-            2
+            0,
+            0,
+            2,
+            0
           ],
           [
             0,
-            7,
-            374,
-            8,
+            0,
+            0,
+            0,
             1
-          ],
-          [
-            4,
-            5,
-            24,
-            3,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            0,
-            0
           ]
         ]
       },
       "binary_misattribution": {
         "n_claims": 768,
-        "exact_matches": 673,
-        "disagreements": 95,
-        "raw_agreement": 0.876302,
-        "raw_agreement_pct": 87.63,
-        "cohen_kappa": 0.751908,
+        "exact_matches": 734,
+        "disagreements": 34,
+        "raw_agreement": 0.955729,
+        "raw_agreement_pct": 95.57,
+        "cohen_kappa": 0.906443,
         "present_labels": [
           "misattributed",
           "not_misattributed"
         ],
         "confusion_matrix": [
           [
-            374,
-            16
+            278,
+            21
           ],
           [
-            79,
-            299
+            13,
+            456
           ]
         ]
       }
     }
   },
   "by_model_family_iaa": {
-    "qwen2.5-3b": {
+    "qwen2.5-7b": {
       "5way": {
         "n_claims": 576,
-        "exact_matches": 532,
-        "disagreements": 44,
-        "raw_agreement": 0.923611,
-        "raw_agreement_pct": 92.36,
-        "cohen_kappa": 0.84826,
-        "present_labels": [
-          "ambiguous",
-          "correct",
-          "misattributed",
-          "omitted",
-          "other_error"
-        ],
-        "confusion_matrix": [
-          [
-            5,
-            3,
-            8,
-            1,
-            0
-          ],
-          [
-            0,
-            373,
-            3,
-            5,
-            0
-          ],
-          [
-            0,
-            3,
-            84,
-            5,
-            0
-          ],
-          [
-            0,
-            11,
-            4,
-            70,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1,
-            0
-          ]
-        ]
-      },
-      "binary_misattribution": {
-        "n_claims": 576,
-        "exact_matches": 553,
-        "disagreements": 23,
-        "raw_agreement": 0.960069,
-        "raw_agreement_pct": 96.01,
-        "cohen_kappa": 0.855686,
-        "present_labels": [
-          "misattributed",
-          "not_misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            84,
-            8
-          ],
-          [
-            15,
-            469
-          ]
-        ]
-      }
-    },
-    "llama3.2-3b": {
-      "5way": {
-        "n_claims": 576,
-        "exact_matches": 421,
-        "disagreements": 155,
-        "raw_agreement": 0.730903,
-        "raw_agreement_pct": 73.09,
-        "cohen_kappa": 0.582739,
-        "present_labels": [
-          "ambiguous",
-          "correct",
-          "misattributed",
-          "omitted",
-          "other_error"
-        ],
-        "confusion_matrix": [
-          [
-            25,
-            18,
-            40,
-            4,
-            0
-          ],
-          [
-            0,
-            245,
-            17,
-            2,
-            3
-          ],
-          [
-            0,
-            10,
-            144,
-            4,
-            1
-          ],
-          [
-            9,
-            18,
-            25,
-            7,
-            3
-          ],
-          [
-            0,
-            0,
-            1,
-            0,
-            0
-          ]
-        ]
-      },
-      "binary_misattribution": {
-        "n_claims": 576,
-        "exact_matches": 478,
-        "disagreements": 98,
-        "raw_agreement": 0.829861,
-        "raw_agreement_pct": 82.99,
-        "cohen_kappa": 0.624056,
-        "present_labels": [
-          "misattributed",
-          "not_misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            144,
-            15
-          ],
-          [
-            83,
-            334
-          ]
-        ]
-      }
-    },
-    "gemma2-2b": {
-      "5way": {
-        "n_claims": 576,
-        "exact_matches": 525,
-        "disagreements": 51,
-        "raw_agreement": 0.911458,
-        "raw_agreement_pct": 91.15,
-        "cohen_kappa": 0.877134,
-        "present_labels": [
-          "ambiguous",
-          "correct",
-          "misattributed",
-          "omitted",
-          "other_error"
-        ],
-        "confusion_matrix": [
-          [
-            52,
-            1,
-            18,
-            0,
-            0
-          ],
-          [
-            0,
-            185,
-            14,
-            0,
-            3
-          ],
-          [
-            0,
-            3,
-            152,
-            4,
-            0
-          ],
-          [
-            0,
-            3,
-            5,
-            136,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            0,
-            0
-          ]
-        ]
-      },
-      "binary_misattribution": {
-        "n_claims": 576,
-        "exact_matches": 532,
-        "disagreements": 44,
-        "raw_agreement": 0.923611,
-        "raw_agreement_pct": 92.36,
-        "cohen_kappa": 0.819418,
-        "present_labels": [
-          "misattributed",
-          "not_misattributed"
-        ],
-        "confusion_matrix": [
-          [
-            152,
-            7
-          ],
-          [
-            37,
-            380
-          ]
-        ]
-      }
-    },
-    "phi4-mini": {
-      "5way": {
-        "n_claims": 576,
-        "exact_matches": 563,
-        "disagreements": 13,
-        "raw_agreement": 0.977431,
-        "raw_agreement_pct": 97.74,
-        "cohen_kappa": 0.95453,
+        "exact_matches": 542,
+        "disagreements": 34,
+        "raw_agreement": 0.940972,
+        "raw_agreement_pct": 94.1,
+        "cohen_kappa": 0.845551,
         "present_labels": [
           "ambiguous",
           "correct",
@@ -559,136 +308,327 @@
         ],
         "confusion_matrix": [
           [
-            60,
+            32,
+            15,
+            9,
+            0
+          ],
+          [
+            4,
+            430,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            78,
+            0
+          ],
+          [
             0,
             1,
-            0
-          ],
-          [
             0,
-            377,
-            8,
-            0
-          ],
-          [
-            0,
-            0,
-            126,
-            0
-          ],
-          [
-            0,
-            3,
-            1,
-            0
+            2
           ]
         ]
       },
       "binary_misattribution": {
         "n_claims": 576,
-        "exact_matches": 566,
-        "disagreements": 10,
-        "raw_agreement": 0.982639,
-        "raw_agreement_pct": 98.26,
-        "cohen_kappa": 0.950617,
+        "exact_matches": 562,
+        "disagreements": 14,
+        "raw_agreement": 0.975694,
+        "raw_agreement_pct": 97.57,
+        "cohen_kappa": 0.9034,
         "present_labels": [
           "misattributed",
           "not_misattributed"
         ],
         "confusion_matrix": [
           [
-            126,
+            78,
+            5
+          ],
+          [
+            9,
+            484
+          ]
+        ]
+      }
+    },
+    "llama3.1-8b": {
+      "5way": {
+        "n_claims": 576,
+        "exact_matches": 481,
+        "disagreements": 95,
+        "raw_agreement": 0.835069,
+        "raw_agreement_pct": 83.51,
+        "cohen_kappa": 0.63117,
+        "present_labels": [
+          "ambiguous",
+          "correct",
+          "misattributed",
+          "omitted",
+          "other_error"
+        ],
+        "confusion_matrix": [
+          [
+            37,
+            21,
+            13,
+            0,
             0
           ],
           [
+            13,
+            381,
+            5,
+            0,
+            0
+          ],
+          [
+            8,
+            19,
+            57,
+            0,
+            0
+          ],
+          [
+            2,
+            11,
+            0,
+            4,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "binary_misattribution": {
+        "n_claims": 576,
+        "exact_matches": 531,
+        "disagreements": 45,
+        "raw_agreement": 0.921875,
+        "raw_agreement_pct": 92.19,
+        "cohen_kappa": 0.671832,
+        "present_labels": [
+          "misattributed",
+          "not_misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            57,
+            27
+          ],
+          [
+            18,
+            474
+          ]
+        ]
+      }
+    },
+    "mistral-7b": {
+      "5way": {
+        "n_claims": 576,
+        "exact_matches": 507,
+        "disagreements": 69,
+        "raw_agreement": 0.880208,
+        "raw_agreement_pct": 88.02,
+        "cohen_kappa": 0.792236,
+        "present_labels": [
+          "ambiguous",
+          "correct",
+          "misattributed",
+          "omitted",
+          "other_error"
+        ],
+        "confusion_matrix": [
+          [
+            108,
+            12,
+            12,
+            0,
+            1
+          ],
+          [
+            13,
+            314,
+            2,
+            0,
+            0
+          ],
+          [
+            6,
             10,
-            440
+            85,
+            1,
+            0
+          ],
+          [
+            4,
+            7,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "binary_misattribution": {
+        "n_claims": 576,
+        "exact_matches": 544,
+        "disagreements": 32,
+        "raw_agreement": 0.944444,
+        "raw_agreement_pct": 94.44,
+        "cohen_kappa": 0.807904,
+        "present_labels": [
+          "misattributed",
+          "not_misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            85,
+            17
+          ],
+          [
+            15,
+            459
+          ]
+        ]
+      }
+    },
+    "phi4-mini": {
+      "5way": {
+        "n_claims": 576,
+        "exact_matches": 571,
+        "disagreements": 5,
+        "raw_agreement": 0.991319,
+        "raw_agreement_pct": 99.13,
+        "cohen_kappa": 0.978948,
+        "present_labels": [
+          "ambiguous",
+          "correct",
+          "misattributed",
+          "other_error"
+        ],
+        "confusion_matrix": [
+          [
+            19,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            420,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            131,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "binary_misattribution": {
+        "n_claims": 576,
+        "exact_matches": 572,
+        "disagreements": 4,
+        "raw_agreement": 0.993056,
+        "raw_agreement_pct": 99.31,
+        "cohen_kappa": 0.980448,
+        "present_labels": [
+          "misattributed",
+          "not_misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            131,
+            2
+          ],
+          [
+            2,
+            441
           ]
         ]
       }
     }
   },
-  "human_calibration_60_iaa": {
-    "passages_verified": 60,
+  "cross_family_audit_120_iaa": {
     "total_claims": 120,
     "label_distribution": {
-      "correct": 61,
-      "ambiguous": 11,
-      "misattributed": 31,
-      "omitted": 16,
-      "other_error": 1
+      "correct": 72,
+      "ambiguous": 22,
+      "misattributed": 26
     },
     "parser_vs_judge_5way": {
       "n_claims": 120,
-      "exact_matches": 98,
-      "disagreements": 22,
-      "raw_agreement": 0.816667,
-      "raw_agreement_pct": 81.67,
-      "cohen_kappa": 0.705193,
+      "exact_matches": 102,
+      "disagreements": 18,
+      "raw_agreement": 0.85,
+      "raw_agreement_pct": 85.0,
+      "cohen_kappa": 0.72679,
       "present_labels": [
         "ambiguous",
         "correct",
-        "misattributed",
-        "omitted",
-        "other_error"
+        "misattributed"
       ],
       "confusion_matrix": [
         [
-          6,
-          1,
-          4,
-          0,
-          0
-        ],
-        [
-          0,
-          59,
-          1,
-          1,
-          0
-        ],
-        [
-          0,
-          3,
-          26,
-          2,
-          0
-        ],
-        [
-          0,
+          14,
           5,
-          3,
-          7,
+          3
+        ],
+        [
+          5,
+          66,
           1
         ],
         [
           0,
-          0,
-          0,
-          1,
-          0
+          4,
+          22
         ]
       ]
     },
     "parser_vs_judge_binary": {
       "n_claims": 120,
-      "exact_matches": 107,
-      "disagreements": 13,
-      "raw_agreement": 0.891667,
-      "raw_agreement_pct": 89.17,
-      "cohen_kappa": 0.725931,
+      "exact_matches": 112,
+      "disagreements": 8,
+      "raw_agreement": 0.933333,
+      "raw_agreement_pct": 93.33,
+      "cohen_kappa": 0.803601,
       "present_labels": [
         "misattributed",
         "not_misattributed"
       ],
       "confusion_matrix": [
         [
-          26,
-          5
+          22,
+          4
         ],
         [
-          8,
-          81
+          4,
+          90
         ]
       ]
     }
@@ -698,27 +638,27 @@
     "bd_passages": 576,
     "ac_punct_whitespace_leaks": 0,
     "bd_punct_whitespace_leaks": 0,
-    "punct_whitespace_leak_rate_ac": 0.0,
-    "punct_whitespace_leak_rate_bd": 0.0,
+    "ac_residual_id_leaks": 0,
+    "bd_residual_id_leaks": 0,
     "fisher_exact_p": 1.0,
     "univariate_surface_features": {
       "char_length": {
-        "mean_AC": 181.5833,
-        "sd_AC": 82.8717,
-        "mean_BD": 162.4549,
-        "sd_BD": 69.0149,
-        "abs_diff": 19.1285,
-        "welch_t": 4.2531,
+        "mean_AC": 153.3021,
+        "sd_AC": 62.8897,
+        "mean_BD": 135.7951,
+        "sd_BD": 48.8389,
+        "abs_diff": 17.5069,
+        "welch_t": 5.2721,
         "p_value": 0.0
       },
       "word_count": {
-        "mean_AC": 30.6233,
-        "sd_AC": 12.5776,
-        "mean_BD": 27.8455,
-        "sd_BD": 10.837,
-        "abs_diff": 2.7778,
-        "welch_t": 4.012,
-        "p_value": 0.0001
+        "mean_AC": 26.5399,
+        "sd_AC": 10.9214,
+        "mean_BD": 23.6094,
+        "sd_BD": 8.2274,
+        "abs_diff": 2.9306,
+        "welch_t": 5.1393,
+        "p_value": 0.0
       },
       "punct_whitespace_leak": {
         "mean_AC": 0.0,
@@ -729,61 +669,79 @@
         "welch_t": 0.0,
         "p_value": 1.0
       },
+      "residual_id_leak": {
+        "mean_AC": 0.0,
+        "sd_AC": 0.0,
+        "mean_BD": 0.0,
+        "sd_BD": 0.0,
+        "abs_diff": 0.0,
+        "welch_t": 0.0,
+        "p_value": 1.0
+      },
       "digit_count": {
-        "mean_AC": 19.7847,
-        "sd_AC": 6.5068,
-        "mean_BD": 18.4201,
-        "sd_BD": 5.8734,
-        "abs_diff": 1.3646,
-        "welch_t": 3.7329,
-        "p_value": 0.0002
+        "mean_AC": 21.7066,
+        "sd_AC": 6.2594,
+        "mean_BD": 20.5799,
+        "sd_BD": 6.2099,
+        "abs_diff": 1.1267,
+        "welch_t": 3.0643,
+        "p_value": 0.0022
       },
       "period_count": {
-        "mean_AC": 3.9601,
-        "sd_AC": 1.5378,
-        "mean_BD": 3.7188,
-        "sd_BD": 1.3504,
-        "abs_diff": 0.2413,
-        "welch_t": 2.8275,
-        "p_value": 0.0048
+        "mean_AC": 3.8351,
+        "sd_AC": 1.2412,
+        "mean_BD": 3.6337,
+        "sd_BD": 1.2045,
+        "abs_diff": 0.2014,
+        "welch_t": 2.7921,
+        "p_value": 0.0053
       },
       "comma_count": {
-        "mean_AC": 2.9045,
-        "sd_AC": 2.4202,
-        "mean_BD": 2.2969,
-        "sd_BD": 1.558,
-        "abs_diff": 0.6076,
-        "welch_t": 5.0622,
+        "mean_AC": 2.1632,
+        "sd_AC": 1.2477,
+        "mean_BD": 1.6493,
+        "sd_BD": 1.3051,
+        "abs_diff": 0.5139,
+        "welch_t": 6.8248,
         "p_value": 0.0
       },
       "paren_count": {
-        "mean_AC": 0.3021,
-        "sd_AC": 1.047,
-        "mean_BD": 0.2118,
-        "sd_BD": 0.8682,
-        "abs_diff": 0.0903,
-        "welch_t": 1.5916,
-        "p_value": 0.1118
+        "mean_AC": 1.7118,
+        "sd_AC": 1.6009,
+        "mean_BD": 1.7812,
+        "sd_BD": 1.6501,
+        "abs_diff": 0.0694,
+        "welch_t": 0.7243,
+        "p_value": 0.469
       }
     },
-    "logistic_surface_classifier": {
+    "oof_surface_classifier": {
       "features": [
         "char_length",
         "word_count",
         "punct_whitespace_leak",
+        "residual_id_leak",
         "digit_count",
         "period_count",
         "comma_count",
         "paren_count"
       ],
+      "cv_scheme": "5-fold GroupKFold by block",
       "chance_baseline": 0.5,
-      "accuracy": 0.54167,
-      "roc_auc": 0.5716,
-      "brier_score": 0.2426,
-      "binom_p_above_chance": 0.0026,
-      "max_univariate_abs_t": 5.0622,
-      "min_univariate_p": 0.0,
-      "indistinguishable_from_chance": false
+      "oof_accuracy": 0.62413,
+      "oof_roc_auc": 0.6537,
+      "oof_brier_score": 0.2343,
+      "binom_p_above_chance": 0.0,
+      "max_univariate_abs_t": 6.8248,
+      "min_univariate_p": 0.0
+    },
+    "oof_tfidf_lexical_classifier": {
+      "cv_scheme": "5-fold GroupKFold by block",
+      "chance_baseline": 0.5,
+      "oof_accuracy": 0.69444,
+      "oof_roc_auc": 0.7676,
+      "oof_brier_score": 0.1984,
+      "binom_p_above_chance": 0.0
     }
   }
 }

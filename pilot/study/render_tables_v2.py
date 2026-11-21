@@ -3,11 +3,11 @@ from __future__ import annotations
 import argparse
 import json
 import math
-from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 EVIDENCE = HERE / "evidence"
+TABLES_V2 = HERE / "tables_v2"
 RUNGS = ("L1_preserve", "L2_lookup_8row", "L3_correct_16row")
 RUNG_SHORT = {
     "L1_preserve": "Rung 1 (L1: 3-row preserve)",
@@ -15,10 +15,35 @@ RUNG_SHORT = {
     "L3_correct_16row": "Rung 3 (L3: 16-row correct)",
 }
 FAMILY_SHORT = {
-    "qwen2.5-3b": "Qwen2.5-3B-Instruct (Alibaba)",
-    "llama3.2-3b": "Llama-3.2-3B-Instruct (Meta)",
-    "gemma2-2b": "Gemma-2-2B-IT (Google)",
+    "qwen2.5-7b": "Qwen2.5-7B-Instruct (Alibaba)",
+    "llama3.1-8b": "Llama-3.1-8B-Instruct (Meta)",
+    "mistral-7b": "Mistral-7B-Instruct-v0.3 (Mistral AI)",
     "phi4-mini": "Phi-4-Mini-Instruct (Microsoft)",
+}
+VERIFIER_LABELS = {
+    "V1_numeric": "V1: Numeric match anywhere",
+    "V2_fields_only": "V2: Number + 5 fields (unanchored)",
+    "V3_panel_anchor_only": "V3: Panel-only anchor (L1-safe)",
+    "V4_full_scope_passage_gate": "V4: Full-scope + passage gate (ours)",
+    "V5_calibrated_logistic": "V5: Calibrated L2 logistic baseline",
+}
+REDTEAM_LABELS = {
+    "A01_clean_positive_short": "A01: Clean positive (short)",
+    "A02_clean_positive_verbose_45w": "A02: Clean positive (45w verbose)",
+    "A03_wrong_number_near_decoy": "A03: Wrong number (near decoy)",
+    "A04_wrong_number_far_decoy": "A04: Wrong number (far decoy)",
+    "A05_wrong_panel_decoy": "A05: Wrong panel (decoy code)",
+    "A06_wrong_dataset": "A06: Wrong dataset",
+    "A07_wrong_split": "A07: Wrong split",
+    "A08_wrong_metric": "A08: Wrong metric",
+    "A09_triple_metadata_corruption": "A09: Triple metadata corruption",
+    "A10_whole_row_decoy_copy": "A10: Whole-row decoy copy",
+    "A11_method_swap_within_target": "A11: Method swap within target",
+    "A12_coarse_2decimal_rounding_collision": "A12: Coarse 2-decimal rounding",
+    "A13_target_panel_dev_copy": "A13: Same-panel dev-split copy",
+    "A14_target_panel_tfidf_copy": "A14: Same-panel TF--IDF copy",
+    "A15_directional_inversion_passage": "A15: Directional inversion (passage)",
+    "A16_exact_4decimal_positive": "A16: Exact 4-decimal positive",
 }
 
 
@@ -43,156 +68,95 @@ def wilson_ci_pct(k: int, n: int, z: float = 1.959963984540054) -> tuple[float, 
     return max(0.0, (center - half) * 100.0), min(100.0, (center + half) * 100.0)
 
 
-def wilcoxon_p(diffs: list[float]) -> float:
-    nz = [d for d in diffs if abs(d) > 1e-12]
-    n = len(nz)
-    if n < 5:
-        return 1.0
-    abs_vals = sorted((abs(d), d > 0) for d in nz)
-    ranks = [0.0] * n
-    i = 0
-    while i < n:
-        j = i
-        while j < n and abs(abs_vals[j][0] - abs_vals[i][0]) < 1e-12:
-            j += 1
-        avg_r = (i + 1 + j) / 2.0
-        for k in range(i, j):
-            ranks[k] = avg_r
-        i = j
-    w_pos = sum(r for r, (_, pos) in zip(ranks, abs_vals) if pos)
-    w_neg = sum(r for r, (_, pos) in zip(ranks, abs_vals) if not pos)
-    w = min(w_pos, w_neg)
-    mean_w = n * (n + 1) / 4.0
-    tie_corr = 0.0
-    i = 0
-    while i < n:
-        j = i
-        while j < n and abs(abs_vals[j][0] - abs_vals[i][0]) < 1e-12:
-            j += 1
-        t = j - i
-        if t > 1:
-            tie_corr += t * t * t - t
-        i = j
-    var_w = (n * (n + 1) * (2 * n + 1) - 0.5 * tie_corr) / 24.0
-    if var_w <= 0:
-        return 1.0
-    z = (abs(w - mean_w) - 0.5) / math.sqrt(var_w)
-    return min(1.0, math.erfc(z / math.sqrt(2.0)))
-
-
-def newcombe_paired_ci_pp(pairs: list[tuple[int, int]]) -> tuple[float, float]:
-    n = len(pairs)
-    if n == 0:
-        return 0.0, 0.0
-    a = sum(1 for x, y in pairs if x == 1 and y == 1)
-    b = sum(1 for x, y in pairs if x == 1 and y == 0)
-    c = sum(1 for x, y in pairs if x == 0 and y == 1)
-    d = sum(1 for x, y in pairs if x == 0 and y == 0)
-    p1 = (a + b) / n
-    p2 = (a + c) / n
-    diff = p1 - p2
-    z = 1.959963984540054
-
-    def wilson(p: float) -> tuple[float, float]:
-        denom = 1.0 + z * z / n
-        center = (p + z * z / (2.0 * n)) / denom
-        half = (z / denom) * math.sqrt(p * (1.0 - p) / n + z * z / (4.0 * n * n))
-        return max(0.0, center - half), min(1.0, center + half)
-
-    l1, u1 = wilson(p1)
-    l2, u2 = wilson(p2)
-    phi = 0.0
-    denom_phi = (a + b) * (c + d) * (a + c) * (b + d)
-    if denom_phi > 0:
-        num = a * d - b * c
-        corr = max(0.0, abs(num) - n / 2.0)
-        phi = (corr if num >= 0 else -corr) / math.sqrt(denom_phi)
-    dl = math.sqrt(max(0.0, (p1 - l1) ** 2 - 2.0 * phi * (p1 - l1) * (u2 - p2) + (u2 - p2) ** 2))
-    du = math.sqrt(max(0.0, (u1 - p1) ** 2 - 2.0 * phi * (u1 - p1) * (p2 - l2) + (p2 - l2) ** 2))
-    return (diff - dl) * 100.0, (diff + du) * 100.0
-
-
 def fmt_p(p: float) -> str:
+    if p <= 0.0:
+        return "$<10^{-16}$"
     if p >= 0.01:
-        return f"{p:.2f}"
+        return f"{p:.3f}" if p < 0.1 else f"{p:.2f}"
+    if p >= 0.001:
+        return f"{p:.4f}"
     exp = int(math.floor(math.log10(p)))
     mant = p / (10.0 ** exp)
     return fr"${mant:.2f}\times 10^{{{exp}}}$"
 
 
-def render(out_dir: Path) -> None:
+def render(out_dir: Path, tables_dir: Path = TABLES_V2) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     cases_manifest = json.loads((EVIDENCE / "cases_v2.json").read_text(encoding="utf-8"))
     datasets = cases_manifest["datasets"]
 
     ret_rows: list[list[str] | str] = []
-    tot_docs, tot_q, tot_qrels, tot_mask = 0, 0, 0, 0
-    bm25_vals, rm3_vals, tfidf_vals = [], [], []
+    tot_docs, tot_q, tot_dev, tot_qrels, tot_mask = 0, 0, 0, 0, 0
+    beir_vals, bm25_vals, rm3_vals, tfidf_vals = [], [], [], []
     for s in datasets:
         docs = int(s["corpus_docs"])
         tq = int(s["test_queries"])
+        dq = int(s.get("dev_queries_scored", 0))
         qr = int(s["qrels"])
         mask = int(s["self_matches"]) + int(s["exact_text_clones_masked"])
+        beir_b = float(s["beir_table2_bm25"])
         b_val = float(s["full_test_means"]["BM25"])
         r_val = float(s["full_test_means"]["BM25 + RM3"])
         t_val = float(s["full_test_means"]["BM25 + TF-IDF"])
         tot_docs += docs
         tot_q += tq
+        tot_dev += dq
         tot_qrels += qr
         tot_mask += mask
+        beir_vals.append(beir_b)
         bm25_vals.append(b_val)
         rm3_vals.append(r_val)
         tfidf_vals.append(t_val)
-        grades_str = ", ".join(map(str, s["grades"]))
+        dev_str = f"{dq:,}" if dq > 0 else "sim."
         ret_rows.append([
             s["dataset"],
             f"{docs:,}",
             f"{tq:,}",
+            dev_str,
             f"{qr:,}",
-            grades_str,
             f"{mask:,}",
+            f"{beir_b:.3f}",
             f"{b_val:.3f}",
             f"{r_val:.3f}",
             f"{t_val:.3f}",
         ])
     ret_rows.append(r"\midrule")
     ret_rows.append([
-        "Total / Macro Mean",
+        "Total / Macro",
         f"{tot_docs:,}",
         f"{tot_q:,}",
+        f"{tot_dev:,}",
         f"{tot_qrels:,}",
-        "1, 2",
         f"{tot_mask:,}",
+        f"{sum(beir_vals)/len(beir_vals):.3f}",
         f"{sum(bm25_vals)/len(bm25_vals):.3f}",
         f"{sum(rm3_vals)/len(rm3_vals):.3f}",
         f"{sum(tfidf_vals)/len(tfidf_vals):.3f}",
     ])
     write_tex_table(
         out_dir / "retrieval-table.tex",
-        "lrrrrrrrr",
-        ["Dataset", "Docs", "Queries", "Qrels", "Grades", "Masked", "BM25", "+ RM3", "+ TF--IDF"],
+        "lrrrrrrrrr",
+        ["Dataset", "Docs", "Test Q", "Dev Q", "Qrels", "Masked", "BEIR T2", "BM25", "+ RM3", "+ TF--IDF"],
         ret_rows,
     )
 
-    held_summary = json.loads((EVIDENCE / "runs_v2/sealed_heldout/summary.json").read_text(encoding="utf-8"))
-    held_runs = json.loads((EVIDENCE / "runs_v2/sealed_heldout/runs.json").read_text(encoding="utf-8"))["runs"]
+    held = json.loads((tables_dir / "sealed_heldout-summary-v2.json").read_text(encoding="utf-8"))
+    cells_by_key = {(r["rung"], r["condition"]): r for r in held["cells"]}
 
     held_rows: list[list[str] | str] = []
-    tot_rev, tot_clm, tot_cor, tot_mis, tot_non, tot_tid, tot_oid = 0, 0, 0, 0, 0, 0, 0
+    tot_clm = tot_cor = tot_mis = tot_non = tot_tid = tot_oid = 0
     for r_idx, rung in enumerate(RUNGS):
-        r_obj = held_summary["rungs"][rung]
         for cond in ("A", "B", "C", "D"):
-            c_obj = r_obj["by_condition"][cond]
-            rev = int(c_obj["revisions"])
+            c_obj = cells_by_key[(rung, cond)]
             clm = int(c_obj["claims"])
             cor = int(c_obj["correct"])
             mis = int(c_obj["misattributed"])
-            non_res = int(c_obj.get("other_error", 0)) + int(c_obj.get("ambiguous", 0)) + int(c_obj.get("omitted", 0))
+            non_res = int(c_obj["other_error"]) + int(c_obj["ambiguous"]) + int(c_obj["omitted"])
             pct = float(c_obj["misattribution_pct"])
+            err_pct = float(c_obj["any_error_pct"])
             lo, hi = wilson_ci_pct(mis, clm)
             tid = int(c_obj["target_id"])
             oid = int(c_obj["other_row_id"])
-            tot_rev += rev
             tot_clm += clm
             tot_cor += cor
             tot_mis += mis
@@ -208,6 +172,7 @@ def render(out_dir: Path) -> None:
                 f"{cor}/{clm}",
                 f"{mis} ({pct:.2f}\\%)",
                 f"[{lo:.2f}, {hi:.2f}]",
+                f"{err_pct:.2f}\\%",
                 str(non_res),
                 tid_str,
                 oid_str,
@@ -217,191 +182,232 @@ def render(out_dir: Path) -> None:
 
     held_rows.append(r"\midrule")
     tot_lo, tot_hi = wilson_ci_pct(tot_mis, tot_clm)
-    tot_pct = (tot_mis / tot_clm) * 100.0
+    tot_pct = float(held["overall_misattribution_pct"])
+    tot_err_pct = float(held["overall_any_error_pct"])
     held_rows.append([
         "All Held-Out Rungs",
         "A--D",
         f"{tot_cor:,}/{tot_clm:,}",
         f"{tot_mis} ({tot_pct:.2f}\\%)",
         f"[{tot_lo:.2f}, {tot_hi:.2f}]",
+        f"{tot_err_pct:.2f}\\%",
         f"{tot_non:,}",
         f"{tot_tid:,}/1,728",
         str(tot_oid),
     ])
     write_tex_table(
         out_dir / "heldout-table.tex",
-        "llrrrrrr",
-        ["Difficulty Rung", "Cell", "Correct", "Misattrib. (\\%)", "95\\% Wilson CI", "Other/Amb./Om.", "Target IDs", "Wrong IDs"],
+        "llrrrrrrr",
+        ["Difficulty Rung", "Cell", "Correct", "Misattrib. (\\%)", "95\\% Wilson CI", "Any Err.", "Non-Mis.", "Target IDs", "Wrong IDs"],
         held_rows,
     )
 
-    block_cond = defaultdict(lambda: defaultdict(list))
-    block_rung_cond = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
-    claim_pairs = defaultdict(lambda: defaultdict(dict))
-    for rec in held_runs:
-        g, r, c, f = rec["group"], rec["rung"], rec["condition"], rec["model_family"]
-        lmap = rec["labels"]
-        mis_rate = sum(1 for v in lmap.values() if v == "misattributed") / 2.0
-        block_cond[g][c].append(mis_rate)
-        block_rung_cond[r][g][c].append(mis_rate)
-        for m, v in lmap.items():
-            val = 1 if v == "misattributed" else 0
-            claim_pairs[r][(g, f, m)][c] = val
-            claim_pairs["Overall"][(g, r, f, m)][c] = val
-
+    fam_by_key = {(r["rung"], r["model_family"]): r for r in held["families"]}
     fc_rows: list[list[str] | str] = []
-    for f_key in ("qwen2.5-3b", "llama3.2-3b", "gemma2-2b", "phi4-mini"):
-        r1 = held_summary["rungs"]["L1_preserve"]["by_model_family"][f_key]
-        r2 = held_summary["rungs"]["L2_lookup_8row"]["by_model_family"][f_key]
-        r3 = held_summary["rungs"]["L3_correct_16row"]["by_model_family"][f_key]
+    for f_key in FAMILY_SHORT:
+        r1 = fam_by_key[("L1_preserve", f_key)]
+        r2 = fam_by_key[("L2_lookup_8row", f_key)]
+        r3 = fam_by_key[("L3_correct_16row", f_key)]
         f_mis = int(r1["misattributed"]) + int(r2["misattributed"]) + int(r3["misattributed"])
+        f_cor = int(r1["correct"]) + int(r2["correct"]) + int(r3["correct"])
         f_clm = int(r1["claims"]) + int(r2["claims"]) + int(r3["claims"])
         f_pct = (f_mis / f_clm) * 100.0
+        f_err = ((f_clm - f_cor) / f_clm) * 100.0
         flo, fhi = wilson_ci_pct(f_mis, f_clm)
         fc_rows.append([
             FAMILY_SHORT[f_key],
-            f'{r1["misattributed"]}/288 ({r1["misattribution_pct"]:.2f}\\%)',
-            f'{r2["misattributed"]}/288 ({r2["misattribution_pct"]:.2f}\\%)',
-            f'{r3["misattributed"]}/288 ({r3["misattribution_pct"]:.2f}\\%)',
-            f"{f_mis}/864 ({f_pct:.2f}\\%)",
+            f"{r1['misattributed']}/{r1['claims']} ({r1['misattribution_pct']:.2f}\\%)",
+            f"{r2['misattributed']}/{r2['claims']} ({r2['misattribution_pct']:.2f}\\%)",
+            f"{r3['misattributed']}/{r3['claims']} ({r3['misattribution_pct']:.2f}\\%)",
+            f"{f_mis}/{f_clm} ({f_pct:.2f}\\%)",
             f"[{flo:.2f}, {fhi:.2f}]",
+            f"{f_err:.2f}\\%",
         ])
     fc_rows.append(r"\midrule")
-    r1_tot = held_summary["rungs"]["L1_preserve"]
-    r2_tot = held_summary["rungs"]["L2_lookup_8row"]
-    r3_tot = held_summary["rungs"]["L3_correct_16row"]
+    rung_tot = {}
+    for r in RUNGS:
+        rm = sum(int(fam_by_key[(r, f)]["misattributed"]) for f in FAMILY_SHORT)
+        rn = sum(int(fam_by_key[(r, f)]["claims"]) for f in FAMILY_SHORT)
+        rung_tot[r] = (rm, rn, rm / rn * 100.0)
     fc_rows.append([
         "All 4 Model Families",
-        f'{r1_tot["misattributed"]}/1,152 ({r1_tot["misattribution_pct"]:.2f}\\%)',
-        f'{r2_tot["misattributed"]}/1,152 ({r2_tot["misattribution_pct"]:.2f}\\%)',
-        f'{r3_tot["misattributed"]}/1,152 ({r3_tot["misattribution_pct"]:.2f}\\%)',
-        f"{tot_mis}/3,456 ({tot_pct:.2f}\\%)",
+        f"{rung_tot['L1_preserve'][0]}/{rung_tot['L1_preserve'][1]:,} ({rung_tot['L1_preserve'][2]:.2f}\\%)",
+        f"{rung_tot['L2_lookup_8row'][0]}/{rung_tot['L2_lookup_8row'][1]:,} ({rung_tot['L2_lookup_8row'][2]:.2f}\\%)",
+        f"{rung_tot['L3_correct_16row'][0]}/{rung_tot['L3_correct_16row'][1]:,} ({rung_tot['L3_correct_16row'][2]:.2f}\\%)",
+        f"{tot_mis}/{tot_clm:,} ({tot_pct:.2f}\\%)",
         f"[{tot_lo:.2f}, {tot_hi:.2f}]",
+        f"{tot_err_pct:.2f}\\%",
     ])
     write_tex_table(
         out_dir / "family-table.tex",
-        "lrrrrr",
-        ["Model Family", "Rung 1 (L1)", "Rung 2 (L2)", "Rung 3 (L3)", "Overall Held-Out", "95\\% Wilson CI"],
+        "lrrrrrr",
+        ["Model Family", "Rung 1 (L1)", "Rung 2 (L2)", "Rung 3 (L3)", "Overall Misattrib.", "95\\% Wilson CI", "Any Err."],
         fc_rows,
     )
 
     contrast_rows: list[list[str] | str] = []
     strata = [
-        ("Overall (L1--L3)", held_summary["overall_contrasts"], block_cond, "Overall"),
-        ("Rung 1 (L1: 3-row)", held_summary["rungs"]["L1_preserve"]["contrasts"], block_rung_cond["L1_preserve"], "L1_preserve"),
-        ("Rung 2 (L2: 8-row)", held_summary["rungs"]["L2_lookup_8row"]["contrasts"], block_rung_cond["L2_lookup_8row"], "L2_lookup_8row"),
-        ("Rung 3 (L3: 16-row)", held_summary["rungs"]["L3_correct_16row"]["contrasts"], block_rung_cond["L3_correct_16row"], "L3_correct_16row"),
+        ("Overall (L1--L3)", held["overall_contrasts"]),
+        ("Rung 1 (L1: 3-row)", held["rung_contrasts"]["L1_preserve"]),
+        ("Rung 2 (L2: 8-row)", held["rung_contrasts"]["L2_lookup_8row"]),
+        ("Rung 3 (L3: 16-row)", held["rung_contrasts"]["L3_correct_16row"]),
     ]
-    weights_map = {
-        "C - A": ({"C": 1, "A": -1}, ("C", "A")),
-        "D - C": ({"D": 1, "C": -1}, ("D", "C")),
-        "B - A": ({"B": 1, "A": -1}, ("B", "A")),
-        "(D - C) - (B - A)": ({"D": 1, "C": -1, "B": -1, "A": 1}, None),
-    }
-    for s_idx, (s_label, c_list, bmap, c_key) in enumerate(strata):
-        groups = sorted(bmap.keys())
+    for s_idx, (s_label, c_list) in enumerate(strata):
         for c_idx, c_obj in enumerate(c_list):
-            cname = c_obj["contrast"]
-            est_pp = float(c_obj["estimate_pp"])
-            boot = c_obj["bootstrap95"]
-            boot_str = f"[{boot[0]*100:+.2f}, {boot[1]*100:+.2f}]" if boot else "[+0.00, +0.00]"
-            w, pair_c = weights_map[cname]
-            diffs = [sum(sum(bmap[g][c]) / len(bmap[g][c]) * wt for c, wt in w.items()) for g in groups]
-            p_val = wilcoxon_p(diffs)
-            nc_str = "--"
-            if pair_c:
-                c1, c2 = pair_c
-                prs = [(v[c1], v[c2]) for v in claim_pairs[c_key].values()]
-                nlo, nhi = newcombe_paired_ci_pp(prs)
-                nc_str = f"[{nlo:+.2f}, {nhi:+.2f}]"
+            b_lo, b_hi = c_obj["bootstrap95_pp"]
+            t_lo, t_hi = c_obj["cluster_t95_pp"]
             contrast_rows.append([
                 s_label if c_idx == 0 else "",
-                f"${cname}$",
-                f"{est_pp:+.2f} pp",
-                boot_str,
-                nc_str,
-                fmt_p(p_val),
+                f"${c_obj['contrast']}$",
+                f"{c_obj['estimate_pp']:+.2f} pp",
+                f"[{b_lo:+.2f}, {b_hi:+.2f}]",
+                f"[{t_lo:+.2f}, {t_hi:+.2f}]",
+                f"{c_obj['design_effect']:.2f}",
+                fmt_p(float(c_obj["wilcoxon_p"])),
+                fmt_p(float(c_obj["holm_perm_p"])),
             ])
         if s_idx < len(strata) - 1:
             contrast_rows.append(r"\midrule")
 
     write_tex_table(
         out_dir / "contrasts-table.tex",
-        "llrrrr",
-        ["Stratum ($N=36$ blocks)", "Contrast", "Estimate", "Bootstrap 95\\% CI", "Newcombe 95\\% CI", "Wilcoxon $p$"],
+        "llrrrrrr",
+        ["Stratum ($B=36$)", "Contrast", "Est.", "10k Boot 95\\% CI", "Cluster $t_{35}$ CI", "DEFF", "Wilcoxon $p$", "Holm $p$"],
         contrast_rows,
     )
 
-    v_fit = json.loads((EVIDENCE / "verifier_fit_v2.json").read_text(encoding="utf-8"))
-    best_c = float(v_fit["models"]["V4_logistic_calibrated"]["best_C"])
-    best_c_str = f"{best_c:g}"
-    ver_eval = json.loads((EVIDENCE / "verifier_eval_heldout_v2.json").read_text(encoding="utf-8"))
-    ver_names = {
-        "V1_numeric": "V1: Numeric match anywhere",
-        "V2_fields_Only": "V2: Number + 5 fields (no anchor)",
-        "V3_fields_anchor": "V3: Number + 5 fields + anchor",
-        "V4_logistic_calibrated": f"V4: Calibrated L2 logistic ($C={best_c_str}$)",
-        "V5_hist_gbdt": "V5: Regularized HistGBDT",
+    glm_eff = held["glm_active_rungs_effect"]
+    glm_rxf = held["glm_active_rung_x_family"]
+    param_labels = {
+        "intercept": "Intercept",
+        "near_proximity": "Near proximity ($\\pm 0.5$ marginal)",
+        "id_citation": "ID citation ($\\pm 0.5$ marginal)",
+        "near_x_id_interaction": "Near $\\times$ ID interaction",
+        "rung_L3_vs_L2": "Rung L3 vs.\\ L2",
+        "family_llama3.1-8b_vs_qwen2.5-7b": "Llama-3.1-8B vs.\\ Qwen2.5-7B",
+        "family_mistral-7b_vs_qwen2.5-7b": "Mistral-7B vs.\\ Qwen2.5-7B",
+        "family_phi4-mini_vs_qwen2.5-7b": "Phi-4-Mini vs.\\ Qwen2.5-7B",
     }
-    ver_rows: list[list[str] | str] = []
-    vectors = ver_eval["redteam_12_vector"]["vectors"]
-    for v_key, v_label in ver_names.items():
-        s_row = ver_eval["summary"][v_key]
-        acc = int(s_row["accepted"])
-        ev = int(s_row["evaluated"])
-        w_acc = int(s_row["wrong_accepted"])
-        w_av = int(s_row["wrong_available"])
-        c_av = ev - w_av
-        c_acc = acc - w_acc
-        tpr = (c_acc / c_av) * 100.0 if c_av else 0.0
-        fpr = (w_acc / w_av) * 100.0 if w_av else 0.0
-        bal_acc = 0.5 * (tpr + (100.0 - fpr))
+    glm_rows: list[list[str] | str] = []
+    for c in glm_eff["coefficients"]:
+        if c["parameter"] == "intercept":
+            continue
+        glm_rows.append([
+            param_labels.get(c["parameter"], c["parameter"].replace("_", r"\_")),
+            f"{c['beta']:+.3f}",
+            f"{c['robust_se']:.3f}",
+            f"{c['odds_ratio']:.2f}",
+            f"[{c['or_ci95_low']:.2f}, {c['or_ci95_high']:.2f}]",
+            f"{c['t_stat']:+.2f}",
+            fmt_p(float(c["p_value"])),
+        ])
+    wald = glm_rxf["wald_rung_x_family"]
+    glm_rows.append(r"\midrule")
+    glm_rows.append([
+        f"Joint Wald test: Rung $\\times$ Family ($F_{{{wald['df1']},{wald['df2']}}}$)",
+        "--",
+        "--",
+        "--",
+        "--",
+        f"{wald['wald_f']:.2f}",
+        fmt_p(float(wald["p_value_f"])),
+    ])
+    write_tex_table(
+        out_dir / "glm-table.tex",
+        "lrrrrrr",
+        ["Effect-Coded Term (Active L2+L3, $N=2{,}304$)", "$\\hat{\\beta}$", "Cluster SE", "OR", "95\\% $t_{35}$ OR CI", "$t_{35}$", "$p$"],
+        glm_rows,
+    )
 
-        rt_pos_err, rt_pos_tot, rt_neg_err, rt_neg_tot = 0, 0, 0, 0
-        for vec_obj in vectors.values():
-            v_res = vec_obj["verifiers"][v_key]
-            n_ev = int(v_res["evaluated"])
-            if vec_obj["is_positive_vector"]:
-                rt_pos_tot += n_ev
-                rt_pos_err += n_ev - int(v_res["accepted"])
-            else:
-                rt_neg_tot += n_ev
-                rt_neg_err += int(v_res["accepted"])
+    ver_eval = json.loads((tables_dir / "verifier-heldout-v2.json").read_text(encoding="utf-8"))
+    v_fit = json.loads((EVIDENCE / "verifier_fit_v2.json").read_text(encoding="utf-8"))
+    rt_vecs = ver_eval["redteam_16_vector"]["vectors"]
+    pos_keys = ("A01_clean_positive_short", "A02_clean_positive_verbose_45w", "A16_exact_4decimal_positive")
+    neg_core = (
+        "A03_wrong_number_near_decoy", "A04_wrong_number_far_decoy", "A05_wrong_panel_decoy",
+        "A06_wrong_dataset", "A07_wrong_split", "A08_wrong_metric",
+        "A09_triple_metadata_corruption", "A10_whole_row_decoy_copy",
+        "A11_method_swap_within_target", "A12_coarse_2decimal_rounding_collision",
+    )
+    neg_scope = ("A13_target_panel_dev_copy", "A14_target_panel_tfidf_copy")
+
+    ver_rows: list[list[str] | str] = []
+    for v_key, v_label in VERIFIER_LABELS.items():
+        ep = ver_eval["summary_end_to_end_passages"][v_key]
+        jp = ver_eval["summary_judge_audited_passages"][v_key]
+        ac = ver_eval["summary_all_claims_fail_closed"][v_key]
+
+        pos_rej = sum(rt_vecs[k]["verifiers"][v_key]["evaluated"] - rt_vecs[k]["verifiers"][v_key]["accepted"] for k in pos_keys)
+        pos_tot = sum(rt_vecs[k]["verifiers"][v_key]["evaluated"] for k in pos_keys)
+        core_fa = sum(rt_vecs[k]["verifiers"][v_key]["accepted"] for k in neg_core)
+        core_tot = sum(rt_vecs[k]["verifiers"][v_key]["evaluated"] for k in neg_core)
+        sc_fa = sum(rt_vecs[k]["verifiers"][v_key]["accepted"] for k in neg_scope)
+        sc_tot = sum(rt_vecs[k]["verifiers"][v_key]["evaluated"] for k in neg_scope)
+        inv_fa = rt_vecs["A15_directional_inversion_passage"]["verifiers"][v_key]["accepted"]
+        inv_tot = rt_vecs["A15_directional_inversion_passage"]["verifiers"][v_key]["evaluated"]
 
         ver_rows.append([
             v_label,
-            f"{acc:,}/{ev:,}",
-            f"{c_acc:,}/{c_av:,} ({tpr:.1f}\\%)",
-            f"{w_acc:,}/{w_av:,} ({fpr:.1f}\\%)",
-            f"{bal_acc:.1f}\\%",
-            f"{rt_pos_err}/{rt_pos_tot}",
-            f"{rt_neg_err}/{rt_neg_tot}",
+            f"{ep['false_rejected']}/{ep['true_available']} | {ep['wrong_accepted']}/{ep['wrong_available']}",
+            f"{jp['false_rejected']}/{jp['true_available']} | {jp['wrong_accepted']}/{jp['wrong_available']}",
+            f"{ac['wrong_accepted']}/{ac['wrong_available']} ({ac['far']*100:.1f}\\%)",
+            f"{pos_rej}/{pos_tot}",
+            f"{core_fa}/{core_tot}",
+            f"{sc_fa}/{sc_tot}",
+            f"{inv_fa}/{inv_tot}",
         ])
 
     write_tex_table(
         out_dir / "verifier-table.tex",
-        "lrrrrrr",
-        ["Verifier", "Accepted", "Correct Recall", "Nat. False Acc.", "Bal. Acc.", "RT Rej.", "RT Acc."],
+        "lrrrrrrr",
+        [
+            "Verifier",
+            "E2E Passages (FR|FA)",
+            "Judge Passages (FR|FA)",
+            "All Claims FA",
+            "Pos FR",
+            "A03--12 FA",
+            "A13--14 FA",
+            "A15 FA",
+        ],
         ver_rows,
     )
 
+    rt_rows: list[list[str] | str] = []
+    for vec_key, vec_label in REDTEAM_LABELS.items():
+        vobj = rt_vecs[vec_key]
+        role = "POS" if vobj["is_positive_vector"] else "NEG"
+        row_cells = [vec_label, role, str(vobj["evaluated_units"])]
+        for v_key in VERIFIER_LABELS:
+            m = vobj["verifiers"][v_key]
+            row_cells.append(f"{m['accepted']}/{m['evaluated']} ({m['acceptance_rate']*100:.0f}\\%)")
+        rt_rows.append(row_cells)
+    write_tex_table(
+        out_dir / "redteam-detail-table.tex",
+        "llrrrrrr",
+        ["L3 16-Row Vector (Sealed $B=36$)", "Role", "N", "V1", "V2", "V3", "V4 (Ours)", "V5"],
+        rt_rows,
+    )
+
+    best_c = float(v_fit["models"]["V5_calibrated_logistic"]["best_C"])
+    best_c_str = f"{best_c:g}"
     sds = v_fit["training_matrix_stats"]["feature_sds"]
-    coefs = v_fit["models"]["V4_logistic_calibrated"]["coefficients"]
+    coefs = v_fit["models"]["V5_calibrated_logistic"]["coefficients"]
     feats = v_fit["features"]
-    cv_grid = v_fit["models"]["V4_logistic_calibrated"].get("cv_grid", [])
+    cv_grid = v_fit["models"]["V5_calibrated_logistic"].get("cv_grid", [])
     best_cv = next((g for g in cv_grid if float(g["C"]) == best_c), None)
     cv_margin = float(best_cv["mean_margin"]) if best_cv else 0.0
     feat_desc = {
         "dataset_agreement": "Exact dataset match between claim and candidate row",
-        "split_agreement": "Exact split match (test vs dev)",
+        "split_agreement": "Exact split match (test vs.\\ dev)",
         "panel_agreement": "Claim panel matches candidate row panel",
         "method_agreement": "Claim method matches candidate row method",
-        "metric_agreement": "Exact metric match (nDCG@10 vs MRR@10)",
-        "target_panel_anchor": "Candidate row panel matches authoritative target panel",
+        "metric_agreement": "Exact metric match (nDCG@10 vs.\\ MRR@10)",
+        "target_scope_anchor": "Claim and row match full authoritative target scope (dataset, test, panel, metric, method)",
         "row_token_coverage": "Symmetric row-token recall in claim (length-invariant)",
-        "scaled_absolute_distance": "Scaled numeric gap $\\min(1, |v_{\\text{claim}} - v_{\\text{row}}| / 0.25)$",
+        "scaled_absolute_distance": "Scaled numeric gap $\\min(1, |v_{\\text{claim}} - v_{\\text{row}}| / 0.1)$",
         "number_agreement": "Numeric equality at row precision ($\\le 0.5 \\times 10^{-p}$)",
-        "precision_agreement": "Claim decimal places $p_{\\text{claim}} \\ge p_{\\text{row}}$ (3 decimals)",
+        "precision_agreement": "Claim decimal places $p_{\\text{claim}} \\ge p_{\\text{row}}$ (at least 3 decimals)",
     }
     coef_rows: list[list[str] | str] = []
     for fname, w_val in zip(feats, coefs):
@@ -414,8 +420,8 @@ def render(out_dir: Path) -> None:
             f"{float(w_val):+.4f}",
         ])
     coef_rows.append(r"\midrule")
-    intercept = float(v_fit["models"]["V4_logistic_calibrated"]["intercept"])
-    thresh = float(v_fit["models"]["V4_logistic_calibrated"]["threshold"])
+    intercept = float(v_fit["models"]["V5_calibrated_logistic"]["intercept"])
+    thresh = float(v_fit["models"]["V5_calibrated_logistic"]["threshold"])
     coef_rows.append([
         r"Intercept $\beta_0$ / Cutoff $\tau^*$",
         f"L2 $C={best_c_str}$, 6-fold CV margin ${cv_margin:.4f}$, cutoff $\\tau^* = {thresh:.4f}$",
@@ -425,7 +431,7 @@ def render(out_dir: Path) -> None:
     write_tex_table(
         out_dir / "coefficients-table.tex",
         "llrr",
-        ["Feature", "Operational Definition", "Train SD", "V4 Weight ($\\beta_j$)"],
+        ["Feature", "Operational Definition", "Train SD", "V5 Weight ($\\beta_j$)"],
         coef_rows,
     )
 
@@ -433,4 +439,6 @@ def render(out_dir: Path) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=HERE / "paper/generated")
-    render(parser.parse_args().out)
+    parser.add_argument("--tables", type=Path, default=TABLES_V2)
+    args = parser.parse_args()
+    render(args.out, args.tables)

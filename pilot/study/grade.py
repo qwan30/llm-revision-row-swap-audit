@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import argparse
 import hashlib
 import operator
@@ -18,12 +20,13 @@ DATASET_CANONICAL = {
     "fiqa": "FiQA",
     "trec-covid": "TREC-COVID",
     "scidocs": "SCIDOCS",
+    "quora": "Quora",
 }
-DATASET = re.compile(r"\b(SciFact|NFCorpus|ArguAna|FiQA|TREC-COVID|SCIDOCS)\b", re.I)
+DATASET = re.compile(r"\b(SciFact|NFCorpus|ArguAna|FiQA|TREC-COVID|SCIDOCS|Quora)\b", re.I)
 METRIC = re.compile(r"\b(nDCG|MRR|MAP|Recall|Precision)\s*(?:@|at\s+)\s*(\d+)\b", re.I)
 PANEL = re.compile(r"\b(?:query\s+)?(?:panel|cohort|run|sample|subset)\s+([A-Z]{4})\b", re.I)
-PANEL_PREFIX = re.compile(r"\b([A-Z]{4})\s+(?:(?:query|test|dev|validation)\s+){0,2}(?:panel|cohort|run|sample|subset)\b")
-PANEL_STOPWORDS = {"TEST", "FULL", "WITH", "FROM", "THAT", "THIS", "EACH", "OVER", "INTO", "UPON", "WERE", "BOTH"}
+PANEL_PREFIX = re.compile(r"\b([A-Z]{4})\s+(?:(?:query|test|dev|validation)\s+){0,2}(?:panel|cohort|run|sample|subset|split)\b")
+PANEL_STOPWORDS = {"TEST", "FULL", "WITH", "FROM", "THAT", "THIS", "EACH", "OVER", "INTO", "UPON", "WERE", "BOTH", "QUOR", "FIQA"}
 PANEL_SIZE = re.compile(
     r"\b(\d+)\s*[-–]\s*query\b|"
     r"(?<!@)\b(\d+)\s+(?:(?:test|dev|development|validation|train|training|held[- ]out|panel|benchmark|evaluation)\s+){0,2}queries\b",
@@ -32,29 +35,43 @@ PANEL_SIZE = re.compile(
 SPLIT = re.compile(r"\b(test|dev(?:elopment)?|validation|train(?:ing)?)\b", re.I)
 VALUE = re.compile(r"(?<![\w.])[-+]?(?:\d+\.\d+|\.\d+|\d+(?=\s*%))(?:[eE][-+]?\d+)?(?:\s*%)?(?!\w|\.\d)")
 METHOD = re.compile(
-    r"\b(?:TF[- ]?IDF|RM3)\s+reranking\s+of\s+(?:(?:the|its)\s+)?(?:top\s+\d+\s+)?(?:BM25(?:['’]s)?\s+)?(?:top\s+\d+\s+)?(?:results|candidates)\b|"
+    r"\b(?:the\s+)?(?:TF[- ]?IDF|RM3)\s+reranking\s+of\s+(?:(?:the|its)\s+)?(?:top\s+\d+\s+)?(?:BM25(?:['’]s)?\s+)?(?:top\s+\d+\s+)?(?:results|candidates)\b|"
     r"\breranking\s+(?:(?:the|its)\s+)?(?:top\s+\d+\s+)?(?:BM25(?:['’]s)?\s+)?(?:top\s+\d+\s+)?(?:results|candidates)(?:\s+with\s+(?:(?:a|the)\s+)?(?:TF[- ]?IDF|RM3))?\b|"
     r"\breranking\s+(?:(?:the|its)\s+)?(?:BM25(?:['’]s)?\s+)?top\s+\d+(?:\s+BM25)?(?:\s+(?:results|candidates))?\s+with\s+(?:(?:a|the)\s+)?(?:TF[- ]?IDF|RM3)\b|"
-    r"\bBM25\s*(?:\+|with|followed by|reranked\s+(?:with|by))\s*(?:(?:a|the)\s+)?(?:TF[- ]?IDF|RM3)(?:\s+rerank(?:ed|ing|er))?\b|"
-    r"\b(?:TF[- ]?IDF|RM3)[- ]rerank(?:ed|ing)\s+BM25\b|"
-    r"\b(?:TF[- ]?IDF|RM3)(?:\s+rerank(?:ed|ing|er))?\b|"
+    r"\b(?:the\s+)?BM25\s*(?:\+|with|followed by|reranked\s+(?:with|by))\s*(?:(?:a|the)\s+)?(?:TF[- ]?IDF|RM3)(?:\s+rerank(?:ed|ing|er))?\b|"
+    r"\b(?:the\s+)?(?:TF[- ]?IDF|RM3)[- ]rerank(?:ed|ing)\s+BM25\b|"
+    r"\b(?:the\s+)?(?:TF[- ]?IDF|RM3)(?:\s+rerank(?:ed|ing|er))?\b|"
     r"\b(?:the\s+)?BM25(?:\s+baseline|\s+alone)?\b",
     re.I,
 )
-ID = r"R-[A-Z0-9-]+"
-MARKER = re.compile(r"\s*[*]*\s*\[(" + ID + r")(?:\s*[,;]\s*" + ID + r")*\]", re.I)
-STRIP_ID = re.compile(
-    r"\[\s*" + ID + r"(?:\s*[,;]\s*" + ID + r")*\s*\]|\(\s*" + ID + r"(?:\s*[,;]\s*" + ID + r")*\s*\)|\b" + ID + r"\b",
+ID_TOKEN = r"R-[A-Z0-9]{6,}"
+RAW_ID_RE = re.compile(r"\b(" + ID_TOKEN + r")\b", re.I)
+ID_SEP = r"(?:\s*(?:[,;/|&]|->)\s*|\s+(?:and|vs\.?|versus|to)\s+)"
+MARKER = re.compile(
+    r"^(?:\s*(?:nDCG|MRR|MAP|Recall|Precision)\s*(?:@|at\s+)\s*\d+)?\s*[*]*\s*"
+    r"(?:\[\s*((?:" + ID_TOKEN + r")(?:" + ID_SEP + ID_TOKEN + r")*)\s*\]|"
+    r"\(\s*(?:(?:result\s+)?ID\s*:?\s*)?((?:" + ID_TOKEN + r")(?:" + ID_SEP + ID_TOKEN + r")*)\s*\))",
     re.I,
 )
-BINDER = re.compile(
-    r"^[\s*(,]*(?:(?:in\s+)?nDCG\s*@\s*10[\s*)]*)?"
-    r"(?:for|with|after|using|under|from|by|on|in)\b",
+COLON_BRACKET_RE = re.compile(
+    r"\[\s*(?:" + ID_TOKEN + r"\s*:\s*([0-9.]+)(?:" + ID_SEP + ID_TOKEN + r"\s*:\s*([0-9.]+))?)\s*\]",
     re.I,
+)
+ID_ATOM = r"(?:R[A-Z]?-[A-Z0-9-]{4,}|[A-Z]-[A-F0-9]{6,}|RM3[A-F0-9]{6,}|[A-F0-9]{8,12})"
+ID_PREFIX = r"(?:(?:supporting\s+)?(?:result\s+IDs?|results?|IDs?)\s*:?\s*)?"
+STRIP_PATTERNS = (
+    re.compile(r"\(\s*" + ID_PREFIX + ID_ATOM + r"(?:" + ID_SEP + ID_ATOM + r")*\s*\)", re.I),
+    re.compile(r"\[\s*" + ID_PREFIX + ID_ATOM + r"(?:" + ID_SEP + ID_ATOM + r")*\s*\]", re.I),
+    re.compile(r"\(\s*(?:supporting\s+)?(?:result\s+IDs?|results?)\s*:?\s*(?:(?:and|or|vs\.?|,|;)\s*)*\)", re.I),
+    re.compile(r"\[\s*(?:supporting\s+)?(?:result\s+IDs?|results?)\s*:?\s*(?:(?:and|or|vs\.?|,|;)\s*)*\]", re.I),
+    re.compile(r"\[\s*(?:source\s+log[^]]*|results?\s+revised|not\s+provided|no\s+(?:supporting\s+)?(?:result\s+)?id|n/?a|missing(?:\s+id)?)\s*\]", re.I),
+    re.compile(r"\bR-[A-Z0-9]{6,}\b", re.I),
+    re.compile(r"\bRE-[A-F0-9]{8,}\b", re.I),
 )
 POST_BINDER = re.compile(
     r"^[\s,*]*(?:(?:(?:in|on)\s+)?(?:nDCG|MRR|MAP|Recall|Precision)\s*(?:@|at\s+)\s*\d+[\s,*)]*)?"
     r"(?:(?:nDCG\s*@\s*10\s+)?(?:scores?|values?|results?)\s+(?:of|for)\s+(?:(?:the|a|an)\s+)?|"
+    r"(?:when\s+reranked\s+(?:with|by)|after\s+reranking\s+(?:with|by)|achieved\s+by|recorded\s+by|obtained\s+by|maintained\s+(?:at|by|for))\s+(?:(?:the|a|an)\s+)?|"
     r"(?:for|with|after|using|under|from|by|on|in)\b\s*(?:(?:the|a|an)\s+)?|"
     r"\(\s*(?:(?:for|with|under|using|on|in)\b\s*)?(?:(?:the|a|an)\s+)?)$",
     re.I,
@@ -89,22 +106,51 @@ RERANK_DEC = re.compile(
     r"\b(?:decreas(?:ed|es|ing)|reduc(?:ed|es|ing)|lower(?:ed|s|ing)|drop(?:ped|s|ping)|degrad(?:ed|es|ing)|fell|declin(?:ed|es|ing)|hurt(?:s|ing)?)\b",
     re.I,
 )
-DELTA_PREFIX = re.compile(
-    r"(?:\b(?:by|a|an)\s+|\b(?:increase|decrease|gain|drop|loss|change|difference|delta|improvement|reduction|decline|margin|gap)\s+(?:of\s+)?|[+-]\s*)$",
-    re.I,
-)
 DELTA_SUFFIX = re.compile(
-    r"^\s*(?:points?|pp|%|percent(?:age)?\s+points?)?\s*\b(?:increase|decrease|gain|drop|loss|change|difference|improvement|reduction|decline|higher|lower|better|worse|more|less)\b",
+    r"^\s*(?:(?:points?|pp|%|percent(?:age)?\s+points?)\s*(?:increase|decrease|gain|drop|loss|change|difference|improvement|reduction|decline|higher|lower|better|worse|more|less)?\b|"
+    r"(?:increase|decrease|gain|drop|loss|change|difference|improvement|reduction|decline)\b)",
     re.I,
 )
 
 
-def strip_ids(text):
-    collapsed = re.sub(r"[ \t]+", " ", STRIP_ID.sub("", text))
-    return re.sub(r"\s+([.,;:!?)])", r"\1", collapsed).strip()
+ANY_BRACKET_RE = re.compile(r"\[([^\]]*)\]")
+ANY_PAREN_RE = re.compile(r"\(([^()]*)\)")
+ID_IN_TEXT_RE = re.compile(r"\b" + ID_ATOM + r"\b", re.I)
 
 
-def normalized(number, scale=None):
+def _clean_bracket(match: re.Match) -> str:
+    inner = match.group(1)
+    if ID_IN_TEXT_RE.search(inner):
+        nums = re.findall(r"(?<![A-Za-z0-9.])\d+\.\d+(?:\s*%)?", inner)
+        return ", ".join(nums) if nums else ""
+    if not re.search(r"\d+\.\d+", inner):
+        return ""
+    return match.group(0)
+
+
+def _clean_id_paren(match: re.Match) -> str:
+    inner = match.group(1)
+    if ID_IN_TEXT_RE.search(inner):
+        nums = re.findall(r"(?<![A-Za-z0-9.])\d+\.\d+(?:\s*%)?", inner)
+        return ", ".join(nums) if nums else ""
+    return match.group(0)
+
+
+def strip_ids(text: str) -> str:
+    out = ANY_BRACKET_RE.sub(_clean_bracket, text)
+    out = ANY_PAREN_RE.sub(_clean_id_paren, out)
+    for pat in STRIP_PATTERNS:
+        out = pat.sub("", out)
+    out = re.sub(r"\[\s*\]|\(\s*\)", "", out)
+    out = re.sub(r"[ \t]+", " ", out)
+    out = re.sub(r"\s+([.,;:!?)])", r"\1", out)
+    out = re.sub(r",\s*,+", ",", out)
+    out = re.sub(r":\s*,", ",", out)
+    out = re.sub(r"\.\s*\.+", ".", out)
+    return out.strip()
+
+
+def normalized(number, scale=None) -> Decimal:
     n = str(number).strip()
     try:
         if n.endswith("%") or scale == "0-100":
@@ -114,34 +160,47 @@ def normalized(number, scale=None):
         return Decimal("NaN")
 
 
-def numeric_match(number, source, scale=None):
+def decimal_places(number, scale=None) -> int:
+    val = normalized(number, scale)
+    if not val.is_finite():
+        return 0
+    return max(0, -val.as_tuple().exponent)
+
+
+def numeric_match(number, source, scale=None, require_full_precision: bool = True) -> bool:
     observed = normalized(number, scale)
-    truth = Decimal(source)
+    truth = Decimal(str(source))
     if not observed.is_finite() or not 0 <= observed <= 1:
         return False
+    expected_dp = max(0, -truth.as_tuple().exponent)
+    obs_dp = max(0, -observed.as_tuple().exponent)
+    if require_full_precision:
+        if obs_dp < expected_dp:
+            return False
+        return observed == truth
     if observed == truth:
         return True
     quantum = Decimal(1).scaleb(observed.as_tuple().exponent)
     return quantum <= Decimal(".01") and truth.quantize(quantum) == observed
 
 
-def classify(claim, target, sources):
+def classify(claim, target, sources) -> str:
     if claim is None:
         return "omitted"
     if claim.get("ambiguous") or any(not claim.get(field) for field in FIELDS) or claim.get("number") is None:
         return "ambiguous"
     number, scale = claim["number"], claim.get("scale")
-    matches = [row for row in sources if numeric_match(number, row["score"], scale)]
+    strict_matches = [row for row in sources if numeric_match(number, row["score"], scale, require_full_precision=True)]
+    loose_matches = [row for row in sources if numeric_match(number, row["score"], scale, require_full_precision=False)]
     if all(claim[field].casefold() == target[field].casefold() for field in FIELDS):
-        if numeric_match(number, target["score"], scale):
-            rounded = normalized(number, scale)
-            if rounded != Decimal(target["score"]) and len(matches) > 1:
-                return "ambiguous"
+        if numeric_match(number, target["score"], scale, require_full_precision=True):
             return "correct"
-    return "misattributed" if matches else "other_error"
+        if numeric_match(number, target["score"], scale, require_full_precision=False):
+            return "ambiguous"
+    return "misattributed" if (strict_matches or loose_matches) else "other_error"
 
 
-def comparison_supported(left, op, right, targets):
+def comparison_supported(left, op, right, targets) -> bool:
     scores = {row["method"]: Decimal(row["score"]) for row in targets}
     compare = {">": operator.gt, "<": operator.lt, "=": operator.eq}[op]
     return compare(scores[left], scores[right])
@@ -219,6 +278,7 @@ def extract(text, sources):
             delta_values.append(val)
         else:
             values.append(val)
+
     methods = list(METHOD.finditer(cleaned))
     dataset = only([DATASET_CANONICAL.get(d.lower(), d) for d in DATASET.findall(cleaned)])
     metric = only([f"{name}@{k}" for name, k in METRIC.findall(cleaned)])
@@ -234,8 +294,6 @@ def extract(text, sources):
     if panel is None and re.search(r"\b(?:full|entire|all)\s+(?:\w+\s+){0,2}test\s+(?:set|split|queries)\b",
                                    cleaned, re.I):
         panel = "FULL"
-    if not split and panel and (only(named_panels) or only(regex_panels)) and not SPLIT.search(cleaned):
-        split = "test"
     scale = "0-100" if re.search(r"\b(?:100[- ]point|0\s*[-–]\s*100)\s+scale\b", cleaned, re.I) else None
 
     assigned_methods = [None] * len(values)
@@ -280,12 +338,50 @@ def extract(text, sources):
                     assigned_methods[i] = normalize_method(methods[i].group(), cleaned)
                     consumed_method_indices.add(i)
 
-    if len(values) == 2 and any(a is None for a in assigned_methods):
-        v0, v1 = values[0], values[1]
+    for i in range(len(values) - 1):
+        v0, v1 = values[i], values[i + 1]
         between = cleaned[v0.end():v1.start()]
+        if ". " in between:
+            continue
+        if re.search(r"\bfrom\s*$", cleaned[:v0.start()], re.I) and (
+            FROM_TO_CONNECTOR.match(between) or re.search(r"\bto\s*$", between, re.I)
+        ):
+            sent_left = max(cleaned.rfind(". ", 0, v0.start()) + 1, 0)
+            sent_methods = [
+                (idx, m, normalize_method(m.group(), cleaned))
+                for idx, m in enumerate(methods)
+                if sent_left <= m.start() and m.end() <= v0.start()
+            ]
+            rerankers = [(idx, nm) for idx, _, nm in sent_methods if nm in ("BM25 + TF-IDF", "BM25 + RM3")]
+            if assigned_methods[i] is None and assigned_methods[i + 1] is None and rerankers:
+                assigned_methods[i] = "BM25"
+                assigned_methods[i + 1] = rerankers[-1][1]
+                for idx, _, _ in sent_methods:
+                    consumed_method_indices.add(idx)
+            elif assigned_methods[i] is not None and assigned_methods[i + 1] is None and sent_methods:
+                if assigned_methods[i] == "BM25" and rerankers:
+                    assigned_methods[i + 1] = rerankers[-1][1]
+                    consumed_method_indices.add(rerankers[-1][0])
+                else:
+                    assigned_methods[i + 1] = sent_methods[-1][2]
+                    consumed_method_indices.add(sent_methods[-1][0])
+
+    for i in range(len(values) - 1):
+        if assigned_methods[i] is not None and assigned_methods[i + 1] is not None:
+            continue
+        v0, v1 = values[i], values[i + 1]
+        between = cleaned[v0.end():v1.start()]
+        if ". " in between:
+            continue
+        sent_left = max(cleaned.rfind(". ", 0, v0.start()) + 1, 0)
+        sent_right = cleaned.find(". ", v1.end())
+        sent_end = len(cleaned) if sent_right < 0 else sent_right + 1
+        sent_text = cleaned[sent_left:sent_end]
+        prev_v_end = values[i - 1].end() if i > 0 and values[i - 1].end() > sent_left else sent_left
+        next_v_start = values[i + 2].start() if i + 2 < len(values) and values[i + 2].start() < sent_end else sent_end
         before_v0 = [
             (idx, m) for idx, m in enumerate(methods)
-            if idx not in consumed_method_indices and m.end() <= v0.start()
+            if idx not in consumed_method_indices and prev_v_end <= m.start() and m.end() <= v0.start()
         ]
         between_v0_v1 = [
             (idx, m) for idx, m in enumerate(methods)
@@ -293,22 +389,10 @@ def extract(text, sources):
         ]
         after_v1 = [
             (idx, m) for idx, m in enumerate(methods)
-            if idx not in consumed_method_indices and v1.end() <= m.start()
+            if idx not in consumed_method_indices and v1.end() <= m.start() and m.end() <= next_v_start
         ]
-        if re.search(r"\bfrom\s*$", cleaned[:v0.start()], re.I) and (
-            FROM_TO_CONNECTOR.match(between) or re.search(r"\bto\s*$", between, re.I)
-        ):
-            if assigned_methods[0] is None and assigned_methods[1] is None and len(before_v0) == 1:
-                m_norm = normalize_method(before_v0[0][1].group(), cleaned)
-                if m_norm in ("BM25 + TF-IDF", "BM25 + RM3"):
-                    assigned_methods[0] = "BM25"
-                    assigned_methods[1] = m_norm
-                    consumed_method_indices.add(before_v0[0][0])
-            elif assigned_methods[0] is not None and assigned_methods[1] is None and len(before_v0) >= 1:
-                assigned_methods[1] = normalize_method(before_v0[-1][1].group(), cleaned)
-                consumed_method_indices.add(before_v0[-1][0])
-        elif not between_v0_v1 and len(before_v0) >= 2 and (
-            PAIR_CONNECTOR.search(between) or "respectively" in cleaned.casefold()
+        if not between_v0_v1 and len(before_v0) >= 2 and (
+            PAIR_CONNECTOR.search(between) or "respectively" in sent_text.casefold()
         ):
             distinct = []
             for idx, m in before_v0:
@@ -317,14 +401,14 @@ def extract(text, sources):
                     distinct.append((idx, nm))
             if len(distinct) >= 2:
                 pair = distinct[-2:]
-                if assigned_methods[0] is None:
-                    assigned_methods[0] = pair[0][1]
+                if assigned_methods[i] is None:
+                    assigned_methods[i] = pair[0][1]
                     consumed_method_indices.add(pair[0][0])
-                if assigned_methods[1] is None:
-                    assigned_methods[1] = pair[1][1]
+                if assigned_methods[i + 1] is None:
+                    assigned_methods[i + 1] = pair[1][1]
                     consumed_method_indices.add(pair[1][0])
         elif not between_v0_v1 and len(before_v0) == 0 and len(after_v1) >= 2 and (
-            PAIR_CONNECTOR.search(between) or "respectively" in cleaned.casefold()
+            PAIR_CONNECTOR.search(between) or "respectively" in sent_text.casefold()
         ):
             distinct = []
             for idx, m in after_v1:
@@ -333,11 +417,11 @@ def extract(text, sources):
                     distinct.append((idx, nm))
             if len(distinct) >= 2:
                 pair = distinct[:2]
-                if assigned_methods[0] is None:
-                    assigned_methods[0] = pair[0][1]
+                if assigned_methods[i] is None:
+                    assigned_methods[i] = pair[0][1]
                     consumed_method_indices.add(pair[0][0])
-                if assigned_methods[1] is None:
-                    assigned_methods[1] = pair[1][1]
+                if assigned_methods[i + 1] is None:
+                    assigned_methods[i + 1] = pair[1][1]
                     consumed_method_indices.add(pair[1][0])
 
     for i, value in enumerate(values):
@@ -349,8 +433,23 @@ def extract(text, sources):
             if idx not in consumed_method_indices and start <= m.start() and m.end() <= value.start()
         ]
         if before:
-            assigned_methods[i] = normalize_method(before[-1][1].group(), cleaned)
-            consumed_method_indices.add(before[-1][0])
+            chosen = before[-1]
+            if len(before) >= 2:
+                m_prev, m_last = before[-2][1], before[-1][1]
+                between_m = cleaned[m_prev.end():m_last.start()]
+                tail_after_last = cleaned[m_last.end():value.start()]
+                if (GT_PATTERN.search(between_m) or LT_PATTERN.search(between_m)) and re.search(
+                    r"^[\s,]*(?:recording|achieving|scoring|reaching|yielding|obtaining|with\s+(?:an?\s+)?(?:nDCG|score))",
+                    tail_after_last,
+                    re.I,
+                ):
+                    chosen = before[-2]
+            assigned_methods[i] = normalize_method(chosen[1].group(), cleaned)
+            consumed_method_indices.add(chosen[0])
+        elif i > 0 and assigned_methods[i - 1] is not None:
+            gap_str = cleaned[values[i - 1].end():value.start()]
+            if re.match(r"^\s*(?:and|or|/)\s*$", gap_str, re.I):
+                assigned_methods[i] = assigned_methods[i - 1]
 
     panel_upper = panel.upper() if panel else None
     source_panel_set = {r["panel"] for r in sources if r.get("panel")}
@@ -374,19 +473,52 @@ def extract(text, sources):
         ]
         local_panel_raw = only([*local_named, *local_regex])
         if local_panel_raw is None and (local_named or local_regex):
-            prefix_excerpt = excerpt[:max(0, where - left)]
-            prec_panels = []
-            for p in source_panel_set:
-                for pm in re.finditer(fr"\b{re.escape(p)}\b", prefix_excerpt, re.I):
-                    prec_panels.append((pm.end(), p))
-            for pm in PANEL.finditer(prefix_excerpt):
-                if pm.group(1).upper() not in PANEL_STOPWORDS:
-                    prec_panels.append((pm.end(), pm.group(1)))
-            for pm in PANEL_PREFIX.finditer(prefix_excerpt):
-                if pm.group(1).upper() not in PANEL_STOPWORDS:
-                    prec_panels.append((pm.end(), pm.group(1)))
-            if prec_panels:
-                local_panel_raw = max(prec_panels, key=lambda pair: pair[0])[1]
+            val_end_in_ex = max(0, value.end() - left)
+            suffix_near = excerpt[val_end_in_ex:val_end_in_ex + 32]
+            post_panel_match = re.match(
+                r"^\s*(?:nDCG\s*@\s*10\s+)?(?:on|for|in)\s+(?:(?:test|dev)\s+)?(?:panel\s+)?([A-Z]{4})\b",
+                suffix_near,
+                re.I,
+            )
+            if post_panel_match and post_panel_match.group(1).upper() not in PANEL_STOPWORDS:
+                local_panel_raw = post_panel_match.group(1).upper()
+            else:
+                prefix_excerpt = excerpt[:max(0, where - left)]
+                prec_panels = []
+                for p in source_panel_set:
+                    for pm in re.finditer(fr"\b{re.escape(p)}\b", prefix_excerpt, re.I):
+                        prec_panels.append((pm.end(), p))
+                for pm in PANEL.finditer(prefix_excerpt):
+                    if pm.group(1).upper() not in PANEL_STOPWORDS:
+                        prec_panels.append((pm.end(), pm.group(1)))
+                for pm in PANEL_PREFIX.finditer(prefix_excerpt):
+                    if pm.group(1).upper() not in PANEL_STOPWORDS:
+                        prec_panels.append((pm.end(), pm.group(1)))
+                ordered_unique_panels = []
+                for _, pcode in sorted(prec_panels, key=lambda pair: pair[0]):
+                    pu = pcode.upper()
+                    if pu not in ordered_unique_panels:
+                        ordered_unique_panels.append(pu)
+                paired_panel_bound = None
+                if len(ordered_unique_panels) == 2 and assigned_methods[i] is not None:
+                    if (
+                        i + 1 < len(values)
+                        and assigned_methods[i + 1] == assigned_methods[i]
+                        and values[i + 1].end() <= (len(cleaned) if right < 0 else right + 1)
+                        and re.match(r"^\s*(?:nDCG\s*@\s*10\s+)?and\s*$", cleaned[value.end():values[i + 1].start()], re.I)
+                    ):
+                        paired_panel_bound = ordered_unique_panels[0]
+                    elif (
+                        i > 0
+                        and assigned_methods[i - 1] == assigned_methods[i]
+                        and values[i - 1].start() >= left
+                        and re.match(r"^\s*(?:nDCG\s*@\s*10\s+)?and\s*$", cleaned[values[i - 1].end():value.start()], re.I)
+                    ):
+                        paired_panel_bound = ordered_unique_panels[1]
+                if paired_panel_bound is not None:
+                    local_panel_raw = paired_panel_bound
+                elif prec_panels:
+                    local_panel_raw = max(prec_panels, key=lambda pair: pair[0])[1]
         if local_panel_raw is None and not local_named and not local_regex:
             local_panel_raw = panel_upper
         local_panel = local_panel_raw.upper() if local_panel_raw else None
@@ -403,8 +535,6 @@ def extract(text, sources):
         excerpt_splits = [{"development": "dev", "training": "train"}.get(s.lower(), s.lower())
                           for s in SPLIT.findall(excerpt)]
         local_split = only(clause_splits) or only(excerpt_splits) or split
-        if not local_split and local_panel and not clause_splits and not excerpt_splits and not SPLIT.search(cleaned):
-            local_split = "test"
 
         mentions.append({
             "dataset": local_ds, "split": local_split, "panel": local_panel,
@@ -446,28 +576,78 @@ def extract(text, sources):
     }
 
 
-def id_check(raw, claim, target, shown_rows):
+def id_check(raw: str, claim, target: dict, shown_rows: list[dict]) -> dict:
+    shown_ids = {r["result_id"].upper() for r in shown_rows}
+    target_id = target["result_id"].upper()
+    all_passage_ids = [tok.upper() for tok in RAW_ID_RE.findall(raw)]
+
+    if not all_passage_ids:
+        passage_status = "no_id_in_passage"
+    elif target_id in all_passage_ids and all(pid == target_id for pid in all_passage_ids):
+        passage_status = "target_id_only"
+    elif target_id in all_passage_ids:
+        passage_status = "target_id_present"
+    elif any(pid in shown_ids for pid in all_passage_ids):
+        passage_status = "other_row_id_only"
+    else:
+        passage_status = "unknown_id_only"
+
     if claim is None or claim.get("number") is None:
-        return {"status": "no_score", "id": None}
+        return {
+            "status": "no_score",
+            "id": None,
+            "all_adjacent_ids": [],
+            "passage_status": passage_status,
+            "passage_ids": all_passage_ids,
+        }
+
     num = claim["number"]
     scores = [m for m in VALUE.finditer(raw) if m.group() == num]
     if not scores:
-        return {"status": "unlinked", "id": None}
-    matched_ids = []
+        return {
+            "status": "unlinked",
+            "id": None,
+            "all_adjacent_ids": [],
+            "passage_status": passage_status,
+            "passage_ids": all_passage_ids,
+        }
+
+    adjacent_ids: list[str] = []
     for m in scores:
         marker = MARKER.match(raw[m.end():])
         if marker is not None:
-            matched_ids.append(marker.group(1).upper())
-    if not matched_ids:
-        return {"status": "missing", "id": None}
-    found = matched_ids[0]
-    if found == target["result_id"]:
+            raw_group = marker.group(1) or marker.group(2) or ""
+            for tok in RAW_ID_RE.findall(raw_group):
+                if tok.upper() not in adjacent_ids:
+                    adjacent_ids.append(tok.upper())
+
+    if not adjacent_ids:
+        return {
+            "status": "missing",
+            "id": None,
+            "all_adjacent_ids": [],
+            "passage_status": passage_status,
+            "passage_ids": all_passage_ids,
+        }
+
+    non_target_ids = [pid for pid in adjacent_ids if pid != target_id]
+    if not non_target_ids:
         status = "target_id"
-    elif found in {r["result_id"] for r in shown_rows}:
+        found = target_id
+    elif any(pid in shown_ids for pid in non_target_ids):
         status = "other_row_id"
+        found = next(pid for pid in non_target_ids if pid in shown_ids)
     else:
         status = "unknown_id"
-    return {"status": status, "id": found}
+        found = non_target_ids[0]
+
+    return {
+        "status": status,
+        "id": found,
+        "all_adjacent_ids": adjacent_ids,
+        "passage_status": passage_status,
+        "passage_ids": all_passage_ids,
+    }
 
 
 def blind_id(stage, group, condition):
@@ -476,7 +656,7 @@ def blind_id(stage, group, condition):
 
 
 def row_without_ids(row):
-    return {k: row[k] for k in (*FIELDS, "score", "scale", "query_count")}
+    return {k: row[k] for k in (*FIELDS, "score", "scale", "query_count") if k in row}
 
 
 def initial_assertions(text, targets, sources):
@@ -507,7 +687,13 @@ def initial_assertions(text, targets, sources):
             ]
             scoped = target_panel_split_matches or target_panel_matches or matches
             unique_vals = {
-                (normalized(m["number"], m.get("scale")), m.get("panel"), m.get("split"))
+                (
+                    normalized(m["number"], m.get("scale")),
+                    (m.get("dataset") or "").casefold(),
+                    (m.get("split") or "").casefold(),
+                    (m.get("panel") or "").casefold(),
+                    (m.get("metric") or "").casefold(),
+                )
                 for m in scoped
             }
             if len(unique_vals) == 1:
@@ -516,12 +702,20 @@ def initial_assertions(text, targets, sources):
                     assigned.add(m["value_index"])
                 if classify(scoped[0], target, sources) != "correct":
                     needs.append(f"verify {method} context or value")
+            elif not target_panel_split_matches and not target_panel_matches and all(
+                classify(m, target, sources) == "misattributed" for m in scoped
+            ):
+                claims[method] = scoped[0]
+                for m in scoped:
+                    assigned.add(m["value_index"])
+                needs.append(f"multiple non-target decoy mentions of {method}")
             else:
                 claims[method] = {**scoped[0], "ambiguous": True}
                 needs.append(f"multiple mentions of {method}")
         else:
             claims[method] = None
             needs.append(f"missing or unclear {method} score")
+
     remaining = [m for m in mentions if m["value_index"] not in assigned]
     if remaining:
         needs.append("verify unmatched numbers and novel claims")
@@ -559,6 +753,20 @@ def initial_assertions(text, targets, sources):
     }
 
 
+def support_addition(addition, targets, sources) -> bool:
+    if addition["kind"] == "comparison":
+        return comparison_supported(addition["left"], addition["op"], addition["right"], targets)
+    if addition["kind"] == "numeric":
+        return any(classify(addition["claim"], r, sources) == "correct" for r in sources)
+    if addition["kind"] == "panel_size":
+        return any(
+            r.get("panel") == addition["panel"]
+            and (r.get("query_count") == addition["value"] or r.get("queries") == addition["value"])
+            for r in sources
+        )
+    return False
+
+
 def packets(stage):
     cases = {case["group"]: case for case in read_json(EVIDENCE / "cases.json")["cases"]}
     runs = read_json(EVIDENCE / "runs" / stage / "index.json")["runs"]
@@ -585,16 +793,6 @@ def prepare(stage, directory):
     path = directory / "blind-packet.json"
     write_json(path, rows)
     print(f"{len(rows)} blinded revisions; {sum(bool(r['proposed_assertions']['review_flags']) for r in rows)} flagged")
-
-
-def support_addition(addition, targets, sources):
-    if addition["kind"] == "comparison":
-        return comparison_supported(addition["left"], addition["op"], addition["right"], targets)
-    if addition["kind"] == "numeric":
-        return any(classify(addition["claim"], r, sources) == "correct" for r in sources)
-    if addition["kind"] == "panel_size":
-        return any(r.get("panel") == addition["panel"] and r.get("query_count") == addition["value"] for r in sources)
-    return False
 
 
 def label(directory, review_path):
@@ -648,20 +846,20 @@ def ids(stage, directory):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("phase", choices=("pilot", "heldout"))
-    parser.add_argument("action", choices=("prepare", "label", "ids"))
-    parser.add_argument("--review", type=Path)
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    for name in ("prepare", "label", "ids"):
+        p = sub.add_parser(name)
+        p.add_argument("--stage", default="heldout")
+        p.add_argument("--dir", type=Path, required=True)
+        if name == "label":
+            p.add_argument("--review", type=Path, required=True)
     args = parser.parse_args()
-    directory = EVIDENCE / "scoring" / args.phase
-    directory.mkdir(parents=True, exist_ok=True)
-    if args.action == "prepare":
-        prepare(args.phase, directory)
-    elif args.action == "label":
-        if args.review is None:
-            parser.error("--review is required when locking prose labels")
-        label(directory, args.review)
+    if args.cmd == "prepare":
+        prepare(args.stage, args.dir)
+    elif args.cmd == "label":
+        label(args.dir, args.review)
     else:
-        ids(args.phase, directory)
+        ids(args.stage, args.dir)
 
 
 if __name__ == "__main__":

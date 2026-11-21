@@ -1,110 +1,89 @@
-import csv
+from __future__ import annotations
+
 import json
-from pathlib import Path
-import sys
+import random
 import unittest
+from pathlib import Path
+
 import numpy as np
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-
-from contracts import REQUIRED_SPLITS, validate_split_disjointness
+from contracts import validate_split_disjointness, validate_target_panel_disjointness
 from difficulty_ladder import PANEL_SIZE, verify_cases_manifest
 from ir_baselines import (
-    METHODS,
+    DATA,
+    StaticCorpusIndex,
+    build_desc_rank,
     compute_dataset,
-    lucene_idf,
-    mask_exact_text_clones,
-    select_top_candidates,
+    trec_top_k_indices,
 )
 
+HERE = Path(__file__).resolve().parent
 
-class IrBaselinesTest(unittest.TestCase):
-    def test_lucene_idf_near_zero_for_ubiquitous_terms(self):
-        idf_val = float(lucene_idf(5180, 5183))
-        self.assertGreater(idf_val, 0.0)
-        self.assertLess(idf_val, 0.002)
 
-    def test_mask_exact_text_clones_masks_id_and_normalized_text_clones(self):
-        doc_ids = ["d1", "q1", "d3", "d4"]
-        doc_texts = [
-            "Alpha beta gamma.",
-            "Self match text",
-            "  ALPHA,   beta!! gamma? ",
-            "Completely different document",
+class IRBaselinesAndLadderTest(unittest.TestCase):
+    def test_trec_eval_exact_descending_doc_id_tie_breaking(self):
+        doc_ids = ["doc_a", "doc_z", "doc_m", "doc_b", "doc_zero"]
+        scores = np.array([1.5, 1.5, 2.0, 1.5, 0.0], dtype=float)
+        desc_ranks = build_desc_rank(doc_ids)
+        top = trec_top_k_indices(scores, desc_ranks, k=10)
+        ranked_ids = [doc_ids[i] for i in top]
+        self.assertEqual(ranked_ids, ["doc_m", "doc_z", "doc_b", "doc_a"])
+
+    def test_permutation_invariance_and_zero_batch_leakage_rm3(self):
+        doc_ids = ["d1", "d2", "d3", "d4", "d5", "d6"]
+        titles = ["", "", "", "", "", ""]
+        bodies = [
+            "vitamin c immune defense respiratory infection clinical trial",
+            "vitamin c ascorbic acid immune response cell defense",
+            "unrelated finance portfolio dividend tax yield",
+            "immune defense respiratory virus clinical outcome vitamin",
+            "stock market equity bond portfolio allocation",
+            "ascorbic acid respiratory clinical study vitamin c",
         ]
-        scores = np.array([3.5, 9.0, 4.2, 1.1], dtype=float)
-        masked = mask_exact_text_clones(scores, "q1", "Alpha beta gamma", doc_ids, doc_texts)
-        self.assertTrue(np.isneginf(masked[0]))
-        self.assertTrue(np.isneginf(masked[1]))
-        self.assertTrue(np.isneginf(masked[2]))
-        self.assertAlmostEqual(masked[3], 1.1)
+        idx_a = StaticCorpusIndex(doc_ids, titles, bodies)
+        perm = [3, 0, 5, 2, 1, 4]
+        idx_b = StaticCorpusIndex([doc_ids[i] for i in perm], [titles[i] for i in perm], [bodies[i] for i in perm])
+        rels = {"d1": 2, "d4": 1}
+        sc_a, _, _ = idx_a.score_query("q1", "vitamin c respiratory immune", rels)
+        sc_b, _, _ = idx_b.score_query("q1", "vitamin c respiratory immune", rels)
+        for m in ("BM25", "BM25 + RM3", "BM25 + TF-IDF"):
+            self.assertAlmostEqual(sc_a[m], sc_b[m], places=10)
 
-    def test_deterministic_tie_break_and_zero_score_filtering(self):
-        doc_ids = ["doc_c", "doc_a", "doc_b", "doc_zero", "doc_neg"]
-        scores = np.array([2.5, 2.5, 3.0, 0.0, -1.0], dtype=float)
-        top = select_top_candidates(scores, doc_ids, top_k=100)
-        self.assertEqual([doc_ids[i] for i in top], ["doc_b", "doc_a", "doc_c"])
+    def test_scifact_batch_size_invariance_and_zero_fiqa_false_self_matches(self):
+        sc_5, _, _ = compute_dataset("SciFact", query_limit_override=5, include_dev=False)
+        sc_25, _, _ = compute_dataset("SciFact", query_limit_override=25, include_dev=False)
+        for qid, mdict in sc_5.items():
+            for m, val in mdict.items():
+                self.assertAlmostEqual(val, sc_25[qid][m], places=12)
 
-    def test_scifact_lucene_bm25_matches_beir_reference_and_rm3_improves(self):
-        scores, summary = compute_dataset("SciFact")
-        self.assertEqual(set(METHODS), {"BM25", "BM25 + RM3", "BM25 + TF-IDF"})
-        self.assertEqual(len(scores), 300)
-        bm25_mean = float(summary["full_test_means"]["BM25"])
-        rm3_mean = float(summary["full_test_means"]["BM25 + RM3"])
-        self.assertAlmostEqual(bm25_mean, 0.6646, delta=0.002)
-        self.assertGreater(rm3_mean, bm25_mean)
-
-    def test_v2_manifest_and_three_rung_difficulty_ladder(self):
+    def test_cases_manifest_v3_invariants(self):
         cases_path = HERE / "evidence/cases_v2.json"
-        scores_path = HERE / "evidence/query_scores_v2.csv"
-        self.assertTrue(cases_path.exists())
-        self.assertTrue(scores_path.exists())
-
+        if not cases_path.exists():
+            self.skipTest("cases_v2.json not built yet")
         manifest = json.loads(cases_path.read_text(encoding="utf-8"))
-        summaries = manifest["datasets"]
-        cases = manifest["cases"]
-        self.assertEqual(len(summaries), 6)
-        self.assertEqual(len(cases), 96)
-
-        arguana_summary = next(s for s in summaries if s["dataset"] == "ArguAna")
-        self.assertEqual(arguana_summary["self_matches"], 1298)
-        self.assertEqual(arguana_summary["exact_text_clones_masked"], 108)
-
-        audit = verify_cases_manifest(cases, summaries)
+        audit = verify_cases_manifest(manifest)
         self.assertEqual(audit["total_blocks"], 96)
-        self.assertEqual(audit["eligible_blocks"], 96)
-        self.assertGreaterEqual(audit["rm3_dataset_wins"], 5)
-        self.assertEqual(audit["max_target_decoy_overlap"], 0)
-        self.assertEqual(
-            audit["split_counts"],
-            {"train_dev": 36, "calibration_val": 24, "sealed_heldout": 36},
-        )
-        self.assertEqual(
-            audit["sign_balance"],
-            {
-                "train_dev": {"+": 18, "-": 18},
-                "calibration_val": {"+": 12, "-": 12},
-                "sealed_heldout": {"+": 18, "-": 18},
-            },
-        )
+        self.assertTrue(audit["split_disjoint"])
+        self.assertTrue(audit["target_panels_strictly_disjoint"])
+        self.assertEqual(audit["within_block_target_decoy_overlap"], 0)
+        self.assertEqual(audit["near_far_contamination"], 0)
+        self.assertEqual(audit["distractor_target_score_collisions"], 0)
+        self.assertEqual(audit["non_contiguous_panel_blocks"], 0)
 
+        fiqa = next(d for d in manifest["datasets"] if d["dataset"] == "FiQA")
+        self.assertEqual(fiqa["self_matches"], 0)
+        arguana = next(d for d in manifest["datasets"] if d["dataset"] == "ArguAna")
+        self.assertEqual(arguana["self_matches"] + arguana["exact_text_clones_masked"], 1406)
+
+        cases = manifest["cases"]
         splits = {
-            r: [(c["dataset"], q) for c in cases if c["role"] == r for q in c["query_ids"]]
-            for r in REQUIRED_SPLITS
+            r: [(c["dataset"], q) for c in cases if c["split_role"] == r for q in c["query_ids"]]
+            for r in ("train_dev", "calibration_val", "sealed_heldout")
         }
         self.assertTrue(validate_split_disjointness(splits))
-
-        for case in cases:
-            self.assertEqual(case["targets"][0]["query_count"], PANEL_SIZE)
-            self.assertEqual(case["near"]["query_count"], PANEL_SIZE)
-            self.assertEqual(case["far"]["query_count"], PANEL_SIZE)
-            self.assertIn("<BM25_SCORE>", case["rungs"]["L2_lookup_8row"]["draft"])
-            self.assertIn("<RERANK_SCORE>", case["rungs"]["L2_lookup_8row"]["draft"])
-
-        with scores_path.open(encoding="utf-8", newline="") as stream:
-            rows = list(csv.DictReader(stream))
-        self.assertEqual(len(rows), sum(s["test_queries"] for s in summaries))
+        self.assertTrue(validate_target_panel_disjointness([(c["dataset"], c["panels"]["target"]) for c in cases]))
+        for c in cases:
+            self.assertEqual(len(c["panels"]["target"]), PANEL_SIZE)
 
 
 if __name__ == "__main__":

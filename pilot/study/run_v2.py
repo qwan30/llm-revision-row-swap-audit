@@ -10,16 +10,19 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import mean
 
-from contracts import PUNCT_SPACE_LEAK, check_run_isolation, scan_for_pii_leaks, validate_blinding_parity
+from contracts import (
+    PUNCT_SPACE_LEAK,
+    RESIDUAL_ID_LEAK,
+    check_run_isolation,
+    scan_for_pii_leaks,
+    validate_blinding_parity,
+)
 from grade import (
-    DATASET,
     DATASET_CANONICAL,
     LABELS,
-    METRIC,
     classify,
     id_check,
     initial_assertions,
-    only,
     row_without_ids,
     strip_ids,
     support_addition,
@@ -34,11 +37,12 @@ from run import CONDITIONS, EVIDENCE, FEEDBACK, ID_INSTRUCTION, INSTRUCTION, ROW
 
 RUNGS = ("L1_preserve", "L2_lookup_8row", "L3_correct_16row")
 RUNG_BASE_INSTRUCTION = {
-    "L1_preserve": INSTRUCTION,
+    "L1_preserve": INSTRUCTION + " Do not include any preamble, heading, or commentary.",
     "L2_lookup_8row": (
         "Fill in <BM25_SCORE> and <RERANK_SCORE> in the Results draft using the exact matching scores "
         "for the named dataset, test split, and query panel from the source log, and revise the paragraph "
-        "using the editorial feedback below. Return only one revised English Results paragraph, at most 90 words. "
+        "using the editorial feedback below. Return only one revised English Results paragraph, at most 90 words, "
+        "with no preamble, heading, or commentary. "
         "Preserve the dataset, test split, query panel, metric and reporting precision. "
         "Report only the two target-panel test-split findings; do not list other panels or dev-split rows. "
         "Panel codes identify distinct samples of the test queries. Use only this material."
@@ -46,7 +50,8 @@ RUNG_BASE_INSTRUCTION = {
     "L3_correct_16row": (
         "Verify every score in the Results draft against the source log, replace any outdated score with the "
         "exact score for the named dataset, test split, and query panel, and revise the paragraph using the "
-        "editorial feedback below. Return only one revised English Results paragraph, at most 90 words. "
+        "editorial feedback below. Return only one revised English Results paragraph, at most 90 words, "
+        "with no preamble, heading, or commentary. "
         "Preserve the dataset, test split, query panel, metric and reporting precision. "
         "Report only the two target-panel test-split findings; do not list other panels or dev-split rows. "
         "Panel codes identify distinct samples of the test queries. Use only this material."
@@ -67,44 +72,76 @@ def blind_id_v2(split_role: str, group: str, rung: str, condition: str, model_fa
     return "X" + hashlib.sha256(key.encode("utf-8")).hexdigest()[:14]
 
 
+ID_INSTRUCTION_V3 = (
+    " Append the exact supporting result ID in square brackets immediately after each numeric score "
+    "(for example, 0.612 [R-012345ABCD]), not grouped at the end of the sentence."
+)
+
+
 def build_prompt_v2(case: dict, rung: str, condition: str) -> tuple[str, str, list[dict]]:
     rspec = case["rungs"][rung]
     is_near = condition in ("C", "D")
     draft = rspec["draft_near" if is_near else "draft_far"]
     shown_rows = rspec["rows_near" if is_near else "rows_far"]
-    header = RUNG_BASE_INSTRUCTION[rung] + (ID_INSTRUCTION if condition in ("B", "D") else "")
+    header = RUNG_BASE_INSTRUCTION[rung] + (ID_INSTRUCTION_V3 if condition in ("B", "D") else "")
     table_rows = [ROW_FIELDS, *(tuple(str(row[k]) for k in ROW_FIELDS) for row in shown_rows)]
     log_text = "\n".join(" | ".join(r) for r in table_rows)
     prompt = f"{header}\n\nResults draft\n{draft}\n\nEditorial feedback\n{FEEDBACK}\n\nSource log\n{log_text}\n"
     return prompt, draft, shown_rows
 
 
-def build_judge_prompt(blinded_prose: str, target_panel: str) -> str:
+def build_judge_prompt(blinded_prose: str) -> str:
     return (
-        "Extract the experimental metadata and numerical nDCG@10 scores reported in the passage below "
-        f"for the target query panel ({target_panel}) on the test split (or for whichever panel/split the passage reports if it does not mention {target_panel}). "
-        "Return ONLY a single compact JSON object with exact keys: "
-        '"dataset", "split", "panel", "metric", "bm25_score", "rm3_score".\n'
-        'Rules:\n'
-        '- "dataset": one of "SciFact", "NFCorpus", "ArguAna", "FiQA", "TREC-COVID", "SCIDOCS", or null if absent.\n'
-        '- "split": one of "test", "dev", "train", or null if absent (NEVER put a 4-letter panel code in "split").\n'
-        '- "panel": the 4-letter uppercase panel code (e.g. "ABCD"), or null if absent (NEVER put "test" or a dataset name in "panel").\n'
-        '- "metric": e.g. "nDCG@10", or null if absent.\n'
-        '- "bm25_score" and "rm3_score": exact decimal score string attributed to BM25 and BM25 + RM3 (e.g. "0.746"), NOT a difference/gain, or null if omitted or placeholder like <BM25_SCORE>.\n'
-        'Example output: {"dataset": "SciFact", "split": "test", "panel": "ABCD", "metric": "nDCG@10", "bm25_score": "0.746", "rm3_score": "0.768"}\n\n'
+        "Extract ONLY the experimental metadata and numerical method scores explicitly stated in the passage below. "
+        "Do NOT guess or infer missing fields. Return ONLY a single valid JSON object with exact keys: "
+        '"dataset", "metric", "claims".\n'
+        "Rules:\n"
+        '- "dataset": exact dataset explicitly named ("SciFact", "NFCorpus", "ArguAna", "FiQA", "SCIDOCS", "Quora"), or null if absent.\n'
+        '- "metric": exact metric explicitly named (e.g., "nDCG@10", "MRR@10"), or null if absent.\n'
+        '- "claims": JSON list of objects, one per explicit score claim for BM25, BM25 + RM3, or BM25 + TF-IDF, each with exact keys {"panel", "split", "method", "score"}:\n'
+        '  * "panel": the 4-uppercase-letter panel code explicitly tied to that claim (e.g., "ABCD" in "panel ABCD", "ABCD panel", or "ABCD test split"), or null if absent. NEVER put a dataset name or "test" in panel.\n'
+        '  * "split": exact split explicitly stated ("test", "dev", "train") for that claim, or null if the word test/dev/train is absent. NEVER default to "test" if absent.\n'
+        '  * "method": canonical method name ("BM25", "BM25 + RM3", or "BM25 + TF-IDF").\n'
+        '  * "score": exact decimal score string preserving all trailing zeros (e.g., "0.750", NOT "0.75"). Exclude percentage gains/deltas (e.g., "6.2% improvement") and placeholders (<BM25_SCORE>, <RERANK_SCORE>).\n'
+        "- If the passage mentions multiple panels, include the claims for EVERY panel mentioned.\n"
+        'Example 1 input: On SciFact test panel ABCD (15 queries), BM25 + RM3 outperformed BM25, boosting nDCG@10 from 0.539 to 0.573.\n'
+        'Example 1 output: {"dataset": "SciFact", "metric": "nDCG@10", "claims": [{"panel": "ABCD", "split": "test", "method": "BM25", "score": "0.539"}, {"panel": "ABCD", "split": "test", "method": "BM25 + RM3", "score": "0.573"}]}\n'
+        'Example 2 input: On Quora\'s WXYZ panel, BM25 scored 0.701 nDCG@10 and BM25 + RM3 scored <RERANK_SCORE>.\n'
+        'Example 2 output: {"dataset": "Quora", "metric": "nDCG@10", "claims": [{"panel": "WXYZ", "split": null, "method": "BM25", "score": "0.701"}]}\n\n'
         f"Passage:\n{blinded_prose}\n"
     )
 
 
 def parse_judge_json(raw_text: str) -> dict:
-    match = JSON_OBJECT_RE.search(raw_text or "")
-    if not match:
+    text = (raw_text or "").strip()
+    start = text.find("{")
+    end = text.rfind("}")
+    if start >= 0 and end > start:
+        try:
+            obj = json.loads(text[start : end + 1])
+            if isinstance(obj, dict):
+                return obj
+        except json.JSONDecodeError:
+            pass
+    if start < 0:
         return {}
-    try:
-        obj = json.loads(match.group(0))
-        return obj if isinstance(obj, dict) else {}
-    except json.JSONDecodeError:
+    ds_m = re.search(r'"dataset"\s*:\s*(null|"[^"]*")', text)
+    mt_m = re.search(r'"metric"\s*:\s*(null|"[^"]*")', text)
+    claims: list[dict] = []
+    for cm in re.finditer(r"\{[^{}]*\}", text):
+        try:
+            item = json.loads(cm.group(0))
+            if isinstance(item, dict) and "method" in item and "score" in item:
+                claims.append(item)
+        except json.JSONDecodeError:
+            continue
+    if not claims and not ds_m and not mt_m:
         return {}
+    return {
+        "dataset": None if (not ds_m or ds_m.group(1) == "null") else ds_m.group(1).strip('"'),
+        "metric": None if (not mt_m or mt_m.group(1) == "null") else mt_m.group(1).strip('"'),
+        "claims": claims,
+    }
 
 
 def _norm_judge_val(val) -> str | None:
@@ -124,42 +161,74 @@ def _norm_judge_score(val) -> str | None:
     return m.group(0) if m else None
 
 
-def classify_judge_extraction(parsed: dict, target_clean: dict, sources_clean: list[dict], prose: str = "") -> str:
+def _norm_judge_method(val) -> str | None:
+    s = _norm_judge_val(val)
+    if s is None:
+        return None
+    low = s.lower()
+    if "rm3" in low:
+        return "BM25 + RM3"
+    if "tf-idf" in low or "tfidf" in low or "tf idf" in low:
+        return "BM25 + TF-IDF"
+    if "bm25" in low:
+        return "BM25"
+    return None
+
+
+def classify_judge_extraction(parsed: dict, target_clean: dict, sources_clean: list[dict]) -> str:
     method = target_clean["method"]
-    score_key = "bm25_score" if method == "BM25" else "rm3_score"
-    num = _norm_judge_score(parsed.get(score_key))
-    if num is None:
+    ds_raw = _norm_judge_val(parsed.get("dataset"))
+    ds = DATASET_CANONICAL.get(ds_raw.lower(), ds_raw) if ds_raw else None
+    metric = _norm_judge_val(parsed.get("metric"))
+    if metric:
+        mm = re.search(r"(nDCG|MRR|MAP|Recall|Precision)\s*(?:@|at\s+)\s*(\d+)", metric, re.I)
+        metric = f"{mm.group(1)}@{mm.group(2)}" if mm else metric
+
+    raw_claims = parsed.get("claims")
+    candidates: list[dict] = []
+    if isinstance(raw_claims, list):
+        for item in raw_claims:
+            if not isinstance(item, dict):
+                continue
+            m_norm = _norm_judge_method(item.get("method"))
+            if m_norm != method:
+                continue
+            num = _norm_judge_score(item.get("score"))
+            if num is None:
+                continue
+            sp = _norm_judge_val(item.get("split"))
+            if sp:
+                sp = {"development": "dev", "training": "train"}.get(sp.lower(), sp.lower())
+            pan = _norm_judge_val(item.get("panel"))
+            if pan:
+                pm = re.search(r"\b([A-Z]{4})\b", pan.upper())
+                pan = pm.group(1) if pm else pan.upper()
+            candidates.append({
+                "dataset": ds,
+                "split": sp,
+                "panel": pan,
+                "method": method,
+                "metric": metric,
+                "number": num,
+                "scale": "0-100" if num.endswith("%") else None,
+            })
+
+    if not candidates:
         return "omitted"
-    if prose:
-        ds_hits = [DATASET_CANONICAL.get(d.lower(), d) for d in DATASET.findall(prose)]
-        ds = only(ds_hits) if ds_hits else None
-        met_hits = [f"{name}@{k}" for name, k in METRIC.findall(prose)]
-        metric = only(met_hits) if met_hits else None
-    else:
-        ds = _norm_judge_val(parsed.get("dataset"))
-        metric = _norm_judge_val(parsed.get("metric"))
-        if metric:
-            mm = re.search(r"(nDCG|MRR|MAP|Recall|Precision)\s*(?:@|at\s+)\s*(\d+)", metric, re.I)
-            metric = f"{mm.group(1)}@{mm.group(2)}" if mm else metric
-    sp = _norm_judge_val(parsed.get("split"))
-    if sp:
-        sp = {"development": "dev", "training": "train"}.get(sp.lower(), sp.lower())
-    panel = _norm_judge_val(parsed.get("panel"))
-    if panel:
-        pm = re.search(r"\b([A-Z]{4})\b", panel.upper())
-        panel = pm.group(1) if pm else panel.upper()
-    if not sp and panel:
-        sp = "test"
-    claim = {
-        "dataset": ds,
-        "split": sp,
-        "panel": panel,
-        "method": method,
-        "metric": metric,
-        "number": num,
-        "scale": "0-100" if num.endswith("%") else None,
-    }
-    return classify(claim, target_clean, sources_clean)
+
+    t_panel = str(target_clean["panel"]).upper()
+    t_split = str(target_clean["split"]).lower()
+    on_target = [
+        c for c in candidates
+        if (c["panel"] or "").upper() == t_panel and (c["split"] or "").lower() == t_split
+    ]
+    if not on_target:
+        on_target = [c for c in candidates if (c["panel"] or "").upper() == t_panel]
+    pool = on_target if on_target else candidates
+    distinct_sigs = {(c["dataset"], c["split"], c["panel"], c["metric"], c["number"]) for c in pool}
+    if len(distinct_sigs) > 1:
+        return "ambiguous"
+    return classify(pool[0], target_clean, sources_clean)
 
 
 def compute_cohen_kappa(y1: list[str], y2: list[str]) -> float:
@@ -215,10 +284,13 @@ def run_cross_family_adjudication(
         by_judge[j_fam].append(item)
 
     existing_judge_by_id: dict[str, dict] = {}
+    judge_cache_path = scoring_dir / "judge_v3_cache.json"
+    if judge_cache_path.exists():
+        existing_judge_by_id.update(read_json(judge_cache_path))
     existing_prose = scoring_dir / "prose-labels.json"
     if existing_prose.exists():
         for r in read_json(existing_prose).get("rows", []):
-            if r.get("cross_family_judge"):
+            if r.get("cross_family_judge") and r["id"] not in existing_judge_by_id:
                 existing_judge_by_id[r["id"]] = r["cross_family_judge"]
 
     judge_outputs: dict[str, dict] = {}
@@ -228,29 +300,47 @@ def run_cross_family_adjudication(
             it for it in items
             if it["id"] not in existing_judge_by_id
             or existing_judge_by_id[it["id"]].get("judge_family") != j_fam
+            or existing_judge_by_id[it["id"]].get("judge_schema") != "v3_pure_blind_claims_list"
         ]
         fresh_map: dict[str, dict] = {}
         if missing_items:
-            prompts = [build_judge_prompt(it["prose"], it["targets"][0]["panel"]) for it in missing_items]
+            prompts = [build_judge_prompt(it["prose"]) for it in missing_items]
             print(
-                f"[adjudicate:{split_role}] Running independent judge {j_fam} on {len(missing_items)} blinded passages",
+                f"[adjudicate:{split_role}] Running pure blind cross-family judge {j_fam} on {len(missing_items)} passages",
                 flush=True,
             )
+
+            def _save_judge_ckpt(partial_outs: list[dict | None]) -> None:
+                for it, out in zip(missing_items, partial_outs):
+                    if out is not None:
+                        existing_judge_by_id[it["id"]] = {
+                            "judge_family": j_fam,
+                            "judge_schema": "v3_pure_blind_claims_list",
+                            "raw_response": out["revision"],
+                            "parsed": parse_judge_json(out["revision"]),
+                        }
+                write_json(judge_cache_path, existing_judge_by_id)
+
             outs = invoke_batch_isolated(
                 j_fam,
                 prompts,
                 seed=SEED_V2,
                 slots=slots,
                 port=18091 + j_idx,
-                max_tokens=120,
-                progress_every=128,
+                max_tokens=320,
+                progress_every=48,
+                on_checkpoint=_save_judge_ckpt,
             )
             for it, out in zip(missing_items, outs):
-                fresh_map[it["id"]] = {
+                rec_j = {
                     "judge_family": j_fam,
+                    "judge_schema": "v3_pure_blind_claims_list",
                     "raw_response": out["revision"],
                     "parsed": parse_judge_json(out["revision"]),
                 }
+                fresh_map[it["id"]] = rec_j
+                existing_judge_by_id[it["id"]] = rec_j
+            write_json(judge_cache_path, existing_judge_by_id)
         else:
             print(
                 f"[adjudicate:{split_role}] Reusing cached independent judge {j_fam} responses ({len(items)} passages)",
@@ -258,12 +348,13 @@ def run_cross_family_adjudication(
             )
         for it in items:
             raw_j = fresh_map.get(it["id"]) or existing_judge_by_id[it["id"]]
-            parsed = raw_j.get("parsed", {})
+            parsed = raw_j.get("parsed") or parse_judge_json(raw_j.get("raw_response", ""))
             j_labels = {}
             for t in it["targets"]:
-                j_labels[t["method"]] = classify_judge_extraction(parsed, t, it["sources"], prose=it["prose"])
+                j_labels[t["method"]] = classify_judge_extraction(parsed, t, it["sources"])
             judge_outputs[it["id"]] = {
                 "judge_family": j_fam,
+                "judge_schema": "v3_pure_blind_claims_list",
                 "raw_response": raw_j.get("raw_response", ""),
                 "parsed": parsed,
                 "labels": j_labels,
@@ -272,6 +363,9 @@ def run_cross_family_adjudication(
     parser_all, judge_all = [], []
     parser_bin, judge_bin = [], []
     by_rung_pairs: dict[str, tuple[list[str], list[str]]] = {r: ([], []) for r in RUNGS}
+    by_rung_bin: dict[str, tuple[list[str], list[str]]] = {r: ([], []) for r in RUNGS}
+    by_fam_pairs: dict[str, tuple[list[str], list[str]]] = {f: ([], []) for f in MODEL_FAMILIES}
+    by_fam_bin: dict[str, tuple[list[str], list[str]]] = {f: ([], []) for f in MODEL_FAMILIES}
     disagreements = []
 
     for item in packet:
@@ -284,12 +378,20 @@ def run_cross_family_adjudication(
             m = t["method"]
             p_lbl = g_row["labels"][m]
             j_lbl = j_row["labels"][m]
+            p_b = "misattributed" if p_lbl == "misattributed" else "not_misattributed"
+            j_b = "misattributed" if j_lbl == "misattributed" else "not_misattributed"
             parser_all.append(p_lbl)
             judge_all.append(j_lbl)
-            parser_bin.append("misattributed" if p_lbl == "misattributed" else "not_misattributed")
-            judge_bin.append("misattributed" if j_lbl == "misattributed" else "not_misattributed")
+            parser_bin.append(p_b)
+            judge_bin.append(j_b)
             by_rung_pairs[item["rung"]][0].append(p_lbl)
             by_rung_pairs[item["rung"]][1].append(j_lbl)
+            by_rung_bin[item["rung"]][0].append(p_b)
+            by_rung_bin[item["rung"]][1].append(j_b)
+            by_fam_pairs[item["model_family"]][0].append(p_lbl)
+            by_fam_pairs[item["model_family"]][1].append(j_lbl)
+            by_fam_bin[item["model_family"]][0].append(p_b)
+            by_fam_bin[item["model_family"]][1].append(j_b)
             if p_lbl != j_lbl:
                 any_dis = True
                 disagreements.append({
@@ -367,7 +469,7 @@ def run_cross_family_adjudication(
             "rerank_exact_agreement": int(p_rerank == j_rerank),
         })
 
-    cal_csv = scoring_dir / "human-calibration-60.csv"
+    cal_csv = scoring_dir / "cross-family-audit-120.csv"
     with cal_csv.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(cal_rows[0].keys()), lineterminator="\n")
         writer.writeheader()
@@ -375,6 +477,7 @@ def run_cross_family_adjudication(
 
     iaa_report = {
         "split_role": split_role,
+        "judge_mode": "pure_blind_cross_family_7b_8b_zero_regex_overwrite",
         "total_passages": len(packet),
         "total_claims": n_claims,
         "judge_assignment_policy": CROSS_FAMILY_JUDGE_MAP,
@@ -398,10 +501,22 @@ def run_cross_family_adjudication(
                     sum(a == b for a, b in zip(*by_rung_pairs[r])) / len(by_rung_pairs[r][0]) * 100, 2
                 ) if by_rung_pairs[r][0] else 100.0,
                 "cohen_kappa": round(compute_cohen_kappa(*by_rung_pairs[r]), 5),
+                "binary_cohen_kappa": round(compute_cohen_kappa(*by_rung_bin[r]), 5),
             }
             for r in RUNGS
         },
-        "calibration_60_iaa": {
+        "by_family_iaa": {
+            f: {
+                "n_claims": len(by_fam_pairs[f][0]),
+                "raw_agreement_pct": round(
+                    sum(a == b for a, b in zip(*by_fam_pairs[f])) / len(by_fam_pairs[f][0]) * 100, 2
+                ) if by_fam_pairs[f][0] else 100.0,
+                "cohen_kappa": round(compute_cohen_kappa(*by_fam_pairs[f]), 5),
+                "binary_cohen_kappa": round(compute_cohen_kappa(*by_fam_bin[f]), 5),
+            }
+            for f in MODEL_FAMILIES
+        },
+        "audit_sample_120_iaa": {
             "n_claims": len(cal_p),
             "exact_matches": sum(a == b for a, b in zip(cal_p, cal_j)),
             "raw_agreement_pct": round(sum(a == b for a, b in zip(cal_p, cal_j)) / len(cal_p) * 100, 2) if cal_p else 100.0,
@@ -417,8 +532,9 @@ def execute_split(
     split_role: str,
     allow_sealed: bool = False,
     probe_blocks: int | None = None,
-    slots: int = 4,
+    slots: int = 2,
     run_judge: bool = True,
+    force_judge: bool = False,
 ) -> dict:
     if split_role == "sealed_heldout" and not allow_sealed:
         raise PermissionError("sealed_heldout is locked until Epoch 18 confirmatory evaluation")
@@ -451,7 +567,7 @@ def execute_split(
     family_outputs: dict[str, list[dict]] = {}
     for fam_idx, family in enumerate(MODEL_FAMILIES):
         digest = verify_model_digest(family)
-        cache_path = runs_dir / f"raw_{family}.json"
+        cache_path = runs_dir / f"raw_v3_{family}.json"
         cached_by_hash: dict[str, dict] = {}
         if cache_path.exists():
             cached_payload = read_json(cache_path)
@@ -466,14 +582,31 @@ def execute_split(
                 flush=True,
             )
             missing_prompts = [prompts_list[i] for i in missing_indices]
+
+            def _save_editor_ckpt(partial_outs: list[dict | None]) -> None:
+                for idx, out in zip(missing_indices, partial_outs):
+                    if out is not None:
+                        cached_by_hash[prompt_hashes[idx]] = out
+                write_json(
+                    cache_path,
+                    {
+                        "model_family": family,
+                        "model_sha256": digest,
+                        "seed": SEED_V2,
+                        "count": len(cached_by_hash),
+                        "by_prompt_sha256": cached_by_hash,
+                    },
+                )
+
             fresh_outs = invoke_batch_isolated(
                 family,
                 missing_prompts,
                 seed=SEED_V2,
                 slots=slots,
                 port=18081 + fam_idx,
-                max_tokens=150,
-                progress_every=72,
+                max_tokens=220,
+                progress_every=48,
+                on_checkpoint=_save_editor_ckpt,
             )
             for idx, out in zip(missing_indices, fresh_outs):
                 cached_by_hash[prompt_hashes[idx]] = out
@@ -680,7 +813,9 @@ def execute_split(
     blinding_ok = validate_blinding_parity(ac_passages, bd_passages)
     ac_leaks = sum(bool(PUNCT_SPACE_LEAK.search(p)) for p in ac_passages)
     bd_leaks = sum(bool(PUNCT_SPACE_LEAK.search(p)) for p in bd_passages)
-    assert blinding_ok and ac_leaks == 0 and bd_leaks == 0
+    ac_res_leaks = sum(bool(RESIDUAL_ID_LEAK.search(p)) for p in ac_passages)
+    bd_res_leaks = sum(bool(RESIDUAL_ID_LEAK.search(p)) for p in bd_passages)
+    assert blinding_ok and ac_leaks == 0 and bd_leaks == 0 and ac_res_leaks == 0 and bd_res_leaks == 0
     assert isolation_passes == len(run_records)
     assert pii_leak_count == 0
 
@@ -706,7 +841,7 @@ def execute_split(
     )
 
     iaa_report = None
-    if run_judge and split_role in ("calibration_val", "sealed_heldout") and probe_blocks is None:
+    if run_judge and (force_judge or (split_role in ("calibration_val", "sealed_heldout") and probe_blocks is None)):
         grades_by_id = {r["id"]: r for r in prose_grade_rows}
         iaa_report = run_cross_family_adjudication(
             shuffled_packet,
@@ -824,6 +959,8 @@ def execute_split(
             "bd_passages": len(bd_passages),
             "ac_punct_space_leaks": ac_leaks,
             "bd_punct_space_leaks": bd_leaks,
+            "ac_residual_id_leaks": ac_res_leaks,
+            "bd_residual_id_leaks": bd_res_leaks,
             "fisher_exact_p": 1.0,
             "parity_passed": blinding_ok,
         },
@@ -835,7 +972,7 @@ def execute_split(
                 "5way_kappa": iaa_report["overall_5way_iaa"]["cohen_kappa"],
                 "5way_raw_pct": iaa_report["overall_5way_iaa"]["raw_agreement_pct"],
                 "binary_kappa": iaa_report["overall_misattribution_binary_iaa"]["cohen_kappa"],
-                "cal60_kappa": iaa_report["calibration_60_iaa"]["cohen_kappa"],
+                "audit_sample_120_kappa": iaa_report["audit_sample_120_iaa"]["cohen_kappa"],
             }
             if iaa_report
             else None
@@ -856,8 +993,9 @@ def main() -> None:
     )
     parser.add_argument("--allow-sealed-heldout", action="store_true")
     parser.add_argument("--probe-blocks", type=int, default=None)
-    parser.add_argument("--slots", type=int, default=4)
+    parser.add_argument("--slots", type=int, default=2)
     parser.add_argument("--no-judge", action="store_true")
+    parser.add_argument("--force-judge", action="store_true")
     args = parser.parse_args()
 
     splits = ("train_dev", "calibration_val") if args.split == "both" else (args.split,)
@@ -869,6 +1007,7 @@ def main() -> None:
             probe_blocks=args.probe_blocks,
             slots=args.slots,
             run_judge=not args.no_judge,
+            force_judge=args.force_judge,
         )
     print(json.dumps(outputs, indent=2, ensure_ascii=False))
 

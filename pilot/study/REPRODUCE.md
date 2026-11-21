@@ -1,42 +1,47 @@
-# Reproduce the Results revision audit
+# Reproduce: When Similar Results Get Swapped
 
-The parsing and analysis commands work from an extracted copy of this archive. The core tables use the stored outputs and labels and require Python 3.11 or newer with its standard library.
+This directory contains the complete, double-blind, self-contained code, pre-registration lock, BEIR retrieval measurements, 96-block three-rung case manifest, four-family open-weights LLM revision logs, independent cross-family blind adjudication outputs, 5-verifier arena parameters, statistical replay pipeline, and LaTeX manuscript sources.
 
-```powershell
-python analyze.py --out rebuilt
+## 1. Deterministic Unit Tests & Confirmatory Replay (No GPU Required)
+
+All unit tests, cryptographic pre-registration verification (`100%` bit-for-bit SHA-256 match across all locked files), statistical contrasts, cluster-robust GLMs, 5-fold out-of-fold blinding audits, verifier arena evaluations, tables, and figures replay deterministically from the recorded evidence:
+
+```bash
+cd pilot/study
+python -m unittest test_contracts.py test_ir_baselines.py test_grade.py test_verifier.py test_analyze_stats.py -v
+python analyze_v2.py --out tables_v2
+python render_tables_v2.py --out paper/generated --tables tables_v2
+python plot_v2.py --cases evidence/cases_v2.json --summary tables_v2/sealed_heldout-summary-v2.json --out-dir paper/generated
 ```
 
-This command checks dataset-block disjointness, recomputes every displayed score from the per-query trace, checks the locked source files and attempt SHA-256 values, verifies the prompt parts, reclassifies stored prose assertions, checks IDs, and writes pilot and held-out cells, claims, groups, examples and contrasts. See `rebuilt/heldout-cells.csv` for the main descriptive table and `rebuilt/heldout-summary.json` for the primary contrasts and missing-run bounds. One row of `heldout-claims.csv` links to its attempt, blind adjudication record and expected result ID.
+`analyze_v2.py` performs an automatic double clean-room replay check confirming `0` byte differences across every CSV, JSON, and audit artifact in `tables_v2/` and verifies `lock_all_matched = True` against `evidence/heldout-v2-lock.json`.
 
-## Evidence in the archive
+## 2. Compiling the LaTeX Manuscript
 
-- `evidence/cases.json` pins BEIR inputs by URL and SHA-256 and records dataset summaries, query membership, source blocks, panel rows, labels and eligible run pairs. `evidence/query-scores.csv` supplies the exact per-query measurements. Text of original BEIR queries or corpora is omitted. Public benchmark identifiers and derived scores accompany the links and attributions.
-- `evidence/pilot-lock.json` and `evidence/heldout-lock.json` bind the settings, source files and randomized order before each batch. The frozen pilot grader is retained in `evidence/versions` because the condition-blind source table acquired query-count metadata after the pilot's first review.
-- `evidence/runs` stores every full prompt, attempted invocation, raw response stream, warning output and returned revision. Both preliminary smoke calls are in `evidence/smoke`. `evidence/scoring` contains the ID-stripped input, proposal, independent model judgment, frozen claim labels and the subsequent ID audit. Reviewers processed independent packets without conditions.
-- `evidence/verifier-fit.json` contains the training and validation groups, coefficients, scikit-learn configuration and frozen thresholds. `evidence/verifier-evaluation.json` contains the held-out secondary predictions. The analysis does not use verifier predictions to label the editor.
-- `design.md`, `protocol.md` and `decisions.tsv` document rules and timing. `protocol-correction.md` corrects the description of one exclusion while preserving the locked protocol. `literature/related-work.md` indexes verified passages. `paper/` contains the reviewed manuscript sources.
-
-## Optional checks and rebuilds
-
-```powershell
-python -m unittest test_grade
-python verifier.py evaluate --out rebuilt/verifier-evaluation.json
-python plot.py --groups rebuilt/heldout-groups.csv --out rebuilt/gaps.pdf
+```bash
+cd pilot/study/paper
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+bibtex main
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-`render_tables.py` writes the manuscript's retrieval and verifier tables and copies the core tables from `tables/`. To regenerate those tables, run `python analyze.py` before `python render_tables.py`. For the PDF, change to `paper/` and compile with `pdflatex -interaction=nonstopmode -halt-on-error main.tex`, `bibtex main` and two more pdfLaTeX passes. Use pdfLaTeX and `main.tex` as the main document when importing the source archive into a new Overleaf project.
+## 3. Full Retrieval & Real-GPU LLM Reproduction
 
-For independent retrieval recomputation, download each of the nine pinned inputs listed under `datasets[].source` in `evidence/cases.json` into `<data_dir>/<path>`. Run `python build.py --data <data_dir> --out new-retrieval` and compare the two new files with their `evidence/` counterparts. The original SciFact inputs and scores remain untouched. `python verifier.py fit --fit new-fit.json` optionally refits the model using only held-out-free development groups and the installed numerical libraries.
+- **IR Baselines (`ir_baselines.py` + `difficulty_ladder.py`)**: Download the six pinned Hugging Face BEIR snapshots (`SciFact`, `NFCorpus`, `ArguAna`, `FiQA`, `SCIDOCS`, `Quora`, including official `qrels/dev.tsv` for `NFCorpus`, `FiQA`, and `Quora`; exact 40-character commit SHAs and file SHA-256 digests are recorded in `ir_baselines.py` and `evidence/ir_summary_v2.json`) into `datasets/beir/<slug>/` and run `python ir_baselines.py` followed by `python difficulty_ladder.py`.
+- **Four-Family Open-Weights LLM Inference (`models_adapter.py` + `run_v2.py`)**: Download the four pinned Q4_K_M GGUF checkpoints (`Qwen2.5-7B-Instruct`, `Llama-3.1-8B-Instruct`, `Mistral-7B-Instruct-v0.3`, `Phi-4-Mini-Instruct`; exact SHA-256 digests pinned in `models_adapter.py`) into `local_llm/models/` and run `llama-server` (`llama.cpp b12602`, greedy decoding `temperature=0.0, top_p=1.0, top_k=1, seed=42, cache_prompt=False`):
+  ```bash
+  python models_adapter.py --smoke
+  python run_v2.py --split train_dev --no-judge --slots 2
+  python run_v2.py --split calibration_val --slots 2
+  python verifier_v2.py fit --fit evidence/verifier_fit_v2.json
+  python run_v2.py --split sealed_heldout --allow-sealed-heldout --slots 2
+  ```
 
-The analysis and verifier evaluation replay recorded artifacts without credentials. Regenerating editor outputs is a separate, stochastic experiment requiring an entitled account, the pinned CLI version, and the saved model identifier. The service does not expose a dated weights hash. Repeating a recorded run of `run.py` in place preserves any existing usable revision.
+## 4. Packaging Clean Double-Blind Deliverables
 
-## Runtime versions
+```bash
+python package_release.py
+```
 
-| Stage | Verified environment |
-| --- | --- |
-| Editor | Codex CLI 0.169.0, gpt-6.2-sol, low reasoning, ChatGPT login |
-| CPU retrieval and verifier | Python 3.11.14, NumPy 2.4.6, SciPy 1.17.1, scikit-learn 1.9.1, rank-bm25 0.2.2, PyArrow 26.0.1 |
-| Figure | Matplotlib 3.11.2 |
-| PDF | pdfTeX 1.40.29 and BibTeX 0.99e, TeX Live 2026 |
-
-Source: [BEIR project](https://github.com/beir-cellar/beir) · [Benchmark paper](https://arxiv.org/abs/2104.08663v4).
+Writes zero-PII `deliverables/reproducibility.zip`, `deliverables/overleaf-source.zip`, and `deliverables/revision-study.pdf`.

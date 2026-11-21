@@ -21,39 +21,39 @@ LLAMA_SERVER_BIN = REPO_ROOT / "local_llm" / "llama_bin" / "llama-server.exe"
 MODELS_DIR = REPO_ROOT / "local_llm" / "models"
 VULKAN_DEVICE = os.environ.get("LLAMA_VULKAN_DEVICE", "Vulkan2")
 
-MODEL_FAMILIES = ("qwen2.5-3b", "llama3.2-3b", "gemma2-2b", "phi4-mini")
+MODEL_FAMILIES = ("qwen2.5-7b", "llama3.1-8b", "mistral-7b", "phi4-mini")
 
 MODEL_METADATA = {
-    "qwen2.5-3b": {
-        "display_name": "Qwen2.5-3B-Instruct",
+    "qwen2.5-7b": {
+        "display_name": "Qwen2.5-7B-Instruct",
         "organization": "Alibaba",
-        "model_id": "Qwen/Qwen2.5-3B-Instruct",
-        "gguf_repo": "bartowski/Qwen2.5-3B-Instruct-GGUF",
-        "gguf_file": "Qwen2.5-3B-Instruct-Q4_K_M.gguf",
-        "gguf_sha256": "9c9f56a391a3abbd5b89d0245bf6106081bcc3173119d4229235dd9d23253f94",
-        "params_billions": 3.09,
+        "model_id": "Qwen/Qwen2.5-7B-Instruct",
+        "gguf_repo": "bartowski/Qwen2.5-7B-Instruct-GGUF",
+        "gguf_file": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+        "gguf_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+        "params_billions": 7.62,
         "quantization": "Q4_K_M",
         "runner": "llama-server-b12602-vulkan",
     },
-    "llama3.2-3b": {
-        "display_name": "Llama-3.2-3B-Instruct",
+    "llama3.1-8b": {
+        "display_name": "Llama-3.1-8B-Instruct",
         "organization": "Meta",
-        "model_id": "meta-llama/Llama-3.2-3B-Instruct",
-        "gguf_repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
-        "gguf_file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
-        "gguf_sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
-        "params_billions": 3.21,
+        "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+        "gguf_repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+        "gguf_file": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+        "gguf_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+        "params_billions": 8.03,
         "quantization": "Q4_K_M",
         "runner": "llama-server-b12602-vulkan",
     },
-    "gemma2-2b": {
-        "display_name": "Gemma-2-2B-IT",
-        "organization": "Google",
-        "model_id": "google/gemma-2-2b-it",
-        "gguf_repo": "bartowski/gemma-2-2b-it-GGUF",
-        "gguf_file": "gemma-2-2b-it-Q4_K_M.gguf",
-        "gguf_sha256": "e0aee85060f168f0f2d8473d7ea41ce2f3230c1bc1374847505ea599288a7787",
-        "params_billions": 2.61,
+    "mistral-7b": {
+        "display_name": "Mistral-7B-Instruct-v0.3",
+        "organization": "Mistral AI",
+        "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+        "gguf_repo": "bartowski/Mistral-7B-Instruct-v0.3-GGUF",
+        "gguf_file": "Mistral-7B-Instruct-v0.3-Q4_K_M.gguf",
+        "gguf_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+        "params_billions": 7.25,
         "quantization": "Q4_K_M",
         "runner": "llama-server-b12602-vulkan",
     },
@@ -71,10 +71,10 @@ MODEL_METADATA = {
 }
 
 CROSS_FAMILY_JUDGE_MAP = {
-    "qwen2.5-3b": "phi4-mini",
-    "llama3.2-3b": "qwen2.5-3b",
-    "gemma2-2b": "qwen2.5-3b",
-    "phi4-mini": "qwen2.5-3b",
+    "qwen2.5-7b": "llama3.1-8b",
+    "llama3.1-8b": "qwen2.5-7b",
+    "mistral-7b": "qwen2.5-7b",
+    "phi4-mini": "qwen2.5-7b",
 }
 
 
@@ -260,7 +260,7 @@ class LlamaModelServer:
         self,
         prompt: str,
         seed: int = 42,
-        max_tokens: int = 180,
+        max_tokens: int = 220,
         timeout: int = 120,
     ) -> dict:
         payload = {
@@ -280,8 +280,21 @@ class LlamaModelServer:
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+        last_err: Exception | None = None
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    return json.loads(resp.read().decode("utf-8"))
+            except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as exc:
+                last_err = exc
+                if attempt < 2:
+                    time.sleep(1.5 * (attempt + 1))
+                    continue
+                if isinstance(exc, urllib.error.HTTPError):
+                    body = exc.read().decode("utf-8", errors="replace")[:400]
+                    raise RuntimeError(f"HTTP {exc.code} from {self.model_family}: {body}") from exc
+                raise
+        raise RuntimeError(f"Unreachable retry failure: {last_err}")
 
 
 def format_editor_record(
@@ -375,15 +388,16 @@ def invoke_batch_isolated(
     model_family: str,
     prompts: list[str],
     seed: int = 42,
-    slots: int = 4,
+    slots: int = 2,
     port: int = 18081,
-    max_tokens: int = 180,
+    max_tokens: int = 220,
     timeout: int = 120,
     progress_every: int = 48,
+    on_checkpoint=None,
 ) -> list[dict]:
     results: list[dict | None] = [None] * len(prompts)
     t0 = time.time()
-    with LlamaModelServer(model_family, port=port, slots=slots, ctx_size=slots * 1536, seed=seed) as srv:
+    with LlamaModelServer(model_family, port=port, slots=slots, ctx_size=slots * 2048, seed=seed) as srv:
         def _worker(idx: int, ptext: str) -> tuple[int, dict]:
             rec = invoke_isolated_editor(
                 model_family=model_family,
@@ -403,6 +417,8 @@ def invoke_batch_isolated(
                 results[idx] = rec
                 done += 1
                 if progress_every and (done % progress_every == 0 or done == len(prompts)):
+                    if on_checkpoint is not None:
+                        on_checkpoint(results)
                     elapsed = time.time() - t0
                     rate = done / elapsed if elapsed > 0 else 0.0
                     print(
@@ -455,7 +471,7 @@ def run_smoke() -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--smoke", action="store_true")
-    parser.add_argument("--model-family", choices=MODEL_FAMILIES, default="qwen2.5-3b")
+    parser.add_argument("--model-family", choices=MODEL_FAMILIES, default="qwen2.5-7b")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     if args.smoke:

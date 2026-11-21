@@ -14,7 +14,8 @@ from matplotlib.patches import Patch
 
 HERE = Path(__file__).resolve().parent
 EVIDENCE = HERE / "evidence"
-DATASETS = ("SciFact", "NFCorpus", "ArguAna", "FiQA", "TREC-COVID", "SCIDOCS")
+TABLES_V2 = HERE / "tables_v2"
+DATASETS = ("SciFact", "NFCorpus", "ArguAna", "FiQA", "SCIDOCS", "Quora")
 RUNGS = ("L1_preserve", "L2_lookup_8row", "L3_correct_16row")
 RUNG_LABELS = ("Rung 1: L1\n(3-row preserve)", "Rung 2: L2\n(8-row lookup)", "Rung 3: L3\n(16-row correct)")
 NAVY = "#004D80"
@@ -97,14 +98,17 @@ def plot_gaps(cases_path: Path, out_path: Path) -> None:
 
 
 def plot_phase_transition(summary_path: Path, out_path: Path) -> None:
-    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    held = json.loads(summary_path.read_text(encoding="utf-8"))
+    cells_by_key = {(r["rung"], r["condition"]): r for r in held["cells"]}
+    fam_by_key = {(r["rung"], r["model_family"]): r for r in held["families"]}
+
     matplotlib.rcParams.update({
         "font.size": 9.0,
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
         "savefig.dpi": 300,
     })
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.4, 3.3), layout="constrained")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.4, 3.4), layout="constrained")
 
     cond_styles = {
         "A": ("Far, no ID (A)", NAVY, "o", "-"),
@@ -119,7 +123,7 @@ def plot_phase_transition(summary_path: Path, out_path: Path) -> None:
     for cond, (label, color, marker, ls) in cond_styles.items():
         xs, ys, yerr_low, yerr_high = [], [], [], []
         for idx, rung in enumerate(RUNGS):
-            cell = summary["rungs"][rung]["by_condition"][cond]
+            cell = cells_by_key[(rung, cond)]
             k, n = int(cell["misattributed"]), int(cell["claims"])
             rate_pct = (k / n) * 100.0
             lo, hi = wilson_ci_pct(k, n)
@@ -143,7 +147,7 @@ def plot_phase_transition(summary_path: Path, out_path: Path) -> None:
 
     ax1.set_xticks(x_positions, RUNG_LABELS)
     ax1.set_ylabel("Misattributed claims (% of 288 / cell)")
-    y_top1 = min(100.0, max(58.0, math.ceil((max_ax1 + 14.0) / 10.0) * 10.0))
+    y_top1 = min(100.0, max(35.0, math.ceil((max_ax1 + 14.0) / 10.0) * 10.0))
     ax1.set_ylim(-2.0, y_top1)
     ax1.set_title("(a) Phase transition by rung and condition", fontsize=9.5, fontweight="bold")
     ax1.grid(axis="y", color=GRID_GRAY, linestyle=":", linewidth=0.7)
@@ -151,18 +155,21 @@ def plot_phase_transition(summary_path: Path, out_path: Path) -> None:
     ax1.legend(frameon=False, loc="upper left", fontsize=7.8)
 
     families = [
-        ("qwen2.5-3b", "Qwen2.5\n3B"),
-        ("llama3.2-3b", "Llama-3.2\n3B"),
-        ("gemma2-2b", "Gemma-2\n2B"),
+        ("qwen2.5-7b", "Qwen2.5\n7B"),
+        ("llama3.1-8b", "Llama-3.1\n8B"),
+        ("mistral-7b", "Mistral\n7B"),
         ("phi4-mini", "Phi-4-Mini\n3.8B"),
     ]
-    r1_pct = float(summary["rungs"]["L1_preserve"]["misattribution_pct"])
-    r2_pct = float(summary["rungs"]["L2_lookup_8row"]["misattribution_pct"])
-    r3_pct = float(summary["rungs"]["L3_correct_16row"]["misattribution_pct"])
+    rung_tot_pct = {}
+    for r in RUNGS:
+        rm = sum(int(fam_by_key[(r, f[0])]["misattributed"]) for f in families)
+        rn = sum(int(fam_by_key[(r, f[0])]["claims"]) for f in families)
+        rung_tot_pct[r] = rm / rn * 100.0
+
     rung_colors = {
-        "L1_preserve": (f"Rung 1 (L1: {r1_pct:.2f}%)", SLATE, "//"),
-        "L2_lookup_8row": (f"Rung 2 (L2: {r2_pct:.2f}%)", NAVY, ""),
-        "L3_correct_16row": (f"Rung 3 (L3: {r3_pct:.2f}%)", VERMILION, ".."),
+        "L1_preserve": (f"Rung 1 (L1: {rung_tot_pct['L1_preserve']:.2f}%)", SLATE, "//"),
+        "L2_lookup_8row": (f"Rung 2 (L2: {rung_tot_pct['L2_lookup_8row']:.2f}%)", NAVY, ""),
+        "L3_correct_16row": (f"Rung 3 (L3: {rung_tot_pct['L3_correct_16row']:.2f}%)", VERMILION, ".."),
     }
     width = 0.25
     fx = list(range(len(families)))
@@ -171,7 +178,7 @@ def plot_phase_transition(summary_path: Path, out_path: Path) -> None:
         r_label, r_color, r_hatch = rung_colors[rung]
         vals, err_lo, err_hi, pos = [], [], [], []
         for f_idx, (f_key, _) in enumerate(families):
-            f_cell = summary["rungs"][rung]["by_model_family"][f_key]
+            f_cell = fam_by_key[(rung, f_key)]
             k, n = int(f_cell["misattributed"]), int(f_cell["claims"])
             pct = (k / n) * 100.0
             lo, hi = wilson_ci_pct(k, n)
@@ -202,16 +209,16 @@ def plot_phase_transition(summary_path: Path, out_path: Path) -> None:
 
     ax2.set_xticks(fx, [f[1] for f in families])
     ax2.set_ylabel("Misattributed claims (% of 288 / model-rung)")
-    y_top2 = min(100.0, max(58.0, math.ceil((max_ax2 + 16.0) / 10.0) * 10.0))
+    y_top2 = min(100.0, max(35.0, math.ceil((max_ax2 + 16.0) / 10.0) * 10.0))
     ax2.set_ylim(-2.0, y_top2)
-    ax2.set_title("(b) Susceptibility across 4 LLM families", fontsize=9.5, fontweight="bold")
+    ax2.set_title("(b) Susceptibility across 4 open-weights families", fontsize=9.5, fontweight="bold")
     ax2.grid(axis="y", color=GRID_GRAY, linestyle=":", linewidth=0.7)
     ax2.spines[["top", "right"]].set_visible(False)
     ax2.legend(
         handles=[
-            Patch(facecolor=SLATE, edgecolor="white", hatch="//", label=f"Rung 1 (L1: {r1_pct:.2f}%)"),
-            Patch(facecolor=NAVY, edgecolor="white", label=f"Rung 2 (L2: {r2_pct:.2f}%)"),
-            Patch(facecolor=VERMILION, edgecolor="white", hatch="..", label=f"Rung 3 (L3: {r3_pct:.2f}%)"),
+            Patch(facecolor=SLATE, edgecolor="white", hatch="//", label=f"Rung 1 (L1: {rung_tot_pct['L1_preserve']:.2f}%)"),
+            Patch(facecolor=NAVY, edgecolor="white", label=f"Rung 2 (L2: {rung_tot_pct['L2_lookup_8row']:.2f}%)"),
+            Patch(facecolor=VERMILION, edgecolor="white", hatch="..", label=f"Rung 3 (L3: {rung_tot_pct['L3_correct_16row']:.2f}%)"),
         ],
         frameon=False,
         loc="upper left",
@@ -226,7 +233,7 @@ def plot_phase_transition(summary_path: Path, out_path: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cases", type=Path, default=EVIDENCE / "cases_v2.json")
-    parser.add_argument("--summary", type=Path, default=EVIDENCE / "runs_v2/sealed_heldout/summary.json")
+    parser.add_argument("--summary", type=Path, default=TABLES_V2 / "sealed_heldout-summary-v2.json")
     parser.add_argument("--out-dir", type=Path, default=HERE / "paper/generated")
     args = parser.parse_args()
 

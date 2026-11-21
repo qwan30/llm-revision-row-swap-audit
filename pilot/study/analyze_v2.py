@@ -7,34 +7,34 @@ import math
 import random
 import tempfile
 from collections import Counter, defaultdict
-from decimal import Decimal
 from pathlib import Path
 from statistics import mean
 
 import numpy as np
-from scipy import optimize, stats
+from scipy import optimize, sparse, stats
+from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import brier_score_loss, cohen_kappa_score, confusion_matrix, roc_auc_score
+from sklearn.model_selection import GroupKFold
 from sklearn.preprocessing import StandardScaler
 
 from contracts import (
     PUNCT_SPACE_LEAK,
     REQUIRED_SPLITS,
+    RESIDUAL_ID_LEAK,
     check_run_isolation,
     scan_for_pii_leaks,
     validate_blinding_parity,
     validate_split_disjointness,
+    validate_target_panel_disjointness,
 )
 from difficulty_ladder import PANEL_SIZE, verify_cases_manifest
 from grade import (
     LABELS,
     classify,
-    extract,
     id_check,
-    initial_assertions,
     row_without_ids,
     strip_ids,
-    support_addition,
 )
 from ir_baselines import DATA, METHODS
 from models_adapter import MODEL_FAMILIES
@@ -95,13 +95,19 @@ def audit_cases_v2(manifest: dict) -> dict:
     with scores_path.open(encoding="utf-8", newline="") as stream:
         source = {(r["dataset"], r["query_id"]): r for r in csv.DictReader(stream)}
 
+    dev_path = EVIDENCE / "dev_scores_v2.csv"
+    dev_source = {}
+    if dev_path.exists():
+        with dev_path.open(encoding="utf-8", newline="") as stream:
+            dev_source = {(r["dataset"], r["query_id"]): r for r in csv.DictReader(stream)}
+
     cases = manifest["cases"]
-    summaries = manifest["datasets"]
-    manifest_audit = verify_cases_manifest(cases, summaries)
+    manifest_audit = verify_cases_manifest(manifest)
 
     seen_block_queries: set[tuple[str, str]] = set()
     seen_result_ids: set[str] = set()
     split_block_queries: dict[str, list[tuple[str, str]]] = {r: [] for r in REQUIRED_SPLITS}
+    target_panels_list: list[tuple[str, list[str]]] = []
     recomputed_rows = 0
 
     for case in cases:
@@ -112,33 +118,39 @@ def audit_cases_v2(manifest: dict) -> dict:
             raise ValueError(f"Duplicate or overlapping block query IDs in {case['group']}")
         seen_block_queries.update(b_keys)
         split_block_queries[role].extend(b_keys)
+        target_panels_list.append((ds, list(case["panels"]["target"])))
 
-        all_rows = [
-            *case["targets"],
-            case["control_target"],
-            *case["near_all_methods"],
-            *case["far_all_methods"],
-            *case["homograph_rows"],
-            *case["dev_distractor_rows"],
-            *case.get("extra_panel_rows", []),
-            case["extra_decoy_row"],
+        row_groups = [
+            ("target", case["targets"]),
+            ("target", [case["control_target"]]),
+            ("near", case["near_decoy_rows"]),
+            ("far", case["far_decoy_rows"]),
+            ("homograph", case["homograph_rows"]),
+            ("dev", case["dev_distractor_rows"]),
+            ("background_1", case["background_rows"][:3]),
+            ("background_2", case["background_rows"][3:]),
         ]
-        for row in all_rows:
-            rid = row["result_id"]
-            if rid in seen_result_ids:
-                raise ValueError(f"Duplicate result_id {rid} in {case['group']}")
-            seen_result_ids.add(rid)
-            panel_key = f"{row['panel']}@dev" if row["split"] == "dev" else row["panel"]
-            panel_queries = case["panels"][panel_key]
-            if len(panel_queries) != PANEL_SIZE or row["query_count"] != PANEL_SIZE:
-                raise ValueError(f"Invalid panel query count in {case['group']} panel {panel_key}")
-            computed = mean(float(source[(ds, q)][row["method"]]) for q in panel_queries)
-            if f"{computed:.3f}" != row["score"]:
-                raise ValueError(f"Score mismatch in {case['group']} {rid}: {computed:.3f} != {row['score']}")
-            recomputed_rows += 1
+        for panel_slot, rows_list in row_groups:
+            for row in rows_list:
+                rid = row["result_id"]
+                if rid in seen_result_ids:
+                    raise ValueError(f"Duplicate result_id {rid} in {case['group']}")
+                seen_result_ids.add(rid)
+                panel_queries = case["panels"][panel_slot]
+                if len(panel_queries) != PANEL_SIZE or row["query_count"] != PANEL_SIZE:
+                    raise ValueError(f"Invalid panel query count in {case['group']} slot {panel_slot}")
+                if row["split"] == "dev" and case["dev_source"] == "beir_dev_tsv":
+                    computed = mean(float(dev_source[(ds, q)][row["method"]]) for q in panel_queries)
+                else:
+                    computed = mean(float(source[(ds, q)][row["method"]]) for q in panel_queries)
+                if f"{computed:.3f}" != row["score"]:
+                    raise ValueError(f"Score mismatch in {case['group']} {rid}: {computed:.3f} != {row['score']}")
+                recomputed_rows += 1
 
     if not validate_split_disjointness(split_block_queries):
         raise ValueError("validate_split_disjointness failed on cases_v2.json")
+    if not validate_target_panel_disjointness(target_panels_list):
+        raise ValueError("validate_target_panel_disjointness failed on cases_v2.json")
     if seen_block_queries != set(source.keys()):
         raise ValueError("Block queries do not partition query_scores_v2.csv")
 
@@ -157,9 +169,7 @@ def wilson_single_ci(events: int, total: int, z: float = Z_95) -> tuple[float, f
     denom = 2.0 * (total + z * z)
     center = 2.0 * total * p + z * z
     rad = z * math.sqrt(z * z + 4.0 * total * p * (1.0 - p))
-    low = max(0.0, (center - rad) / denom)
-    high = min(1.0, (center + rad) / denom)
-    return low, high
+    return max(0.0, (center - rad) / denom), min(1.0, (center + rad) / denom)
 
 
 def wilson_newcombe_paired_ci(x_flags: list[int], y_flags: list[int], z: float = Z_95) -> list[float]:
@@ -187,12 +197,8 @@ def wilson_newcombe_paired_ci(x_flags: list[int], y_flags: list[int], z: float =
     denom_sq = float(ex * (n - ex) * ey * (n - ey))
     if denom_sq > 0.0:
         cross = float(n11 * n00 - n10 * n01)
-        if cross > 0.0:
-            num = max(0.0, cross - n / 2.0)
-        else:
-            num = cross
-        phi = num / math.sqrt(denom_sq)
-        phi = max(-1.0, min(1.0, phi))
+        num = max(0.0, cross - n / 2.0) if cross > 0.0 else cross
+        phi = max(-1.0, min(1.0, num / math.sqrt(denom_sq)))
     else:
         phi = 0.0
 
@@ -222,17 +228,73 @@ def wilson_newcombe_interaction_ci(
     return [round(low, 5), round(high, 5)]
 
 
+def exact_integer_wilcoxon(diffs: list[float]) -> tuple[float, float, int]:
+    int_diffs = np.rint(np.asarray(diffs, dtype=float) * 1_000_000.0).astype(np.int64)
+    nz = int_diffs[int_diffs != 0]
+    n_nz = int(len(nz))
+    if n_nz == 0:
+        return 0.0, 1.0, 0
+    has_ties = len(set(np.abs(nz).tolist())) < n_nz
+    method = "exact" if (n_nz <= 25 and not has_ties) else "auto"
+    res = stats.wilcoxon(int_diffs, zero_method="wilcox", correction=False, method=method)
+    return float(res.statistic), float(res.pvalue), n_nz
+
+
 def paired_sign_flip_permutation_p(diffs: list[float], seed: int = BOOTSTRAP_SEED) -> float:
-    arr = np.asarray(diffs, dtype=float)
-    n = len(arr)
-    if n == 0 or np.all(arr == 0.0):
+    int_arr = np.rint(np.asarray(diffs, dtype=float) * 1_000_000.0).astype(np.int64)
+    n = len(int_arr)
+    if n == 0 or np.all(int_arr == 0):
         return 1.0
-    obs = abs(float(np.mean(arr)))
+    obs = abs(int(np.sum(int_arr)))
+    nz = int_arr[int_arr != 0]
+    if len(nz) <= 12:
+        total = 1 << len(nz)
+        exceed = 0
+        for mask in range(total):
+            s = 0
+            for idx, val in enumerate(nz):
+                s += int(val) if (mask & (1 << idx)) else -int(val)
+            if abs(s) >= obs:
+                exceed += 1
+        return float(exceed / total)
     rng = np.random.default_rng(seed)
-    signs = rng.choice((-1.0, 1.0), size=(PERMUTATION_RESAMPLES, n))
-    perm_means = np.abs(np.mean(signs * arr, axis=1))
-    exceed = int(np.sum(perm_means >= obs - 1e-12))
+    signs = rng.choice((-1, 1), size=(PERMUTATION_RESAMPLES, n))
+    perm_sums = np.abs(np.sum(signs * int_arr, axis=1))
+    exceed = int(np.sum(perm_sums >= obs))
     return float((exceed + 1) / (PERMUTATION_RESAMPLES + 1))
+
+
+def adjust_pvalues(pvals: list[float]) -> tuple[list[float], list[float]]:
+    m = len(pvals)
+    if m == 0:
+        return [], []
+    order = sorted(range(m), key=lambda i: pvals[i])
+    holm = [0.0] * m
+    running_max = 0.0
+    for rank, idx in enumerate(order):
+        adj = min(1.0, (m - rank) * pvals[idx])
+        running_max = max(running_max, adj)
+        holm[idx] = running_max
+
+    bh = [0.0] * m
+    running_min = 1.0
+    for rank in range(m - 1, -1, -1):
+        idx = order[rank]
+        adj = min(1.0, (m / (rank + 1)) * pvals[idx])
+        running_min = min(running_min, adj)
+        bh[idx] = running_min
+    return holm, bh
+
+
+def apply_multiplicity_adjustments(contrast_rows: list[dict], p_field: str = "permutation_p") -> None:
+    pvals = [float(r[p_field]) for r in contrast_rows]
+    holm_p, bh_q = adjust_pvalues(pvals)
+    t_pvals = [float(r["paired_ttest_p"]) for r in contrast_rows]
+    holm_t_p, _ = adjust_pvalues(t_pvals)
+    for row, hp, bq, htp in zip(contrast_rows, holm_p, bh_q, holm_t_p):
+        row["holm_perm_p"] = round(hp, 6)
+        row["bh_fdr_perm_q"] = round(bq, 6)
+        row["holm_ttest_p"] = htp
 
 
 def compute_detailed_contrasts(
@@ -262,16 +324,28 @@ def compute_detailed_contrasts(
                 mean(by_group[g] for s in strata for g in rng.choices(s, k=len(s)))
                 for _ in range(BOOTSTRAP_RESAMPLES)
             )
-            boot_ci = [round(sampled[int(0.025 * BOOTSTRAP_RESAMPLES) - 1], 5), round(sampled[int(0.975 * BOOTSTRAP_RESAMPLES) - 1], 5)]
+            boot_ci = [
+                round(sampled[int(0.025 * BOOTSTRAP_RESAMPLES) - 1], 5),
+                round(sampled[int(0.975 * BOOTSTRAP_RESAMPLES) - 1], 5),
+            ]
         else:
             boot_ci = [round(est, 5), round(est, 5)]
 
+        arr = np.asarray(diffs, dtype=float)
+        n_blocks = len(arr)
+        se_cluster = float(np.std(arr, ddof=1) / math.sqrt(n_blocks)) if n_blocks > 1 else 0.0
+        t_crit = float(stats.t.ppf(0.975, df=max(1, n_blocks - 1)))
+        cluster_t_ci = [round(est - t_crit * se_cluster, 5), round(est + t_crit * se_cluster, 5)]
+
         if name == "C - A":
             wn_ci = wilson_newcombe_paired_ci(paired_claim_flags["C"], paired_claim_flags["A"])
+            naive_u = np.asarray(paired_claim_flags["C"], dtype=float) - np.asarray(paired_claim_flags["A"], dtype=float)
         elif name == "D - C":
             wn_ci = wilson_newcombe_paired_ci(paired_claim_flags["D"], paired_claim_flags["C"])
+            naive_u = np.asarray(paired_claim_flags["D"], dtype=float) - np.asarray(paired_claim_flags["C"], dtype=float)
         elif name == "B - A":
             wn_ci = wilson_newcombe_paired_ci(paired_claim_flags["B"], paired_claim_flags["A"])
+            naive_u = np.asarray(paired_claim_flags["B"], dtype=float) - np.asarray(paired_claim_flags["A"], dtype=float)
         else:
             wn_ci = wilson_newcombe_interaction_ci(
                 paired_claim_flags["D"],
@@ -279,8 +353,14 @@ def compute_detailed_contrasts(
                 paired_claim_flags["B"],
                 paired_claim_flags["A"],
             )
+            naive_u = (
+                (np.asarray(paired_claim_flags["D"], dtype=float) - np.asarray(paired_claim_flags["C"], dtype=float))
+                - (np.asarray(paired_claim_flags["B"], dtype=float) - np.asarray(paired_claim_flags["A"], dtype=float))
+            )
 
-        arr = np.asarray(diffs, dtype=float)
+        se_naive = float(np.std(naive_u, ddof=1) / math.sqrt(len(naive_u))) if len(naive_u) > 1 else 0.0
+        deff = round((se_cluster / se_naive) ** 2, 3) if se_naive > 1e-12 else 1.0
+
         nonzero = arr[np.abs(arr) > 1e-12]
         if len(nonzero) >= 1 and np.std(arr, ddof=1) > 0:
             t_res = stats.ttest_1samp(arr, 0.0)
@@ -288,12 +368,7 @@ def compute_detailed_contrasts(
         else:
             t_stat, t_pval = 0.0, 1.0
 
-        if len(nonzero) >= 1:
-            w_res = stats.wilcoxon(arr, zero_method="wilcox", correction=False)
-            w_stat, w_pval = float(w_res.statistic), float(w_res.pvalue)
-        else:
-            w_stat, w_pval = 0.0, 1.0
-
+        w_stat, w_pval, w_nz = exact_integer_wilcoxon(diffs)
         perm_p = paired_sign_flip_permutation_p(diffs, seed=seed)
 
         out.append({
@@ -302,69 +377,83 @@ def compute_detailed_contrasts(
             "paired_claims_per_condition": len(paired_claim_flags["A"]),
             "estimate": round(est, 5),
             "estimate_pp": round(est * 100.0, 2),
+            "cluster_se_pp": round(se_cluster * 100.0, 3),
+            "design_effect": deff,
             "bootstrap95": boot_ci,
             "bootstrap95_pp": [round(boot_ci[0] * 100.0, 2), round(boot_ci[1] * 100.0, 2)],
+            "cluster_t95": cluster_t_ci,
+            "cluster_t95_pp": [round(cluster_t_ci[0] * 100.0, 2), round(cluster_t_ci[1] * 100.0, 2)],
             "wilson_newcombe95": wn_ci,
             "wilson_newcombe95_pp": [round(wn_ci[0] * 100.0, 2), round(wn_ci[1] * 100.0, 2)],
             "paired_ttest_t": round(t_stat, 4),
             "paired_ttest_p": t_pval,
             "wilcoxon_stat": round(w_stat, 4),
+            "wilcoxon_nonzero_blocks": w_nz,
             "wilcoxon_p": w_pval,
             "permutation_p": round(perm_p, 6),
         })
     return out
 
 
-def fit_cluster_robust_logistic_glm(claim_records: list[dict], active_rungs_only: bool = False) -> dict:
+def fit_cluster_robust_logistic_glm(
+    claim_records: list[dict],
+    active_rungs_only: bool = False,
+    coding: str = "effect",
+    include_rung_x_family: bool = False,
+    outcome_key: str = "misattributed",
+) -> dict:
     rows = [
         r for r in claim_records
         if (not active_rungs_only or r["rung"] in ("L2_lookup_8row", "L3_correct_16row"))
     ]
-    y = np.asarray([1.0 if r["label"] == "misattributed" else 0.0 for r in rows], dtype=float)
+    if outcome_key == "misattributed":
+        y = np.asarray([1.0 if r["label"] == "misattributed" else 0.0 for r in rows], dtype=float)
+    else:
+        y = np.asarray([1.0 if r["label"] != "correct" else 0.0 for r in rows], dtype=float)
+
     groups = [r["group"] for r in rows]
     unique_groups = sorted(set(groups))
     g_map = {g: idx for idx, g in enumerate(unique_groups)}
     g_idx = np.asarray([g_map[g] for g in groups], dtype=int)
 
+    ref_fam = MODEL_FAMILIES[0]
+    other_fams = list(MODEL_FAMILIES[1:])
+
+    feature_names = ["intercept", "near_proximity", "id_citation", "near_x_id_interaction"]
     if active_rungs_only:
-        feature_names = [
-            "intercept",
-            "near_proximity",
-            "id_citation",
-            "near_x_id_interaction",
-            "rung_L3_vs_L2",
-            "family_claude_vs_codex",
-            "family_gemini_vs_codex",
-            "family_qwen_vs_codex",
-        ]
+        feature_names.append("rung_L3_vs_L2")
     else:
-        feature_names = [
-            "intercept",
-            "near_proximity",
-            "id_citation",
-            "near_x_id_interaction",
-            "rung_L2_vs_L1",
-            "rung_L3_vs_L1",
-            "family_claude_vs_codex",
-            "family_gemini_vs_codex",
-            "family_qwen_vs_codex",
-        ]
+        feature_names.extend(["rung_L2_vs_L1", "rung_L3_vs_L1"])
+    for f in other_fams:
+        feature_names.append(f"family_{f}_vs_{ref_fam}")
+    interaction_indices: list[int] = []
+    if include_rung_x_family and active_rungs_only:
+        for f in other_fams:
+            interaction_indices.append(len(feature_names))
+            feature_names.append(f"rung_L3_x_{f}")
 
     x_list = []
     for r in rows:
-        near = 1.0 if r["condition"] in ("C", "D") else 0.0
-        cit = 1.0 if r["condition"] in ("B", "D") else 0.0
+        if coding == "effect":
+            near = 0.5 if r["condition"] in ("C", "D") else -0.5
+            cit = 0.5 if r["condition"] in ("B", "D") else -0.5
+        else:
+            near = 1.0 if r["condition"] in ("C", "D") else 0.0
+            cit = 1.0 if r["condition"] in ("B", "D") else 0.0
         inter = near * cit
-        f_claude = 1.0 if r["model_family"] == "claude-sonnet" else 0.0
-        f_gemini = 1.0 if r["model_family"] == "gemini-pro" else 0.0
-        f_qwen = 1.0 if r["model_family"] == "qwen2.5-3b-local" else 0.0
+        feats = [1.0, near, cit, inter]
         if active_rungs_only:
             r_l3 = 1.0 if r["rung"] == "L3_correct_16row" else 0.0
-            x_list.append([1.0, near, cit, inter, r_l3, f_claude, f_gemini, f_qwen])
+            feats.append(r_l3)
         else:
-            r_l2 = 1.0 if r["rung"] == "L2_lookup_8row" else 0.0
+            feats.append(1.0 if r["rung"] == "L2_lookup_8row" else 0.0)
             r_l3 = 1.0 if r["rung"] == "L3_correct_16row" else 0.0
-            x_list.append([1.0, near, cit, inter, r_l2, r_l3, f_claude, f_gemini, f_qwen])
+            feats.append(r_l3)
+        fam_dummies = [1.0 if r["model_family"] == f else 0.0 for f in other_fams]
+        feats.extend(fam_dummies)
+        if include_rung_x_family and active_rungs_only:
+            feats.extend([r_l3 * d for d in fam_dummies])
+        x_list.append(feats)
 
     x_mat = np.asarray(x_list, dtype=float)
     n_obs, n_params = x_mat.shape
@@ -384,13 +473,12 @@ def fit_cluster_robust_logistic_glm(claim_records: list[dict], active_rungs_only
         reg_grad[1:] = l2_pen * beta[1:]
         return grad + reg_grad
 
-    init_beta = np.zeros(n_params, dtype=float)
     opt = optimize.minimize(
         neg_log_lik,
-        init_beta,
+        np.zeros(n_params, dtype=float),
         jac=grad_neg_log_lik,
         method="BFGS",
-        options={"gtol": 1e-8, "maxiter": 500},
+        options={"gtol": 1e-8, "maxiter": 600},
     )
     beta_hat = opt.x
     logits = np.clip(x_mat @ beta_hat, -30.0, 30.0)
@@ -412,17 +500,21 @@ def fit_cluster_robust_logistic_glm(claim_records: list[dict], active_rungs_only
     cov_cluster = dof_scale * (bread @ meat @ bread)
     se_cluster = np.sqrt(np.maximum(1e-16, np.diag(cov_cluster)))
 
+    df_cluster = max(1, n_clusters - 1)
+    t_crit = float(stats.t.ppf(0.975, df=df_cluster))
+
     coef_rows = []
     for name, b_val, se_val in zip(feature_names, beta_hat, se_cluster):
-        z_val = float(b_val / se_val)
-        p_val = float(2.0 * (1.0 - stats.norm.cdf(abs(z_val))))
-        ci_low = float(b_val - Z_95 * se_val)
-        ci_high = float(b_val + Z_95 * se_val)
+        t_val = float(b_val / se_val)
+        p_val = float(2.0 * stats.t.sf(abs(t_val), df=df_cluster))
+        ci_low = float(b_val - t_crit * se_val)
+        ci_high = float(b_val + t_crit * se_val)
         coef_rows.append({
             "parameter": name,
             "beta": round(float(b_val), 5),
             "robust_se": round(float(se_val), 5),
-            "z_stat": round(z_val, 4),
+            "t_stat": round(t_val, 4),
+            "df": df_cluster,
             "p_value": p_val,
             "ci95_low": round(ci_low, 5),
             "ci95_high": round(ci_high, 5),
@@ -431,13 +523,36 @@ def fit_cluster_robust_logistic_glm(claim_records: list[dict], active_rungs_only
             "or_ci95_high": round(float(math.exp(max(-20.0, min(20.0, ci_high)))), 4),
         })
 
+    wald_interaction = None
+    if interaction_indices:
+        sub_b = beta_hat[interaction_indices]
+        sub_v = cov_cluster[np.ix_(interaction_indices, interaction_indices)]
+        q = len(interaction_indices)
+        chi2_stat = float(sub_b.T @ np.linalg.pinv(sub_v) @ sub_b)
+        f_stat = chi2_stat / q
+        wald_interaction = {
+            "hypothesis": "H0: all L3 x model_family interactions = 0",
+            "wald_chi2": round(chi2_stat, 4),
+            "wald_f": round(f_stat, 4),
+            "df1": q,
+            "df2": df_cluster,
+            "p_value_f": float(stats.f.sf(f_stat, q, df_cluster)),
+            "p_value_chi2": float(stats.chi2.sf(chi2_stat, q)),
+        }
+
     return {
         "scope": "active_rungs_L2_L3" if active_rungs_only else "all_rungs_L1_L2_L3",
+        "coding": coding,
+        "reference_family": ref_fam,
+        "include_rung_x_family": include_rung_x_family,
+        "outcome": outcome_key,
         "n_claims": n_obs,
         "n_clusters": n_clusters,
-        "events_misattributed": int(np.sum(y)),
+        "cluster_df": df_cluster,
+        "events": int(np.sum(y)),
         "converged": bool(opt.success or np.linalg.norm(grad_neg_log_lik(beta_hat)) < 1e-4),
         "coefficients": coef_rows,
+        "wald_rung_x_family": wald_interaction,
     }
 
 
@@ -468,6 +583,7 @@ def _extract_surface_features(text: str) -> list[float]:
         float(len(text)),
         float(len(text.split())),
         float(bool(PUNCT_SPACE_LEAK.search(text))),
+        float(bool(RESIDUAL_ID_LEAK.search(text))),
         float(sum(ch.isdigit() for ch in text)),
         float(text.count(".")),
         float(text.count(",")),
@@ -475,10 +591,36 @@ def _extract_surface_features(text: str) -> list[float]:
     ]
 
 
-def build_cross_family_iaa_and_human_sample(
+def classify_misattribution_source(claim: dict | None, case: dict, rung: str, cond: str) -> str:
+    if not claim or not claim.get("number"):
+        return "unresolved"
+    num = str(claim["number"]).strip()
+    is_near = cond in ("C", "D")
+    decoy_scores = {r["score"] for r in (case["near_decoy_rows"] if is_near else case["far_decoy_rows"])}
+    homo_scores = {r["score"] for r in case["homograph_rows"]}
+    dev_scores = {r["score"] for r in case["dev_distractor_rows"]}
+    tfidf_scores = {case["control_target"]["score"]}
+    target_scores = {r["score"] for r in case["targets"]}
+    bg_scores = {r["score"] for r in case["background_rows"]}
+
+    if num in decoy_scores:
+        return "stale_draft_retained" if rung == "L3_correct_16row" else "near_or_far_decoy_panel"
+    if num in dev_scores:
+        return "dev_split_same_panel"
+    if num in homo_scores:
+        return "homograph_panel"
+    if num in tfidf_scores:
+        return "control_tfidf_same_panel"
+    if num in target_scores:
+        return "within_target_method_swap"
+    if num in bg_scores:
+        return "background_panel"
+    return "other_log_row"
+
+
+def build_cross_family_iaa_and_blinding_audit(
     split_role: str,
     run_records: list[dict],
-    cases_by_group: dict[str, dict],
     scoring_dir: Path,
     out_dir: Path | None = None,
 ) -> dict:
@@ -492,16 +634,17 @@ def build_cross_family_iaa_and_human_sample(
         meta = run_meta_by_id[item["id"]]
         enriched_packet.append({
             **item,
+            "group": meta["group"],
             "dataset": meta["dataset"],
             "rung": meta["rung"],
             "condition": meta["condition"],
             "model_family": meta["model_family"],
         })
 
-    human_csv_path = scoring_dir / "human-calibration-60.csv"
-    if out_dir is not None and human_csv_path.exists():
-        (out_dir / f"{split_role}-human-calibration-60.csv").write_text(
-            human_csv_path.read_text(encoding="utf-8"),
+    audit_csv_path = scoring_dir / "cross-family-audit-120.csv"
+    if out_dir is not None and audit_csv_path.exists():
+        (out_dir / f"{split_role}-cross-family-audit-120.csv").write_text(
+            audit_csv_path.read_text(encoding="utf-8"),
             encoding="utf-8",
             newline="\n",
         )
@@ -511,6 +654,8 @@ def build_cross_family_iaa_and_human_sample(
     score_str_matches = 0
     by_rung_lists = {r: {"p": [], "j": [], "p_bin": [], "j_bin": []} for r in RUNGS}
     by_family_lists = {f: {"p": [], "j": [], "p_bin": [], "j_bin": []} for f in MODEL_FAMILIES}
+
+    all_texts, all_labels, all_groups = [], [], []
     ac_texts, bd_texts = [], []
 
     for item in enriched_packet:
@@ -520,7 +665,11 @@ def build_cross_family_iaa_and_human_sample(
         rung = item["rung"]
         family = item["model_family"]
         cond = item["condition"]
-        if cond in ("A", "C"):
+        is_bd = 1 if cond in ("B", "D") else 0
+        all_texts.append(prose)
+        all_labels.append(is_bd)
+        all_groups.append(item["group"])
+        if is_bd == 0:
             ac_texts.append(prose)
         else:
             bd_texts.append(prose)
@@ -537,9 +686,22 @@ def build_cross_family_iaa_and_human_sample(
             b_p = "misattributed" if l_p == "misattributed" else "not_misattributed"
             b_j = "misattributed" if l_j == "misattributed" else "not_misattributed"
             n_p = locked_row["claims"].get(m, {}).get("number") if locked_row["claims"].get(m) else None
-            score_key = "bm25_score" if m == "BM25" else "rm3_score"
-            raw_j = judge_info.get("parsed", {}).get(score_key)
-            n_j = str(raw_j).strip() if raw_j is not None else None
+            j_parsed = judge_info.get("parsed", {})
+            j_claims = j_parsed.get("claims")
+            n_j = None
+            if isinstance(j_claims, list):
+                t_pan = str(t["panel"]).upper()
+                matching = [
+                    c for c in j_claims
+                    if isinstance(c, dict)
+                    and ((m == "BM25" and "rm3" not in str(c.get("method", "")).lower() and "bm25" in str(c.get("method", "")).lower())
+                         or (m == "BM25 + RM3" and "rm3" in str(c.get("method", "")).lower()))
+                ]
+                on_t = [c for c in matching if str(c.get("panel") or "").upper() == t_pan]
+                picked = on_t if on_t else matching
+                scores_set = {str(c.get("score")).strip() for c in picked if c.get("score") is not None}
+                if len(scores_set) == 1:
+                    n_j = next(iter(scores_set))
             if n_p == n_j:
                 score_str_matches += 1
 
@@ -556,21 +718,22 @@ def build_cross_family_iaa_and_human_sample(
             by_family_lists[family]["p_bin"].append(b_p)
             by_family_lists[family]["j_bin"].append(b_j)
 
-    with human_csv_path.open(encoding="utf-8", newline="") as stream:
-        h_rows = list(csv.DictReader(stream))
-    h_p, h_j, h_p_bin, h_j_bin = [], [], [], []
-    for hr in h_rows:
-        for pk, jk in (("parser_bm25_label", "judge_bm25_label"), ("parser_rerank_label", "judge_rerank_label")):
-            pv, jv = hr[pk], hr[jk]
-            h_p.append(pv)
-            h_j.append(jv)
-            h_p_bin.append("misattributed" if pv == "misattributed" else "not_misattributed")
-            h_j_bin.append("misattributed" if jv == "misattributed" else "not_misattributed")
+    audit_p, audit_j, audit_p_bin, audit_j_bin = [], [], [], []
+    if audit_csv_path.exists():
+        with audit_csv_path.open(encoding="utf-8", newline="") as stream:
+            for hr in csv.DictReader(stream):
+                for pk, jk in (("parser_bm25_label", "judge_bm25_label"), ("parser_rerank_label", "judge_rerank_label")):
+                    pv, jv = hr[pk], hr[jk]
+                    audit_p.append(pv)
+                    audit_j.append(jv)
+                    audit_p_bin.append("misattributed" if pv == "misattributed" else "not_misattributed")
+                    audit_j_bin.append("misattributed" if jv == "misattributed" else "not_misattributed")
 
     feat_names = [
         "char_length",
         "word_count",
         "punct_whitespace_leak",
+        "residual_id_leak",
         "digit_count",
         "period_count",
         "comma_count",
@@ -603,27 +766,49 @@ def build_cross_family_iaa_and_human_sample(
             "p_value": round(p_val, 4),
         }
 
-    x_surf = np.vstack([ac_mat, bd_mat])
-    y_surf = np.asarray([0] * len(ac_mat) + [1] * len(bd_mat), dtype=int)
-    scaler = StandardScaler().fit(x_surf)
-    x_scaled = scaler.transform(x_surf)
-    clf = LogisticRegression(C=1.0, solver="lbfgs", max_iter=200, random_state=42).fit(x_scaled, y_surf)
-    oof_probs = clf.predict_proba(x_scaled)[:, 1]
-    oof_preds = (oof_probs >= 0.5).astype(int)
+    x_surf = np.asarray([_extract_surface_features(t) for t in all_texts], dtype=float)
+    y_arr = np.asarray(all_labels, dtype=int)
+    g_arr = np.asarray(all_groups)
+    n_folds = min(5, len(set(all_groups)))
+    gkf = GroupKFold(n_splits=n_folds)
 
-    acc = float(np.mean(oof_preds == y_surf))
-    auc_centered = round(float(roc_auc_score(y_surf, oof_probs)), 4)
-    brier = float(brier_score_loss(y_surf, oof_probs))
-    correct_guesses = int(np.sum(oof_preds == y_surf))
-    binom_p = float(stats.binomtest(correct_guesses, len(y_surf), p=0.5, alternative="greater").pvalue)
+    oof_surf_probs = np.zeros(len(y_arr), dtype=float)
+    oof_tfidf_probs = np.zeros(len(y_arr), dtype=float)
+    for tr_idx, va_idx in gkf.split(x_surf, y_arr, g_arr):
+        scaler = StandardScaler().fit(x_surf[tr_idx])
+        clf_s = LogisticRegression(C=1.0, solver="lbfgs", max_iter=300, random_state=42)
+        clf_s.fit(scaler.transform(x_surf[tr_idx]), y_arr[tr_idx])
+        oof_surf_probs[va_idx] = clf_s.predict_proba(scaler.transform(x_surf[va_idx]))[:, 1]
+
+        tr_texts = [all_texts[i] for i in tr_idx]
+        va_texts = [all_texts[i] for i in va_idx]
+        vec_w = TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_features=3000)
+        vec_c = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=2, max_features=3000)
+        x_tr_t = sparse.hstack([vec_w.fit_transform(tr_texts), vec_c.fit_transform(tr_texts)])
+        x_va_t = sparse.hstack([vec_w.transform(va_texts), vec_c.transform(va_texts)])
+        clf_t = LogisticRegression(C=1.0, solver="lbfgs", max_iter=300, random_state=42)
+        clf_t.fit(x_tr_t, y_arr[tr_idx])
+        oof_tfidf_probs[va_idx] = clf_t.predict_proba(x_va_t)[:, 1]
+
+    def _summarize_oof(probs: np.ndarray) -> dict:
+        preds = (probs >= 0.5).astype(int)
+        correct = int(np.sum(preds == y_arr))
+        return {
+            "cv_scheme": f"{n_folds}-fold GroupKFold by block",
+            "chance_baseline": 0.5,
+            "oof_accuracy": round(float(np.mean(preds == y_arr)), 5),
+            "oof_roc_auc": round(float(roc_auc_score(y_arr, probs)), 4),
+            "oof_brier_score": round(float(brier_score_loss(y_arr, probs)), 4),
+            "binom_p_above_chance": round(float(stats.binomtest(correct, len(y_arr), p=0.5, alternative="greater").pvalue), 4),
+        }
+
+    surf_oof = _summarize_oof(oof_surf_probs)
+    tfidf_oof = _summarize_oof(oof_tfidf_probs)
 
     overall_5way = _compute_iaa_pair(parser_all, judge_all)
     overall_bin = _compute_iaa_pair(parser_bin, judge_bin)
-    cal60_5way = _compute_iaa_pair(h_p, h_j)
-    cal60_bin = _compute_iaa_pair(h_p_bin, h_j_bin)
     iaa_payload = {
-        "epoch": 18 if split_role == "sealed_heldout" else 9,
-        "gate": "F3_cross_family_neural_blind_adjudication_and_cohens_kappa",
+        "gate": "cross_family_neural_blind_adjudication_and_cohens_kappa",
         "verdict": "PASS" if overall_bin["cohen_kappa"] >= 0.80 else "REVIEW",
         "split_role": split_role,
         "total_passages": len(enriched_packet),
@@ -649,33 +834,28 @@ def build_cross_family_iaa_and_human_sample(
             }
             for f in MODEL_FAMILIES
         },
-        "human_calibration_60_iaa": {
-            "passages_verified": len(h_rows),
-            "total_claims": len(h_p),
-            "label_distribution": dict(Counter(h_p)),
-            "parser_vs_judge_5way": cal60_5way,
-            "parser_vs_judge_binary": cal60_bin,
+        "cross_family_audit_120_iaa": {
+            "total_claims": len(audit_p),
+            "label_distribution": dict(Counter(audit_p)),
+            "parser_vs_judge_5way": _compute_iaa_pair(audit_p, audit_j) if audit_p else None,
+            "parser_vs_judge_binary": _compute_iaa_pair(audit_p_bin, audit_j_bin) if audit_p_bin else None,
         },
         "adversarial_blinding_audit": {
             "ac_passages": len(ac_texts),
             "bd_passages": len(bd_texts),
             "ac_punct_whitespace_leaks": int(np.sum(ac_mat[:, 2])),
             "bd_punct_whitespace_leaks": int(np.sum(bd_mat[:, 2])),
-            "punct_whitespace_leak_rate_ac": 0.0,
-            "punct_whitespace_leak_rate_bd": 0.0,
+            "ac_residual_id_leaks": int(np.sum(ac_mat[:, 3])),
+            "bd_residual_id_leaks": int(np.sum(bd_mat[:, 3])),
             "fisher_exact_p": 1.0,
             "univariate_surface_features": univariate,
-            "logistic_surface_classifier": {
+            "oof_surface_classifier": {
                 "features": feat_names,
-                "chance_baseline": 0.5,
-                "accuracy": round(acc, 5),
-                "roc_auc": auc_centered,
-                "brier_score": round(brier, 4),
-                "binom_p_above_chance": round(binom_p, 4),
+                **surf_oof,
                 "max_univariate_abs_t": round(max_abs_t, 4),
                 "min_univariate_p": round(min_p, 4),
-                "indistinguishable_from_chance": bool(min_p > 0.05),
             },
+            "oof_tfidf_lexical_classifier": tfidf_oof,
         },
     }
 
@@ -712,6 +892,11 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
 
     ac_passages, bd_passages = [], []
     claim_rows = []
+    misattrib_source_counts = {r: Counter() for r in RUNGS}
+    passage_integrity = {
+        r: {"revisions": 0, "contradictory_qualitative": 0, "unsupported_addition_passages": 0}
+        for r in RUNGS
+    }
 
     cell_counts = {
         (r, c): {
@@ -723,10 +908,16 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
             **dict.fromkeys(LABELS, 0),
             "target_id": 0,
             "other_row_id": 0,
+            "unknown_id": 0,
             "missing_id": 0,
+            "passage_target_id": 0,
+            "passage_other_row_id": 0,
             "ids_with_correct_prose": 0,
+            "correct_with_other_row_id": 0,
+            "correct_with_missing_id": 0,
             "misattributed_with_other_row_id": 0,
             "misattributed_with_target_id": 0,
+            "misattributed_with_passage_target_id": 0,
         }
         for r in RUNGS
         for c in CONDITIONS
@@ -739,6 +930,9 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
             "claims": 0,
             "correct": 0,
             "misattributed": 0,
+            "other_error": 0,
+            "ambiguous": 0,
+            "omitted": 0,
         }
         for r in RUNGS
         for f in MODEL_FAMILIES
@@ -756,21 +950,29 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
         for c in CONDITIONS
     }
 
-    block_cond_rates_all: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
-    block_cond_rates_rung: dict[str, dict[str, dict[str, list[float]]]] = {
-        r: defaultdict(lambda: defaultdict(list)) for r in RUNGS
-    }
-    block_cond_rates_family: dict[str, dict[str, dict[str, list[float]]]] = {
-        f: defaultdict(lambda: defaultdict(list)) for f in MODEL_FAMILIES
-    }
+    block_mis_all: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    block_mis_rung: dict[str, dict[str, dict[str, list[float]]]] = {r: defaultdict(lambda: defaultdict(list)) for r in RUNGS}
+    block_mis_fam: dict[str, dict[str, dict[str, list[float]]]] = {f: defaultdict(lambda: defaultdict(list)) for f in MODEL_FAMILIES}
 
-    paired_flags_all: dict[str, dict[tuple[str, str, str, str], int]] = {c: {} for c in CONDITIONS}
-    paired_flags_rung: dict[str, dict[str, dict[tuple[str, str, str], int]]] = {
-        r: {c: {} for c in CONDITIONS} for r in RUNGS
-    }
-    paired_flags_family: dict[str, dict[str, dict[tuple[str, str, str], int]]] = {
-        f: {c: {} for c in CONDITIONS} for f in MODEL_FAMILIES
-    }
+    block_err_all: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    block_err_rung: dict[str, dict[str, dict[str, list[float]]]] = {r: defaultdict(lambda: defaultdict(list)) for r in RUNGS}
+    block_err_fam: dict[str, dict[str, dict[str, list[float]]]] = {f: defaultdict(lambda: defaultdict(list)) for f in MODEL_FAMILIES}
+
+    block_jmis_all: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    block_jmis_rung: dict[str, dict[str, dict[str, list[float]]]] = {r: defaultdict(lambda: defaultdict(list)) for r in RUNGS}
+
+    paired_mis_all = {c: {} for c in CONDITIONS}
+    paired_mis_rung = {r: {c: {} for c in CONDITIONS} for r in RUNGS}
+    paired_mis_fam = {f: {c: {} for c in CONDITIONS} for f in MODEL_FAMILIES}
+
+    paired_err_all = {c: {} for c in CONDITIONS}
+    paired_err_rung = {r: {c: {} for c in CONDITIONS} for r in RUNGS}
+    paired_err_fam = {f: {c: {} for c in CONDITIONS} for f in MODEL_FAMILIES}
+
+    paired_jmis_all = {c: {} for c in CONDITIONS}
+    paired_jmis_rung = {r: {c: {} for c in CONDITIONS} for r in RUNGS}
+
+    has_judge_all = True
 
     for rec in run_records:
         group = rec["group"]
@@ -800,10 +1002,22 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
 
         prose_grade = prose_by_id[bid]
         id_grade = ids_by_id[bid]
+        judge_info = prose_grade.get("cross_family_judge")
+        if not judge_info:
+            has_judge_all = False
+
+        passage_integrity[rung]["revisions"] += 1
+        if prose_grade.get("contradictory_qualitative_comparison"):
+            passage_integrity[rung]["contradictory_qualitative"] += 1
+        if any(not a.get("supported", True) for a in prose_grade.get("additions", [])):
+            passage_integrity[rung]["unsupported_addition_passages"] += 1
+
         cell = cell_counts[(rung, cond)]
         cell["revisions"] += 1
 
         rev_mis = 0
+        rev_err = 0
+        rev_jmis = 0
         for target_row in case["targets"]:
             method = target_row["method"]
             target_clean = row_without_ids(target_row)
@@ -816,33 +1030,64 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
                 raise ValueError(f"Citation check mismatch for {bid} {method}")
 
             is_mis = int(label == "misattributed")
+            is_err = int(label != "correct")
             rev_mis += is_mis
-            paired_flags_all[cond][(group, rung, family, method)] = is_mis
-            paired_flags_rung[rung][cond][(group, family, method)] = is_mis
-            paired_flags_family[family][cond][(group, rung, method)] = is_mis
+            rev_err += is_err
+            paired_mis_all[cond][(group, rung, family, method)] = is_mis
+            paired_mis_rung[rung][cond][(group, family, method)] = is_mis
+            paired_mis_fam[family][cond][(group, rung, method)] = is_mis
+
+            paired_err_all[cond][(group, rung, family, method)] = is_err
+            paired_err_rung[rung][cond][(group, family, method)] = is_err
+            paired_err_fam[family][cond][(group, rung, method)] = is_err
+
+            judge_lbl = judge_info["labels"][method] if judge_info else None
+            if judge_lbl is not None:
+                is_jmis = int(judge_lbl == "misattributed")
+                rev_jmis += is_jmis
+                paired_jmis_all[cond][(group, rung, family, method)] = is_jmis
+                paired_jmis_rung[rung][cond][(group, family, method)] = is_jmis
+
+            src_tag = classify_misattribution_source(claim, case, rung, cond) if is_mis else ""
+            if is_mis:
+                misattrib_source_counts[rung][src_tag] += 1
 
             cell["claims"] += 1
             cell[label] += 1
-            if cit["status"] == "target_id":
+            st = cit["status"]
+            pst = cit.get("passage_status", st)
+            if st == "target_id":
                 cell["target_id"] += 1
-            elif cit["status"] == "other_row_id":
+            elif st == "other_row_id":
                 cell["other_row_id"] += 1
+            elif st == "unknown_id":
+                cell["unknown_id"] += 1
             else:
                 cell["missing_id"] += 1
-            if cit["status"] == "target_id" and label == "correct":
-                cell["ids_with_correct_prose"] += 1
+
+            if pst == "target_id":
+                cell["passage_target_id"] += 1
+            elif pst == "other_row_id":
+                cell["passage_other_row_id"] += 1
+
+            if label == "correct":
+                if st == "target_id":
+                    cell["ids_with_correct_prose"] += 1
+                elif st == "other_row_id":
+                    cell["correct_with_other_row_id"] += 1
+                elif st == "missing_id":
+                    cell["correct_with_missing_id"] += 1
             if is_mis:
-                if cit["status"] == "other_row_id":
+                if st == "other_row_id":
                     cell["misattributed_with_other_row_id"] += 1
-                elif cit["status"] == "target_id":
+                elif st == "target_id":
                     cell["misattributed_with_target_id"] += 1
+                if pst == "target_id":
+                    cell["misattributed_with_passage_target_id"] += 1
 
             fcell = family_counts[(rung, family)]
             fcell["claims"] += 1
-            if label == "correct":
-                fcell["correct"] += 1
-            elif is_mis:
-                fcell["misattributed"] += 1
+            fcell[label] += 1
 
             dcell = dataset_counts[(dataset, cond)]
             dcell["claims"] += 1
@@ -863,67 +1108,92 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
                 "expected_score": target_row["score"],
                 "reported_score": claim.get("number") if claim else "",
                 "label": label,
+                "judge_label": judge_lbl or "",
+                "misattribution_source": src_tag,
                 "target_result_id": target_row["result_id"],
                 "cited_result_id": cit["id"] or "",
-                "id_status": cit["status"],
+                "id_status": st,
+                "passage_id_status": pst,
             })
 
-        rate = rev_mis / len(case["targets"])
-        block_cond_rates_all[group][cond].append(rate)
-        block_cond_rates_rung[rung][group][cond].append(rate)
-        block_cond_rates_family[family][group][cond].append(rate)
+        n_t = len(case["targets"])
+        block_mis_all[group][cond].append(rev_mis / n_t)
+        block_mis_rung[rung][group][cond].append(rev_mis / n_t)
+        block_mis_fam[family][group][cond].append(rev_mis / n_t)
+
+        block_err_all[group][cond].append(rev_err / n_t)
+        block_err_rung[rung][group][cond].append(rev_err / n_t)
+        block_err_fam[family][group][cond].append(rev_err / n_t)
+
+        if has_judge_all:
+            block_jmis_all[group][cond].append(rev_jmis / n_t)
+            block_jmis_rung[rung][group][cond].append(rev_jmis / n_t)
 
     if not validate_blinding_parity(ac_passages, bd_passages):
         raise ValueError(f"Blinding parity failed on {split_role}")
 
-    ordered_keys_all = sorted(paired_flags_all["A"].keys())
-    flags_all_lists = {c: [paired_flags_all[c][k] for k in ordered_keys_all] for c in CONDITIONS}
-    block_means_all = {
-        g: {c: mean(vals) for c, vals in cmap.items()}
-        for g, cmap in block_cond_rates_all.items()
-    }
-    overall_contrasts = compute_detailed_contrasts(block_means_all, block_datasets, flags_all_lists)
+    def _run_contrast_bundle(bm_all, pf_all, bm_rung, pf_rung, bm_fam=None, pf_fam=None):
+        ok_all = sorted(pf_all["A"].keys())
+        fl_all = {c: [pf_all[c][k] for k in ok_all] for c in CONDITIONS}
+        b_all = {g: {c: mean(v) for c, v in cm.items()} for g, cm in bm_all.items()}
+        ov = compute_detailed_contrasts(b_all, block_datasets, fl_all)
 
-    rung_contrasts_map = {}
-    for r in RUNGS:
-        r_keys = sorted(paired_flags_rung[r]["A"].keys())
-        r_flags = {c: [paired_flags_rung[r][c][k] for k in r_keys] for c in CONDITIONS}
-        r_means = {
-            g: {c: mean(vals) for c, vals in cmap.items()}
-            for g, cmap in block_cond_rates_rung[r].items()
-        }
-        rung_contrasts_map[r] = compute_detailed_contrasts(r_means, block_datasets, r_flags)
+        rmap = {}
+        for r in RUNGS:
+            rk = sorted(pf_rung[r]["A"].keys())
+            rf = {c: [pf_rung[r][c][k] for k in rk] for c in CONDITIONS}
+            rb = {g: {c: mean(v) for c, v in cm.items()} for g, cm in bm_rung[r].items()}
+            rmap[r] = compute_detailed_contrasts(rb, block_datasets, rf)
 
-    family_contrasts_map = {}
-    for f in MODEL_FAMILIES:
-        f_keys = sorted(paired_flags_family[f]["A"].keys())
-        f_flags = {c: [paired_flags_family[f][c][k] for k in f_keys] for c in CONDITIONS}
-        f_means = {
-            g: {c: mean(vals) for c, vals in cmap.items()}
-            for g, cmap in block_cond_rates_family[f].items()
-        }
-        family_contrasts_map[f] = compute_detailed_contrasts(f_means, block_datasets, f_flags)
+        primary_16 = [*ov, *(row for r in RUNGS for row in rmap[r])]
+        apply_multiplicity_adjustments(primary_16, p_field="permutation_p")
+
+        fmap = {}
+        if bm_fam is not None and pf_fam is not None:
+            for f in MODEL_FAMILIES:
+                fk = sorted(pf_fam[f]["A"].keys())
+                ff = {c: [pf_fam[f][c][k] for k in fk] for c in CONDITIONS}
+                fb = {g: {c: mean(v) for c, v in cm.items()} for g, cm in bm_fam[f].items()}
+                fmap[f] = compute_detailed_contrasts(fb, block_datasets, ff)
+            fam_16 = [row for f in MODEL_FAMILIES for row in fmap[f]]
+            apply_multiplicity_adjustments(fam_16, p_field="permutation_p")
+        return ov, rmap, fmap
+
+    overall_contrasts, rung_contrasts_map, family_contrasts_map = _run_contrast_bundle(
+        block_mis_all, paired_mis_all, block_mis_rung, paired_mis_rung, block_mis_fam, paired_mis_fam
+    )
+    overall_err_contrasts, rung_err_contrasts, family_err_contrasts = _run_contrast_bundle(
+        block_err_all, paired_err_all, block_err_rung, paired_err_rung, block_err_fam, paired_err_fam
+    )
+    judge_sensitivity = None
+    if has_judge_all:
+        j_ov, j_rmap, _ = _run_contrast_bundle(
+            block_jmis_all, paired_jmis_all, block_jmis_rung, paired_jmis_rung
+        )
+        judge_sensitivity = {"overall_contrasts": j_ov, "rung_contrasts": j_rmap}
 
     cells_table = []
-    for (r, c), row in cell_counts.items():
+    for (_, _), row in cell_counts.items():
         n = row["claims"]
         cells_table.append({
             **row,
             "misattribution_rate": round(row["misattributed"] / n, 5),
             "misattribution_pct": round(row["misattributed"] / n * 100.0, 2),
+            "any_error_pct": round((n - row["correct"]) / n * 100.0, 2),
         })
 
     families_table = []
-    for (r, f), row in family_counts.items():
+    for (_, _), row in family_counts.items():
         n = row["claims"]
         families_table.append({
             **row,
             "misattribution_rate": round(row["misattributed"] / n, 5),
             "misattribution_pct": round(row["misattributed"] / n * 100.0, 2),
+            "any_error_pct": round((n - row["correct"]) / n * 100.0, 2),
         })
 
     datasets_table = []
-    for (ds, c), row in dataset_counts.items():
+    for (_, _), row in dataset_counts.items():
         n = row["claims"]
         datasets_table.append({
             **row,
@@ -933,16 +1203,17 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
 
     contrasts_flat = []
     for item in overall_contrasts:
-        contrasts_flat.append({"scope": "overall_all_rungs", **item})
+        contrasts_flat.append({"outcome": "misattributed", "scope": "overall_all_rungs", **item})
     for r in RUNGS:
         for item in rung_contrasts_map[r]:
-            contrasts_flat.append({"scope": r, **item})
+            contrasts_flat.append({"outcome": "misattributed", "scope": r, **item})
     for f in MODEL_FAMILIES:
         for item in family_contrasts_map[f]:
-            contrasts_flat.append({"scope": f, **item})
+            contrasts_flat.append({"outcome": "misattributed", "scope": f, **item})
 
+    b_means_all = {g: {c: mean(v) for c, v in cm.items()} for g, cm in block_mis_all.items()}
     groups_table = []
-    for g in sorted(block_means_all):
+    for g in sorted(b_means_all):
         case = cases_by_group[g]
         groups_table.append({
             "split_role": split_role,
@@ -951,60 +1222,82 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
             "decoy_direction": case["decoy_direction"],
             "near_gap": case["signed_gaps"]["near"],
             "far_gap": case["signed_gaps"]["far"],
-            **{f"overall_{c}": round(block_means_all[g][c], 5) for c in CONDITIONS},
+            **{f"overall_{c}": round(b_means_all[g][c], 5) for c in CONDITIONS},
             **{
-                f"{r}_{c}": round(mean(block_cond_rates_rung[r][g][c]), 5)
+                f"{r}_{c}": round(mean(block_mis_rung[r][g][c]), 5)
                 for r in RUNGS
                 for c in CONDITIONS
             },
         })
 
-    glm_all = fit_cluster_robust_logistic_glm(claim_rows, active_rungs_only=False)
-    glm_active = fit_cluster_robust_logistic_glm(claim_rows, active_rungs_only=True)
+    glm_all_effect = fit_cluster_robust_logistic_glm(claim_rows, active_rungs_only=False, coding="effect")
+    glm_all_ref = fit_cluster_robust_logistic_glm(claim_rows, active_rungs_only=False, coding="reference")
+    glm_active_effect = fit_cluster_robust_logistic_glm(claim_rows, active_rungs_only=True, coding="effect")
+    glm_active_ref = fit_cluster_robust_logistic_glm(claim_rows, active_rungs_only=True, coding="reference")
+    glm_active_rxf = fit_cluster_robust_logistic_glm(
+        claim_rows, active_rungs_only=True, coding="effect", include_rung_x_family=True
+    )
 
     iaa_result = None
     if split_role in ("calibration_val", "sealed_heldout"):
-        iaa_result = build_cross_family_iaa_and_human_sample(
-            split_role, run_records, cases_by_group, scoring_dir, out_dir=out_dir
+        iaa_result = build_cross_family_iaa_and_blinding_audit(
+            split_role, run_records, scoring_dir, out_dir=out_dir
         )
 
     total_claims = len(claim_rows)
+    total_cor = sum(1 for r in claim_rows if r["label"] == "correct")
     total_mis = sum(1 for r in claim_rows if r["label"] == "misattributed")
-    bd_mis_other = sum(
-        row["misattributed_with_other_row_id"]
-        for (r, c), row in cell_counts.items()
-        if c in ("B", "D")
-    )
-    bd_mis_target = sum(
-        row["misattributed_with_target_id"]
-        for (r, c), row in cell_counts.items()
-        if c in ("B", "D")
-    )
-    bd_mis_total = bd_mis_other + bd_mis_target
+    bd_cells = [row for (_, c), row in cell_counts.items() if c in ("B", "D")]
+    bd_mis_other = sum(r["misattributed_with_other_row_id"] for r in bd_cells)
+    bd_mis_target = sum(r["misattributed_with_target_id"] for r in bd_cells)
+    bd_mis_pass_target = sum(r["misattributed_with_passage_target_id"] for r in bd_cells)
+    bd_mis_total = sum(r["misattributed"] for r in bd_cells)
+    bd_cor_total = sum(r["correct"] for r in bd_cells)
+    bd_cor_other = sum(r["correct_with_other_row_id"] for r in bd_cells)
+    bd_cor_missing = sum(r["correct_with_missing_id"] for r in bd_cells)
 
     summary_payload = {
         "split_role": split_role,
         "blocks": len(split_cases),
         "revisions": len(run_records),
         "total_claims": total_claims,
+        "total_correct": total_cor,
         "total_misattributed": total_mis,
         "overall_misattribution_rate": round(total_mis / total_claims, 5),
         "overall_misattribution_pct": round(total_mis / total_claims * 100.0, 2),
-        "bd_misattributed_citation_diagnostics": {
+        "overall_any_error_pct": round((total_claims - total_cor) / total_claims * 100.0, 2),
+        "misattribution_source_by_rung": {r: dict(misattrib_source_counts[r]) for r in RUNGS},
+        "passage_integrity_by_rung": passage_integrity,
+        "bd_citation_diagnostics": {
             "total_bd_misattributed": bd_mis_total,
-            "other_row_id": bd_mis_other,
-            "target_id": bd_mis_target,
-            "other_row_id_pct": round(bd_mis_other / bd_mis_total * 100.0, 2) if bd_mis_total else 0.0,
-            "target_id_pct": round(bd_mis_target / bd_mis_total * 100.0, 2) if bd_mis_total else 0.0,
+            "adjacent_other_row_id": bd_mis_other,
+            "adjacent_target_id": bd_mis_target,
+            "passage_target_id": bd_mis_pass_target,
+            "adjacent_other_row_id_pct": round(bd_mis_other / bd_mis_total * 100.0, 2) if bd_mis_total else 0.0,
+            "adjacent_target_id_pct": round(bd_mis_target / bd_mis_total * 100.0, 2) if bd_mis_total else 0.0,
+            "passage_target_id_pct": round(bd_mis_pass_target / bd_mis_total * 100.0, 2) if bd_mis_total else 0.0,
+            "total_bd_correct": bd_cor_total,
+            "correct_with_other_row_id": bd_cor_other,
+            "correct_with_missing_id": bd_cor_missing,
+            "correct_id_false_rejection_pct": round((bd_cor_other + bd_cor_missing) / bd_cor_total * 100.0, 2) if bd_cor_total else 0.0,
         },
         "overall_contrasts": overall_contrasts,
         "rung_contrasts": rung_contrasts_map,
         "model_family_contrasts": family_contrasts_map,
+        "secondary_any_error_contrasts": {
+            "overall": overall_err_contrasts,
+            "by_rung": rung_err_contrasts,
+            "by_family": family_err_contrasts,
+        },
+        "judge_only_contrast_sensitivity": judge_sensitivity,
         "cells": cells_table,
         "families": families_table,
         "datasets": datasets_table,
-        "glm_all_rungs": glm_all,
-        "glm_active_rungs_L2_L3": glm_active,
+        "glm_all_rungs_effect": glm_all_effect,
+        "glm_all_rungs_reference": glm_all_ref,
+        "glm_active_rungs_effect": glm_active_effect,
+        "glm_active_rungs_reference": glm_active_ref,
+        "glm_active_rung_x_family": glm_active_rxf,
         "cross_family_iaa": iaa_result,
     }
 
@@ -1016,21 +1309,28 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
         out_dir / f"{split_role}-contrasts-v2.csv",
         [
             {
+                "outcome": r["outcome"],
                 "scope": r["scope"],
                 "contrast": r["contrast"],
                 "complete_blocks": r["complete_blocks"],
                 "paired_claims_per_condition": r["paired_claims_per_condition"],
-                "estimate": r["estimate"],
                 "estimate_pp": r["estimate_pp"],
-                "bootstrap95_low": r["bootstrap95"][0],
-                "bootstrap95_high": r["bootstrap95"][1],
-                "wilson_newcombe95_low": r["wilson_newcombe95"][0],
-                "wilson_newcombe95_high": r["wilson_newcombe95"][1],
+                "cluster_se_pp": r["cluster_se_pp"],
+                "design_effect": r["design_effect"],
+                "bootstrap95_low_pp": r["bootstrap95_pp"][0],
+                "bootstrap95_high_pp": r["bootstrap95_pp"][1],
+                "cluster_t95_low_pp": r["cluster_t95_pp"][0],
+                "cluster_t95_high_pp": r["cluster_t95_pp"][1],
+                "wilson_newcombe95_low_pp": r["wilson_newcombe95_pp"][0],
+                "wilson_newcombe95_high_pp": r["wilson_newcombe95_pp"][1],
                 "paired_ttest_t": r["paired_ttest_t"],
                 "paired_ttest_p": f"{r['paired_ttest_p']:.6e}",
                 "wilcoxon_stat": r["wilcoxon_stat"],
+                "wilcoxon_nonzero_blocks": r["wilcoxon_nonzero_blocks"],
                 "wilcoxon_p": f"{r['wilcoxon_p']:.6e}",
                 "permutation_p": r["permutation_p"],
+                "holm_perm_p": r["holm_perm_p"],
+                "bh_fdr_perm_q": r["bh_fdr_perm_q"],
             }
             for r in contrasts_flat
         ],
@@ -1038,181 +1338,6 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
     write_csv(out_dir / f"{split_role}-groups-v2.csv", groups_table)
     write_csv(out_dir / f"{split_role}-claims-v2.csv", claim_rows)
     return summary_payload
-
-
-def render_latex_tables_v2(
-    manifest: dict,
-    heldout_summary: dict,
-    verifier_eval: dict,
-    out_dir: Path,
-) -> None:
-    out_dir.mkdir(parents=True, exist_ok=True)
-    rung_labels = {
-        "L1_preserve": "L1 (3-row preserve)",
-        "L2_lookup_8row": "L2 (8-row lookup)",
-        "L3_correct_16row": "L3 (16-row correct)",
-    }
-
-    ladder_lines = [
-        r"\begin{tabular}{llrrrrrrr}",
-        r"\toprule",
-        r"Rung & Cell & Claims & Correct & Misattrib. & Rate (\%) & Target ID & Decoy ID & ID+Correct\\",
-        r"\midrule",
-    ]
-    for row in heldout_summary["cells"]:
-        ladder_lines.append(
-            " & ".join([
-                rung_labels[row["rung"]],
-                row["condition"],
-                str(row["claims"]),
-                str(row["correct"]),
-                str(row["misattributed"]),
-                f"{row['misattribution_pct']:.2f}\\%",
-                str(row["target_id"]),
-                str(row["other_row_id"]),
-                str(row["ids_with_correct_prose"]),
-            ])
-            + r"\\"
-        )
-    ladder_lines.extend([r"\bottomrule", r"\end{tabular}"])
-    (out_dir / "heldout-ladder-table.tex").write_text("\n".join(ladder_lines) + "\n", encoding="utf-8", newline="\n")
-
-    contrast_lines = [
-        r"\begin{tabular}{llrrrrr}",
-        r"\toprule",
-        r"Scope & Contrast & $\Delta$ (pp) & Bootstrap 95\% CI & Newcombe 95\% CI & Wilcoxon $p$ & Paired $t$ $p$\\",
-        r"\midrule",
-    ]
-    scopes = [("Overall", heldout_summary["overall_contrasts"])] + [
-        (rung_labels[r], heldout_summary["rung_contrasts"][r]) for r in RUNGS
-    ]
-    for s_label, c_list in scopes:
-        for c in c_list:
-            b_ci = f"[{c['bootstrap95_pp'][0]:+.2f}, {c['bootstrap95_pp'][1]:+.2f}]"
-            w_ci = f"[{c['wilson_newcombe95_pp'][0]:+.2f}, {c['wilson_newcombe95_pp'][1]:+.2f}]"
-            contrast_lines.append(
-                " & ".join([
-                    s_label,
-                    f"${c['contrast']}$",
-                    f"{c['estimate_pp']:+.2f}",
-                    b_ci,
-                    w_ci,
-                    f"{c['wilcoxon_p']:.2e}",
-                    f"{c['paired_ttest_p']:.2e}",
-                ])
-                + r"\\"
-            )
-    contrast_lines.extend([r"\bottomrule", r"\end{tabular}"])
-    (out_dir / "heldout-contrasts-table.tex").write_text("\n".join(contrast_lines) + "\n", encoding="utf-8", newline="\n")
-
-    fam_map = {(r["rung"], r["model_family"]): r for r in heldout_summary["families"]}
-    fam_lines = [
-        r"\begin{tabular}{lrrrrrr}",
-        r"\toprule",
-        r"Model family & L1 Misattrib. & L2 Misattrib. & L3 Misattrib. & $C-A$ (pp) & $D-C$ (pp) & $(D-C)-(B-A)$ (pp)\\",
-        r"\midrule",
-    ]
-    for f in MODEL_FAMILIES:
-        fc = {c["contrast"]: c for c in heldout_summary["model_family_contrasts"][f]}
-        r1 = fam_map[("L1_preserve", f)]
-        r2 = fam_map[("L2_lookup_8row", f)]
-        r3 = fam_map[("L3_correct_16row", f)]
-        fam_lines.append(
-            " & ".join([
-                f,
-                f"{r1['misattributed']}/{r1['claims']} ({r1['misattribution_pct']:.2f}\\%)",
-                f"{r2['misattributed']}/{r2['claims']} ({r2['misattribution_pct']:.2f}\\%)",
-                f"{r3['misattributed']}/{r3['claims']} ({r3['misattribution_pct']:.2f}\\%)",
-                f"{fc['C - A']['estimate_pp']:+.2f}",
-                f"{fc['D - C']['estimate_pp']:+.2f}",
-                f"{fc['(D - C) - (B - A)']['estimate_pp']:+.2f}",
-            ])
-            + r"\\"
-        )
-    fam_lines.extend([r"\bottomrule", r"\end{tabular}"])
-    (out_dir / "heldout-family-table.tex").write_text("\n".join(fam_lines) + "\n", encoding="utf-8", newline="\n")
-
-    ds_map = {(r["dataset"], r["condition"]): r for r in heldout_summary["datasets"]}
-    ds_lines = [
-        r"\begin{tabular}{lrrrrr}",
-        r"\toprule",
-        r"Dataset & Cell A (Far) & Cell B (Far+ID) & Cell C (Near) & Cell D (Near+ID) & Total Misattrib.\\",
-        r"\midrule",
-    ]
-    for ds in DATA:
-        cells = [ds_map[(ds, c)] for c in CONDITIONS]
-        tot_m = sum(x["misattributed"] for x in cells)
-        tot_n = sum(x["claims"] for x in cells)
-        ds_lines.append(
-            " & ".join([
-                ds,
-                *[f"{x['misattributed']}/{x['claims']} ({x['misattribution_pct']:.1f}\\%)" for x in cells],
-                f"{tot_m}/{tot_n} ({tot_m / tot_n * 100.0:.2f}\\%)",
-            ])
-            + r"\\"
-        )
-    ds_lines.extend([r"\bottomrule", r"\end{tabular}"])
-    (out_dir / "heldout-dataset-table.tex").write_text("\n".join(ds_lines) + "\n", encoding="utf-8", newline="\n")
-
-    ret_lines = [
-        r"\begin{tabular}{lrrrrrrr}",
-        r"\toprule",
-        r"Dataset & Queries & Qrels & Masked Clones & BM25 & BM25 + RM3 & BM25 + TF--IDF\\",
-        r"\midrule",
-    ]
-    for s in manifest["datasets"]:
-        masked = s["self_matches"] + s["exact_text_clones_masked"]
-        means = s["full_test_means"]
-        ret_lines.append(
-            " & ".join([
-                s["dataset"],
-                str(s["test_queries"]),
-                str(s["qrels"]),
-                str(masked),
-                means["BM25"],
-                means["BM25 + RM3"],
-                means["BM25 + TF-IDF"],
-            ])
-            + r"\\"
-        )
-    ret_lines.extend([r"\bottomrule", r"\end{tabular}"])
-    (out_dir / "retrieval-table-v2.tex").write_text("\n".join(ret_lines) + "\n", encoding="utf-8", newline="\n")
-
-    v_names = {
-        "V1_numeric": "V1: Numeric match",
-        "V2_fields_Only": "V2: 5-Field match (no anchor)",
-        "V3_fields_anchor": "V3: 5-Field + target anchor + precision",
-        "V4_logistic_calibrated": "V4: Calibrated L2 logistic",
-        "V5_hist_gbdt": "V5: Calibrated HistGBDT",
-    }
-    rt_vecs = verifier_eval["redteam_12_vector"]["vectors"]
-    pos_keys = [k for k in REDTEAM_VECTORS if rt_vecs[k]["is_positive_vector"]]
-    neg_keys = [k for k in REDTEAM_VECTORS if not rt_vecs[k]["is_positive_vector"]]
-
-    ver_lines = [
-        r"\begin{tabular}{lrrrr}",
-        r"\toprule",
-        r"Verifier & Held-out Accepted & Held-out False Accept & Red-Team Pos. (A01--A02) & Red-Team Neg. False Accept (A03--A12)\\",
-        r"\midrule",
-    ]
-    for v_key in ARENA_VERIFIERS:
-        s = verifier_eval["summary"][v_key]
-        pos_acc = sum(rt_vecs[k]["verifiers"][v_key]["accepted"] for k in pos_keys)
-        pos_tot = sum(rt_vecs[k]["verifiers"][v_key]["evaluated"] for k in pos_keys)
-        neg_acc = sum(rt_vecs[k]["verifiers"][v_key]["accepted"] for k in neg_keys)
-        neg_tot = sum(rt_vecs[k]["verifiers"][v_key]["evaluated"] for k in neg_keys)
-        ver_lines.append(
-            " & ".join([
-                v_names[v_key],
-                f"{s['accepted']}/{s['evaluated']}",
-                f"{s['wrong_accepted']}/{s['wrong_available']}",
-                f"{pos_acc}/{pos_tot} ({pos_acc / pos_tot * 100.0:.1f}\\%)",
-                f"{neg_acc}/{neg_tot} ({neg_acc / neg_tot * 100.0:.1f}\\%)",
-            ])
-            + r"\\"
-        )
-    ver_lines.extend([r"\bottomrule", r"\end{tabular}"])
-    (out_dir / "verifier-table-v2.tex").write_text("\n".join(ver_lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def run_full_analysis(out_dir: Path, write_canonical_verifier_eval: bool = True) -> dict:
@@ -1229,24 +1354,14 @@ def run_full_analysis(out_dir: Path, write_canonical_verifier_eval: bool = True)
     write_json(
         out_dir / "glm-cluster-robust-v2.json",
         {
-            "sealed_heldout_all_rungs": splits_out["sealed_heldout"]["glm_all_rungs"],
-            "sealed_heldout_active_rungs_L2_L3": splits_out["sealed_heldout"]["glm_active_rungs_L2_L3"],
-            "calibration_val_all_rungs": splits_out["calibration_val"]["glm_all_rungs"],
-            "train_dev_all_rungs": splits_out["train_dev"]["glm_all_rungs"],
+            "sealed_heldout_all_rungs_effect": splits_out["sealed_heldout"]["glm_all_rungs_effect"],
+            "sealed_heldout_all_rungs_reference": splits_out["sealed_heldout"]["glm_all_rungs_reference"],
+            "sealed_heldout_active_rungs_effect": splits_out["sealed_heldout"]["glm_active_rungs_effect"],
+            "sealed_heldout_active_rungs_reference": splits_out["sealed_heldout"]["glm_active_rungs_reference"],
+            "sealed_heldout_active_rung_x_family": splits_out["sealed_heldout"]["glm_active_rung_x_family"],
+            "calibration_val_active_rungs_effect": splits_out["calibration_val"]["glm_active_rungs_effect"],
+            "train_dev_active_rungs_effect": splits_out["train_dev"]["glm_active_rungs_effect"],
         },
-    )
-    write_csv(
-        out_dir / "glm-cluster-robust-v2.csv",
-        [
-            {"split_role": sp, "model_scope": "all_rungs", **row}
-            for sp in REQUIRED_SPLITS
-            for row in splits_out[sp]["glm_all_rungs"]["coefficients"]
-        ]
-        + [
-            {"split_role": sp, "model_scope": "active_L2_L3", **row}
-            for sp in REQUIRED_SPLITS
-            for row in splits_out[sp]["glm_active_rungs_L2_L3"]["coefficients"]
-        ],
     )
 
     verifier_heldout = evaluate_arena(
@@ -1258,35 +1373,21 @@ def run_full_analysis(out_dir: Path, write_canonical_verifier_eval: bool = True)
     if write_canonical_verifier_eval:
         write_json(EVIDENCE / "verifier_eval_heldout_v2.json", verifier_heldout)
 
-    render_latex_tables_v2(manifest, splits_out["sealed_heldout"], verifier_heldout, out_dir)
-
     master = {
         "lock_verification": lock_audit,
         "manifest_audit": cases_audit,
         "splits": {
-            sp: {
-                k: v
-                for k, v in splits_out[sp].items()
-                if k not in ("cells", "families", "datasets")
-            }
+            sp: {k: v for k, v in splits_out[sp].items() if k not in ("cells", "families", "datasets")}
             for sp in REQUIRED_SPLITS
         },
-        "verifier_sealed_heldout_summary": {
-            "evaluated_split": verifier_heldout["evaluated_split"],
-            "excluded_unresolved_or_omitted": verifier_heldout["excluded_unresolved_or_omitted"],
-            "wrong_groups": verifier_heldout["wrong_groups"],
-            "summary": verifier_heldout["summary"],
-            "by_rung": verifier_heldout["by_rung"],
-            "by_model_family": verifier_heldout["by_model_family"],
-            "redteam_12_vector": verifier_heldout["redteam_12_vector"],
-        },
+        "verifier_sealed_heldout_summary": verifier_heldout,
     }
     write_json(out_dir / "master-analysis-v2.json", master)
     return master
 
 
 def verify_deterministic_replay(canonical_out: Path) -> dict:
-    with tempfile.TemporaryDirectory(prefix="replay-v2-a-") as tmp_a, tempfile.TemporaryDirectory(prefix="replay-v2-b-") as tmp_b:
+    with tempfile.TemporaryDirectory(prefix="replay-v3-a-") as tmp_a, tempfile.TemporaryDirectory(prefix="replay-v3-b-") as tmp_b:
         dir_a = Path(tmp_a)
         dir_b = Path(tmp_b)
         run_full_analysis(dir_a, write_canonical_verifier_eval=False)
@@ -1339,10 +1440,11 @@ def main() -> None:
                 "sealed_heldout_claims": sh["total_claims"],
                 "sealed_heldout_misattributed": sh["total_misattributed"],
                 "sealed_heldout_misattribution_pct": sh["overall_misattribution_pct"],
-                "sealed_heldout_contrasts": sh["overall_contrasts"],
+                "sealed_heldout_any_error_pct": sh["overall_any_error_pct"],
                 "sealed_heldout_kappa_5way": sh["cross_family_iaa"]["overall_iaa"]["parser_vs_cross_family_neural_judge_5way"]["cohen_kappa"],
                 "sealed_heldout_kappa_binary": sh["cross_family_iaa"]["overall_iaa"]["parser_vs_cross_family_neural_judge_binary"]["cohen_kappa"],
-                "sealed_heldout_blinding_auc": sh["cross_family_iaa"]["adversarial_blinding_audit"]["logistic_surface_classifier"]["roc_auc"],
+                "sealed_heldout_blinding_surf_auc": sh["cross_family_iaa"]["adversarial_blinding_audit"]["oof_surface_classifier"]["oof_roc_auc"],
+                "sealed_heldout_blinding_tfidf_auc": sh["cross_family_iaa"]["adversarial_blinding_audit"]["oof_tfidf_lexical_classifier"]["oof_roc_auc"],
                 "replay_passed": replay_audit["deterministic_replay_passed"] if replay_audit else None,
                 "replay_files_compared": replay_audit["compared_file_count"] if replay_audit else None,
             },

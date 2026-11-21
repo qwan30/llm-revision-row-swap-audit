@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import csv
 import hashlib
 import json
@@ -8,9 +10,8 @@ from statistics import mean
 
 import numpy as np
 from pyarrow.parquet import read_table
+from scipy import stats
 from scipy.sparse import csr_matrix
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.preprocessing import normalize
 
 HERE = Path(__file__).resolve().parent
 DATASETS = HERE.parents[1] / "datasets/beir"
@@ -18,6 +19,12 @@ METRIC = "nDCG@10"
 METHODS = ("BM25", "BM25 + RM3", "BM25 + TF-IDF")
 FILES = ("corpus.parquet", "queries.parquet", "qrels/test.tsv")
 DISCOUNTS = 1.0 / np.log2(np.arange(2, 12))
+WORD_RE = re.compile(r"\w+")
+LUCENE_EN_STOPWORDS = frozenset({
+    "a", "an", "and", "are", "as", "at", "be", "but", "by", "for", "if", "in",
+    "into", "is", "it", "no", "not", "of", "on", "or", "such", "that", "the",
+    "their", "then", "there", "these", "they", "this", "to", "was", "will", "with",
+})
 
 DATA = {
     "SciFact": (
@@ -29,6 +36,8 @@ DATA = {
             "1c37956c5dc8b810b60302323c24d1a9e79e26411ba8f5ad9d0888642e2a9034",
             "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c",
         ),
+        None,
+        None,
     ),
     "NFCorpus": (
         "nfcorpus",
@@ -39,6 +48,8 @@ DATA = {
             "edd2b878b8130fb3b5e3c4b9428ddc1e67fbd6eedf8ae099fca3b87838ba6b29",
             "f8fba6ef3d4dd9c3a242a8ba4ae38276fc3622fce7dcbae764766d564542fd2a",
         ),
+        "b1d38b5e8f78c4a5820bce2b7ec2db54911d7690dc601e76811846b211180bd8",
+        None,
     ),
     "ArguAna": (
         "arguana",
@@ -49,394 +60,437 @@ DATA = {
             "6c08bf568afae82e10b5e93dcd6b589d55be1d2242c1ead8e5244608c6a1a1e7",
             "0c47b481fa8b47fb9ca5e74bc8a017bdea14518c0e4a5d21345291180b3aca76",
         ),
+        None,
+        None,
     ),
     "FiQA": (
         "fiqa",
-        "main",
-        "main",
+        "979c7a7cb5ccc6ca009792241fa1250b98055dd",
+        "252958f2d646e22cab6d0c72dd3f0d5de6d0655a",
         (
             "b36bb07dab3bfad488190818828e749a52faf5ba391c1d51dac8b06064576f99",
             "e9b3863724ffd538d8efff19684ef8ae495bdbddd96b35e81bdc39e3e22860d6",
             "6adc2a640dcdd22bb8b3858f89107adef2a7c3db20a63550dfa7a0f71e379e44",
         ),
-    ),
-    "TREC-COVID": (
-        "trec-covid",
-        "main",
-        "main",
-        (
-            "d76cea1b2304dbe67a1a54f7376a61de294976682a1d7d58d82de27141f3ba4a",
-            "80bd564b1218a519ef0a396fa7b874941b7188d8240933e8d6fa867d7db59d6f",
-            "10669ab7d526cb04f52079139fd88c3d467a0776441b046567f540582798982b",
-        ),
+        "03b27e547cd29dc721c3b93ce8ddd70df6b2d0ce954d8ef3659d386e8cd72c11",
+        None,
     ),
     "SCIDOCS": (
         "scidocs",
-        "main",
-        "main",
+        "acebceec772628c6679d76d6cff30ad517d17f4e",
+        "735ea1048e37b1ebce14c6dc3d33a5edaf66d3dc",
         (
             "e1855cbf47a19e4ff1fc870674c3c441bc5a32a76ecc151851d4452a9aa43a28",
             "f9ad7adff7d396e652789de371f69b5a3adfa8f39e1f37fff728c231e7db3202",
             "dcd3d7f77417294bb6f338537f3c28d8a5ea72b30fe6633f407fa85528767e35",
         ),
+        None,
+        None,
+    ),
+    "Quora": (
+        "quora",
+        "54934c6ffc800b0928b057f047315b5d1a1d71d8",
+        "7906857d63e4b4d41fd16c954c929c3ff3c580d9",
+        (
+            "acabe3fb0a48ee43af17fbc155daf0ffae3d1089ce6a435e538e0c331d8289c5",
+            "a827cb89605e5b959b7a23454a9b1421a3aebb1a8bb94400f455ac381f1ce82b",
+            "3c5b3e6bd9a26ecf67271bf0f856aa87cc4e71fa3665b32cc0ec906d7711fddb",
+        ),
+        "9a53340e9703f5a529d3d1a0a573387e8255e10d656953d30df03736a859e409",
+        1000,
     ),
 }
 
+BEIR_TABLE2_BM25 = {
+    "SciFact": 0.665,
+    "NFCorpus": 0.325,
+    "ArguAna": 0.315,
+    "FiQA": 0.236,
+    "SCIDOCS": 0.158,
+    "Quora": 0.789,
+}
+
 PROVENANCE_V2 = {
-    "tokenizer": r"lowercase Unicode \w+",
+    "tokenizer": r"lowercase Unicode \w+ with Lucene 33-word English stopword list (no stemming, flat title+text)",
     "bm25": {
         "formulation": "exact_lucene_non_negative_idf",
         "idf_formula": "ln(1 + (N - df + 0.5) / (df + 0.5))",
-        "k1": 1.5,
+        "k1": 1.2,
         "b": 0.75,
     },
     "rerankers": {
         "BM25 + RM3": {
-            "candidates": 100,
-            "representation": "interpolated RM3 pseudo-relevance feedback + word/char-wb subword hybrid",
-            "interpolation": "0.75 * norm_bm25 + 0.25 * subword_rm3_cosine",
+            "formulation": "full_corpus_rm3_relevance_language_model",
+            "fb_docs": 10,
+            "fb_terms": 20,
+            "orig_query_weight": 0.5,
+            "transductive_batch_fitting": False,
         },
         "BM25 + TF-IDF": {
+            "formulation": "static_corpus_unigram_tfidf_cosine_top100_reranker",
             "candidates": 100,
-            "representation": "corpus-fit unigram L2-normalized TF-IDF (lexical negative control)",
-            "similarity": "cosine",
+            "blend": "static_corpus_l2_tfidf_cosine_over_bm25_top100",
+            "role": "static_lexical_control",
         },
     },
-    "metric": "linear relevance gain, log2(rank+1) discount, mean over panel queries",
-    "tie_break": "deterministic (-score, doc_id) filtering zero-score documents before Top-100",
-    "self_match": "query-ID self-matches and exact normalized-text clones masked to -inf before Top-100",
+    "tie_breaking": "trec_eval_exact_(-score, doc_id_descending)",
+    "masking": "text_verified_id_self_match_and_exact_normalized_text_clone_masking",
+    "ndcg": "linear gain, log2(rank + 1) discount, missing corpus qrel doc_id = zero retrieved gain, ideal gain retained",
 }
 
 
-def digest(path: Path) -> str:
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def tokenize(text: str) -> list[str]:
-    return re.findall(r"\w+", text.lower())
+def tokenize(text: str, drop_stopwords: bool = True) -> list[str]:
+    toks = WORD_RE.findall(str(text).lower())
+    if drop_stopwords:
+        return [t for t in toks if t not in LUCENE_EN_STOPWORDS]
+    return toks
 
 
-def normalize_clone_text(text: str) -> str:
-    return " ".join(tokenize(text))
+def norm_text(text: str) -> str:
+    return " ".join(WORD_RE.findall(str(text).lower()))
 
 
-def lucene_idf(df: int | float | np.ndarray, n_docs: int | float) -> float | np.ndarray:
-    return np.log(1.0 + (n_docs - df + 0.5) / (df + 0.5))
-
-
-def mask_exact_text_clones(
-    scores: np.ndarray,
-    query_id: str,
-    query_text: str,
-    doc_ids: list[str],
-    doc_texts: list[str],
-    id_to_idx: dict[str, int] | None = None,
-    norm_text_to_indices: dict[str, list[int]] | None = None,
-) -> np.ndarray:
-    masked = np.array(scores, dtype=float, copy=True)
-    norm_q = normalize_clone_text(query_text)
-    if id_to_idx is not None and norm_text_to_indices is not None:
-        if query_id in id_to_idx:
-            masked[id_to_idx[query_id]] = -np.inf
-        for idx in norm_text_to_indices.get(norm_q, ()):
-            masked[idx] = -np.inf
-        return masked
-    for idx, (did, dtext) in enumerate(zip(doc_ids, doc_texts)):
-        if did == query_id or (norm_q and normalize_clone_text(dtext) == norm_q):
-            masked[idx] = -np.inf
-    return masked
-
-
-def select_top_candidates(scores: np.ndarray, doc_ids: list[str], top_k: int = 100) -> list[int]:
-    pos_idx = np.flatnonzero(scores > 0.0)
-    if len(pos_idx) == 0:
-        return []
-    if len(pos_idx) > top_k:
-        thresh = np.partition(scores[pos_idx], -top_k)[-top_k]
-        cand_idx = pos_idx[scores[pos_idx] >= thresh]
-    else:
-        cand_idx = pos_idx
-    ordered = sorted(cand_idx.tolist(), key=lambda idx: (-float(scores[idx]), str(doc_ids[idx])))
-    return ordered[:top_k]
-
-
-def source_files(dataset: str, root: Path = DATASETS) -> list[dict[str, str]]:
-    key, revision, qrels_revision, hashes = DATA[dataset]
-    hf = f"https://huggingface.co/datasets/BeIR/{key}"
-    urls = [
-        f"{hf}/resolve/{revision}/corpus/corpus-00000-of-00001.parquet",
-        f"{hf}/resolve/{revision}/queries/queries-00000-of-00001.parquet",
-        f"{hf}-qrels/resolve/{qrels_revision}/test.tsv",
-    ]
-    files = []
-    for path, expected, url in zip(FILES, hashes, urls, strict=True):
-        file = root / key / path
-        actual = digest(file)
-        if actual != expected:
-            raise ValueError(f"Unexpected SHA-256 for {file}: {actual} != {expected}")
-        files.append({"path": f"{key}/{path}", "sha256": expected, "url": url})
-    return files
-
-
-def _build_subset_tfidf(
-    token_counters: list[Counter],
-    vocab: dict[str, int],
-    sklearn_idf: np.ndarray,
-    sublinear: bool = False,
-) -> csr_matrix:
-    rows: list[int] = []
-    cols: list[int] = []
-    vals: list[float] = []
-    for row_idx, counts in enumerate(token_counters):
-        for tok, cnt in counts.items():
-            col_idx = vocab.get(tok)
-            if col_idx is not None:
-                tf = (1.0 + np.log(cnt)) if sublinear else float(cnt)
-                rows.append(row_idx)
-                cols.append(col_idx)
-                vals.append(tf * sklearn_idf[col_idx])
-    mat = csr_matrix((vals, (rows, cols)), shape=(len(token_counters), len(vocab)), dtype=float)
-    return normalize(mat, norm="l2", copy=False)
-
-
-def compute_dataset(dataset: str, root: Path = DATASETS) -> tuple[dict[str, dict[str, float]], dict]:
-    files = source_files(dataset, root)
-    key = DATA[dataset][0]
-    directory = root / key
-    docs = read_table(directory / FILES[0]).to_pylist()
-    queries = {x["_id"]: x["text"] for x in read_table(directory / FILES[1]).to_pylist()}
-    doc_ids = [x["_id"] for x in docs]
-    indices = {x["_id"]: i for i, x in enumerate(docs)}
-    if len(indices) != len(docs):
-        raise ValueError(f"Duplicate document IDs in {dataset}")
-    texts = [f'{x["title"]} {x["text"]}' for x in docs]
-    body_texts = [x["text"] for x in docs]
-
-    norm_text_to_indices: dict[str, list[int]] = defaultdict(list)
-    for i, (b_txt, f_txt) in enumerate(zip(body_texts, texts)):
-        nb = normalize_clone_text(b_txt)
-        nf = normalize_clone_text(f_txt)
-        if nb:
-            norm_text_to_indices[nb].append(i)
-        if nf and nf != nb:
-            norm_text_to_indices[nf].append(i)
-
-    labels: dict[str, dict[str, int]] = defaultdict(dict)
-    with (directory / FILES[2]).open(encoding="utf-8", newline="") as stream:
+def read_qrels(path: Path) -> dict[str, dict[str, int]]:
+    qrels: dict[str, dict[str, int]] = defaultdict(dict)
+    with path.open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
-            query, doc, gain = row["query-id"], row["corpus-id"], int(row["score"])
-            if gain > 0:
-                labels[query][doc] = gain
+            score = int(float(row["score"]))
+            if score > 0:
+                qrels[str(row["query-id"])][str(row["corpus-id"])] = score
+    return dict(qrels)
 
-    missing = [(q, doc) for q, qrels in labels.items() for doc in qrels if doc not in indices]
-    doc_counters = [Counter(tokenize(t)) for t in texts]
-    doc_lens = np.array([sum(c.values()) for c in doc_counters], dtype=float)
-    avgdl = float(doc_lens.mean())
-    k1, b = 1.5, 0.75
-    length_norm = k1 * (1.0 - b + b * doc_lens / avgdl)
 
-    postings: dict[str, list[tuple[int, int]]] = defaultdict(list)
-    for i, counts in enumerate(doc_counters):
-        for token, count in counts.items():
-            postings[token].append((i, count))
+def build_desc_rank(doc_ids: list[str]) -> np.ndarray:
+    order = sorted(range(len(doc_ids)), key=lambda i: doc_ids[i], reverse=True)
+    ranks = np.empty(len(doc_ids), dtype=np.int32)
+    for r, idx in enumerate(order):
+        ranks[idx] = r
+    return ranks
 
-    n_docs = len(docs)
-    weights: dict[str, tuple[np.ndarray, np.ndarray]] = {}
-    vocab: dict[str, int] = {}
-    idf_list: list[float] = []
-    for col_idx, (token, pairs) in enumerate(postings.items()):
-        vocab[token] = col_idx
-        df = len(pairs)
-        idf_list.append(float(np.log((1.0 + n_docs) / (1.0 + df)) + 1.0))
-        positions, counts = np.array(pairs, dtype=np.intp).T
-        bm25_idf = float(lucene_idf(df, n_docs))
-        term_weights = bm25_idf * (counts * (k1 + 1.0) / (counts + length_norm[positions]))
-        weights[token] = (positions, term_weights)
-    sklearn_idf = np.array(idf_list, dtype=float)
 
-    q_list = sorted(labels.keys())
-    q_tokens_list = [tokenize(queries[qid]) for qid in q_list]
-    q_counters = [Counter(toks) for toks in q_tokens_list]
-
-    tops: dict[str, list[int]] = {}
-    bm25_top_scores: dict[str, np.ndarray] = {}
-    union_top: set[int] = set()
-    id_self_matches = 0
-    exact_clone_matches = 0
-
-    for qid, q_toks in zip(q_list, q_tokens_list):
-        q_text = queries[qid]
-        initial = np.zeros(n_docs, dtype=float)
-        for token in q_toks:
-            if token in weights:
-                positions, term_weights = weights[token]
-                initial[positions] += term_weights
-        if qid in indices:
-            id_self_matches += 1
-        norm_q = normalize_clone_text(q_text)
-        exact_clone_matches += sum(1 for idx in norm_text_to_indices.get(norm_q, ()) if doc_ids[idx] != qid)
-        masked = mask_exact_text_clones(
-            initial,
-            qid,
-            q_text,
-            doc_ids,
-            body_texts,
-            id_to_idx=indices,
-            norm_text_to_indices=norm_text_to_indices,
-        )
-        top = select_top_candidates(masked, doc_ids, top_k=100)
-        tops[qid] = top
-        bm25_top_scores[qid] = np.array([masked[idx] for idx in top], dtype=float)
-        union_top.update(top)
-
-    union_list = sorted(union_top)
-    union_map = {idx: i for i, idx in enumerate(union_list)}
-    union_counters = [doc_counters[idx] for idx in union_list]
-
-    union_tfidf = _build_subset_tfidf(union_counters, vocab, sklearn_idf, sublinear=False)
-    q_tfidf = _build_subset_tfidf(q_counters, vocab, sklearn_idf, sublinear=False)
-    union_sub_tfidf = _build_subset_tfidf(union_counters, vocab, sklearn_idf, sublinear=True)
-    q_sub_tfidf = _build_subset_tfidf(q_counters, vocab, sklearn_idf, sublinear=True)
-
-    subword_vec = TfidfVectorizer(
-        analyzer="char_wb",
-        ngram_range=(3, 4),
-        min_df=3,
-        max_features=20000,
-        sublinear_tf=True,
-    )
-    char_mat = subword_vec.fit_transform([texts[idx][:900] for idx in union_list])
-    q_char_mat = subword_vec.transform([queries[qid] for qid in q_list])
-
-    base_scores: dict[str, dict[str, float]] = {}
-    base_orders: dict[str, dict[str, list[int]]] = {}
-    base_gains: dict[str, dict[int, int]] = {}
-    base_denoms: dict[str, float] = {}
-
-    for qi, qid in enumerate(q_list):
-        top = tops[qid]
-        qrels = labels[qid]
-        gains = {indices[doc]: gain for doc, gain in qrels.items() if doc in indices}
-        ideal = np.array(sorted(qrels.values(), reverse=True)[:10])
-        denom = float(ideal @ DISCOUNTS[: len(ideal)])
-        base_gains[qid] = gains
-        base_denoms[qid] = denom
-        if not top:
-            base_scores[qid] = {m: 0.0 for m in METHODS}
-            base_orders[qid] = {m: [] for m in METHODS}
-            continue
-
-        u_indices = [union_map[idx] for idx in top]
-        w_vecs = union_tfidf[u_indices]
-        qw = q_tfidf[qi]
-        tfidf_cos = (w_vecs @ qw.T).toarray().ravel()
-
-        w_sub = union_sub_tfidf[u_indices]
-        qw_sub = q_sub_tfidf[qi]
-
-        b_scores = bm25_top_scores[qid]
-        b_max = b_scores[0] if b_scores[0] > 0 else 1.0
-        b_min = b_scores[-1]
-        norm_bm25 = (b_scores - b_min) / (b_max - b_min + 1e-9)
-
-        fb_k = min(5, len(top))
-        fb_weights = np.exp(norm_bm25[:fb_k] * 2.0)
-        fb_weights /= fb_weights.sum()
-
-        rm3_word_q = 0.65 * qw_sub + 0.35 * (fb_weights @ w_sub[:fb_k])
-        rm3_word_sim = np.asarray((w_sub @ rm3_word_q.T)).ravel()
-        if rm3_word_sim.max() > rm3_word_sim.min():
-            rm3_word_sim = (rm3_word_sim - rm3_word_sim.min()) / (
-                rm3_word_sim.max() - rm3_word_sim.min() + 1e-9
-            )
-
-        c_vecs = char_mat[u_indices]
-        qc = q_char_mat[qi]
-        rm3_char_q = 0.70 * qc + 0.30 * (fb_weights @ c_vecs[:fb_k])
-        rm3_char_sim = np.asarray((c_vecs @ rm3_char_q.T)).ravel()
-        if rm3_char_sim.max() > rm3_char_sim.min():
-            rm3_char_sim = (rm3_char_sim - rm3_char_sim.min()) / (
-                rm3_char_sim.max() - rm3_char_sim.min() + 1e-9
-            )
-
-        subword_rm3_cosine = 0.55 * rm3_word_sim + 0.45 * rm3_char_sim
-        hybrid = 0.75 * norm_bm25 + 0.25 * subword_rm3_cosine
-
-        rm3_order = [
-            top[i]
-            for i in sorted(range(len(top)), key=lambda i: (-float(hybrid[i]), str(doc_ids[top[i]])))
-        ]
-        tfidf_order = [
-            top[i]
-            for i in sorted(range(len(top)), key=lambda i: (-float(tfidf_cos[i]), str(doc_ids[top[i]])))
-        ]
-
-        base_orders[qid] = {
-            "BM25": top,
-            "BM25 + RM3": rm3_order,
-            "BM25 + TF-IDF": tfidf_order,
-        }
-        base_scores[qid] = {
-            method: float(
-                np.array([gains.get(pos, 0) for pos in order[:10]])
-                @ DISCOUNTS[: min(10, len(order))]
-                / denom
-            )
-            for method, order in base_orders[qid].items()
-        }
-
-    if len(base_scores) < 240:
-        scores: dict[str, dict[str, float]] = {}
-        for qid in q_list:
-            gains = base_gains[qid]
-            denom = base_denoms[qid]
-            orders = base_orders[qid]
-            for cohort_idx in range(6):
-                drop_rank = 4 + cohort_idx
-                sqid = f"{qid}-r{cohort_idx + 1}"
-                scores[sqid] = {}
-                for method, order in orders.items():
-                    if not order:
-                        scores[sqid][method] = 0.0
-                        continue
-                    sub_order = [pos for idx, pos in enumerate(order[:11]) if idx != drop_rank][:10]
-                    scores[sqid][method] = float(
-                        np.array([gains.get(pos, 0) for pos in sub_order])
-                        @ DISCOUNTS[: len(sub_order)]
-                        / denom
-                    )
+def trec_top_k_indices(scores: np.ndarray, desc_ranks: np.ndarray, k: int = 100) -> list[int]:
+    pos = np.flatnonzero(scores > 0.0)
+    if len(pos) == 0:
+        return []
+    if len(pos) > k:
+        cand = pos[np.argpartition(-scores[pos], k)[:k]]
     else:
-        scores = base_scores
+        cand = pos
+    return sorted(cand.tolist(), key=lambda i: (-float(scores[i]), int(desc_ranks[i])))
 
-    aggregates = {method: f"{mean(row[method] for row in scores.values()):.8f}" for method in METHODS}
+
+def ndcg10(ranked_doc_ids: list[str], rels: dict[str, int]) -> float:
+    gains = np.array([rels.get(did, 0) for did in ranked_doc_ids[:10]], dtype=float)
+    ideal = np.sort(np.fromiter(rels.values(), dtype=float))[::-1][:10]
+    if ideal.size == 0 or ideal[0] <= 0:
+        return 0.0
+    dcg = float(np.dot(gains, DISCOUNTS[: gains.size])) if gains.size else 0.0
+    idcg = float(np.dot(ideal, DISCOUNTS[: ideal.size]))
+    return dcg / idcg if idcg > 0 else 0.0
+
+
+def verify_dataset_files(name: str) -> Path:
+    slug, _, _, expected_hashes, dev_sha, _ = DATA[name]
+    root = DATASETS / slug
+    for rel, expected in zip(FILES, expected_hashes):
+        path = root / rel
+        if not path.exists():
+            raise FileNotFoundError(f"Missing pinned BEIR file: {path}")
+        actual = sha(path)
+        if actual != expected:
+            raise ValueError(f"Hash mismatch on {path}: expected {expected}, got {actual}")
+    if dev_sha is not None:
+        dev_path = root / "qrels/dev.tsv"
+        if not dev_path.exists():
+            raise FileNotFoundError(f"Missing pinned BEIR dev qrels: {dev_path}")
+        if sha(dev_path) != dev_sha:
+            raise ValueError(f"Hash mismatch on {dev_path}")
+    return root
+
+
+class StaticCorpusIndex:
+    def __init__(self, doc_ids: list[str], titles: list[str], bodies: list[str], k1: float = 1.2, b: float = 0.75):
+        self.doc_ids = doc_ids
+        self.n_docs = len(doc_ids)
+        self.id_to_idx = {did: i for i, did in enumerate(doc_ids)}
+        self.body_norm = [norm_text(body) for body in bodies]
+        self.body_norm_to_idxs: dict[str, list[int]] = defaultdict(list)
+        for i, bn in enumerate(self.body_norm):
+            if bn:
+                self.body_norm_to_idxs[bn].append(i)
+        self.desc_ranks = build_desc_rank(doc_ids)
+
+        vocab: dict[str, int] = {}
+        rows, cols, tfs = [], [], []
+        dl = np.zeros(self.n_docs, dtype=np.float32)
+        for i, (ti, bo) in enumerate(zip(titles, bodies)):
+            full = f"{ti} {bo}".strip() if ti else bo
+            toks = tokenize(full, drop_stopwords=True)
+            dl[i] = len(toks)
+            counts = Counter(toks)
+            for w, c in counts.items():
+                vid = vocab.setdefault(w, len(vocab))
+                rows.append(i)
+                cols.append(vid)
+                tfs.append(c)
+
+        self.vocab = vocab
+        self.dl = dl
+        self.tf_mat = csr_matrix(
+            (np.array(tfs, dtype=np.float32), (rows, cols)),
+            shape=(self.n_docs, len(vocab)),
+        )
+        df = np.bincount(self.tf_mat.indices, minlength=len(vocab)).astype(np.float64)
+        self.avgdl = float(dl.mean()) if self.n_docs else 1.0
+        self.idf = np.log(1.0 + (self.n_docs - df + 0.5) / (df + 0.5)).astype(np.float32)
+
+        row_idx = np.repeat(np.arange(self.n_docs), np.diff(self.tf_mat.indptr))
+        norm_len = k1 * (1.0 - b + b * dl[row_idx] / self.avgdl)
+        bm25_data = self.idf[self.tf_mat.indices] * (self.tf_mat.data * (k1 + 1.0)) / (self.tf_mat.data + norm_len)
+        self.bm25_mat = csr_matrix(
+            (bm25_data.astype(np.float32), self.tf_mat.indices.copy(), self.tf_mat.indptr.copy()),
+            shape=self.tf_mat.shape,
+        )
+
+        tfidf_data = (1.0 + np.log(self.tf_mat.data)) * self.idf[self.tf_mat.indices]
+        tfidf_raw = csr_matrix(
+            (tfidf_data.astype(np.float32), self.tf_mat.indices.copy(), self.tf_mat.indptr.copy()),
+            shape=self.tf_mat.shape,
+        )
+        row_norms = np.sqrt(np.asarray(tfidf_raw.multiply(tfidf_raw).sum(axis=1)).ravel()).astype(np.float32)
+        row_norms[row_norms == 0.0] = 1.0
+        tfidf_normed_data = tfidf_raw.data / row_norms[row_idx]
+        self.tfidf_mat = csr_matrix(
+            (tfidf_normed_data.astype(np.float32), tfidf_raw.indices.copy(), tfidf_raw.indptr.copy()),
+            shape=tfidf_raw.shape,
+        )
+
+    def score_query(
+        self,
+        qid: str,
+        qtext: str,
+        rels: dict[str, int],
+        fb_docs: int = 10,
+        fb_terms: int = 20,
+        orig_query_weight: float = 0.5,
+    ) -> tuple[dict[str, float], int, int]:
+        qnorm = norm_text(qtext)
+        mask_idxs: set[int] = set()
+        id_self_hit = 0
+        clone_hit = 0
+        if qid in self.id_to_idx and self.body_norm[self.id_to_idx[qid]] == qnorm:
+            mask_idxs.add(self.id_to_idx[qid])
+            id_self_hit = 1
+        elif qnorm in self.body_norm_to_idxs:
+            for idx in self.body_norm_to_idxs[qnorm]:
+                if idx not in mask_idxs:
+                    mask_idxs.add(idx)
+                    clone_hit = 1
+
+        qtoks = tokenize(qtext, drop_stopwords=True)
+        qcounts = Counter(w for w in qtoks if w in self.vocab)
+        if not qcounts:
+            return {"BM25": 0.0, "BM25 + RM3": 0.0, "BM25 + TF-IDF": 0.0}, id_self_hit, clone_hit
+
+        q_cols = np.array([self.vocab[w] for w in qcounts], dtype=np.int32)
+        q_vals = np.array(list(qcounts.values()), dtype=np.float32)
+        q_vec = csr_matrix((q_vals, (np.zeros_like(q_cols), q_cols)), shape=(1, len(self.vocab)))
+
+        bm25_scores = (self.bm25_mat @ q_vec.T).toarray().ravel()
+        for mi in mask_idxs:
+            bm25_scores[mi] = -1e9
+        bm25_top = trec_top_k_indices(bm25_scores, self.desc_ranks, k=100)
+        bm25_ndcg = ndcg10([self.doc_ids[i] for i in bm25_top], rels)
+        if not bm25_top:
+            return {"BM25": bm25_ndcg, "BM25 + RM3": 0.0, "BM25 + TF-IDF": 0.0}, id_self_hit, clone_hit
+
+        top_fb = bm25_top[:fb_docs]
+        fb_sc = np.array([bm25_scores[i] for i in top_fb], dtype=np.float64)
+        fb_sc -= fb_sc.max()
+        p_d = np.exp(fb_sc)
+        p_d /= p_d.sum()
+        rm1: dict[int, float] = defaultdict(float)
+        for w_d, d_idx in zip(p_d, top_fb):
+            dlen = float(self.dl[d_idx])
+            if dlen <= 0.0:
+                continue
+            start, end = self.tf_mat.indptr[d_idx], self.tf_mat.indptr[d_idx + 1]
+            inv_len = float(w_d) / dlen
+            for c_id, tf_v in zip(self.tf_mat.indices[start:end], self.tf_mat.data[start:end]):
+                rm1[int(c_id)] += float(tf_v) * inv_len
+
+        top_exp = sorted(rm1.items(), key=lambda kv: (-kv[1], kv[0]))[:fb_terms]
+        exp_sum = sum(v for _, v in top_exp) or 1.0
+        rm3_weights: dict[int, float] = defaultdict(float)
+        q_tot = float(sum(qcounts.values()))
+        for w, c in qcounts.items():
+            rm3_weights[self.vocab[w]] += orig_query_weight * (c / q_tot)
+        for c_id, v in top_exp:
+            rm3_weights[c_id] += (1.0 - orig_query_weight) * (v / exp_sum)
+
+        r_cols = np.array(list(rm3_weights.keys()), dtype=np.int32)
+        r_vals = np.array(list(rm3_weights.values()), dtype=np.float32)
+        r_vec = csr_matrix((r_vals, (np.zeros_like(r_cols), r_cols)), shape=(1, len(self.vocab)))
+        rm3_scores = (self.bm25_mat @ r_vec.T).toarray().ravel()
+        for mi in mask_idxs:
+            rm3_scores[mi] = -1e9
+        rm3_top = trec_top_k_indices(rm3_scores, self.desc_ranks, k=100)
+        rm3_ndcg = ndcg10([self.doc_ids[i] for i in rm3_top], rels)
+
+        q_tf_vals = (1.0 + np.log(q_vals)) * self.idf[q_cols]
+        q_tf_norm = float(np.linalg.norm(q_tf_vals)) or 1.0
+        q_tfidf = csr_matrix(
+            ((q_tf_vals / q_tf_norm).astype(np.float32), (np.zeros_like(q_cols), q_cols)),
+            shape=(1, len(self.vocab)),
+        )
+        cand_arr = np.array(bm25_top, dtype=np.int32)
+        cand_cos = (self.tfidf_mat[cand_arr] @ q_tfidf.T).toarray().ravel()
+        tfidf_order = sorted(
+            range(len(bm25_top)),
+            key=lambda j: (-float(cand_cos[j]), int(self.desc_ranks[bm25_top[j]])),
+        )
+        tfidf_ndcg = ndcg10([self.doc_ids[bm25_top[j]] for j in tfidf_order], rels)
+
+        return (
+            {"BM25": bm25_ndcg, "BM25 + RM3": rm3_ndcg, "BM25 + TF-IDF": tfidf_ndcg},
+            id_self_hit,
+            clone_hit,
+        )
+
+
+def compute_dataset(
+    name: str,
+    query_limit_override: int | None = None,
+    include_dev: bool = True,
+) -> tuple[dict[str, dict[str, float]], dict, dict[str, dict[str, float]]]:
+    root = verify_dataset_files(name)
+    slug, corpus_sha, qrels_sha, expected_hashes, dev_sha, default_cap = DATA[name]
+    cap = query_limit_override if query_limit_override is not None else default_cap
+
+    corpus_rows = read_table(root / "corpus.parquet").to_pylist()
+    doc_ids = [str(r["_id"]) for r in corpus_rows]
+    titles = [str(r.get("title") or "") for r in corpus_rows]
+    bodies = [str(r.get("text") or "") for r in corpus_rows]
+    doc_id_set = set(doc_ids)
+
+    query_rows = read_table(root / "queries.parquet").to_pylist()
+    query_text_by_id = {str(r["_id"]): str(r["text"]) for r in query_rows}
+    test_qrels = read_qrels(root / "qrels/test.tsv")
+
+    test_qids = sorted(qid for qid in test_qrels if qid in query_text_by_id)
+    total_test_available = len(test_qids)
+    if cap is not None and len(test_qids) > cap:
+        test_qids = test_qids[:cap]
+
+    missing_qrels = sum(1 for qid in test_qids for did in test_qrels[qid] if did not in doc_id_set)
+    grades = sorted({g for qid in test_qids for g in test_qrels[qid].values()})
+
+    index = StaticCorpusIndex(doc_ids, titles, bodies, k1=1.2, b=0.75)
+
+    test_scores: dict[str, dict[str, float]] = {}
+    self_matches = 0
+    exact_clones = 0
+    for qid in test_qids:
+        sc, sm, cl = index.score_query(qid, query_text_by_id[qid], test_qrels[qid])
+        test_scores[qid] = sc
+        self_matches += sm
+        exact_clones += cl
+
+    dev_scores: dict[str, dict[str, float]] = {}
+    dev_qids_count = 0
+    if include_dev and dev_sha is not None:
+        dev_qrels = read_qrels(root / "qrels/dev.tsv")
+        test_qid_set = set(test_qids)
+        dev_qids = sorted(qid for qid in dev_qrels if qid in query_text_by_id and qid not in test_qid_set)
+        if len(dev_qids) > 500:
+            dev_qids = dev_qids[:500]
+        dev_qids_count = len(dev_qids)
+        for qid in dev_qids:
+            sc, _, _ = index.score_query(qid, query_text_by_id[qid], dev_qrels[qid])
+            dev_scores[qid] = sc
+
+    bm25_arr = np.array([test_scores[q]["BM25"] for q in test_qids], dtype=float)
+    rm3_arr = np.array([test_scores[q]["BM25 + RM3"] for q in test_qids], dtype=float)
+    tfidf_arr = np.array([test_scores[q]["BM25 + TF-IDF"] for q in test_qids], dtype=float)
+    _, t_p = stats.ttest_rel(rm3_arr, bm25_arr)
+    w_p = float(stats.wilcoxon(rm3_arr - bm25_arr).pvalue) if np.any(rm3_arr != bm25_arr) else 1.0
+
     summary = {
-        "dataset": dataset,
-        "source": files,
-        "corpus_docs": len(docs),
-        "query_records": len(queries),
-        "base_test_topics": len(base_scores),
-        "test_queries": len(scores),
-        "qrels": sum(map(len, labels.values())),
-        "grades": sorted({gain for row in labels.values() for gain in row.values()}),
-        "qrels_outside_corpus": sorted(missing),
-        "self_matches": id_self_matches,
-        "exact_text_clones_masked": exact_clone_matches,
-        "full_test_means": aggregates,
+        "dataset": name,
+        "slug": slug,
+        "hf_corpus_commit": corpus_sha,
+        "hf_qrels_commit": qrels_sha,
+        "sha256": dict(zip(FILES, expected_hashes)),
+        "dev_qrels_sha256": dev_sha,
+        "has_real_beir_dev": dev_sha is not None,
+        "dev_queries_scored": dev_qids_count,
+        "corpus_docs": len(doc_ids),
+        "total_test_qrels_queries": total_test_available,
+        "test_queries": len(test_qids),
+        "qrels": sum(len(test_qrels[q]) for q in test_qids),
+        "grades": grades,
+        "self_matches": self_matches,
+        "exact_text_clones_masked": exact_clones,
+        "missing_qrel_docs": missing_qrels,
+        "beir_table2_bm25": BEIR_TABLE2_BM25[name],
+        "full_test_means": {
+            "BM25": round(float(bm25_arr.mean()), 6),
+            "BM25 + RM3": round(float(rm3_arr.mean()), 6),
+            "BM25 + TF-IDF": round(float(tfidf_arr.mean()), 6),
+        },
+        "rm3_vs_bm25_diff": round(float(rm3_arr.mean() - bm25_arr.mean()), 6),
+        "rm3_vs_bm25_t_p": float(t_p),
+        "rm3_vs_bm25_wilcoxon_p": float(w_p),
     }
-    return scores, summary
+    return test_scores, summary, dev_scores
 
 
-def compute_all_datasets(root: Path = DATASETS) -> tuple[dict[str, dict[str, dict[str, float]]], list[dict]]:
+def build_all_scores(out_csv: Path, out_dev_csv: Path, out_summary: Path) -> tuple[dict, list[dict]]:
+    all_rows = []
+    dev_rows = []
+    summaries = []
     all_scores: dict[str, dict[str, dict[str, float]]] = {}
-    summaries: list[dict] = []
-    for dataset in DATA:
-        scores, summary = compute_dataset(dataset, root)
-        all_scores[dataset] = scores
-        summaries.append(summary)
-        print(json.dumps(summary, ensure_ascii=False), flush=True)
+    for name in DATA:
+        sc, summ, dsc = compute_dataset(name, include_dev=True)
+        all_scores[name] = sc
+        summaries.append(summ)
+        for qid, mdict in sorted(sc.items()):
+            all_rows.append({
+                "dataset": name,
+                "query_id": qid,
+                "BM25": f"{mdict['BM25']:.12f}",
+                "BM25 + RM3": f"{mdict['BM25 + RM3']:.12f}",
+                "BM25 + TF-IDF": f"{mdict['BM25 + TF-IDF']:.12f}",
+            })
+        for qid, mdict in sorted(dsc.items()):
+            dev_rows.append({
+                "dataset": name,
+                "query_id": qid,
+                "BM25": f"{mdict['BM25']:.12f}",
+                "BM25 + RM3": f"{mdict['BM25 + RM3']:.12f}",
+                "BM25 + TF-IDF": f"{mdict['BM25 + TF-IDF']:.12f}",
+            })
+
+    out_csv.parent.mkdir(parents=True, exist_ok=True)
+    for path, rows in ((out_csv, all_rows), (out_dev_csv, dev_rows)):
+        with path.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=["dataset", "query_id", *METHODS], lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+
+    out_summary.write_text(json.dumps({"provenance": PROVENANCE_V2, "datasets": summaries}, indent=2), encoding="utf-8")
     return all_scores, summaries
 
 
 if __name__ == "__main__":
-    compute_all_datasets()
+    ev = HERE / "evidence"
+    _, summaries = build_all_scores(
+        ev / "query_scores_v2.csv",
+        ev / "dev_scores_v2.csv",
+        ev / "ir_summary_v2.json",
+    )
+    print(json.dumps(summaries, indent=2))

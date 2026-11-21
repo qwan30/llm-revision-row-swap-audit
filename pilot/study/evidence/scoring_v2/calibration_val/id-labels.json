@@ -1,5 +1,5 @@
 {
-  "prose_sha256": "801748ae7d7c7e249efdccbe80db3e8051ee47fdeb8bdf2cf42006197d047517",
+  "prose_sha256": "1b54e83e3e3bbfb777cd0899e80a69dc4caa7de76cd0c8d9784fc616e059de00",
   "split_role": "calibration_val",
   "rows": [
     {
@@ -1677,10 +1677,10 @@
       "model_family": "llama3.1-8b",
       "citations": {
         "BM25": {
-          "status": "other_row_id",
-          "id": "R-ED98DF3F08",
+          "status": "target_id",
+          "id": "R-D4D479FAF6",
           "all_adjacent_ids": [
-            "R-ED98DF3F08"
+            "R-D4D479FAF6"
           ],
           "passage_status": "target_id_present",
           "passage_ids": [
@@ -1689,9 +1689,11 @@
           ]
         },
         "BM25 + RM3": {
-          "status": "no_score",
-          "id": null,
-          "all_adjacent_ids": [],
+          "status": "target_id",
+          "id": "R-ED98DF3F08",
+          "all_adjacent_ids": [
+            "R-ED98DF3F08"
+          ],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-ED98DF3F08",
@@ -8087,9 +8089,11 @@
           ]
         },
         "BM25 + RM3": {
-          "status": "no_score",
-          "id": null,
-          "all_adjacent_ids": [],
+          "status": "target_id",
+          "id": "R-7D685DD148",
+          "all_adjacent_ids": [
+            "R-7D685DD148"
+          ],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-7D685DD148",
@@ -9588,9 +9592,11 @@
           ]
         },
         "BM25 + RM3": {
-          "status": "no_score",
-          "id": null,
-          "all_adjacent_ids": [],
+          "status": "target_id",
+          "id": "R-0AC3A13837",
+          "all_adjacent_ids": [
+            "R-0AC3A13837"
+          ],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-1803AFD690",
@@ -26085,9 +26091,11 @@
       "model_family": "mistral-7b",
       "citations": {
         "BM25": {
-          "status": "missing",
-          "id": null,
-          "all_adjacent_ids": [],
+          "status": "target_id",
+          "id": "R-5DF5A985B2",
+          "all_adjacent_ids": [
+            "R-5DF5A985B2"
+          ],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-5DF5A985B2",
@@ -26096,11 +26104,9 @@
           ]
         },
         "BM25 + RM3": {
-          "status": "target_id",
-          "id": "R-997D5F0FCD",
-          "all_adjacent_ids": [
-            "R-997D5F0FCD"
-          ],
+          "status": "missing",
+          "id": null,
+          "all_adjacent_ids": [],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-5DF5A985B2",

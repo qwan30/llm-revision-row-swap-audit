@@ -229,7 +229,7 @@ def wilson_newcombe_interaction_ci(
 
 
 def exact_integer_wilcoxon(diffs: list[float]) -> tuple[float, float, int]:
-    int_diffs = np.rint(np.asarray(diffs, dtype=float) * 1_000_000.0).astype(np.int64)
+    int_diffs = np.rint(np.asarray(diffs, dtype=float) * 1_200_000.0).astype(np.int64)
     nz = int_diffs[int_diffs != 0]
     n_nz = int(len(nz))
     if n_nz == 0:
@@ -241,7 +241,7 @@ def exact_integer_wilcoxon(diffs: list[float]) -> tuple[float, float, int]:
 
 
 def paired_sign_flip_permutation_p(diffs: list[float], seed: int = BOOTSTRAP_SEED) -> float:
-    int_arr = np.rint(np.asarray(diffs, dtype=float) * 1_000_000.0).astype(np.int64)
+    int_arr = np.rint(np.asarray(diffs, dtype=float) * 1_200_000.0).astype(np.int64)
     n = len(int_arr)
     if n == 0 or np.all(int_arr == 0):
         return 1.0
@@ -321,7 +321,7 @@ def compute_detailed_contrasts(
         if len(complete) >= 6 and len(set(diffs)) > 1:
             rng = random.Random(seed)
             sampled = sorted(
-                mean(by_group[g] for s in strata for g in rng.choices(s, k=len(s)))
+                mean(by_group[g] for g in rng.choices(complete, k=len(complete)))
                 for _ in range(BOOTSTRAP_RESAMPLES)
             )
             boot_ci = [
@@ -401,6 +401,8 @@ def fit_cluster_robust_logistic_glm(
     coding: str = "effect",
     include_rung_x_family: bool = False,
     outcome_key: str = "misattributed",
+    include_dataset_fe: bool = False,
+    include_target_row_pos: bool = False,
 ) -> dict:
     rows = [
         r for r in claim_records
@@ -418,6 +420,9 @@ def fit_cluster_robust_logistic_glm(
 
     ref_fam = MODEL_FAMILIES[0]
     other_fams = list(MODEL_FAMILIES[1:])
+    ds_keys = list(DATA.keys())
+    ref_ds = ds_keys[0]
+    other_ds = ds_keys[1:]
 
     feature_names = ["intercept", "near_proximity", "id_citation", "near_x_id_interaction"]
     if active_rungs_only:
@@ -431,6 +436,11 @@ def fit_cluster_robust_logistic_glm(
         for f in other_fams:
             interaction_indices.append(len(feature_names))
             feature_names.append(f"rung_L3_x_{f}")
+    if include_dataset_fe:
+        for ds in other_ds:
+            feature_names.append(f"dataset_{ds}_vs_{ref_ds}")
+    if include_target_row_pos:
+        feature_names.append("target_row_pos_norm")
 
     x_list = []
     for r in rows:
@@ -453,6 +463,10 @@ def fit_cluster_robust_logistic_glm(
         feats.extend(fam_dummies)
         if include_rung_x_family and active_rungs_only:
             feats.extend([r_l3 * d for d in fam_dummies])
+        if include_dataset_fe:
+            feats.extend([1.0 if r["dataset"] == ds else 0.0 for ds in other_ds])
+        if include_target_row_pos:
+            feats.append(float(r.get("target_row_pos_norm", 0.0)))
         x_list.append(feats)
 
     x_mat = np.asarray(x_list, dtype=float)
@@ -960,6 +974,15 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
 
     block_jmis_all: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
     block_jmis_rung: dict[str, dict[str, dict[str, list[float]]]] = {r: defaultdict(lambda: defaultdict(list)) for r in RUNGS}
+    block_jerr_all: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    block_jerr_rung: dict[str, dict[str, dict[str, list[float]]]] = {r: defaultdict(lambda: defaultdict(list)) for r in RUNGS}
+
+    block_method_all: dict[str, dict[str, dict[str, list[float]]]] = {
+        m: defaultdict(lambda: defaultdict(list)) for m in ("BM25", "BM25 + RM3")
+    }
+    block_method_rung: dict[str, dict[str, dict[str, dict[str, list[float]]]]] = {
+        m: {r: defaultdict(lambda: defaultdict(list)) for r in RUNGS} for m in ("BM25", "BM25 + RM3")
+    }
 
     paired_mis_all = {c: {} for c in CONDITIONS}
     paired_mis_rung = {r: {c: {} for c in CONDITIONS} for r in RUNGS}
@@ -971,6 +994,11 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
 
     paired_jmis_all = {c: {} for c in CONDITIONS}
     paired_jmis_rung = {r: {c: {} for c in CONDITIONS} for r in RUNGS}
+    paired_jerr_all = {c: {} for c in CONDITIONS}
+    paired_jerr_rung = {r: {c: {} for c in CONDITIONS} for r in RUNGS}
+
+    paired_method_all = {m: {c: {} for c in CONDITIONS} for m in ("BM25", "BM25 + RM3")}
+    paired_method_rung = {m: {r: {c: {} for c in CONDITIONS} for r in RUNGS} for m in ("BM25", "BM25 + RM3")}
 
     has_judge_all = True
 
@@ -1018,6 +1046,13 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
         rev_mis = 0
         rev_err = 0
         rev_jmis = 0
+        rev_jerr = 0
+        t_pan_u = str(case["target_panel"]).upper()
+        t_pos_idx = next(
+            (idx for idx, row in enumerate(shown_rows) if str(row.get("panel", "")).upper() == t_pan_u and str(row.get("split", "")).lower() == "test"),
+            0,
+        )
+        t_pos_norm = round(t_pos_idx / max(1, len(shown_rows) - 1), 5)
         for target_row in case["targets"]:
             method = target_row["method"]
             target_clean = row_without_ids(target_row)
@@ -1041,12 +1076,22 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
             paired_err_rung[rung][cond][(group, family, method)] = is_err
             paired_err_fam[family][cond][(group, rung, method)] = is_err
 
+            if method in block_method_all:
+                block_method_all[method][group][cond].append(float(is_mis))
+                block_method_rung[method][rung][group][cond].append(float(is_mis))
+                paired_method_all[method][cond][(group, rung, family)] = is_mis
+                paired_method_rung[method][rung][cond][(group, family)] = is_mis
+
             judge_lbl = judge_info["labels"][method] if judge_info else None
             if judge_lbl is not None:
                 is_jmis = int(judge_lbl == "misattributed")
+                is_jerr = int(judge_lbl != "correct")
                 rev_jmis += is_jmis
+                rev_jerr += is_jerr
                 paired_jmis_all[cond][(group, rung, family, method)] = is_jmis
                 paired_jmis_rung[rung][cond][(group, family, method)] = is_jmis
+                paired_jerr_all[cond][(group, rung, family, method)] = is_jerr
+                paired_jerr_rung[rung][cond][(group, family, method)] = is_jerr
 
             src_tag = classify_misattribution_source(claim, case, rung, cond) if is_mis else ""
             if is_mis:
@@ -1065,9 +1110,9 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
             else:
                 cell["missing_id"] += 1
 
-            if pst == "target_id":
+            if pst in ("target_id_only", "target_id_present"):
                 cell["passage_target_id"] += 1
-            elif pst == "other_row_id":
+            elif pst == "other_row_id_only":
                 cell["passage_other_row_id"] += 1
 
             if label == "correct":
@@ -1075,14 +1120,14 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
                     cell["ids_with_correct_prose"] += 1
                 elif st == "other_row_id":
                     cell["correct_with_other_row_id"] += 1
-                elif st == "missing_id":
+                elif st in ("missing", "no_score", "unlinked", "unknown_id"):
                     cell["correct_with_missing_id"] += 1
             if is_mis:
                 if st == "other_row_id":
                     cell["misattributed_with_other_row_id"] += 1
                 elif st == "target_id":
                     cell["misattributed_with_target_id"] += 1
-                if pst == "target_id":
+                if pst in ("target_id_only", "target_id_present"):
                     cell["misattributed_with_passage_target_id"] += 1
 
             fcell = family_counts[(rung, family)]
@@ -1114,6 +1159,7 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
                 "cited_result_id": cit["id"] or "",
                 "id_status": st,
                 "passage_id_status": pst,
+                "target_row_pos_norm": t_pos_norm,
             })
 
         n_t = len(case["targets"])
@@ -1128,6 +1174,8 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
         if has_judge_all:
             block_jmis_all[group][cond].append(rev_jmis / n_t)
             block_jmis_rung[rung][group][cond].append(rev_jmis / n_t)
+            block_jerr_all[group][cond].append(rev_jerr / n_t)
+            block_jerr_rung[rung][group][cond].append(rev_jerr / n_t)
 
     if not validate_blinding_parity(ac_passages, bd_passages):
         raise ValueError(f"Blinding parity failed on {split_role}")
@@ -1166,11 +1214,48 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
         block_err_all, paired_err_all, block_err_rung, paired_err_rung, block_err_fam, paired_err_fam
     )
     judge_sensitivity = None
+    judge_any_error_sensitivity = None
     if has_judge_all:
         j_ov, j_rmap, _ = _run_contrast_bundle(
             block_jmis_all, paired_jmis_all, block_jmis_rung, paired_jmis_rung
         )
         judge_sensitivity = {"overall_contrasts": j_ov, "rung_contrasts": j_rmap}
+        je_ov, je_rmap, _ = _run_contrast_bundle(
+            block_jerr_all, paired_jerr_all, block_jerr_rung, paired_jerr_rung
+        )
+        judge_any_error_sensitivity = {"overall_contrasts": je_ov, "rung_contrasts": je_rmap}
+
+    method_disagg = {}
+    for m_name in ("BM25", "BM25 + RM3"):
+        m_ov, m_rmap, _ = _run_contrast_bundle(
+            block_method_all[m_name],
+            paired_method_all[m_name],
+            block_method_rung[m_name],
+            paired_method_rung[m_name],
+        )
+        method_disagg[m_name] = {"overall_contrasts": m_ov, "rung_contrasts": m_rmap}
+
+    l3_sign_x_prox = {}
+    for sgn in ("+", "-"):
+        sgn_groups = sorted(g for g in block_mis_rung["L3_correct_16row"] if cases_by_group[g]["decoy_direction"] == sgn)
+        if not sgn_groups:
+            continue
+        sgn_sub = {g: {c: mean(block_mis_rung["L3_correct_16row"][g][c]) for c in CONDITIONS} for g in sgn_groups}
+        diffs_ca = [sgn_sub[g]["C"] - sgn_sub[g]["A"] for g in sgn_groups]
+        est_ca = mean(diffs_ca)
+        arr_ca = np.asarray(diffs_ca, dtype=float)
+        se_ca = float(np.std(arr_ca, ddof=1) / math.sqrt(len(arr_ca))) if len(arr_ca) > 1 else 0.0
+        t_c = float(stats.t.ppf(0.975, df=max(1, len(arr_ca) - 1)))
+        l3_sign_x_prox[sgn] = {
+            "blocks": len(sgn_groups),
+            "mean_A_pct": round(mean(sgn_sub[g]["A"] for g in sgn_groups) * 100.0, 2),
+            "mean_B_pct": round(mean(sgn_sub[g]["B"] for g in sgn_groups) * 100.0, 2),
+            "mean_C_pct": round(mean(sgn_sub[g]["C"] for g in sgn_groups) * 100.0, 2),
+            "mean_D_pct": round(mean(sgn_sub[g]["D"] for g in sgn_groups) * 100.0, 2),
+            "C_minus_A_pp": round(est_ca * 100.0, 2),
+            "cluster_t95_pp": [round((est_ca - t_c * se_ca) * 100.0, 2), round((est_ca + t_c * se_ca) * 100.0, 2)],
+            "wilcoxon_p": round(exact_integer_wilcoxon(diffs_ca)[1], 6),
+        }
 
     cells_table = []
     for (_, _), row in cell_counts.items():
@@ -1237,6 +1322,18 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
     glm_active_rxf = fit_cluster_robust_logistic_glm(
         claim_rows, active_rungs_only=True, coding="effect", include_rung_x_family=True
     )
+    glm_active_ds_fe = fit_cluster_robust_logistic_glm(
+        claim_rows, active_rungs_only=True, coding="effect", include_dataset_fe=True
+    )
+    glm_active_row_pos = fit_cluster_robust_logistic_glm(
+        claim_rows, active_rungs_only=True, coding="effect", include_target_row_pos=True
+    )
+    glm_any_err_all = fit_cluster_robust_logistic_glm(
+        claim_rows, active_rungs_only=False, coding="effect", outcome_key="any_error"
+    )
+    glm_any_err_active = fit_cluster_robust_logistic_glm(
+        claim_rows, active_rungs_only=True, coding="effect", outcome_key="any_error"
+    )
 
     iaa_result = None
     if split_role in ("calibration_val", "sealed_heldout"):
@@ -1279,6 +1376,9 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
             "total_bd_correct": bd_cor_total,
             "correct_with_other_row_id": bd_cor_other,
             "correct_with_missing_id": bd_cor_missing,
+            "correct_with_other_row_id_pct": round(bd_cor_other / bd_cor_total * 100.0, 2) if bd_cor_total else 0.0,
+            "correct_with_missing_id_pct": round(bd_cor_missing / bd_cor_total * 100.0, 2) if bd_cor_total else 0.0,
+            "correct_strict_id_false_rejection_pct": round((bd_cor_other + bd_cor_missing) / bd_cor_total * 100.0, 2) if bd_cor_total else 0.0,
             "correct_id_false_rejection_pct": round((bd_cor_other + bd_cor_missing) / bd_cor_total * 100.0, 2) if bd_cor_total else 0.0,
         },
         "overall_contrasts": overall_contrasts,
@@ -1290,6 +1390,9 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
             "by_family": family_err_contrasts,
         },
         "judge_only_contrast_sensitivity": judge_sensitivity,
+        "judge_only_any_error_contrast_sensitivity": judge_any_error_sensitivity,
+        "method_disaggregated_proximity": method_disagg,
+        "l3_sign_x_proximity": l3_sign_x_prox,
         "cells": cells_table,
         "families": families_table,
         "datasets": datasets_table,
@@ -1298,6 +1401,10 @@ def analyze_split(split_role: str, cases_by_group: dict[str, dict], out_dir: Pat
         "glm_active_rungs_effect": glm_active_effect,
         "glm_active_rungs_reference": glm_active_ref,
         "glm_active_rung_x_family": glm_active_rxf,
+        "glm_active_dataset_fe": glm_active_ds_fe,
+        "glm_active_with_row_pos": glm_active_row_pos,
+        "glm_any_error_all_effect": glm_any_err_all,
+        "glm_any_error_active_effect": glm_any_err_active,
         "cross_family_iaa": iaa_result,
     }
 
@@ -1359,6 +1466,10 @@ def run_full_analysis(out_dir: Path, write_canonical_verifier_eval: bool = True)
             "sealed_heldout_active_rungs_effect": splits_out["sealed_heldout"]["glm_active_rungs_effect"],
             "sealed_heldout_active_rungs_reference": splits_out["sealed_heldout"]["glm_active_rungs_reference"],
             "sealed_heldout_active_rung_x_family": splits_out["sealed_heldout"]["glm_active_rung_x_family"],
+            "sealed_heldout_active_dataset_fe": splits_out["sealed_heldout"]["glm_active_dataset_fe"],
+            "sealed_heldout_active_with_row_pos": splits_out["sealed_heldout"]["glm_active_with_row_pos"],
+            "sealed_heldout_any_error_all_effect": splits_out["sealed_heldout"]["glm_any_error_all_effect"],
+            "sealed_heldout_any_error_active_effect": splits_out["sealed_heldout"]["glm_any_error_active_effect"],
             "calibration_val_active_rungs_effect": splits_out["calibration_val"]["glm_active_rungs_effect"],
             "train_dev_active_rungs_effect": splits_out["train_dev"]["glm_active_rungs_effect"],
         },

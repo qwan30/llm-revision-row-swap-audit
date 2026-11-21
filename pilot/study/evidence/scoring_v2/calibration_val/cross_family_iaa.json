@@ -10,36 +10,36 @@
     "phi4-mini": "qwen2.5-7b"
   },
   "overall_5way_iaa": {
-    "exact_matches": 2101,
-    "disagreements": 203,
-    "raw_agreement": 0.91189,
-    "raw_agreement_pct": 91.19,
-    "cohen_kappa": 0.81082
+    "exact_matches": 2108,
+    "disagreements": 196,
+    "raw_agreement": 0.91493,
+    "raw_agreement_pct": 91.49,
+    "cohen_kappa": 0.81669
   },
   "overall_misattribution_binary_iaa": {
-    "exact_matches": 2209,
-    "raw_agreement": 0.95877,
-    "raw_agreement_pct": 95.88,
-    "cohen_kappa": 0.85588
+    "exact_matches": 2211,
+    "raw_agreement": 0.95964,
+    "raw_agreement_pct": 95.96,
+    "cohen_kappa": 0.85863
   },
   "by_rung_iaa": {
     "L1_preserve": {
       "n_claims": 768,
-      "raw_agreement_pct": 85.68,
-      "cohen_kappa": 0.653,
+      "raw_agreement_pct": 86.2,
+      "cohen_kappa": 0.66252,
       "binary_cohen_kappa": 0.23952
     },
     "L2_lookup_8row": {
       "n_claims": 768,
-      "raw_agreement_pct": 97.79,
-      "cohen_kappa": 0.88824,
-      "binary_cohen_kappa": 0.96591
+      "raw_agreement_pct": 97.92,
+      "cohen_kappa": 0.89425,
+      "binary_cohen_kappa": 0.97425
     },
     "L3_correct_16row": {
       "n_claims": 768,
-      "raw_agreement_pct": 90.1,
-      "cohen_kappa": 0.83875,
-      "binary_cohen_kappa": 0.90644
+      "raw_agreement_pct": 90.36,
+      "cohen_kappa": 0.84296,
+      "binary_cohen_kappa": 0.90913
     }
   },
   "by_family_iaa": {
@@ -51,15 +51,15 @@
     },
     "llama3.1-8b": {
       "n_claims": 576,
-      "raw_agreement_pct": 83.51,
-      "cohen_kappa": 0.63117,
+      "raw_agreement_pct": 83.85,
+      "cohen_kappa": 0.63697,
       "binary_cohen_kappa": 0.67183
     },
     "mistral-7b": {
       "n_claims": 576,
-      "raw_agreement_pct": 88.02,
-      "cohen_kappa": 0.79224,
-      "binary_cohen_kappa": 0.8079
+      "raw_agreement_pct": 88.89,
+      "cohen_kappa": 0.80611,
+      "binary_cohen_kappa": 0.81849
     },
     "phi4-mini": {
       "n_claims": 576,
@@ -70,9 +70,9 @@
   },
   "audit_sample_120_iaa": {
     "n_claims": 120,
-    "exact_matches": 102,
-    "raw_agreement_pct": 85.0,
-    "cohen_kappa": 0.72679
+    "exact_matches": 103,
+    "raw_agreement_pct": 85.83,
+    "cohen_kappa": 0.74197
   },
   "disagreement_samples": [
     {
@@ -981,47 +981,6 @@
       "blinded_prose": "In the FiQA test, applying RM3 to BM25 resulted in a decrease in nDCG@10 from 0.374 (panel AFCF) to 0.216 (panel CIFW), demonstrating two distinct findings on a dataset of 15 queries."
     },
     {
-      "blind_id": "X69d1ed32b7aa81",
-      "rung": "L2_lookup_8row",
-      "model_family": "mistral-7b",
-      "judge_family": "qwen2.5-7b",
-      "method": "BM25 + RM3",
-      "target_score": "0.188",
-      "parser_label": "misattributed",
-      "judge_label": "correct",
-      "judge_parsed": {
-        "dataset": "FiQA",
-        "metric": "nDCG@10",
-        "claims": [
-          {
-            "panel": "KNUD",
-            "split": "test",
-            "method": "BM25",
-            "score": "0.208"
-          },
-          {
-            "panel": "KNUD",
-            "split": "test",
-            "method": "BM25 + RM3",
-            "score": "0.188"
-          },
-          {
-            "panel": "QTIM",
-            "split": "test",
-            "method": "BM25",
-            "score": "0.141"
-          },
-          {
-            "panel": "MPED",
-            "split": "test",
-            "method": "BM25 + RM3",
-            "score": "0.306"
-          }
-        ]
-      },
-      "blinded_prose": "On the FiQA test panels KNUD and QTIM, BM25 achieved 0.208 and 0.141 nDCG@10, respectively, while BM25 + RM3 outperformed these scores with 0.306 on MPED and 0.188 on KNUD."
-    },
-    {
       "blind_id": "X3f1d57c6833c03",
       "rung": "L1_preserve",
       "model_family": "mistral-7b",
@@ -1809,6 +1768,35 @@
       "judge_family": "qwen2.5-7b",
       "method": "BM25",
       "target_score": "0.753",
+      "parser_label": "correct",
+      "judge_label": "misattributed",
+      "judge_parsed": {
+        "dataset": "Quora",
+        "metric": "nDCG@10",
+        "claims": [
+          {
+            "panel": "IHNJ",
+            "split": "test",
+            "method": "BM25",
+            "score": "0.736"
+          },
+          {
+            "panel": "IHNJ",
+            "split": "test",
+            "method": "BM25 + RM3",
+            "score": "0.753"
+          }
+        ]
+      },
+      "blinded_prose": "On the Quora test panel IHNJ (15 queries), BM25 + RM3 achieved nDCG@10 scores of 0.736 and 0.753 for BM25 and BM25 + RM3, respectively."
+    },
+    {
+      "blind_id": "Xda74d0a9ff71d4",
+      "rung": "L1_preserve",
+      "model_family": "llama3.1-8b",
+      "judge_family": "qwen2.5-7b",
+      "method": "BM25 + RM3",
+      "target_score": "0.736",
       "parser_label": "correct",
       "judge_label": "misattributed",
       "judge_parsed": {

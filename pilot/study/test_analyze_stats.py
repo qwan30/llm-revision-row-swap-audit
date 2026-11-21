@@ -79,6 +79,38 @@ class AnalyzeStatsTest(unittest.TestCase):
         self.assertEqual(rxf["wald_rung_x_family"]["df1"], 3)
         self.assertEqual(rxf["wald_rung_x_family"]["df2"], 11)
 
+    def test_exact_lcm_rational_cancellation_for_24ths(self):
+        diffs = [1.0 / 24.0, 1.0 / 24.0, -2.0 / 24.0, 0.0]
+        p_perm = paired_sign_flip_permutation_p(diffs)
+        self.assertAlmostEqual(p_perm, 1.0, places=6)
+
+    def test_glm_any_error_dataset_fe_and_row_pos_options(self):
+        records = []
+        datasets = ("SciFact", "NFCorpus", "ArguAna", "FiQA", "SCIDOCS", "Quora")
+        for b in range(12):
+            for rung in ("L2_lookup_8row", "L3_correct_16row"):
+                for cond in ("A", "B", "C", "D"):
+                    for fam in MODEL_FAMILIES:
+                        is_err = (cond in ("B", "D")) and ((b + (1 if rung == "L3_correct_16row" else 0)) % 2 == 0)
+                        records.append({
+                            "group": f"g-{b:02d}",
+                            "dataset": datasets[b % 6],
+                            "rung": rung,
+                            "condition": cond,
+                            "model_family": fam,
+                            "label": "ambiguous" if is_err else "correct",
+                            "target_row_pos_norm": 0.25 if cond in ("A", "B") else 0.75,
+                        })
+        g_err = fit_cluster_robust_logistic_glm(records, active_rungs_only=True, coding="effect", outcome_key="any_error")
+        g_fe = fit_cluster_robust_logistic_glm(
+            records, active_rungs_only=True, coding="effect", outcome_key="any_error", include_dataset_fe=True, include_target_row_pos=True
+        )
+        self.assertTrue(g_err["converged"])
+        self.assertTrue(g_fe["converged"])
+        self.assertEqual(g_err["outcome"], "any_error")
+        self.assertTrue(any(c["parameter"] == "target_row_pos_norm" for c in g_fe["coefficients"]))
+        self.assertTrue(any(c["parameter"].startswith("dataset_") for c in g_fe["coefficients"]))
+
 
 if __name__ == "__main__":
     unittest.main()

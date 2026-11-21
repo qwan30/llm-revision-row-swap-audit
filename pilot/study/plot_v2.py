@@ -149,7 +149,7 @@ def plot_phase_transition(summary_path: Path, out_path: Path) -> None:
     ax1.set_ylabel("Misattributed claims (% of 288 / cell)")
     y_top1 = min(100.0, max(35.0, math.ceil((max_ax1 + 14.0) / 10.0) * 10.0))
     ax1.set_ylim(-2.0, y_top1)
-    ax1.set_title("(a) Phase transition by rung and condition", fontsize=9.5, fontweight="bold")
+    ax1.set_title("(a) Task-demand escalation by rung and cell", fontsize=9.5, fontweight="bold")
     ax1.grid(axis="y", color=GRID_GRAY, linestyle=":", linewidth=0.7)
     ax1.spines[["top", "right"]].set_visible(False)
     ax1.legend(frameon=False, loc="upper left", fontsize=7.8)

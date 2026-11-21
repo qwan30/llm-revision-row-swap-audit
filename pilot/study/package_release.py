@@ -196,7 +196,7 @@ def build_overleaf_bundle(overleaf_dir: Path, overleaf_zip: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--pdf", type=Path, default=PAPER / "main.pdf")
-    parser.add_argument("--download-pdf", type=Path, default=Path(r"D:\download\research.pdf"))
+    parser.add_argument("--download-pdf", type=Path, default=None)
     args = parser.parse_args()
 
     DELIVERABLES.mkdir(parents=True, exist_ok=True)

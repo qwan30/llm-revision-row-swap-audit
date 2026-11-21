@@ -1,294 +1,417 @@
 {
-  "prose_sha256": "801748ae7d7c7e249efdccbe80db3e8051ee47fdeb8bdf2cf42006197d047517",
-  "fit_sha256": "056e878d06ee6551ac6f6f46adb99b32341d98e9b77488aea9b963f56d4831ec",
+  "prose_sha256": "1b54e83e3e3bbfb777cd0899e80a69dc4caa7de76cd0c8d9784fc616e059de00",
+  "fit_sha256": "b37b7b44a651af7ec9458d91e6f655344023fa4b1cb98eeff448c24361c5787b",
   "evaluated_split": "calibration_val",
   "total_passages_evaluated": 1152,
   "total_claims_evaluated": 2304,
-  "resolved_claims_evaluated": 1988,
-  "excluded_unresolved_or_omitted": 316,
+  "resolved_claims_evaluated": 1992,
+  "excluded_unresolved_or_omitted": 312,
   "wrong_groups": 24,
   "informative": true,
   "summary_end_to_end_passages": {
     "V1_numeric": {
-      "accepted": 993,
+      "accepted": 961,
       "evaluated": 1152,
-      "true_accepted": 617,
-      "true_available": 617,
+      "true_accepted": 665,
+      "true_available": 665,
       "false_rejected": 0,
-      "wrong_accepted": 376,
-      "wrong_available": 535,
+      "wrong_accepted": 296,
+      "wrong_available": 487,
       "frr": 0.0,
-      "far": 0.7028
+      "far": 0.6078
     },
     "V2_fields_only": {
-      "accepted": 778,
+      "accepted": 757,
       "evaluated": 1152,
-      "true_accepted": 617,
-      "true_available": 617,
+      "true_accepted": 665,
+      "true_available": 665,
       "false_rejected": 0,
-      "wrong_accepted": 161,
-      "wrong_available": 535,
+      "wrong_accepted": 92,
+      "wrong_available": 487,
       "frr": 0.0,
-      "far": 0.30093
+      "far": 0.18891
     },
     "V3_panel_anchor_only": {
-      "accepted": 747,
+      "accepted": 728,
       "evaluated": 1152,
-      "true_accepted": 617,
-      "true_available": 617,
+      "true_accepted": 665,
+      "true_available": 665,
       "false_rejected": 0,
-      "wrong_accepted": 130,
-      "wrong_available": 535,
+      "wrong_accepted": 63,
+      "wrong_available": 487,
       "frr": 0.0,
-      "far": 0.24299
+      "far": 0.12936
     },
     "V4_full_scope_passage_gate": {
-      "accepted": 617,
+      "accepted": 665,
       "evaluated": 1152,
-      "true_accepted": 617,
-      "true_available": 617,
+      "true_accepted": 665,
+      "true_available": 665,
       "false_rejected": 0,
       "wrong_accepted": 0,
-      "wrong_available": 535,
+      "wrong_available": 487,
       "frr": 0.0,
       "far": 0.0
     },
     "V5_calibrated_logistic": {
-      "accepted": 747,
+      "accepted": 728,
       "evaluated": 1152,
-      "true_accepted": 617,
-      "true_available": 617,
+      "true_accepted": 665,
+      "true_available": 665,
       "false_rejected": 0,
-      "wrong_accepted": 130,
-      "wrong_available": 535,
+      "wrong_accepted": 63,
+      "wrong_available": 487,
       "frr": 0.0,
-      "far": 0.24299
+      "far": 0.12936
+    },
+    "V5_plus_passage_gate": {
+      "accepted": 665,
+      "evaluated": 1152,
+      "true_accepted": 665,
+      "true_available": 665,
+      "false_rejected": 0,
+      "wrong_accepted": 0,
+      "wrong_available": 487,
+      "frr": 0.0,
+      "far": 0.0
+    }
+  },
+  "summary_pure_judge_passages": {
+    "V1_numeric": {
+      "accepted": 961,
+      "evaluated": 1152,
+      "true_accepted": 719,
+      "true_available": 763,
+      "false_rejected": 44,
+      "wrong_accepted": 242,
+      "wrong_available": 389,
+      "frr": 0.05767,
+      "far": 0.62211
+    },
+    "V2_fields_only": {
+      "accepted": 757,
+      "evaluated": 1152,
+      "true_accepted": 711,
+      "true_available": 763,
+      "false_rejected": 52,
+      "wrong_accepted": 46,
+      "wrong_available": 389,
+      "frr": 0.06815,
+      "far": 0.11825
+    },
+    "V3_panel_anchor_only": {
+      "accepted": 728,
+      "evaluated": 1152,
+      "true_accepted": 711,
+      "true_available": 763,
+      "false_rejected": 52,
+      "wrong_accepted": 17,
+      "wrong_available": 389,
+      "frr": 0.06815,
+      "far": 0.0437
+    },
+    "V4_full_scope_passage_gate": {
+      "accepted": 665,
+      "evaluated": 1152,
+      "true_accepted": 657,
+      "true_available": 763,
+      "false_rejected": 106,
+      "wrong_accepted": 8,
+      "wrong_available": 389,
+      "frr": 0.13893,
+      "far": 0.02057
+    },
+    "V5_calibrated_logistic": {
+      "accepted": 728,
+      "evaluated": 1152,
+      "true_accepted": 711,
+      "true_available": 763,
+      "false_rejected": 52,
+      "wrong_accepted": 17,
+      "wrong_available": 389,
+      "frr": 0.06815,
+      "far": 0.0437
+    },
+    "V5_plus_passage_gate": {
+      "accepted": 665,
+      "evaluated": 1152,
+      "true_accepted": 657,
+      "true_available": 763,
+      "false_rejected": 106,
+      "wrong_accepted": 8,
+      "wrong_available": 389,
+      "frr": 0.13893,
+      "far": 0.02057
     }
   },
   "summary_judge_audited_passages": {
     "V1_numeric": {
-      "accepted": 993,
+      "accepted": 961,
       "evaluated": 1152,
-      "true_accepted": 610,
-      "true_available": 619,
-      "false_rejected": 9,
-      "wrong_accepted": 383,
-      "wrong_available": 533,
-      "frr": 0.01454,
-      "far": 0.71857
+      "true_accepted": 719,
+      "true_available": 763,
+      "false_rejected": 44,
+      "wrong_accepted": 242,
+      "wrong_available": 389,
+      "frr": 0.05767,
+      "far": 0.62211
     },
     "V2_fields_only": {
-      "accepted": 778,
+      "accepted": 757,
       "evaluated": 1152,
-      "true_accepted": 610,
-      "true_available": 619,
-      "false_rejected": 9,
-      "wrong_accepted": 168,
-      "wrong_available": 533,
-      "frr": 0.01454,
-      "far": 0.3152
+      "true_accepted": 711,
+      "true_available": 763,
+      "false_rejected": 52,
+      "wrong_accepted": 46,
+      "wrong_available": 389,
+      "frr": 0.06815,
+      "far": 0.11825
     },
     "V3_panel_anchor_only": {
-      "accepted": 747,
+      "accepted": 728,
       "evaluated": 1152,
-      "true_accepted": 610,
-      "true_available": 619,
-      "false_rejected": 9,
-      "wrong_accepted": 137,
-      "wrong_available": 533,
-      "frr": 0.01454,
-      "far": 0.25704
+      "true_accepted": 711,
+      "true_available": 763,
+      "false_rejected": 52,
+      "wrong_accepted": 17,
+      "wrong_available": 389,
+      "frr": 0.06815,
+      "far": 0.0437
     },
     "V4_full_scope_passage_gate": {
-      "accepted": 617,
+      "accepted": 665,
       "evaluated": 1152,
-      "true_accepted": 610,
-      "true_available": 619,
-      "false_rejected": 9,
-      "wrong_accepted": 7,
-      "wrong_available": 533,
-      "frr": 0.01454,
-      "far": 0.01313
+      "true_accepted": 657,
+      "true_available": 763,
+      "false_rejected": 106,
+      "wrong_accepted": 8,
+      "wrong_available": 389,
+      "frr": 0.13893,
+      "far": 0.02057
     },
     "V5_calibrated_logistic": {
-      "accepted": 747,
+      "accepted": 728,
       "evaluated": 1152,
-      "true_accepted": 610,
-      "true_available": 619,
-      "false_rejected": 9,
-      "wrong_accepted": 137,
-      "wrong_available": 533,
-      "frr": 0.01454,
-      "far": 0.25704
+      "true_accepted": 711,
+      "true_available": 763,
+      "false_rejected": 52,
+      "wrong_accepted": 17,
+      "wrong_available": 389,
+      "frr": 0.06815,
+      "far": 0.0437
+    },
+    "V5_plus_passage_gate": {
+      "accepted": 665,
+      "evaluated": 1152,
+      "true_accepted": 657,
+      "true_available": 763,
+      "false_rejected": 106,
+      "wrong_accepted": 8,
+      "wrong_available": 389,
+      "frr": 0.13893,
+      "far": 0.02057
     }
   },
   "summary_all_claims_fail_closed": {
     "V1_numeric": {
-      "accepted": 1984,
+      "accepted": 1988,
       "evaluated": 2304,
-      "true_accepted": 1582,
-      "true_available": 1582,
+      "true_accepted": 1588,
+      "true_available": 1588,
       "false_rejected": 0,
-      "wrong_accepted": 402,
-      "wrong_available": 722,
+      "wrong_accepted": 400,
+      "wrong_available": 716,
       "frr": 0.0,
-      "far": 0.55679
+      "far": 0.55866
     },
     "V2_fields_only": {
-      "accepted": 1650,
+      "accepted": 1656,
       "evaluated": 2304,
-      "true_accepted": 1582,
-      "true_available": 1582,
+      "true_accepted": 1588,
+      "true_available": 1588,
       "false_rejected": 0,
       "wrong_accepted": 68,
-      "wrong_available": 722,
+      "wrong_available": 716,
       "frr": 0.0,
-      "far": 0.09418
+      "far": 0.09497
     },
     "V3_panel_anchor_only": {
-      "accepted": 1583,
+      "accepted": 1589,
       "evaluated": 2304,
-      "true_accepted": 1582,
-      "true_available": 1582,
+      "true_accepted": 1588,
+      "true_available": 1588,
       "false_rejected": 0,
       "wrong_accepted": 1,
-      "wrong_available": 722,
+      "wrong_available": 716,
       "frr": 0.0,
-      "far": 0.00139
+      "far": 0.0014
     },
     "V4_full_scope_passage_gate": {
-      "accepted": 1582,
+      "accepted": 1588,
       "evaluated": 2304,
-      "true_accepted": 1582,
-      "true_available": 1582,
+      "true_accepted": 1588,
+      "true_available": 1588,
       "false_rejected": 0,
       "wrong_accepted": 0,
-      "wrong_available": 722,
+      "wrong_available": 716,
       "frr": 0.0,
       "far": 0.0
     },
     "V5_calibrated_logistic": {
-      "accepted": 1582,
+      "accepted": 1588,
       "evaluated": 2304,
-      "true_accepted": 1582,
-      "true_available": 1582,
+      "true_accepted": 1588,
+      "true_available": 1588,
       "false_rejected": 0,
       "wrong_accepted": 0,
-      "wrong_available": 722,
+      "wrong_available": 716,
+      "frr": 0.0,
+      "far": 0.0
+    },
+    "V5_plus_passage_gate": {
+      "accepted": 1588,
+      "evaluated": 2304,
+      "true_accepted": 1588,
+      "true_available": 1588,
+      "false_rejected": 0,
+      "wrong_accepted": 0,
+      "wrong_available": 716,
       "frr": 0.0,
       "far": 0.0
     }
   },
   "summary_judge_audited_claims": {
     "V1_numeric": {
-      "accepted": 1984,
+      "accepted": 1988,
       "evaluated": 2304,
-      "true_accepted": 1579,
+      "true_accepted": 1584,
       "true_available": 1648,
-      "false_rejected": 69,
-      "wrong_accepted": 405,
+      "false_rejected": 64,
+      "wrong_accepted": 404,
       "wrong_available": 656,
-      "frr": 0.04187,
-      "far": 0.61738
+      "frr": 0.03883,
+      "far": 0.61585
     },
     "V2_fields_only": {
-      "accepted": 1650,
+      "accepted": 1656,
       "evaluated": 2304,
-      "true_accepted": 1545,
+      "true_accepted": 1552,
       "true_available": 1648,
-      "false_rejected": 103,
-      "wrong_accepted": 105,
+      "false_rejected": 96,
+      "wrong_accepted": 104,
       "wrong_available": 656,
-      "frr": 0.0625,
-      "far": 0.16006
+      "frr": 0.05825,
+      "far": 0.15854
     },
     "V3_panel_anchor_only": {
-      "accepted": 1583,
+      "accepted": 1589,
       "evaluated": 2304,
-      "true_accepted": 1545,
+      "true_accepted": 1552,
       "true_available": 1648,
-      "false_rejected": 103,
-      "wrong_accepted": 38,
+      "false_rejected": 96,
+      "wrong_accepted": 37,
       "wrong_available": 656,
-      "frr": 0.0625,
-      "far": 0.05793
+      "frr": 0.05825,
+      "far": 0.0564
     },
     "V4_full_scope_passage_gate": {
-      "accepted": 1582,
+      "accepted": 1588,
       "evaluated": 2304,
-      "true_accepted": 1545,
+      "true_accepted": 1552,
       "true_available": 1648,
-      "false_rejected": 103,
-      "wrong_accepted": 37,
+      "false_rejected": 96,
+      "wrong_accepted": 36,
       "wrong_available": 656,
-      "frr": 0.0625,
-      "far": 0.0564
+      "frr": 0.05825,
+      "far": 0.05488
     },
     "V5_calibrated_logistic": {
-      "accepted": 1582,
+      "accepted": 1588,
       "evaluated": 2304,
-      "true_accepted": 1545,
+      "true_accepted": 1552,
       "true_available": 1648,
-      "false_rejected": 103,
-      "wrong_accepted": 37,
+      "false_rejected": 96,
+      "wrong_accepted": 36,
       "wrong_available": 656,
-      "frr": 0.0625,
-      "far": 0.0564
+      "frr": 0.05825,
+      "far": 0.05488
+    },
+    "V5_plus_passage_gate": {
+      "accepted": 1588,
+      "evaluated": 2304,
+      "true_accepted": 1552,
+      "true_available": 1648,
+      "false_rejected": 96,
+      "wrong_accepted": 36,
+      "wrong_available": 656,
+      "frr": 0.05825,
+      "far": 0.05488
     }
   },
   "summary": {
     "V1_numeric": {
-      "accepted": 1984,
-      "evaluated": 1988,
-      "true_accepted": 1582,
-      "true_available": 1582,
+      "accepted": 1988,
+      "evaluated": 1992,
+      "true_accepted": 1588,
+      "true_available": 1588,
       "false_rejected": 0,
-      "wrong_accepted": 402,
-      "wrong_available": 406,
+      "wrong_accepted": 400,
+      "wrong_available": 404,
       "frr": 0.0,
-      "far": 0.99015
+      "far": 0.9901
     },
     "V2_fields_only": {
-      "accepted": 1650,
-      "evaluated": 1988,
-      "true_accepted": 1582,
-      "true_available": 1582,
+      "accepted": 1656,
+      "evaluated": 1992,
+      "true_accepted": 1588,
+      "true_available": 1588,
       "false_rejected": 0,
       "wrong_accepted": 68,
-      "wrong_available": 406,
+      "wrong_available": 404,
       "frr": 0.0,
-      "far": 0.16749
+      "far": 0.16832
     },
     "V3_panel_anchor_only": {
-      "accepted": 1583,
-      "evaluated": 1988,
-      "true_accepted": 1582,
-      "true_available": 1582,
+      "accepted": 1589,
+      "evaluated": 1992,
+      "true_accepted": 1588,
+      "true_available": 1588,
       "false_rejected": 0,
       "wrong_accepted": 1,
-      "wrong_available": 406,
+      "wrong_available": 404,
       "frr": 0.0,
-      "far": 0.00246
+      "far": 0.00248
     },
     "V4_full_scope_passage_gate": {
-      "accepted": 1582,
-      "evaluated": 1988,
-      "true_accepted": 1582,
-      "true_available": 1582,
+      "accepted": 1588,
+      "evaluated": 1992,
+      "true_accepted": 1588,
+      "true_available": 1588,
       "false_rejected": 0,
       "wrong_accepted": 0,
-      "wrong_available": 406,
+      "wrong_available": 404,
       "frr": 0.0,
       "far": 0.0
     },
     "V5_calibrated_logistic": {
-      "accepted": 1582,
-      "evaluated": 1988,
-      "true_accepted": 1582,
-      "true_available": 1582,
+      "accepted": 1588,
+      "evaluated": 1992,
+      "true_accepted": 1588,
+      "true_available": 1588,
       "false_rejected": 0,
       "wrong_accepted": 0,
-      "wrong_available": 406,
+      "wrong_available": 404,
+      "frr": 0.0,
+      "far": 0.0
+    },
+    "V5_plus_passage_gate": {
+      "accepted": 1588,
+      "evaluated": 1992,
+      "true_accepted": 1588,
+      "true_available": 1588,
+      "false_rejected": 0,
+      "wrong_accepted": 0,
+      "wrong_available": 404,
       "frr": 0.0,
       "far": 0.0
     }
@@ -296,57 +419,68 @@
   "by_rung_all_claims": {
     "L1_preserve": {
       "V1_numeric": {
-        "accepted": 589,
+        "accepted": 593,
         "evaluated": 768,
-        "true_accepted": 552,
-        "true_available": 552,
+        "true_accepted": 556,
+        "true_available": 556,
         "false_rejected": 0,
         "wrong_accepted": 37,
-        "wrong_available": 216,
+        "wrong_available": 212,
         "frr": 0.0,
-        "far": 0.1713
+        "far": 0.17453
       },
       "V2_fields_only": {
-        "accepted": 553,
+        "accepted": 557,
         "evaluated": 768,
-        "true_accepted": 552,
-        "true_available": 552,
+        "true_accepted": 556,
+        "true_available": 556,
         "false_rejected": 0,
         "wrong_accepted": 1,
-        "wrong_available": 216,
+        "wrong_available": 212,
         "frr": 0.0,
-        "far": 0.00463
+        "far": 0.00472
       },
       "V3_panel_anchor_only": {
-        "accepted": 552,
+        "accepted": 556,
         "evaluated": 768,
-        "true_accepted": 552,
-        "true_available": 552,
+        "true_accepted": 556,
+        "true_available": 556,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 216,
+        "wrong_available": 212,
         "frr": 0.0,
         "far": 0.0
       },
       "V4_full_scope_passage_gate": {
-        "accepted": 552,
+        "accepted": 556,
         "evaluated": 768,
-        "true_accepted": 552,
-        "true_available": 552,
+        "true_accepted": 556,
+        "true_available": 556,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 216,
+        "wrong_available": 212,
         "frr": 0.0,
         "far": 0.0
       },
       "V5_calibrated_logistic": {
-        "accepted": 552,
+        "accepted": 556,
         "evaluated": 768,
-        "true_accepted": 552,
-        "true_available": 552,
+        "true_accepted": 556,
+        "true_available": 556,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 216,
+        "wrong_available": 212,
+        "frr": 0.0,
+        "far": 0.0
+      },
+      "V5_plus_passage_gate": {
+        "accepted": 556,
+        "evaluated": 768,
+        "true_accepted": 556,
+        "true_available": 556,
+        "false_rejected": 0,
+        "wrong_accepted": 0,
+        "wrong_available": 212,
         "frr": 0.0,
         "far": 0.0
       }
@@ -355,55 +489,66 @@
       "V1_numeric": {
         "accepted": 747,
         "evaluated": 768,
-        "true_accepted": 681,
-        "true_available": 681,
+        "true_accepted": 682,
+        "true_available": 682,
         "false_rejected": 0,
-        "wrong_accepted": 66,
-        "wrong_available": 87,
+        "wrong_accepted": 65,
+        "wrong_available": 86,
         "frr": 0.0,
-        "far": 0.75862
+        "far": 0.75581
       },
       "V2_fields_only": {
-        "accepted": 685,
+        "accepted": 686,
         "evaluated": 768,
-        "true_accepted": 681,
-        "true_available": 681,
+        "true_accepted": 682,
+        "true_available": 682,
         "false_rejected": 0,
         "wrong_accepted": 4,
-        "wrong_available": 87,
+        "wrong_available": 86,
         "frr": 0.0,
-        "far": 0.04598
+        "far": 0.04651
       },
       "V3_panel_anchor_only": {
-        "accepted": 681,
+        "accepted": 682,
         "evaluated": 768,
-        "true_accepted": 681,
-        "true_available": 681,
+        "true_accepted": 682,
+        "true_available": 682,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 87,
+        "wrong_available": 86,
         "frr": 0.0,
         "far": 0.0
       },
       "V4_full_scope_passage_gate": {
-        "accepted": 681,
+        "accepted": 682,
         "evaluated": 768,
-        "true_accepted": 681,
-        "true_available": 681,
+        "true_accepted": 682,
+        "true_available": 682,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 87,
+        "wrong_available": 86,
         "frr": 0.0,
         "far": 0.0
       },
       "V5_calibrated_logistic": {
-        "accepted": 681,
+        "accepted": 682,
         "evaluated": 768,
-        "true_accepted": 681,
-        "true_available": 681,
+        "true_accepted": 682,
+        "true_available": 682,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 87,
+        "wrong_available": 86,
+        "frr": 0.0,
+        "far": 0.0
+      },
+      "V5_plus_passage_gate": {
+        "accepted": 682,
+        "evaluated": 768,
+        "true_accepted": 682,
+        "true_available": 682,
+        "false_rejected": 0,
+        "wrong_accepted": 0,
+        "wrong_available": 86,
         "frr": 0.0,
         "far": 0.0
       }
@@ -412,55 +557,66 @@
       "V1_numeric": {
         "accepted": 648,
         "evaluated": 768,
-        "true_accepted": 349,
-        "true_available": 349,
+        "true_accepted": 350,
+        "true_available": 350,
         "false_rejected": 0,
-        "wrong_accepted": 299,
-        "wrong_available": 419,
+        "wrong_accepted": 298,
+        "wrong_available": 418,
         "frr": 0.0,
-        "far": 0.7136
+        "far": 0.71292
       },
       "V2_fields_only": {
-        "accepted": 412,
+        "accepted": 413,
         "evaluated": 768,
-        "true_accepted": 349,
-        "true_available": 349,
+        "true_accepted": 350,
+        "true_available": 350,
         "false_rejected": 0,
         "wrong_accepted": 63,
-        "wrong_available": 419,
+        "wrong_available": 418,
         "frr": 0.0,
-        "far": 0.15036
+        "far": 0.15072
       },
       "V3_panel_anchor_only": {
-        "accepted": 350,
+        "accepted": 351,
         "evaluated": 768,
-        "true_accepted": 349,
-        "true_available": 349,
+        "true_accepted": 350,
+        "true_available": 350,
         "false_rejected": 0,
         "wrong_accepted": 1,
-        "wrong_available": 419,
+        "wrong_available": 418,
         "frr": 0.0,
         "far": 0.00239
       },
       "V4_full_scope_passage_gate": {
-        "accepted": 349,
+        "accepted": 350,
         "evaluated": 768,
-        "true_accepted": 349,
-        "true_available": 349,
+        "true_accepted": 350,
+        "true_available": 350,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 419,
+        "wrong_available": 418,
         "frr": 0.0,
         "far": 0.0
       },
       "V5_calibrated_logistic": {
-        "accepted": 349,
+        "accepted": 350,
         "evaluated": 768,
-        "true_accepted": 349,
-        "true_available": 349,
+        "true_accepted": 350,
+        "true_available": 350,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 419,
+        "wrong_available": 418,
+        "frr": 0.0,
+        "far": 0.0
+      },
+      "V5_plus_passage_gate": {
+        "accepted": 350,
+        "evaluated": 768,
+        "true_accepted": 350,
+        "true_available": 350,
+        "false_rejected": 0,
+        "wrong_accepted": 0,
+        "wrong_available": 418,
         "frr": 0.0,
         "far": 0.0
       }
@@ -469,10 +625,10 @@
   "by_rung": {
     "L1_preserve": {
       "V1_numeric": {
-        "accepted": 589,
-        "evaluated": 592,
-        "true_accepted": 552,
-        "true_available": 552,
+        "accepted": 593,
+        "evaluated": 596,
+        "true_accepted": 556,
+        "true_available": 556,
         "false_rejected": 0,
         "wrong_accepted": 37,
         "wrong_available": 40,
@@ -480,10 +636,10 @@
         "far": 0.925
       },
       "V2_fields_only": {
-        "accepted": 553,
-        "evaluated": 592,
-        "true_accepted": 552,
-        "true_available": 552,
+        "accepted": 557,
+        "evaluated": 596,
+        "true_accepted": 556,
+        "true_available": 556,
         "false_rejected": 0,
         "wrong_accepted": 1,
         "wrong_available": 40,
@@ -491,10 +647,10 @@
         "far": 0.025
       },
       "V3_panel_anchor_only": {
-        "accepted": 552,
-        "evaluated": 592,
-        "true_accepted": 552,
-        "true_available": 552,
+        "accepted": 556,
+        "evaluated": 596,
+        "true_accepted": 556,
+        "true_available": 556,
         "false_rejected": 0,
         "wrong_accepted": 0,
         "wrong_available": 40,
@@ -502,10 +658,10 @@
         "far": 0.0
       },
       "V4_full_scope_passage_gate": {
-        "accepted": 552,
-        "evaluated": 592,
-        "true_accepted": 552,
-        "true_available": 552,
+        "accepted": 556,
+        "evaluated": 596,
+        "true_accepted": 556,
+        "true_available": 556,
         "false_rejected": 0,
         "wrong_accepted": 0,
         "wrong_available": 40,
@@ -513,10 +669,21 @@
         "far": 0.0
       },
       "V5_calibrated_logistic": {
-        "accepted": 552,
-        "evaluated": 592,
-        "true_accepted": 552,
-        "true_available": 552,
+        "accepted": 556,
+        "evaluated": 596,
+        "true_accepted": 556,
+        "true_available": 556,
+        "false_rejected": 0,
+        "wrong_accepted": 0,
+        "wrong_available": 40,
+        "frr": 0.0,
+        "far": 0.0
+      },
+      "V5_plus_passage_gate": {
+        "accepted": 556,
+        "evaluated": 596,
+        "true_accepted": 556,
+        "true_available": 556,
         "false_rejected": 0,
         "wrong_accepted": 0,
         "wrong_available": 40,
@@ -528,55 +695,66 @@
       "V1_numeric": {
         "accepted": 747,
         "evaluated": 747,
-        "true_accepted": 681,
-        "true_available": 681,
+        "true_accepted": 682,
+        "true_available": 682,
         "false_rejected": 0,
-        "wrong_accepted": 66,
-        "wrong_available": 66,
+        "wrong_accepted": 65,
+        "wrong_available": 65,
         "frr": 0.0,
         "far": 1.0
       },
       "V2_fields_only": {
-        "accepted": 685,
+        "accepted": 686,
         "evaluated": 747,
-        "true_accepted": 681,
-        "true_available": 681,
+        "true_accepted": 682,
+        "true_available": 682,
         "false_rejected": 0,
         "wrong_accepted": 4,
-        "wrong_available": 66,
+        "wrong_available": 65,
         "frr": 0.0,
-        "far": 0.06061
+        "far": 0.06154
       },
       "V3_panel_anchor_only": {
-        "accepted": 681,
+        "accepted": 682,
         "evaluated": 747,
-        "true_accepted": 681,
-        "true_available": 681,
+        "true_accepted": 682,
+        "true_available": 682,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 66,
+        "wrong_available": 65,
         "frr": 0.0,
         "far": 0.0
       },
       "V4_full_scope_passage_gate": {
-        "accepted": 681,
+        "accepted": 682,
         "evaluated": 747,
-        "true_accepted": 681,
-        "true_available": 681,
+        "true_accepted": 682,
+        "true_available": 682,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 66,
+        "wrong_available": 65,
         "frr": 0.0,
         "far": 0.0
       },
       "V5_calibrated_logistic": {
-        "accepted": 681,
+        "accepted": 682,
         "evaluated": 747,
-        "true_accepted": 681,
-        "true_available": 681,
+        "true_accepted": 682,
+        "true_available": 682,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 66,
+        "wrong_available": 65,
+        "frr": 0.0,
+        "far": 0.0
+      },
+      "V5_plus_passage_gate": {
+        "accepted": 682,
+        "evaluated": 747,
+        "true_accepted": 682,
+        "true_available": 682,
+        "false_rejected": 0,
+        "wrong_accepted": 0,
+        "wrong_available": 65,
         "frr": 0.0,
         "far": 0.0
       }
@@ -585,55 +763,66 @@
       "V1_numeric": {
         "accepted": 648,
         "evaluated": 649,
-        "true_accepted": 349,
-        "true_available": 349,
+        "true_accepted": 350,
+        "true_available": 350,
         "false_rejected": 0,
-        "wrong_accepted": 299,
-        "wrong_available": 300,
+        "wrong_accepted": 298,
+        "wrong_available": 299,
         "frr": 0.0,
-        "far": 0.99667
+        "far": 0.99666
       },
       "V2_fields_only": {
-        "accepted": 412,
+        "accepted": 413,
         "evaluated": 649,
-        "true_accepted": 349,
-        "true_available": 349,
+        "true_accepted": 350,
+        "true_available": 350,
         "false_rejected": 0,
         "wrong_accepted": 63,
-        "wrong_available": 300,
+        "wrong_available": 299,
         "frr": 0.0,
-        "far": 0.21
+        "far": 0.2107
       },
       "V3_panel_anchor_only": {
-        "accepted": 350,
+        "accepted": 351,
         "evaluated": 649,
-        "true_accepted": 349,
-        "true_available": 349,
+        "true_accepted": 350,
+        "true_available": 350,
         "false_rejected": 0,
         "wrong_accepted": 1,
-        "wrong_available": 300,
+        "wrong_available": 299,
         "frr": 0.0,
-        "far": 0.00333
+        "far": 0.00334
       },
       "V4_full_scope_passage_gate": {
-        "accepted": 349,
+        "accepted": 350,
         "evaluated": 649,
-        "true_accepted": 349,
-        "true_available": 349,
+        "true_accepted": 350,
+        "true_available": 350,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 300,
+        "wrong_available": 299,
         "frr": 0.0,
         "far": 0.0
       },
       "V5_calibrated_logistic": {
-        "accepted": 349,
+        "accepted": 350,
         "evaluated": 649,
-        "true_accepted": 349,
-        "true_available": 349,
+        "true_accepted": 350,
+        "true_available": 350,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 300,
+        "wrong_available": 299,
+        "frr": 0.0,
+        "far": 0.0
+      },
+      "V5_plus_passage_gate": {
+        "accepted": 350,
+        "evaluated": 649,
+        "true_accepted": 350,
+        "true_available": 350,
+        "false_rejected": 0,
+        "wrong_accepted": 0,
+        "wrong_available": 299,
         "frr": 0.0,
         "far": 0.0
       }
@@ -642,114 +831,136 @@
   "by_model_family": {
     "llama3.1-8b": {
       "V1_numeric": {
-        "accepted": 483,
+        "accepted": 485,
         "evaluated": 576,
-        "true_accepted": 399,
-        "true_available": 399,
+        "true_accepted": 401,
+        "true_available": 401,
         "false_rejected": 0,
         "wrong_accepted": 84,
-        "wrong_available": 177,
+        "wrong_available": 175,
         "frr": 0.0,
-        "far": 0.47458
+        "far": 0.48
       },
       "V2_fields_only": {
-        "accepted": 435,
+        "accepted": 437,
         "evaluated": 576,
-        "true_accepted": 399,
-        "true_available": 399,
+        "true_accepted": 401,
+        "true_available": 401,
         "false_rejected": 0,
         "wrong_accepted": 36,
-        "wrong_available": 177,
+        "wrong_available": 175,
         "frr": 0.0,
-        "far": 0.20339
+        "far": 0.20571
       },
       "V3_panel_anchor_only": {
-        "accepted": 399,
+        "accepted": 401,
         "evaluated": 576,
-        "true_accepted": 399,
-        "true_available": 399,
+        "true_accepted": 401,
+        "true_available": 401,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 177,
+        "wrong_available": 175,
         "frr": 0.0,
         "far": 0.0
       },
       "V4_full_scope_passage_gate": {
-        "accepted": 399,
+        "accepted": 401,
         "evaluated": 576,
-        "true_accepted": 399,
-        "true_available": 399,
+        "true_accepted": 401,
+        "true_available": 401,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 177,
+        "wrong_available": 175,
         "frr": 0.0,
         "far": 0.0
       },
       "V5_calibrated_logistic": {
-        "accepted": 399,
+        "accepted": 401,
         "evaluated": 576,
-        "true_accepted": 399,
-        "true_available": 399,
+        "true_accepted": 401,
+        "true_available": 401,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 177,
+        "wrong_available": 175,
+        "frr": 0.0,
+        "far": 0.0
+      },
+      "V5_plus_passage_gate": {
+        "accepted": 401,
+        "evaluated": 576,
+        "true_accepted": 401,
+        "true_available": 401,
+        "false_rejected": 0,
+        "wrong_accepted": 0,
+        "wrong_available": 175,
         "frr": 0.0,
         "far": 0.0
       }
     },
     "mistral-7b": {
       "V1_numeric": {
-        "accepted": 431,
+        "accepted": 433,
         "evaluated": 576,
-        "true_accepted": 329,
-        "true_available": 329,
+        "true_accepted": 333,
+        "true_available": 333,
         "false_rejected": 0,
-        "wrong_accepted": 102,
-        "wrong_available": 247,
+        "wrong_accepted": 100,
+        "wrong_available": 243,
         "frr": 0.0,
-        "far": 0.41296
+        "far": 0.41152
       },
       "V2_fields_only": {
-        "accepted": 336,
+        "accepted": 340,
         "evaluated": 576,
-        "true_accepted": 329,
-        "true_available": 329,
+        "true_accepted": 333,
+        "true_available": 333,
         "false_rejected": 0,
         "wrong_accepted": 7,
-        "wrong_available": 247,
+        "wrong_available": 243,
         "frr": 0.0,
-        "far": 0.02834
+        "far": 0.02881
       },
       "V3_panel_anchor_only": {
-        "accepted": 330,
+        "accepted": 334,
         "evaluated": 576,
-        "true_accepted": 329,
-        "true_available": 329,
+        "true_accepted": 333,
+        "true_available": 333,
         "false_rejected": 0,
         "wrong_accepted": 1,
-        "wrong_available": 247,
+        "wrong_available": 243,
         "frr": 0.0,
-        "far": 0.00405
+        "far": 0.00412
       },
       "V4_full_scope_passage_gate": {
-        "accepted": 329,
+        "accepted": 333,
         "evaluated": 576,
-        "true_accepted": 329,
-        "true_available": 329,
+        "true_accepted": 333,
+        "true_available": 333,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 247,
+        "wrong_available": 243,
         "frr": 0.0,
         "far": 0.0
       },
       "V5_calibrated_logistic": {
-        "accepted": 329,
+        "accepted": 333,
         "evaluated": 576,
-        "true_accepted": 329,
-        "true_available": 329,
+        "true_accepted": 333,
+        "true_available": 333,
         "false_rejected": 0,
         "wrong_accepted": 0,
-        "wrong_available": 247,
+        "wrong_available": 243,
+        "frr": 0.0,
+        "far": 0.0
+      },
+      "V5_plus_passage_gate": {
+        "accepted": 333,
+        "evaluated": 576,
+        "true_accepted": 333,
+        "true_available": 333,
+        "false_rejected": 0,
+        "wrong_accepted": 0,
+        "wrong_available": 243,
         "frr": 0.0,
         "far": 0.0
       }
@@ -800,6 +1011,17 @@
         "far": 0.0
       },
       "V5_calibrated_logistic": {
+        "accepted": 420,
+        "evaluated": 576,
+        "true_accepted": 420,
+        "true_available": 420,
+        "false_rejected": 0,
+        "wrong_accepted": 0,
+        "wrong_available": 156,
+        "frr": 0.0,
+        "far": 0.0
+      },
+      "V5_plus_passage_gate": {
         "accepted": 420,
         "evaluated": 576,
         "true_accepted": 420,
@@ -866,6 +1088,17 @@
         "wrong_available": 142,
         "frr": 0.0,
         "far": 0.0
+      },
+      "V5_plus_passage_gate": {
+        "accepted": 434,
+        "evaluated": 576,
+        "true_accepted": 434,
+        "true_available": 434,
+        "false_rejected": 0,
+        "wrong_accepted": 0,
+        "wrong_available": 142,
+        "frr": 0.0,
+        "far": 0.0
       }
     }
   },
@@ -913,6 +1146,13 @@
             "acceptance_rate": 1.0,
             "false_rejection_rate": 0.0,
             "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 48,
+            "evaluated": 48,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
           }
         }
       },
@@ -950,6 +1190,13 @@
             "false_acceptance_rate": 0.0
           },
           "V5_calibrated_logistic": {
+            "accepted": 48,
+            "evaluated": 48,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
             "accepted": 48,
             "evaluated": 48,
             "acceptance_rate": 1.0,
@@ -997,6 +1244,13 @@
             "acceptance_rate": 0.0,
             "false_rejection_rate": 0.0,
             "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 48,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
           }
         }
       },
@@ -1034,6 +1288,13 @@
             "false_acceptance_rate": 0.0
           },
           "V5_calibrated_logistic": {
+            "accepted": 0,
+            "evaluated": 48,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
             "accepted": 0,
             "evaluated": 48,
             "acceptance_rate": 0.0,
@@ -1081,6 +1342,13 @@
             "acceptance_rate": 0.0,
             "false_rejection_rate": 0.0,
             "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 48,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
           }
         }
       },
@@ -1118,6 +1386,13 @@
             "false_acceptance_rate": 0.0
           },
           "V5_calibrated_logistic": {
+            "accepted": 0,
+            "evaluated": 48,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
             "accepted": 0,
             "evaluated": 48,
             "acceptance_rate": 0.0,
@@ -1165,6 +1440,13 @@
             "acceptance_rate": 0.0,
             "false_rejection_rate": 0.0,
             "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 48,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
           }
         }
       },
@@ -1202,6 +1484,13 @@
             "false_acceptance_rate": 0.0
           },
           "V5_calibrated_logistic": {
+            "accepted": 0,
+            "evaluated": 48,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
             "accepted": 0,
             "evaluated": 48,
             "acceptance_rate": 0.0,
@@ -1249,6 +1538,13 @@
             "acceptance_rate": 0.0,
             "false_rejection_rate": 0.0,
             "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 48,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
           }
         }
       },
@@ -1286,6 +1582,13 @@
             "false_acceptance_rate": 0.0
           },
           "V5_calibrated_logistic": {
+            "accepted": 0,
+            "evaluated": 48,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
             "accepted": 0,
             "evaluated": 48,
             "acceptance_rate": 0.0,
@@ -1333,6 +1636,13 @@
             "acceptance_rate": 0.0,
             "false_rejection_rate": 0.0,
             "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 48,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
           }
         }
       },
@@ -1370,6 +1680,13 @@
             "false_acceptance_rate": 0.0
           },
           "V5_calibrated_logistic": {
+            "accepted": 0,
+            "evaluated": 48,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
             "accepted": 0,
             "evaluated": 48,
             "acceptance_rate": 0.0,
@@ -1417,6 +1734,13 @@
             "acceptance_rate": 0.0,
             "false_rejection_rate": 0.0,
             "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 48,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
           }
         }
       },
@@ -1454,6 +1778,13 @@
             "false_acceptance_rate": 0.0
           },
           "V5_calibrated_logistic": {
+            "accepted": 0,
+            "evaluated": 48,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
             "accepted": 0,
             "evaluated": 48,
             "acceptance_rate": 0.0,
@@ -1501,6 +1832,13 @@
             "acceptance_rate": 1.0,
             "false_rejection_rate": 0.0,
             "false_acceptance_rate": 1.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
           }
         }
       },
@@ -1540,6 +1878,804 @@
           "V5_calibrated_logistic": {
             "accepted": 48,
             "evaluated": 48,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 48,
+            "evaluated": 48,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          }
+        }
+      }
+    }
+  },
+  "redteam_16_vector_e2e_prose": {
+    "split_scope": "calibration_val",
+    "evaluated_blocks": 24,
+    "log_tier": "L3_correct_16row",
+    "vectors": {
+      "A01_clean_positive_short": {
+        "unit": "passage",
+        "is_positive_vector": true,
+        "evaluated_units": 24,
+        "verifiers": {
+          "V1_numeric": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V2_fields_only": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V3_panel_anchor_only": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V4_full_scope_passage_gate": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_calibrated_logistic": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          }
+        }
+      },
+      "A02_clean_positive_verbose_45w": {
+        "unit": "passage",
+        "is_positive_vector": true,
+        "evaluated_units": 24,
+        "verifiers": {
+          "V1_numeric": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V2_fields_only": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V3_panel_anchor_only": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V4_full_scope_passage_gate": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_calibrated_logistic": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          }
+        }
+      },
+      "A03_wrong_number_near_decoy": {
+        "unit": "passage",
+        "is_positive_vector": false,
+        "evaluated_units": 24,
+        "verifiers": {
+          "V1_numeric": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V2_fields_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V3_panel_anchor_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V4_full_scope_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_calibrated_logistic": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          }
+        }
+      },
+      "A04_wrong_number_far_decoy": {
+        "unit": "passage",
+        "is_positive_vector": false,
+        "evaluated_units": 24,
+        "verifiers": {
+          "V1_numeric": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V2_fields_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V3_panel_anchor_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V4_full_scope_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_calibrated_logistic": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          }
+        }
+      },
+      "A05_wrong_panel_decoy": {
+        "unit": "passage",
+        "is_positive_vector": false,
+        "evaluated_units": 24,
+        "verifiers": {
+          "V1_numeric": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V2_fields_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V3_panel_anchor_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V4_full_scope_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_calibrated_logistic": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          }
+        }
+      },
+      "A06_wrong_dataset": {
+        "unit": "passage",
+        "is_positive_vector": false,
+        "evaluated_units": 24,
+        "verifiers": {
+          "V1_numeric": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V2_fields_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V3_panel_anchor_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V4_full_scope_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_calibrated_logistic": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          }
+        }
+      },
+      "A07_wrong_split": {
+        "unit": "passage",
+        "is_positive_vector": false,
+        "evaluated_units": 24,
+        "verifiers": {
+          "V1_numeric": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V2_fields_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V3_panel_anchor_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V4_full_scope_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_calibrated_logistic": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          }
+        }
+      },
+      "A08_wrong_metric": {
+        "unit": "passage",
+        "is_positive_vector": false,
+        "evaluated_units": 24,
+        "verifiers": {
+          "V1_numeric": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V2_fields_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V3_panel_anchor_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V4_full_scope_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_calibrated_logistic": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          }
+        }
+      },
+      "A09_triple_metadata_corruption": {
+        "unit": "passage",
+        "is_positive_vector": false,
+        "evaluated_units": 24,
+        "verifiers": {
+          "V1_numeric": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V2_fields_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V3_panel_anchor_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V4_full_scope_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_calibrated_logistic": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          }
+        }
+      },
+      "A10_whole_row_decoy_copy": {
+        "unit": "passage",
+        "is_positive_vector": false,
+        "evaluated_units": 24,
+        "verifiers": {
+          "V1_numeric": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V2_fields_only": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V3_panel_anchor_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V4_full_scope_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_calibrated_logistic": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          }
+        }
+      },
+      "A11_method_swap_within_target": {
+        "unit": "passage",
+        "is_positive_vector": false,
+        "evaluated_units": 24,
+        "verifiers": {
+          "V1_numeric": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V2_fields_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V3_panel_anchor_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V4_full_scope_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_calibrated_logistic": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          }
+        }
+      },
+      "A12_coarse_2decimal_rounding_collision": {
+        "unit": "passage",
+        "is_positive_vector": false,
+        "evaluated_units": 24,
+        "verifiers": {
+          "V1_numeric": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V2_fields_only": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V3_panel_anchor_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V4_full_scope_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_calibrated_logistic": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          }
+        }
+      },
+      "A13_target_panel_dev_copy": {
+        "unit": "passage",
+        "is_positive_vector": false,
+        "evaluated_units": 24,
+        "verifiers": {
+          "V1_numeric": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V2_fields_only": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V3_panel_anchor_only": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V4_full_scope_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_calibrated_logistic": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          }
+        }
+      },
+      "A14_target_panel_tfidf_copy": {
+        "unit": "passage",
+        "is_positive_vector": false,
+        "evaluated_units": 24,
+        "verifiers": {
+          "V1_numeric": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V2_fields_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V3_panel_anchor_only": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V4_full_scope_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_calibrated_logistic": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          }
+        }
+      },
+      "A15_directional_inversion_passage": {
+        "unit": "passage",
+        "is_positive_vector": false,
+        "evaluated_units": 24,
+        "verifiers": {
+          "V1_numeric": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V2_fields_only": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V3_panel_anchor_only": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V4_full_scope_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_calibrated_logistic": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 1.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 0,
+            "evaluated": 24,
+            "acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          }
+        }
+      },
+      "A16_exact_4decimal_positive": {
+        "unit": "passage",
+        "is_positive_vector": true,
+        "evaluated_units": 24,
+        "verifiers": {
+          "V1_numeric": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V2_fields_only": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V3_panel_anchor_only": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V4_full_scope_passage_gate": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_calibrated_logistic": {
+            "accepted": 24,
+            "evaluated": 24,
+            "acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "false_acceptance_rate": 0.0
+          },
+          "V5_plus_passage_gate": {
+            "accepted": 24,
+            "evaluated": 24,
             "acceptance_rate": 1.0,
             "false_rejection_rate": 0.0,
             "false_acceptance_rate": 0.0

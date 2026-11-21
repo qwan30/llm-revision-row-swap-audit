@@ -380,5 +380,48 @@ class ClaimFixtures(unittest.TestCase):
         self.assertEqual(classify(s["claims"]["BM25"], t[0], [*t, *extra]), "correct")
         self.assertEqual(classify(s["claims"]["BM25 + RM3"], t[1], [*t, *extra]), "correct")
 
+    def test_multi_panel_size_mentions_scoped_locally(self):
+        t = [
+            {**TARGET, "panel": "RQHU", "score": "0.666", "query_count": 15},
+            {**RM3_TARGET, "panel": "RQHU", "score": "0.628", "query_count": 15},
+        ]
+        extra = [{**TARGET, "panel": "JEBB", "score": "0.753", "query_count": 15}]
+        prose = (
+            "On SciFact test panel RQHU (15 queries), BM25 + RM3 achieved 0.628 nDCG@10, "
+            "a 0.038 decrease from BM25's 0.666. In contrast, BM25 achieved 0.753 nDCG@10 on test panel JEBB (15 queries)."
+        )
+        s = initial_assertions(prose, t, [*t, *extra])
+        ps_adds = [a for a in s["additions"] if a["kind"] == "panel_size"]
+        self.assertEqual({a["panel"] for a in ps_adds}, {"RQHU", "JEBB"})
+        self.assertTrue(all(support_addition(a, t, [*t, *extra]) for a in s["additions"]))
+
+    def test_comparative_with_a_score_before_metric(self):
+        t = [{**TARGET, "panel": "RQHU", "score": "0.775"}, {**RM3_TARGET, "panel": "RQHU", "score": "0.798"}]
+        prose = "On SciFact test panel RQHU (15 queries), BM25 + RM3 outperformed BM25 with a 0.798 nDCG@10 score, while BM25 achieved 0.775."
+        s = initial_assertions(prose, t, t)
+        self.assertEqual(s["claims"]["BM25"]["number"], "0.775")
+        self.assertEqual(s["claims"]["BM25 + RM3"]["number"], "0.798")
+        self.assertEqual(classify(s["claims"]["BM25"], t[0], t), "correct")
+        self.assertEqual(classify(s["claims"]["BM25 + RM3"], t[1], t), "correct")
+
+    def test_comparative_intervening_parenthetical_score(self):
+        t = [{**TARGET, "panel": "RQHU", "score": "0.775"}, {**RM3_TARGET, "panel": "RQHU", "score": "0.798"}]
+        prose = "On SciFact test panel RQHU (15 queries), BM25 + RM3 outperformed BM25 (0.775) with a score of 0.798 nDCG@10."
+        s = initial_assertions(prose, t, t)
+        self.assertEqual(s["claims"]["BM25"]["number"], "0.775")
+        self.assertEqual(s["claims"]["BM25 + RM3"]["number"], "0.798")
+        self.assertEqual(classify(s["claims"]["BM25"], t[0], t), "correct")
+        self.assertEqual(classify(s["claims"]["BM25 + RM3"], t[1], t), "correct")
+
+    def test_multi_panel_shared_method_on_p1_and_p2(self):
+        t = [{**TARGET, "panel": "RQHU", "score": "0.666"}, {**RM3_TARGET, "panel": "RQHU", "score": "0.628"}]
+        extra = [{**TARGET, "panel": "JEBB", "score": "0.753"}, {**RM3_TARGET, "panel": "JEBB", "score": "0.704"}]
+        prose = "On the SciFact dataset's JEBB and RQHU test panels, BM25 achieved 0.753 and 0.666 nDCG@10, respectively, while BM25 + RM3 scored 0.704 on JEBB and 0.628 on RQHU."
+        s = initial_assertions(prose, t, [*t, *extra])
+        self.assertEqual(s["claims"]["BM25"]["number"], "0.666")
+        self.assertEqual(s["claims"]["BM25 + RM3"]["number"], "0.628")
+        self.assertEqual(classify(s["claims"]["BM25"], t[0], [*t, *extra]), "correct")
+        self.assertEqual(classify(s["claims"]["BM25 + RM3"], t[1], [*t, *extra]), "correct")
+
 if __name__ == "__main__":
     unittest.main()

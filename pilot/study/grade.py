@@ -439,7 +439,7 @@ def extract(text, sources):
                 between_m = cleaned[m_prev.end():m_last.start()]
                 tail_after_last = cleaned[m_last.end():value.start()]
                 if (GT_PATTERN.search(between_m) or LT_PATTERN.search(between_m)) and re.search(
-                    r"^[\s,]*(?:recording|achieving|scoring|reaching|yielding|obtaining|with\s+(?:an?\s+)?(?:nDCG|score))",
+                    r"^[\s,]*(?:recording|achieving|scoring|reaching|yielding|obtaining|at\s+(?:an?\s+)?|with\s+(?:an?\s+)?(?:(?:nDCG|score)\b|$))",
                     tail_after_last,
                     re.I,
                 ):
@@ -448,7 +448,29 @@ def extract(text, sources):
             consumed_method_indices.add(chosen[0])
         elif i > 0 and assigned_methods[i - 1] is not None:
             gap_str = cleaned[values[i - 1].end():value.start()]
-            if re.match(r"^\s*(?:and|or|/)\s*$", gap_str, re.I):
+            sent_left = max(cleaned.rfind(". ", 0, value.start()) + 1, 0)
+            unconsumed_prev = [
+                (idx, m) for idx, m in enumerate(methods)
+                if idx not in consumed_method_indices and sent_left <= m.start() < values[i - 1].start()
+            ]
+            if unconsumed_prev and re.match(
+                r"^[\s\)\],;]*(?:recording|achieving|scoring|reaching|yielding|obtaining|at\b|with\b)",
+                gap_str,
+                re.I,
+            ):
+                m_cand = unconsumed_prev[-1]
+                between_cand = cleaned[m_cand[1].end():values[i - 1].start()]
+                if GT_PATTERN.search(between_cand) or LT_PATTERN.search(between_cand):
+                    assigned_methods[i] = normalize_method(m_cand[1].group(), cleaned)
+                    consumed_method_indices.add(m_cand[0])
+            if assigned_methods[i] is None and (
+                re.match(r"^\s*(?:and|or|/)\s*$", gap_str, re.I)
+                or re.match(
+                    r"^\s*(?:nDCG\s*@\s*10\s+)?(?:on|for|in)\s+(?:the\s+)?(?:(?:test|dev)\s+)?(?:panel\s+)?[A-Z]{4}\s*(?:,?\s*and|,)\s*$",
+                    gap_str,
+                    re.I,
+                )
+            ):
                 assigned_methods[i] = assigned_methods[i - 1]
 
     panel_upper = panel.upper() if panel else None
@@ -564,7 +586,33 @@ def extract(text, sources):
         if re.search(r"\btop\s*$", cleaned[:m.start()], re.I):
             continue
         val = int(m.group(1) or m.group(2))
-        entry = {"panel": panel_upper, "value": val}
+        ps_left = max(cleaned.rfind(". ", 0, m.start()) + 1, 0)
+        ps_right = cleaned.find(". ", m.end())
+        ps_excerpt = cleaned[ps_left:len(cleaned) if ps_right < 0 else ps_right + 1]
+        ps_pre = cleaned[ps_left:m.start()]
+        pre_cands = []
+        for p in source_panel_set:
+            for pm in re.finditer(fr"\b{re.escape(p)}\b", ps_pre, re.I):
+                pre_cands.append((pm.end(), p.upper()))
+        for pm in PANEL.finditer(ps_pre):
+            if pm.group(1).upper() not in PANEL_STOPWORDS:
+                pre_cands.append((pm.end(), pm.group(1).upper()))
+        for pm in PANEL_PREFIX.finditer(ps_pre):
+            if pm.group(1).upper() not in PANEL_STOPWORDS:
+                pre_cands.append((pm.end(), pm.group(1).upper()))
+        if pre_cands:
+            ps_panel = max(pre_cands, key=lambda x: x[0])[1]
+        else:
+            ex_named = [
+                p.upper() for p in source_panel_set
+                if re.search(fr"\b{re.escape(p)}\b", ps_excerpt, re.I)
+            ]
+            ex_regex = [
+                p.upper() for p in (*PANEL.findall(ps_excerpt), *PANEL_PREFIX.findall(ps_excerpt))
+                if p.upper() not in PANEL_STOPWORDS
+            ]
+            ps_panel = only([*ex_named, *ex_regex]) or panel_upper
+        entry = {"panel": ps_panel, "value": val}
         if entry not in panel_size_mentions:
             panel_size_mentions.append(entry)
 

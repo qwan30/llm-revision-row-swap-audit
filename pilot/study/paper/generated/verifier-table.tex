@@ -1,11 +1,12 @@
 \begin{tabular}{lrrrrrrr}
 \toprule
-Verifier & E2E Passages (FR|FA) & Judge Passages (FR|FA) & All Claims FA & Pos FR & A03--12 FA & A13--14 FA & A15 FA\\
+Verifier & Det.\ Pass.\ (FR|FA) & Pure Judge Pass.\ (FR|FA) & Pure Judge Claims (FR|FA) & Prose Pos FR & A03--12 FA & A13--14 FA & A15 FA\\
 \midrule
-V1: Numeric match anywhere & 0/957 | 540/771 & 18/971 | 544/757 & 551/1019 (54.1\%) & 0/216 & 720/720 & 144/144 & 36/36\\
-V2: Number + 5 fields (unanchored) & 0/957 | 240/771 & 18/971 | 244/757 & 94/1019 (9.2\%) & 0/216 & 144/720 & 144/144 & 36/36\\
-V3: Panel-only anchor (L1-safe) & 0/957 | 196/771 & 19/971 | 201/757 & 1/1019 (0.1\%) & 0/216 & 0/720 & 144/144 & 36/36\\
-V4: Full-scope + passage gate (ours) & 0/957 | 0/771 & 19/971 | 5/757 & 0/1019 (0.0\%) & 0/216 & 0/720 & 0/144 & 0/36\\
-V5: Calibrated L2 logistic baseline & 0/957 | 196/771 & 19/971 | 201/757 & 0/1019 (0.0\%) & 0/216 & 0/720 & 0/144 & 36/36\\
+V1: Numeric match anywhere & 0/1051 | 412/677 & 57/1183 | 337/545 & 87/2525 | 571/931 & 0/108 & 360/360 & 72/72 & 36/36\\
+V2: Number + 5 fields (unanchored) & 0/1051 | 129/677 & 65/1183 | 62/545 & 114/2525 | 134/931 & 0/108 & 72/360 & 36/72 & 36/36\\
+V3: Panel-only anchor & 0/1051 | 88/677 & 66/1183 | 22/545 & 114/2525 | 44/931 & 0/108 & 0/360 & 36/72 & 36/36\\
+V4: Full-scope + passage gate (ours) & 0/1051 | 0/677 & 146/1183 | 14/545 & 114/2525 | 43/931 & 0/108 & 0/360 & 0/72 & 0/36\\
+V5: Calibrated L2 logistic (claim-only) & 0/1051 | 88/677 & 66/1183 | 22/545 & 114/2525 | 43/931 & 0/108 & 0/360 & 0/72 & 36/36\\
+V5 + Passage Gate (symmetric ablation) & 0/1051 | 0/677 & 146/1183 | 14/545 & 114/2525 | 43/931 & 0/108 & 0/360 & 0/72 & 0/36\\
 \bottomrule
 \end{tabular}

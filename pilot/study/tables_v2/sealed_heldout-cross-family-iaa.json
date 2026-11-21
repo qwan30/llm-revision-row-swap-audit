@@ -4,16 +4,16 @@
   "split_role": "sealed_heldout",
   "total_passages": 1728,
   "total_claims": 3456,
-  "disagreement_count_5way": 277,
-  "disagreement_count_binary": 126,
+  "disagreement_count_5way": 256,
+  "disagreement_count_binary": 124,
   "overall_iaa": {
     "parser_vs_cross_family_neural_judge_5way": {
       "n_claims": 3456,
-      "exact_matches": 3179,
-      "disagreements": 277,
-      "raw_agreement": 0.91985,
-      "raw_agreement_pct": 91.98,
-      "cohen_kappa": 0.820575,
+      "exact_matches": 3200,
+      "disagreements": 256,
+      "raw_agreement": 0.925926,
+      "raw_agreement_pct": 92.59,
+      "cohen_kappa": 0.832838,
       "present_labels": [
         "ambiguous",
         "correct",
@@ -24,28 +24,28 @@
       "confusion_matrix": [
         [
           282,
-          75,
-          50,
+          70,
+          48,
           1,
           1
         ],
         [
           25,
-          2393,
-          18,
+          2411,
+          17,
           1,
           0
         ],
         [
           26,
-          26,
-          499,
+          27,
+          502,
           0,
           0
         ],
         [
           7,
-          31,
+          17,
           5,
           2,
           10
@@ -61,37 +61,37 @@
     },
     "parser_vs_cross_family_neural_judge_binary": {
       "n_claims": 3456,
-      "exact_matches": 3330,
-      "disagreements": 126,
-      "raw_agreement": 0.963542,
-      "raw_agreement_pct": 96.35,
-      "cohen_kappa": 0.866141,
+      "exact_matches": 3332,
+      "disagreements": 124,
+      "raw_agreement": 0.96412,
+      "raw_agreement_pct": 96.41,
+      "cohen_kappa": 0.868639,
       "present_labels": [
         "misattributed",
         "not_misattributed"
       ],
       "confusion_matrix": [
         [
-          499,
-          52
+          502,
+          53
         ],
         [
-          74,
-          2831
+          71,
+          2830
         ]
       ]
     },
-    "exact_score_string_agreement": 0.909722
+    "exact_score_string_agreement": 0.916667
   },
   "by_rung_iaa": {
     "L1_preserve": {
       "5way": {
         "n_claims": 1152,
-        "exact_matches": 995,
-        "disagreements": 157,
-        "raw_agreement": 0.863715,
-        "raw_agreement_pct": 86.37,
-        "cohen_kappa": 0.621599,
+        "exact_matches": 1015,
+        "disagreements": 137,
+        "raw_agreement": 0.881076,
+        "raw_agreement_pct": 88.11,
+        "cohen_kappa": 0.659803,
         "present_labels": [
           "ambiguous",
           "correct",
@@ -102,28 +102,28 @@
         "confusion_matrix": [
           [
             137,
-            45,
-            20,
+            39,
+            18,
             0,
             0
           ],
           [
             7,
-            847,
-            14,
+            864,
+            13,
             1,
             0
           ],
           [
             6,
-            16,
-            11,
+            19,
+            14,
             0,
             0
           ],
           [
             6,
-            31,
+            17,
             3,
             0,
             8
@@ -143,19 +143,19 @@
         "disagreements": 59,
         "raw_agreement": 0.948785,
         "raw_agreement_pct": 94.88,
-        "cohen_kappa": 0.246006,
+        "cohen_kappa": 0.295522,
         "present_labels": [
           "misattributed",
           "not_misattributed"
         ],
         "confusion_matrix": [
           [
-            11,
-            22
+            14,
+            25
           ],
           [
-            37,
-            1082
+            34,
+            1079
           ]
         ]
       }
@@ -239,11 +239,11 @@
     "L3_correct_16row": {
       "5way": {
         "n_claims": 1152,
-        "exact_matches": 1055,
-        "disagreements": 97,
-        "raw_agreement": 0.915799,
-        "raw_agreement_pct": 91.58,
-        "cohen_kappa": 0.859158,
+        "exact_matches": 1056,
+        "disagreements": 96,
+        "raw_agreement": 0.916667,
+        "raw_agreement_pct": 91.67,
+        "cohen_kappa": 0.860626,
         "present_labels": [
           "ambiguous",
           "correct",
@@ -254,21 +254,21 @@
         "confusion_matrix": [
           [
             108,
-            24,
+            25,
             22,
             0,
             1
           ],
           [
             16,
-            559,
+            560,
             4,
             0,
             0
           ],
           [
             18,
-            8,
+            6,
             384,
             0,
             0
@@ -291,11 +291,11 @@
       },
       "binary_misattribution": {
         "n_claims": 1152,
-        "exact_matches": 1097,
-        "disagreements": 55,
-        "raw_agreement": 0.952257,
-        "raw_agreement_pct": 95.23,
-        "cohen_kappa": 0.896035,
+        "exact_matches": 1099,
+        "disagreements": 53,
+        "raw_agreement": 0.953993,
+        "raw_agreement_pct": 95.4,
+        "cohen_kappa": 0.899708,
         "present_labels": [
           "misattributed",
           "not_misattributed"
@@ -303,11 +303,11 @@
         "confusion_matrix": [
           [
             384,
-            26
+            24
           ],
           [
             29,
-            713
+            715
           ]
         ]
       }
@@ -393,11 +393,11 @@
     "llama3.1-8b": {
       "5way": {
         "n_claims": 864,
-        "exact_matches": 735,
-        "disagreements": 129,
-        "raw_agreement": 0.850694,
-        "raw_agreement_pct": 85.07,
-        "cohen_kappa": 0.651865,
+        "exact_matches": 749,
+        "disagreements": 115,
+        "raw_agreement": 0.866898,
+        "raw_agreement_pct": 86.69,
+        "cohen_kappa": 0.682867,
         "present_labels": [
           "ambiguous",
           "correct",
@@ -408,28 +408,28 @@
         "confusion_matrix": [
           [
             48,
-            34,
-            19,
+            29,
+            17,
             1,
             0
           ],
           [
             10,
-            592,
-            11,
+            603,
+            10,
             1,
             0
           ],
           [
             11,
-            10,
-            95,
+            13,
+            98,
             0,
             0
           ],
           [
             0,
-            23,
+            14,
             1,
             0,
             8
@@ -449,19 +449,19 @@
         "disagreements": 52,
         "raw_agreement": 0.939815,
         "raw_agreement_pct": 93.98,
-        "cohen_kappa": 0.7502,
+        "cohen_kappa": 0.755198,
         "present_labels": [
           "misattributed",
           "not_misattributed"
         ],
         "confusion_matrix": [
           [
-            95,
-            21
+            98,
+            24
           ],
           [
-            31,
-            717
+            28,
+            714
           ]
         ]
       }
@@ -469,11 +469,11 @@
     "mistral-7b": {
       "5way": {
         "n_claims": 864,
-        "exact_matches": 759,
-        "disagreements": 105,
-        "raw_agreement": 0.878472,
-        "raw_agreement_pct": 87.85,
-        "cohen_kappa": 0.794276,
+        "exact_matches": 766,
+        "disagreements": 98,
+        "raw_agreement": 0.886574,
+        "raw_agreement_pct": 88.66,
+        "cohen_kappa": 0.806615,
         "present_labels": [
           "ambiguous",
           "correct",
@@ -491,21 +491,21 @@
           ],
           [
             12,
-            460,
+            467,
             6,
             0,
             0
           ],
           [
             13,
-            6,
+            4,
             143,
             0,
             0
           ],
           [
             6,
-            6,
+            1,
             4,
             0,
             0
@@ -521,11 +521,11 @@
       },
       "binary_misattribution": {
         "n_claims": 864,
-        "exact_matches": 811,
-        "disagreements": 53,
-        "raw_agreement": 0.938657,
-        "raw_agreement_pct": 93.87,
-        "cohen_kappa": 0.805594,
+        "exact_matches": 813,
+        "disagreements": 51,
+        "raw_agreement": 0.940972,
+        "raw_agreement_pct": 94.1,
+        "cohen_kappa": 0.812116,
         "present_labels": [
           "misattributed",
           "not_misattributed"
@@ -533,11 +533,11 @@
         "confusion_matrix": [
           [
             143,
-            19
+            17
           ],
           [
             34,
-            668
+            670
           ]
         ]
       }
@@ -610,48 +610,37 @@
   "cross_family_audit_120_iaa": {
     "total_claims": 120,
     "label_distribution": {
-      "correct": 89,
+      "correct": 90,
       "ambiguous": 16,
-      "omitted": 1,
       "misattributed": 14
     },
     "parser_vs_judge_5way": {
       "n_claims": 120,
-      "exact_matches": 110,
-      "disagreements": 10,
-      "raw_agreement": 0.916667,
-      "raw_agreement_pct": 91.67,
-      "cohen_kappa": 0.795675,
+      "exact_matches": 111,
+      "disagreements": 9,
+      "raw_agreement": 0.925,
+      "raw_agreement_pct": 92.5,
+      "cohen_kappa": 0.813213,
       "present_labels": [
         "ambiguous",
         "correct",
-        "misattributed",
-        "omitted"
+        "misattributed"
       ],
       "confusion_matrix": [
         [
           9,
           3,
-          4,
-          0
+          4
         ],
         [
           2,
-          87,
-          0,
+          88,
           0
         ],
         [
           0,
           0,
-          14,
-          0
-        ],
-        [
-          0,
-          1,
-          0,
-          0
+          14
         ]
       ]
     },

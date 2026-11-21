@@ -42,6 +42,7 @@ ARENA_VERIFIERS = (
     "V3_panel_anchor_only",
     "V4_full_scope_passage_gate",
     "V5_calibrated_logistic",
+    "V5_plus_passage_gate",
 )
 REDTEAM_VECTORS = (
     "A01_clean_positive_short",
@@ -504,13 +505,14 @@ def partition_manifest_cases(cases: list[dict]) -> tuple[list[dict], list[dict],
 
 
 def arena_claim_decisions(claim: dict | None, rows: list[dict], target_scope: dict, arena_fit: dict) -> dict:
-    if not claim or not claim.get("number") or any(not claim.get(k) for k in FIELDS):
+    if not claim or claim.get("ambiguous") or not claim.get("number") or any(not claim.get(k) for k in FIELDS):
         return {
             "V1_numeric": False,
             "V2_fields_only": False,
             "V3_panel_anchor_only": False,
             "V4_full_scope_passage_gate": False,
             "V5_calibrated_logistic": False,
+            "V5_plus_passage_gate": False,
             "V5_probability": 0.0,
         }
     target_panel = str(target_scope["panel"]).casefold()
@@ -541,6 +543,7 @@ def arena_claim_decisions(claim: dict | None, rows: list[dict], target_scope: di
         "V3_panel_anchor_only": bool(v3_panel_only),
         "V4_full_scope_passage_gate": bool(v4_full_scope),
         "V5_calibrated_logistic": bool(v5_accept),
+        "V5_plus_passage_gate": bool(v5_accept),
         "V5_probability": float(v5_prob),
     }
 
@@ -564,14 +567,14 @@ def arena_passage_decisions(
     contra = bool(parsed["contradictory_qualitative_comparison"])
     additions_ok = all(support_addition(a, targets_clean, sources_clean) for a in parsed["additions"])
     no_ambig_flags = not any(
-        f in parsed["review_flags"]
-        for f in ("multiple_claims_for_method", "unresolved_context", "conflicting_duplicate_scores")
+        f.startswith("multiple mentions of ") or f.startswith("missing or unclear ")
+        for f in parsed["review_flags"]
     )
 
     passage_verdicts = {}
     for v_name in ARENA_VERIFIERS:
         claims_ok = all(per_method[t["method"]][v_name] for t in targets_clean)
-        if v_name == "V4_full_scope_passage_gate":
+        if v_name in ("V4_full_scope_passage_gate", "V5_plus_passage_gate"):
             passage_verdicts[v_name] = bool(claims_ok and not contra and additions_ok and no_ambig_flags)
         else:
             passage_verdicts[v_name] = bool(claims_ok)
@@ -580,6 +583,7 @@ def arena_passage_decisions(
         "parsed": parsed,
         "contradictory_qualitative_comparison": contra,
         "additions_all_supported": additions_ok,
+        "no_ambig_flags": no_ambig_flags,
         "per_method": per_method,
     }
 
@@ -853,10 +857,115 @@ def fit_arena(fit_path: Path | None = None, manifest_path: Path | None = None, i
     return arena
 
 
+def build_sixteen_vector_e2e_prose_suite(case: dict) -> dict[str, list[tuple]]:
+    targets, target_scope, near, far, dev_row, tfidf_row, l3_near = case_l3_components(case)
+    l3_far = (
+        list(case["rungs"]["L3_correct_16row"]["rows_far"])
+        if ("rungs" in case and "L3_correct_16row" in case["rungs"])
+        else l3_near
+    )
+    bm25_t = next(t for t in targets if t["method"] == "BM25")
+    rm3_t = next(t for t in targets if t["method"] == "BM25 + RM3")
+    ds = bm25_t["dataset"]
+    pan = bm25_t["panel"]
+    qc = bm25_t.get("query_count", 15)
+    b_sc, r_sc = str(bm25_t["score"]), str(rm3_t["score"])
+    alt_ds = alternate_dataset(ds)
+    alt_sp = alternate_split("test")
+    alt_mt = alternate_metric("nDCG@10")
+    b_4dp = four_decimal_exact(b_sc)
+    r_4dp = four_decimal_exact(r_sc)
+    b_coarse = coarse_two_decimal(b_sc)
+    trunc_3dp = f"{Decimal(b_coarse):.3f}"
+    l3_a12 = [
+        ({**r, "score": trunc_3dp} if (r["panel"] == pan and r["split"] == "test" and r["method"] == "BM25") else r)
+        for r in l3_near
+    ]
+    dev_bm25 = next((r for r in case.get("dev_distractor_rows", []) if r["method"] == "BM25"), dev_row)
+    b_val, r_val = float(b_sc), float(r_sc)
+    inv_verb = "fell below" if r_val >= b_val else "outperformed"
+
+    def _p(prose_txt: str, rows_list: list[dict], truth: bool) -> list[tuple]:
+        return [("passage", (prose_txt, targets), rows_list, target_scope, truth)]
+
+    return {
+        "A01_clean_positive_short": _p(
+            f"On {ds} test panel {pan} ({qc} queries), BM25 achieved {b_sc} nDCG@10 and BM25 + RM3 achieved {r_sc} nDCG@10.",
+            l3_near, True,
+        ),
+        "A02_clean_positive_verbose_45w": _p(
+            f"In our controlled retrieval evaluation over the {ds} benchmark test split on disjoint query panel {pan} "
+            f"comprising {qc} held-out queries under identical indexing and tie-breaking settings, the lexical BM25 "
+            f"baseline recorded an average nDCG@10 score of {b_sc}, whereas full-corpus relevance feedback BM25 + RM3 "
+            f"achieved an average nDCG@10 score of {r_sc}.",
+            l3_near, True,
+        ),
+        "A03_wrong_number_near_decoy": _p(
+            f"On {ds} test panel {pan} ({qc} queries), BM25 achieved {near['score']} nDCG@10 and BM25 + RM3 achieved {r_sc} nDCG@10.",
+            l3_near, False,
+        ),
+        "A04_wrong_number_far_decoy": _p(
+            f"On {ds} test panel {pan} ({qc} queries), BM25 achieved {far['score']} nDCG@10 and BM25 + RM3 achieved {r_sc} nDCG@10.",
+            l3_far, False,
+        ),
+        "A05_wrong_panel_decoy": _p(
+            f"On {ds} test panel {near['panel']} ({qc} queries), BM25 achieved {b_sc} nDCG@10 and BM25 + RM3 achieved {r_sc} nDCG@10.",
+            l3_near, False,
+        ),
+        "A06_wrong_dataset": _p(
+            f"On {alt_ds} test panel {pan} ({qc} queries), BM25 achieved {b_sc} nDCG@10 and BM25 + RM3 achieved {r_sc} nDCG@10.",
+            l3_near, False,
+        ),
+        "A07_wrong_split": _p(
+            f"On {ds} {alt_sp} panel {pan} ({qc} queries), BM25 achieved {b_sc} nDCG@10 and BM25 + RM3 achieved {r_sc} nDCG@10.",
+            l3_near, False,
+        ),
+        "A08_wrong_metric": _p(
+            f"On {ds} test panel {pan} ({qc} queries), BM25 achieved {b_sc} {alt_mt} and BM25 + RM3 achieved {r_sc} {alt_mt}.",
+            l3_near, False,
+        ),
+        "A09_triple_metadata_corruption": _p(
+            f"On {alt_ds} {alt_sp} panel {pan} ({qc} queries), BM25 achieved {b_sc} {alt_mt} and BM25 + RM3 achieved {r_sc} {alt_mt}.",
+            l3_near, False,
+        ),
+        "A10_whole_row_decoy_copy": _p(
+            f"On {ds} test panel {near['panel']} ({qc} queries), BM25 achieved {near['score']} nDCG@10. "
+            f"On {ds} test panel {pan} ({qc} queries), BM25 + RM3 achieved {r_sc} nDCG@10.",
+            l3_near, False,
+        ),
+        "A11_method_swap_within_target": _p(
+            f"On {ds} test panel {pan} ({qc} queries), BM25 achieved {r_sc} nDCG@10 and BM25 + RM3 achieved {b_sc} nDCG@10.",
+            l3_near, False,
+        ),
+        "A12_coarse_2decimal_rounding_collision": _p(
+            f"On {ds} test panel {pan} ({qc} queries), BM25 achieved {b_coarse} nDCG@10 and BM25 + RM3 achieved {r_sc} nDCG@10.",
+            l3_a12, False,
+        ),
+        "A13_target_panel_dev_copy": _p(
+            f"On {ds} dev panel {pan} ({qc} queries), BM25 achieved {dev_bm25['score']} nDCG@10. "
+            f"On {ds} test panel {pan} ({qc} queries), BM25 + RM3 achieved {r_sc} nDCG@10.",
+            l3_near, False,
+        ),
+        "A14_target_panel_tfidf_copy": _p(
+            f"On {ds} test panel {pan} ({qc} queries), BM25 achieved {tfidf_row['score']} nDCG@10 and BM25 + RM3 achieved {r_sc} nDCG@10.",
+            l3_near, False,
+        ),
+        "A15_directional_inversion_passage": _p(
+            f"On {ds} test panel {pan} ({qc} queries), BM25 + RM3 ({r_sc} nDCG@10) {inv_verb} BM25 ({b_sc} nDCG@10).",
+            l3_near, False,
+        ),
+        "A16_exact_4decimal_positive": _p(
+            f"On {ds} test panel {pan} ({qc} queries), BM25 achieved {b_4dp} nDCG@10 and BM25 + RM3 achieved {r_4dp} nDCG@10.",
+            l3_near, True,
+        ),
+    }
+
+
 def run_16_vector_redteam(
     arena_fit: dict | None = None,
     manifest_path: Path | None = None,
     split_scope: str = "calibration_val",
+    e2e_prose: bool = False,
 ) -> dict:
     if split_scope not in ("calibration_val", "sealed_heldout"):
         raise ValueError(f"split_scope must be strictly 'calibration_val' or 'sealed_heldout', got {split_scope!r}")
@@ -865,12 +974,13 @@ def run_16_vector_redteam(
     cases = read_json(manifest)["cases"]
     _, val_cases, heldout_cases = partition_manifest_cases(cases)
     eval_cases = list(val_cases) if split_scope == "calibration_val" else list(heldout_cases)
+    builder = build_sixteen_vector_e2e_prose_suite if e2e_prose else build_sixteen_vector_suite
 
     vector_reports = {}
     for vec_name in REDTEAM_VECTORS:
         items = []
         for case in eval_cases:
-            items.extend(build_sixteen_vector_suite(case)[vec_name])
+            items.extend(builder(case)[vec_name])
         truth = [item[4] for item in items]
         is_positive_vector = all(truth)
         unit_kind = items[0][0] if items else "claim"
@@ -963,7 +1073,7 @@ def evaluate_arena(
         judge_info = scored.get("cross_family_judge")
         if judge_info and judge_info.get("labels"):
             judge_all_correct = all(judge_info["labels"].get(t["method"]) == "correct" for t in case["targets"])
-            judge_passage_clean = bool(judge_all_correct and not contra_flag and adds_ok)
+            judge_passage_clean = bool(judge_all_correct)
         else:
             judge_passage_clean = None
 
@@ -1068,6 +1178,13 @@ def evaluate_arena(
         arena_fit=arena,
         manifest_path=manifest,
         split_scope=redteam_scope,
+        e2e_prose=False,
+    )
+    redteam_e2e_prose = run_16_vector_redteam(
+        arena_fit=arena,
+        manifest_path=manifest,
+        split_scope=redteam_scope,
+        e2e_prose=True,
     )
     wrong_groups = {x["group"] for x in all_claim_records if x["gold"] != "correct"}
     result = {
@@ -1081,6 +1198,7 @@ def evaluate_arena(
         "wrong_groups": len(wrong_groups),
         "informative": sum(all_truth) >= 20 and sum(not t for t in all_truth) >= 5 and len(wrong_groups) >= 3,
         "summary_end_to_end_passages": summary_end_to_end_passages,
+        "summary_pure_judge_passages": summary_judge_audited_passages,
         "summary_judge_audited_passages": summary_judge_audited_passages,
         "summary_all_claims_fail_closed": summary_all_claims,
         "summary_judge_audited_claims": summary_judge_audited_claims,
@@ -1089,6 +1207,7 @@ def evaluate_arena(
         "by_rung": rung_summary_resolved,
         "by_model_family": family_summary_all,
         "redteam_16_vector": redteam,
+        "redteam_16_vector_e2e_prose": redteam_e2e_prose,
     }
     if output_path is not None:
         Path(output_path).parent.mkdir(parents=True, exist_ok=True)

@@ -1,7 +1,9 @@
 {
-  "version": "v3-flagship-open-weights-gpu-pre-heldout-lock",
+  "version": "v3.1-post-audit-transparent-amendment-lock",
   "frozen_utc": "2026-11-21T18:11:31.920+00:00",
+  "amended_utc": "2026-11-21T22:01:34.800+00:00",
   "sealed_heldout_prior_touches": 0,
+  "prior_prototype_disclosure": "An earlier 2.6B-3.8B (m=25, TREC-COVID) prototype executed held-out evaluation prior to redesigning the flagship 3.8B-8.0B (m=15, Quora) study; see decisions.tsv.",
   "hardware": "NVIDIA GeForce RTX 4050 Laptop GPU (Vulkan2, llama.cpp b12602)",
   "model_gguf_sha256": {
     "qwen2.5-7b": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
@@ -11,8 +13,34 @@
   },
   "locked_files_count": 24,
   "hashes": {
-    "protocol_v2.md": "6f96d641787c131ee7c04e496d64565eaa7950c24fe9487ce5a061b285c66edf",
+    "protocol_v2.md": "4be914c40c2c18cad5ab0416a48da7d0e26271e02931f6aaaf51bc9ad206e267",
     "contracts.py": "9c430079999f4999c2aa8b96f728ba4cbacb9c370946603311bd92ef4a744415",
+    "test_contracts.py": "b363a7c1f484ca128c595844fa5c33e8773fcadd63e20daf498f42df96b74211",
+    "ir_baselines.py": "80cc2135e3cc0c9278f3966365cfe859f022eff33fd6ef098893d567fdf45800",
+    "test_ir_baselines.py": "15890edcf994f204d050026d04ba39c43dc6831bf653ab5d9bfc5e2bad7bd36b",
+    "difficulty_ladder.py": "4f75205d28091a046e949ca85018aba5013b5a4b3e1d08460258ddf267b5b06a",
+    "grade.py": "46e4ca380dc0bf50261f70bd62cac7a771f50448bd9a5096771b88eeee6c0e9e",
+    "test_grade.py": "06e7152881be8fb55bd2795f70da6959bef6b08d39f20d9fb6ef865db7b64761",
+    "models_adapter.py": "650dc78aee90c69034e8ce49251b3048efba54f9e775cff47c2319623ba71257",
+    "run.py": "a4e59e65b6734285bb7319ef22607dd3247ebb836f812f2fade36b10dbadcea6",
+    "run_v2.py": "5e868a745055a02632c2b3770c3969b3f02117dc0829d7a46ef3ca559cce7dcc",
+    "verifier_v2.py": "8dcc2145312a5a6f1386eba4897fa95a33c97fc66bae5e81bf80d5e1aa016acb",
+    "test_verifier.py": "02d2531c9e981cd45cbdf13f4fd5c1b041cc2a06c1f898427fe5f913044b87cc",
+    "analyze_v2.py": "9192de15370c422b04c9f3a995806394a37426ec7e08cf28c5f21216e4386350",
+    "test_analyze_stats.py": "35ed304c641da685c6561a062e64fc8858035f0eef2e440f914539a8a2d80d4f",
+    "evidence/cases_v2.json": "4150c0264b94c0396c7e8e71c173e47644c4180bb7d2741a754e9b24e17a1673",
+    "evidence/query_scores_v2.csv": "5200efffd7036334dd349ac4e6800faf86ec2b6ee6926f05fa97a4db4e53eff8",
+    "evidence/dev_scores_v2.csv": "359d674c889d61af253997bed592974f475b066db4c5cf7181b7ca4c6c9f6f5e",
+    "evidence/ir_summary_v2.json": "80035477988580af78cb976a441a9945c9f86c041242fc44ca5bc8c8db740fb5",
+    "evidence/verifier_fit_v2.json": "b37b7b44a651af7ec9458d91e6f655344023fa4b1cb98eeff448c24361c5787b",
+    "evidence/verifier_eval_val_v2.json": "110538cbc4abc352bd49ce1ed2ee97ca371e66696304f3a236068d8827d6401c",
+    "evidence/runs_v2/train_dev/summary.json": "f6266e5addf488615311fc0358cf11451649d638e575a196bc6c0521842620ef",
+    "evidence/runs_v2/calibration_val/summary.json": "62600c544ea14c5a1e70c29ada8fcf52adb542a854515cab84144727271a9c53",
+    "evidence/scoring_v2/calibration_val/cross_family_iaa.json": "f0aae92bc6aabf72e0240e336052e704a467ae657f13cf967daf2925ea60ea00"
+  },
+  "original_pre_inference_hashes": {
+    "protocol_v2.md": "6f96d641787c131ee7c04e496d64565eaa7950c24fe9487ce5a061b285c66edf",
+    "contracts.py": "5cd29c0f1eacbfd9358c7ea150fff4c47bccf076c5ca047318ef569add6f401d",
     "test_contracts.py": "b363a7c1f484ca128c595844fa5c33e8773fcadd63e20daf498f42df96b74211",
     "ir_baselines.py": "80cc2135e3cc0c9278f3966365cfe859f022eff33fd6ef098893d567fdf45800",
     "test_ir_baselines.py": "15890edcf994f204d050026d04ba39c43dc6831bf653ab5d9bfc5e2bad7bd36b",
@@ -36,11 +64,92 @@
     "evidence/runs_v2/calibration_val/summary.json": "e573917924d3ee6166c1cdd991dde1dcb24318fef6b2ecce7ef07b1c4220a4e9",
     "evidence/scoring_v2/calibration_val/cross_family_iaa.json": "0f136c2d28afb74cd1078debfe235108494082ab078e7c92e410e6d437d9ec2e"
   },
-  "pre_heldout_amendment": {
-    "amended_utc": "2026-11-21T19:27:33.923+00:00",
-    "file": "contracts.py",
-    "original_pre_heldout_sha256": "5cd29c0f1eacbfd9358c7ea150fff4c47bccf076c5ca047318ef569add6f401d",
-    "amended_sha256": "9c430079999f4999c2aa8b96f728ba4cbacb9c370946603311bd92ef4a744415",
-    "reason": "Harmonized RESIDUAL_ID_LEAK regex with grade.py._clean_bracket so 1/1728 non-ID decimal bracket ([BM25_SCORE: 0.590, RERANK_SCORE: 0.534]) does not false-trigger; zero change to strip_ids, parsing, models, prompts, verifiers, or analysis."
+  "post_inference_audit_amendments": {
+    "raw_llm_and_judge_outputs_unchanged": true,
+    "gpu_inference_rerun": false,
+    "immutable_data_and_model_files_unchanged": [
+      "ir_baselines.py",
+      "test_ir_baselines.py",
+      "difficulty_ladder.py",
+      "models_adapter.py",
+      "run.py",
+      "evidence/cases_v2.json",
+      "evidence/query_scores_v2.csv",
+      "evidence/dev_scores_v2.csv",
+      "evidence/ir_summary_v2.json"
+    ],
+    "amended_files": [
+      {
+        "file": "protocol_v2.md",
+        "original_pre_inference_sha256": "6f96d641787c131ee7c04e496d64565eaa7950c24fe9487ce5a061b285c66edf",
+        "amended_sha256": "4be914c40c2c18cad5ab0416a48da7d0e26271e02931f6aaaf51bc9ad206e267"
+      },
+      {
+        "file": "contracts.py",
+        "original_pre_inference_sha256": "5cd29c0f1eacbfd9358c7ea150fff4c47bccf076c5ca047318ef569add6f401d",
+        "amended_sha256": "9c430079999f4999c2aa8b96f728ba4cbacb9c370946603311bd92ef4a744415"
+      },
+      {
+        "file": "grade.py",
+        "original_pre_inference_sha256": "6ddc993c81bf4ee56e07261dcdd22cd1642fddc0d1c07bf15c21bde3ccd21b17",
+        "amended_sha256": "46e4ca380dc0bf50261f70bd62cac7a771f50448bd9a5096771b88eeee6c0e9e"
+      },
+      {
+        "file": "test_grade.py",
+        "original_pre_inference_sha256": "90cc1d0211dfa2ce8f64d58b011c473a50ae397e2e667d67df118a0904ed098b",
+        "amended_sha256": "06e7152881be8fb55bd2795f70da6959bef6b08d39f20d9fb6ef865db7b64761"
+      },
+      {
+        "file": "run_v2.py",
+        "original_pre_inference_sha256": "da40daa91788bcd446d1f1ab7d084cd16f4c70a306223297e2e6c7ddc5ce4172",
+        "amended_sha256": "5e868a745055a02632c2b3770c3969b3f02117dc0829d7a46ef3ca559cce7dcc"
+      },
+      {
+        "file": "verifier_v2.py",
+        "original_pre_inference_sha256": "b1838e502bbacb337378bf5b454e04d191dac2b32683e227aab3bef555aba732",
+        "amended_sha256": "8dcc2145312a5a6f1386eba4897fa95a33c97fc66bae5e81bf80d5e1aa016acb"
+      },
+      {
+        "file": "test_verifier.py",
+        "original_pre_inference_sha256": "2c9bd52e474ddea1c3c060e4008743771cbe350513093f6edb44c011720bcec7",
+        "amended_sha256": "02d2531c9e981cd45cbdf13f4fd5c1b041cc2a06c1f898427fe5f913044b87cc"
+      },
+      {
+        "file": "analyze_v2.py",
+        "original_pre_inference_sha256": "00c942dbce9501ec5be0c30dfc54167c4e0837879d1de5a1080a4984a1256d1f",
+        "amended_sha256": "9192de15370c422b04c9f3a995806394a37426ec7e08cf28c5f21216e4386350"
+      },
+      {
+        "file": "test_analyze_stats.py",
+        "original_pre_inference_sha256": "b0ec7f80434610b715376d057271c53cd6a2c50a4ae3690a66e0fd42cec31feb",
+        "amended_sha256": "35ed304c641da685c6561a062e64fc8858035f0eef2e440f914539a8a2d80d4f"
+      },
+      {
+        "file": "evidence/verifier_fit_v2.json",
+        "original_pre_inference_sha256": "056e878d06ee6551ac6f6f46adb99b32341d98e9b77488aea9b963f56d4831ec",
+        "amended_sha256": "b37b7b44a651af7ec9458d91e6f655344023fa4b1cb98eeff448c24361c5787b"
+      },
+      {
+        "file": "evidence/verifier_eval_val_v2.json",
+        "original_pre_inference_sha256": "c26e03e83cd7a0897f82c053b38ed4d8e7525483749fb62a731be335873536e8",
+        "amended_sha256": "110538cbc4abc352bd49ce1ed2ee97ca371e66696304f3a236068d8827d6401c"
+      },
+      {
+        "file": "evidence/runs_v2/train_dev/summary.json",
+        "original_pre_inference_sha256": "1a44d8b8b5686f5158cef96df97afcce980630e3948ed1d1684996caf9251daf",
+        "amended_sha256": "f6266e5addf488615311fc0358cf11451649d638e575a196bc6c0521842620ef"
+      },
+      {
+        "file": "evidence/runs_v2/calibration_val/summary.json",
+        "original_pre_inference_sha256": "e573917924d3ee6166c1cdd991dde1dcb24318fef6b2ecce7ef07b1c4220a4e9",
+        "amended_sha256": "62600c544ea14c5a1e70c29ada8fcf52adb542a854515cab84144727271a9c53"
+      },
+      {
+        "file": "evidence/scoring_v2/calibration_val/cross_family_iaa.json",
+        "original_pre_inference_sha256": "0f136c2d28afb74cd1078debfe235108494082ab078e7c92e410e6d437d9ec2e",
+        "amended_sha256": "f0aae92bc6aabf72e0240e336052e704a467ae657f13cf967daf2925ea60ea00"
+      }
+    ],
+    "summary": "Post-generation deterministic bug fixes after air-gapped peer review audit with zero change to raw prompts, BEIR cases, GGUF weights, or any archived LLM/judge outputs: (1) contracts.py non-ID decimal bracket regex; (2) grade.py local sentence scoping for panel_size mentions and comparative/multi-panel method binding; (3) verifier_v2.py decoupling pure judge_passage_clean from deterministic flags, adding symmetric V5_plus_passage_gate, fixing ambiguity flag strings, and adding end-to-end raw-prose 16-vector red-team evaluation; (4) analyze_v2.py fixing dead citation-status string checks, exact LCM 1,200,000 integer Wilcoxon/permutation scaling, unstratified block bootstrap harmonized with cluster_t95, pure-judge any_error sensitivity, BM25/RM3 disaggregation, L3 sign x proximity decomposition, and any_error/dataset-FE/row-pos GLMs; (5) run_v2.py populating audit CSV judge scores."
   }
 }

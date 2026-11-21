@@ -446,6 +446,33 @@ def run_cross_family_adjudication(
         j_rerank = j_row["labels"][rerank_method]
         cal_p.extend([p_bm25, p_rerank])
         cal_j.extend([j_bm25, j_rerank])
+        def _pick_judge_score(parsed_obj: dict, method_name: str, t_pan: str) -> str:
+            raw_c = parsed_obj.get("claims")
+            if isinstance(raw_c, list):
+                cands = []
+                for it in raw_c:
+                    if not isinstance(it, dict) or _norm_judge_method(it.get("method")) != method_name:
+                        continue
+                    num = _norm_judge_score(it.get("score"))
+                    if not num:
+                        continue
+                    pan_v = _norm_judge_val(it.get("panel")) or ""
+                    pm = re.search(r"\b([A-Z]{4})\b", pan_v.upper())
+                    pan_v = pm.group(1) if pm else pan_v.upper()
+                    sp_v = (_norm_judge_val(it.get("split")) or "").lower()
+                    cands.append((pan_v, sp_v, num))
+                exact_tp = [x[2] for x in cands if x[0] == t_pan and x[1] == "test"]
+                if exact_tp:
+                    return exact_tp[0]
+                same_p = [x[2] for x in cands if x[0] == t_pan]
+                if same_p:
+                    return same_p[0]
+                if cands:
+                    return cands[0][2]
+            legacy_k = "bm25_score" if method_name == "BM25" else "rm3_score"
+            return _norm_judge_score(parsed_obj.get(legacy_k)) or ""
+
+        target_pan_u = str(item["targets"][0]["panel"]).upper()
         cal_rows.append({
             "sample_index": idx,
             "blind_id": gid,
@@ -459,8 +486,8 @@ def run_cross_family_adjudication(
             "rerank_target_score": t_scores[rerank_method],
             "parser_bm25_score": c_bm25.get("number") if c_bm25 else "",
             "parser_rerank_score": c_rerank.get("number") if c_rerank else "",
-            "judge_bm25_score": _norm_judge_score(j_row["parsed"].get("bm25_score")) or "",
-            "judge_rerank_score": _norm_judge_score(j_row["parsed"].get("rm3_score")) or "",
+            "judge_bm25_score": _pick_judge_score(j_row["parsed"], "BM25", target_pan_u),
+            "judge_rerank_score": _pick_judge_score(j_row["parsed"], rerank_method, target_pan_u),
             "parser_bm25_label": p_bm25,
             "parser_rerank_label": p_rerank,
             "judge_bm25_label": j_bm25,

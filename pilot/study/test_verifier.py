@@ -165,16 +165,37 @@ class VerifierV3ArenaTest(unittest.TestCase):
                 "V3_panel_anchor_only",
                 "V4_full_scope_passage_gate",
                 "V5_calibrated_logistic",
+                "V5_plus_passage_gate",
             ),
         )
         claim = None
         v_none = arena_claim_decisions(claim, self.sample_case["targets"], make_target_scope(self.sample_case), self.arena)
         self.assertFalse(any(v_none[v] for v in ARENA_VERIFIERS))
+        ambig_claim = {**self.sample_case["targets"][0], "number": self.sample_case["targets"][0]["score"], "ambiguous": True}
+        v_amb = arena_claim_decisions(ambig_claim, self.sample_case["targets"], make_target_scope(self.sample_case), self.arena)
+        self.assertFalse(any(v_amb[v] for v in ARENA_VERIFIERS))
 
     def test_11_synthesize_balanced_examples_unique(self):
         pairs = synthesize_balanced_examples(self.sample_case)
         self.assertTrue(any(p["label"] for p in pairs))
         self.assertTrue(any(not p["label"] for p in pairs))
+
+    def test_12_e2e_prose_redteam_and_symmetric_v5_passage_gate(self):
+        e2e = run_16_vector_redteam(self.arena, manifest_path=self.manifest_path, split_scope="calibration_val", e2e_prose=True)
+        for pos_vec in ("A01_clean_positive_short", "A02_clean_positive_verbose_45w", "A16_exact_4decimal_positive"):
+            self.assertEqual(e2e["vectors"][pos_vec]["verifiers"]["V4_full_scope_passage_gate"]["false_rejection_rate"], 0.0)
+            self.assertEqual(e2e["vectors"][pos_vec]["verifiers"]["V5_plus_passage_gate"]["false_rejection_rate"], 0.0)
+        for neg_vec in (
+            "A03_wrong_number_near_decoy",
+            "A10_whole_row_decoy_copy",
+            "A12_coarse_2decimal_rounding_collision",
+            "A13_target_panel_dev_copy",
+            "A14_target_panel_tfidf_copy",
+            "A15_directional_inversion_passage",
+        ):
+            self.assertEqual(e2e["vectors"][neg_vec]["verifiers"]["V4_full_scope_passage_gate"]["false_acceptance_rate"], 0.0)
+            self.assertEqual(e2e["vectors"][neg_vec]["verifiers"]["V5_plus_passage_gate"]["false_acceptance_rate"], 0.0)
+        self.assertEqual(e2e["vectors"]["A15_directional_inversion_passage"]["verifiers"]["V5_calibrated_logistic"]["false_acceptance_rate"], 1.0)
 
 
 if __name__ == "__main__":

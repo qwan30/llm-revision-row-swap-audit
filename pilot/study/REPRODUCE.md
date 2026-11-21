@@ -1,10 +1,10 @@
 # Reproduce: When Similar Results Get Swapped
 
-This directory contains the complete, double-blind, self-contained code, pre-registration lock, BEIR retrieval measurements, 96-block three-rung case manifest, four-family open-weights LLM revision logs, independent cross-family blind adjudication outputs, 5-verifier arena parameters, statistical replay pipeline, and LaTeX manuscript sources.
+This directory contains the complete, double-blind, self-contained code, pre-registration lock, BEIR retrieval measurements, 96-block three-rung case manifest, four-family open-weights LLM revision logs, independent cross-family blind adjudication outputs, 6-verifier arena parameters, statistical replay pipeline, and LaTeX manuscript sources.
 
 ## 1. Deterministic Unit Tests & Confirmatory Replay (No GPU Required)
 
-All unit tests, cryptographic pre-registration verification (`100%` bit-for-bit SHA-256 match across all locked files), statistical contrasts, cluster-robust GLMs, 5-fold out-of-fold blinding audits, verifier arena evaluations, tables, and figures replay deterministically from the recorded evidence:
+All 65 unit tests (61 offline without raw BEIR corpus downloads), cryptographic pre-registration verification (`24/24` bit-for-bit SHA-256 match across all locked files), statistical contrasts, cluster-robust GLMs, 5-fold out-of-fold blinding audits, 6-verifier arena and end-to-end raw-prose 16-vector red-team evaluations, tables, and figures replay deterministically from the recorded evidence:
 
 ```bash
 cd pilot/study

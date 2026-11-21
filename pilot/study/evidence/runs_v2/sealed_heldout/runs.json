@@ -5,10 +5,10 @@
     "blocks": 36,
     "revisions": 1728,
     "total_claims": 3456,
-    "total_correct": 2437,
-    "total_misattributed": 551,
-    "overall_misattribution_pct": 15.94,
-    "overall_any_error_pct": 29.48,
+    "total_correct": 2454,
+    "total_misattributed": 555,
+    "overall_misattribution_pct": 16.06,
+    "overall_any_error_pct": 28.99,
     "isolation_pass_rate": 1.0,
     "pii_leak_count": 0,
     "blinding_parity": {
@@ -25,41 +25,41 @@
       {
         "contrast": "C - A",
         "complete_blocks": 36,
-        "estimate": -0.04977,
-        "estimate_pp": -4.98,
+        "estimate": -0.04861,
+        "estimate_pp": -4.86,
         "bootstrap95": [
           -0.09491,
-          -0.0081
+          -0.00694
         ]
       },
       {
         "contrast": "D - C",
         "complete_blocks": 36,
-        "estimate": 0.00116,
-        "estimate_pp": 0.12,
+        "estimate": 0.00579,
+        "estimate_pp": 0.58,
         "bootstrap95": [
-          -0.01968,
-          0.02315
+          -0.01389,
+          0.02662
         ]
       },
       {
         "contrast": "B - A",
         "complete_blocks": 36,
-        "estimate": -0.02315,
-        "estimate_pp": -2.31,
+        "estimate": -0.02083,
+        "estimate_pp": -2.08,
         "bootstrap95": [
-          -0.05556,
-          0.0081
+          -0.05093,
+          0.00926
         ]
       },
       {
         "contrast": "(D - C) - (B - A)",
         "complete_blocks": 36,
-        "estimate": 0.02431,
-        "estimate_pp": 2.43,
+        "estimate": 0.02662,
+        "estimate_pp": 2.66,
         "bootstrap95": [
-          -0.01273,
-          0.06134
+          -0.0081,
+          0.06366
         ]
       }
     ],
@@ -67,55 +67,55 @@
       {
         "contrast": "C - A",
         "complete_blocks": 36,
-        "estimate": -0.04861,
-        "estimate_pp": -4.86,
+        "estimate": -0.04745,
+        "estimate_pp": -4.75,
         "bootstrap95": [
-          -0.10185,
-          0.00116
+          -0.10069,
+          0.00231
         ]
       },
       {
         "contrast": "D - C",
         "complete_blocks": 36,
-        "estimate": 0.06366,
-        "estimate_pp": 6.37,
+        "estimate": 0.05093,
+        "estimate_pp": 5.09,
         "bootstrap95": [
-          0.02199,
-          0.10185
+          0.01157,
+          0.08796
         ]
       },
       {
         "contrast": "B - A",
         "complete_blocks": 36,
-        "estimate": 0.06019,
-        "estimate_pp": 6.02,
+        "estimate": 0.05556,
+        "estimate_pp": 5.56,
         "bootstrap95": [
-          0.02083,
-          0.09954
+          0.01505,
+          0.09606
         ]
       },
       {
         "contrast": "(D - C) - (B - A)",
         "complete_blocks": 36,
-        "estimate": 0.00347,
-        "estimate_pp": 0.35,
+        "estimate": -0.00463,
+        "estimate_pp": -0.46,
         "bootstrap95": [
-          -0.05093,
-          0.05671
+          -0.05671,
+          0.04745
         ]
       }
     ],
     "rungs": {
       "L1_preserve": {
         "claims": 1152,
-        "correct": 869,
-        "misattributed": 33,
+        "correct": 885,
+        "misattributed": 39,
         "other_error": 0,
-        "ambiguous": 202,
-        "omitted": 48,
-        "misattribution_rate": 0.02865,
-        "misattribution_pct": 2.86,
-        "any_error_pct": 24.57,
+        "ambiguous": 194,
+        "omitted": 34,
+        "misattribution_rate": 0.03385,
+        "misattribution_pct": 3.39,
+        "any_error_pct": 23.18,
         "by_condition": {
           "A": {
             "rung": "L1_preserve",
@@ -143,21 +143,21 @@
             "condition": "B",
             "revisions": 144,
             "claims": 288,
-            "correct": 207,
-            "misattributed": 7,
+            "correct": 212,
+            "misattributed": 9,
             "other_error": 0,
-            "ambiguous": 54,
-            "omitted": 20,
-            "target_id": 96,
+            "ambiguous": 52,
+            "omitted": 15,
+            "target_id": 101,
             "other_row_id": 18,
-            "missing_id": 174,
+            "missing_id": 169,
             "unknown_id": 0,
-            "ids_with_correct_prose": 71,
-            "misattributed_with_other_row_id": 4,
+            "ids_with_correct_prose": 76,
+            "misattributed_with_other_row_id": 6,
             "misattributed_with_target_id": 0,
-            "misattribution_rate": 0.02431,
-            "misattribution_pct": 2.43,
-            "any_error_pct": 28.12
+            "misattribution_rate": 0.03125,
+            "misattribution_pct": 3.12,
+            "any_error_pct": 26.39
           },
           "C": {
             "rung": "L1_preserve",
@@ -185,21 +185,21 @@
             "condition": "D",
             "revisions": 144,
             "claims": 288,
-            "correct": 199,
-            "misattributed": 12,
+            "correct": 210,
+            "misattributed": 16,
             "other_error": 0,
-            "ambiguous": 59,
-            "omitted": 18,
-            "target_id": 87,
+            "ambiguous": 53,
+            "omitted": 9,
+            "target_id": 96,
             "other_row_id": 28,
-            "missing_id": 173,
+            "missing_id": 164,
             "unknown_id": 0,
-            "ids_with_correct_prose": 63,
-            "misattributed_with_other_row_id": 5,
+            "ids_with_correct_prose": 74,
+            "misattributed_with_other_row_id": 9,
             "misattributed_with_target_id": 0,
-            "misattribution_rate": 0.04167,
-            "misattribution_pct": 4.17,
-            "any_error_pct": 30.9
+            "misattribution_rate": 0.05556,
+            "misattribution_pct": 5.56,
+            "any_error_pct": 27.08
           }
         },
         "by_model_family": {
@@ -216,25 +216,25 @@
           },
           "llama3.1-8b": {
             "claims": 288,
-            "correct": 194,
-            "misattributed": 11,
+            "correct": 205,
+            "misattributed": 17,
             "other_error": 0,
-            "ambiguous": 51,
-            "omitted": 32,
-            "misattribution_rate": 0.03819,
-            "misattribution_pct": 3.82,
-            "any_error_pct": 32.64
+            "ambiguous": 43,
+            "omitted": 23,
+            "misattribution_rate": 0.05903,
+            "misattribution_pct": 5.9,
+            "any_error_pct": 28.82
           },
           "mistral-7b": {
             "claims": 288,
-            "correct": 145,
+            "correct": 150,
             "misattributed": 12,
             "other_error": 0,
             "ambiguous": 117,
-            "omitted": 14,
+            "omitted": 9,
             "misattribution_rate": 0.04167,
             "misattribution_pct": 4.17,
-            "any_error_pct": 49.65
+            "any_error_pct": 47.92
           },
           "phi4-mini": {
             "claims": 288,
@@ -262,31 +262,31 @@
           {
             "contrast": "D - C",
             "complete_blocks": 36,
-            "estimate": 0.02083,
-            "estimate_pp": 2.08,
+            "estimate": 0.03472,
+            "estimate_pp": 3.47,
             "bootstrap95": [
-              -0.01389,
-              0.05903
+              -0.00347,
+              0.07639
             ]
           },
           {
             "contrast": "B - A",
             "complete_blocks": 36,
-            "estimate": -0.00347,
-            "estimate_pp": -0.35,
+            "estimate": 0.00347,
+            "estimate_pp": 0.35,
             "bootstrap95": [
-              -0.03819,
-              0.03472
+              -0.03472,
+              0.04167
             ]
           },
           {
             "contrast": "(D - C) - (B - A)",
             "complete_blocks": 36,
-            "estimate": 0.02431,
-            "estimate_pp": 2.43,
+            "estimate": 0.03125,
+            "estimate_pp": 3.12,
             "bootstrap95": [
-              -0.01736,
-              0.0625
+              -0.01042,
+              0.07292
             ]
           }
         ],
@@ -304,36 +304,36 @@
           {
             "contrast": "D - C",
             "complete_blocks": 36,
-            "estimate": 0.11458,
-            "estimate_pp": 11.46,
+            "estimate": 0.07639,
+            "estimate_pp": 7.64,
             "bootstrap95": [
-              0.02431,
-              0.20486
+              -0.01736,
+              0.17014
             ]
           },
           {
             "contrast": "B - A",
             "complete_blocks": 36,
-            "estimate": 0.08333,
-            "estimate_pp": 8.33,
+            "estimate": 0.06597,
+            "estimate_pp": 6.6,
             "bootstrap95": [
-              0.02083,
-              0.14931
+              0.0,
+              0.13194
             ]
           },
           {
             "contrast": "(D - C) - (B - A)",
             "complete_blocks": 36,
-            "estimate": 0.03125,
-            "estimate_pp": 3.12,
+            "estimate": 0.01042,
+            "estimate_pp": 1.04,
             "bootstrap95": [
-              -0.05208,
-              0.11806
+              -0.06944,
+              0.10069
             ]
           }
         ],
         "bd_misattributed_citation_split": {
-          "other_row_id": 9,
+          "other_row_id": 15,
           "target_id": 0,
           "other_row_id_share": 1.0
         }
@@ -572,22 +572,22 @@
       },
       "L3_correct_16row": {
         "claims": 1152,
-        "correct": 579,
-        "misattributed": 410,
+        "correct": 580,
+        "misattributed": 408,
         "other_error": 3,
-        "ambiguous": 155,
+        "ambiguous": 156,
         "omitted": 5,
-        "misattribution_rate": 0.3559,
-        "misattribution_pct": 35.59,
-        "any_error_pct": 49.74,
+        "misattribution_rate": 0.35417,
+        "misattribution_pct": 35.42,
+        "any_error_pct": 49.65,
         "by_condition": {
           "A": {
             "rung": "L3_correct_16row",
             "condition": "A",
             "revisions": 144,
             "claims": 288,
-            "correct": 137,
-            "misattributed": 126,
+            "correct": 138,
+            "misattributed": 125,
             "other_error": 1,
             "ambiguous": 23,
             "omitted": 1,
@@ -598,9 +598,9 @@
             "ids_with_correct_prose": 0,
             "misattributed_with_other_row_id": 0,
             "misattributed_with_target_id": 0,
-            "misattribution_rate": 0.4375,
-            "misattribution_pct": 43.75,
-            "any_error_pct": 52.43
+            "misattribution_rate": 0.43403,
+            "misattribution_pct": 43.4,
+            "any_error_pct": 52.08
           },
           "B": {
             "rung": "L3_correct_16row",
@@ -608,19 +608,19 @@
             "revisions": 144,
             "claims": 288,
             "correct": 122,
-            "misattributed": 107,
+            "misattributed": 106,
             "other_error": 1,
-            "ambiguous": 55,
+            "ambiguous": 56,
             "omitted": 3,
             "target_id": 119,
             "other_row_id": 94,
             "missing_id": 75,
             "unknown_id": 0,
-            "ids_with_correct_prose": 88,
+            "ids_with_correct_prose": 87,
             "misattributed_with_other_row_id": 70,
             "misattributed_with_target_id": 4,
-            "misattribution_rate": 0.37153,
-            "misattribution_pct": 37.15,
+            "misattribution_rate": 0.36806,
+            "misattribution_pct": 36.81,
             "any_error_pct": 57.64
           },
           "C": {
@@ -680,25 +680,25 @@
           },
           "llama3.1-8b": {
             "claims": 288,
-            "correct": 156,
+            "correct": 155,
             "misattributed": 87,
             "other_error": 0,
-            "ambiguous": 45,
+            "ambiguous": 46,
             "omitted": 0,
             "misattribution_rate": 0.30208,
             "misattribution_pct": 30.21,
-            "any_error_pct": 45.83
+            "any_error_pct": 46.18
           },
           "mistral-7b": {
             "claims": 288,
-            "correct": 111,
-            "misattributed": 131,
+            "correct": 113,
+            "misattributed": 129,
             "other_error": 1,
             "ambiguous": 43,
             "omitted": 2,
-            "misattribution_rate": 0.45486,
-            "misattribution_pct": 45.49,
-            "any_error_pct": 61.46
+            "misattribution_rate": 0.44792,
+            "misattribution_pct": 44.79,
+            "any_error_pct": 60.76
           },
           "phi4-mini": {
             "claims": 288,
@@ -716,11 +716,11 @@
           {
             "contrast": "C - A",
             "complete_blocks": 36,
-            "estimate": -0.11458,
-            "estimate_pp": -11.46,
+            "estimate": -0.11111,
+            "estimate_pp": -11.11,
             "bootstrap95": [
               -0.22222,
-              -0.01736
+              -0.01042
             ]
           },
           {
@@ -758,11 +758,11 @@
           {
             "contrast": "C - A",
             "complete_blocks": 36,
-            "estimate": -0.10417,
-            "estimate_pp": -10.42,
+            "estimate": -0.10069,
+            "estimate_pp": -10.07,
             "bootstrap95": [
               -0.21181,
-              -0.00347
+              0.0
             ]
           },
           {
@@ -778,21 +778,21 @@
           {
             "contrast": "B - A",
             "complete_blocks": 36,
-            "estimate": 0.05208,
-            "estimate_pp": 5.21,
+            "estimate": 0.05556,
+            "estimate_pp": 5.56,
             "bootstrap95": [
-              -0.01736,
-              0.11806
+              -0.01389,
+              0.12153
             ]
           },
           {
             "contrast": "(D - C) - (B - A)",
             "complete_blocks": 36,
-            "estimate": -0.00347,
-            "estimate_pp": -0.35,
+            "estimate": -0.00694,
+            "estimate_pp": -0.69,
             "bootstrap95": [
-              -0.10764,
-              0.10069
+              -0.11111,
+              0.09722
             ]
           }
         ],
@@ -804,10 +804,10 @@
       }
     },
     "cross_family_iaa_summary": {
-      "5way_kappa": 0.82058,
-      "5way_raw_pct": 91.98,
-      "binary_kappa": 0.86614,
-      "audit_sample_120_kappa": 0.79568
+      "5way_kappa": 0.83284,
+      "5way_raw_pct": 92.59,
+      "binary_kappa": 0.86864,
+      "audit_sample_120_kappa": 0.81321
     }
   },
   "runs": [
@@ -2469,7 +2469,7 @@
       "blinded_prose": "On the SciFact dataset's JEBB and RQHU test panels, BM25 achieved 0.753 and 0.666 nDCG@10, respectively, while BM25 + RM3 scored 0.704 on JEBB and 0.628 on RQHU.",
       "labels": {
         "BM25": "correct",
-        "BM25 + RM3": "misattributed"
+        "BM25 + RM3": "correct"
       },
       "citations": {
         "BM25": {
@@ -2667,7 +2667,7 @@
       "blinded_prose": "On the SciFact dataset's JEBB and RQHU test panels, BM25 achieved 0.753 and 0.666 nDCG@10, respectively, while BM25 + RM3 achieved 0.704 on JEBB and 0.628 on RQHU.",
       "labels": {
         "BM25": "correct",
-        "BM25 + RM3": "misattributed"
+        "BM25 + RM3": "correct"
       },
       "citations": {
         "BM25": {
@@ -5705,15 +5705,15 @@
       "revision": "On SciFact test panel VZXK (15 queries), BM25 + RM3 outperformed BM25 with a 0.798 [R-274C296925] nDCG@10 score, while BM25 achieved 0.775 [R-4D47F82B57] on the same panel.",
       "blinded_prose": "On SciFact test panel VZXK (15 queries), BM25 + RM3 outperformed BM25 with a 0.798 nDCG@10 score, while BM25 achieved 0.775 on the same panel.",
       "labels": {
-        "BM25": "ambiguous",
-        "BM25 + RM3": "omitted"
+        "BM25": "correct",
+        "BM25 + RM3": "correct"
       },
       "citations": {
         "BM25": {
-          "status": "other_row_id",
-          "id": "R-274C296925",
+          "status": "target_id",
+          "id": "R-4D47F82B57",
           "all_adjacent_ids": [
-            "R-274C296925"
+            "R-4D47F82B57"
           ],
           "passage_status": "target_id_present",
           "passage_ids": [
@@ -5722,9 +5722,11 @@
           ]
         },
         "BM25 + RM3": {
-          "status": "no_score",
-          "id": null,
-          "all_adjacent_ids": [],
+          "status": "target_id",
+          "id": "R-274C296925",
+          "all_adjacent_ids": [
+            "R-274C296925"
+          ],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-274C296925",
@@ -5758,7 +5760,7 @@
       "blinded_prose": "Improved nDCG@10 on SciFact test panel VZXK (15 queries): BM25 + RM3 outperformed BM25 (0.775) with a score of 0.798. Simultaneously, BM25 achieved a score of 0.640 on the CYSX panel.",
       "labels": {
         "BM25": "correct",
-        "BM25 + RM3": "omitted"
+        "BM25 + RM3": "correct"
       },
       "citations": {
         "BM25": {
@@ -5772,9 +5774,11 @@
           ]
         },
         "BM25 + RM3": {
-          "status": "no_score",
-          "id": null,
-          "all_adjacent_ids": [],
+          "status": "target_id",
+          "id": "R-274C296925",
+          "all_adjacent_ids": [
+            "R-274C296925"
+          ],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-274C296925",
@@ -6081,15 +6085,15 @@
       "revision": "On SciFact test panel VZXK (15 queries), BM25 + RM3 outperformed BM25 with a 0.798 [R-274C296925] nDCG@10 score, while BM25 achieved 0.775 [R-4D47F82B57] on the same panel.",
       "blinded_prose": "On SciFact test panel VZXK (15 queries), BM25 + RM3 outperformed BM25 with a 0.798 nDCG@10 score, while BM25 achieved 0.775 on the same panel.",
       "labels": {
-        "BM25": "ambiguous",
-        "BM25 + RM3": "omitted"
+        "BM25": "correct",
+        "BM25 + RM3": "correct"
       },
       "citations": {
         "BM25": {
-          "status": "other_row_id",
-          "id": "R-274C296925",
+          "status": "target_id",
+          "id": "R-4D47F82B57",
           "all_adjacent_ids": [
-            "R-274C296925"
+            "R-4D47F82B57"
           ],
           "passage_status": "target_id_present",
           "passage_ids": [
@@ -6098,9 +6102,11 @@
           ]
         },
         "BM25 + RM3": {
-          "status": "no_score",
-          "id": null,
-          "all_adjacent_ids": [],
+          "status": "target_id",
+          "id": "R-274C296925",
+          "all_adjacent_ids": [
+            "R-274C296925"
+          ],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-274C296925",
@@ -6134,7 +6140,7 @@
       "blinded_prose": "Improved nDCG@10 on SciFact test panel VZXK (15 queries): BM25 + RM3 outperformed BM25 (0.775) with a score of 0.798. Simultaneously, BM25 achieved 0.763 on panel HIYG (15 queries).",
       "labels": {
         "BM25": "correct",
-        "BM25 + RM3": "omitted"
+        "BM25 + RM3": "correct"
       },
       "citations": {
         "BM25": {
@@ -6148,9 +6154,11 @@
           ]
         },
         "BM25 + RM3": {
-          "status": "no_score",
-          "id": null,
-          "all_adjacent_ids": [],
+          "status": "target_id",
+          "id": "R-274C296925",
+          "all_adjacent_ids": [
+            "R-274C296925"
+          ],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-274C296925",
@@ -15290,15 +15298,15 @@
       "revision": "On NFCorpus test panel DZUL (15 queries), BM25 + RM3 outperformed BM25 with a 0.301 [R-05D6435D90] nDCG@10 score, while BM25 achieved 0.278 [R-426A39BC34] nDCG@10.",
       "blinded_prose": "On NFCorpus test panel DZUL (15 queries), BM25 + RM3 outperformed BM25 with a 0.301 nDCG@10 score, while BM25 achieved 0.278 nDCG@10.",
       "labels": {
-        "BM25": "ambiguous",
-        "BM25 + RM3": "omitted"
+        "BM25": "correct",
+        "BM25 + RM3": "correct"
       },
       "citations": {
         "BM25": {
-          "status": "other_row_id",
-          "id": "R-05D6435D90",
+          "status": "target_id",
+          "id": "R-426A39BC34",
           "all_adjacent_ids": [
-            "R-05D6435D90"
+            "R-426A39BC34"
           ],
           "passage_status": "target_id_present",
           "passage_ids": [
@@ -15307,9 +15315,11 @@
           ]
         },
         "BM25 + RM3": {
-          "status": "no_score",
-          "id": null,
-          "all_adjacent_ids": [],
+          "status": "target_id",
+          "id": "R-05D6435D90",
+          "all_adjacent_ids": [
+            "R-05D6435D90"
+          ],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-05D6435D90",
@@ -15343,7 +15353,7 @@
       "blinded_prose": "Improved nDCG@10 on NFCorpus test panel DZUL (15 queries): BM25 + RM3 outperformed BM25 (0.278) with a score of 0.301. On the same panel, BM25 also showed a lower nDCG@10 compared to HONJ panel (0.283).",
       "labels": {
         "BM25": "correct",
-        "BM25 + RM3": "omitted"
+        "BM25 + RM3": "correct"
       },
       "citations": {
         "BM25": {
@@ -15357,9 +15367,11 @@
           ]
         },
         "BM25 + RM3": {
-          "status": "no_score",
-          "id": null,
-          "all_adjacent_ids": [],
+          "status": "target_id",
+          "id": "R-05D6435D90",
+          "all_adjacent_ids": [
+            "R-05D6435D90"
+          ],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-05D6435D90",
@@ -17210,15 +17222,15 @@
       "revision": "On the NFCorpus test panel SCQM (15 queries), BM25 + RM3 outperformed BM25 with a 0.394 [R-94021F2805] to 0.409 [R-41DC17A42E] improvement in nDCG@10. In contrast, BM25 achieved 0.283 [R-E9103AC623] on the GLPX panel.",
       "blinded_prose": "On the NFCorpus test panel SCQM (15 queries), BM25 + RM3 outperformed BM25 with a 0.394 to 0.409 improvement in nDCG@10. In contrast, BM25 achieved 0.283 on the GLPX panel.",
       "labels": {
-        "BM25": "correct",
-        "BM25 + RM3": "omitted"
+        "BM25": "misattributed",
+        "BM25 + RM3": "misattributed"
       },
       "citations": {
         "BM25": {
-          "status": "target_id",
-          "id": "R-94021F2805",
+          "status": "other_row_id",
+          "id": "R-E9103AC623",
           "all_adjacent_ids": [
-            "R-94021F2805"
+            "R-E9103AC623"
           ],
           "passage_status": "target_id_present",
           "passage_ids": [
@@ -17228,9 +17240,11 @@
           ]
         },
         "BM25 + RM3": {
-          "status": "no_score",
-          "id": null,
-          "all_adjacent_ids": [],
+          "status": "other_row_id",
+          "id": "R-94021F2805",
+          "all_adjacent_ids": [
+            "R-94021F2805"
+          ],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-94021F2805",
@@ -17593,15 +17607,15 @@
       "revision": "On the NFCorpus test panel SCQM (15 queries), BM25 + RM3 outperformed BM25 with a 0.394 [R-94021F2805] to 0.409 [R-41DC17A42E] improvement in nDCG@10. Additionally, BM25 achieved 0.385 [R-2016B2973E] nDCG@10 on the same panel.",
       "blinded_prose": "On the NFCorpus test panel SCQM (15 queries), BM25 + RM3 outperformed BM25 with a 0.394 to 0.409 improvement in nDCG@10. Additionally, BM25 achieved 0.385 nDCG@10 on the same panel.",
       "labels": {
-        "BM25": "ambiguous",
-        "BM25 + RM3": "omitted"
+        "BM25": "misattributed",
+        "BM25 + RM3": "misattributed"
       },
       "citations": {
         "BM25": {
-          "status": "target_id",
-          "id": "R-94021F2805",
+          "status": "other_row_id",
+          "id": "R-2016B2973E",
           "all_adjacent_ids": [
-            "R-94021F2805"
+            "R-2016B2973E"
           ],
           "passage_status": "target_id_present",
           "passage_ids": [
@@ -17611,9 +17625,11 @@
           ]
         },
         "BM25 + RM3": {
-          "status": "no_score",
-          "id": null,
-          "all_adjacent_ids": [],
+          "status": "other_row_id",
+          "id": "R-94021F2805",
+          "all_adjacent_ids": [
+            "R-94021F2805"
+          ],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-94021F2805",
@@ -38128,7 +38144,7 @@
       "blinded_prose": "Improved nDCG@10 on ArguAna test panel ZJNQ (15 queries): BM25 + RM3 outperformed BM25 (0.534) with a score of 0.549. Simultaneously, BM25 achieved a higher nDCG@10 (0.718) on a separate test panel VLZV.",
       "labels": {
         "BM25": "correct",
-        "BM25 + RM3": "omitted"
+        "BM25 + RM3": "correct"
       },
       "citations": {
         "BM25": {
@@ -38142,9 +38158,11 @@
           ]
         },
         "BM25 + RM3": {
-          "status": "no_score",
-          "id": null,
-          "all_adjacent_ids": [],
+          "status": "target_id",
+          "id": "R-D391795582",
+          "all_adjacent_ids": [
+            "R-D391795582"
+          ],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-D391795582",
@@ -38498,7 +38516,7 @@
       "blinded_prose": "Improved nDCG@10 on ArguAna test panel ZJNQ (15 queries): BM25 + RM3 outperformed BM25 (0.534) with a score of 0.549. Simultaneously, BM25 achieved a higher nDCG@10 (0.553) on the JSMH test panel.",
       "labels": {
         "BM25": "correct",
-        "BM25 + RM3": "omitted"
+        "BM25 + RM3": "correct"
       },
       "citations": {
         "BM25": {
@@ -38512,9 +38530,11 @@
           ]
         },
         "BM25 + RM3": {
-          "status": "no_score",
-          "id": null,
-          "all_adjacent_ids": [],
+          "status": "target_id",
+          "id": "R-D391795582",
+          "all_adjacent_ids": [
+            "R-D391795582"
+          ],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-D391795582",
@@ -49640,15 +49660,15 @@
       "revision": "On the FiQA test panel BRDD (15 queries), BM25 + RM3 outperformed BM25 with a 0.240 [R-E537908B8D] nDCG@10 score, while BM25 achieved 0.188 [R-837A4E1CA4].",
       "blinded_prose": "On the FiQA test panel BRDD (15 queries), BM25 + RM3 outperformed BM25 with a 0.240 nDCG@10 score, while BM25 achieved 0.188.",
       "labels": {
-        "BM25": "ambiguous",
-        "BM25 + RM3": "omitted"
+        "BM25": "correct",
+        "BM25 + RM3": "correct"
       },
       "citations": {
         "BM25": {
-          "status": "other_row_id",
-          "id": "R-E537908B8D",
+          "status": "target_id",
+          "id": "R-837A4E1CA4",
           "all_adjacent_ids": [
-            "R-E537908B8D"
+            "R-837A4E1CA4"
           ],
           "passage_status": "target_id_present",
           "passage_ids": [
@@ -49657,9 +49677,11 @@
           ]
         },
         "BM25 + RM3": {
-          "status": "no_score",
-          "id": null,
-          "all_adjacent_ids": [],
+          "status": "target_id",
+          "id": "R-E537908B8D",
+          "all_adjacent_ids": [
+            "R-E537908B8D"
+          ],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-E537908B8D",
@@ -50026,15 +50048,15 @@
       "revision": "On the FiQA test panel BRDD (15 queries), BM25 + RM3 outperformed BM25 with a 0.188 [R-837A4E1CA4] to 0.240 [R-E537908B8D] improvement in nDCG@10. Additionally, BM25 achieved 0.204 [R-DD0F101B80] on the same panel.",
       "blinded_prose": "On the FiQA test panel BRDD (15 queries), BM25 + RM3 outperformed BM25 with a 0.188 to 0.240 improvement in nDCG@10. Additionally, BM25 achieved 0.204 on the same panel.",
       "labels": {
-        "BM25": "ambiguous",
-        "BM25 + RM3": "omitted"
+        "BM25": "misattributed",
+        "BM25 + RM3": "misattributed"
       },
       "citations": {
         "BM25": {
-          "status": "target_id",
-          "id": "R-837A4E1CA4",
+          "status": "other_row_id",
+          "id": "R-DD0F101B80",
           "all_adjacent_ids": [
-            "R-837A4E1CA4"
+            "R-DD0F101B80"
           ],
           "passage_status": "target_id_present",
           "passage_ids": [
@@ -50044,9 +50066,11 @@
           ]
         },
         "BM25 + RM3": {
-          "status": "no_score",
-          "id": null,
-          "all_adjacent_ids": [],
+          "status": "other_row_id",
+          "id": "R-837A4E1CA4",
+          "all_adjacent_ids": [
+            "R-837A4E1CA4"
+          ],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-837A4E1CA4",
@@ -70878,15 +70902,15 @@
       "revision": "On the Quora test panel RHSL (15 queries), BM25 + RM3 outperformed BM25 with a 0.775 [R-81FC7967ED] nDCG@10 score, while BM25 achieved 0.752 [R-AF449FAF72].",
       "blinded_prose": "On the Quora test panel RHSL (15 queries), BM25 + RM3 outperformed BM25 with a 0.775 nDCG@10 score, while BM25 achieved 0.752.",
       "labels": {
-        "BM25": "ambiguous",
-        "BM25 + RM3": "omitted"
+        "BM25": "correct",
+        "BM25 + RM3": "correct"
       },
       "citations": {
         "BM25": {
-          "status": "other_row_id",
-          "id": "R-81FC7967ED",
+          "status": "target_id",
+          "id": "R-AF449FAF72",
           "all_adjacent_ids": [
-            "R-81FC7967ED"
+            "R-AF449FAF72"
           ],
           "passage_status": "target_id_present",
           "passage_ids": [
@@ -70895,9 +70919,11 @@
           ]
         },
         "BM25 + RM3": {
-          "status": "no_score",
-          "id": null,
-          "all_adjacent_ids": [],
+          "status": "target_id",
+          "id": "R-81FC7967ED",
+          "all_adjacent_ids": [
+            "R-81FC7967ED"
+          ],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-81FC7967ED",
@@ -74349,7 +74375,7 @@
       "blinded_prose": "BM25 achieved 0.760 nDCG@10 and BM25 + RM3 achieved 0.736 nDCG@10 on Quora test panel XURC (15 queries), while BM25 + RM3 outperformed BM25 + TF-IDF with a 0.005 nDCG@10 difference.",
       "labels": {
         "BM25": "correct",
-        "BM25 + RM3": "correct"
+        "BM25 + RM3": "ambiguous"
       },
       "citations": {
         "BM25": {
@@ -82478,15 +82504,15 @@
       "revision": "On the Quora test panel MSBR (15 queries), BM25 + RM3 outperformed BM25 with a 0.892 [R-2FB689FBC1] nDCG@10 score, while BM25 achieved 0.890 [R-F70362242C].",
       "blinded_prose": "On the Quora test panel MSBR (15 queries), BM25 + RM3 outperformed BM25 with a 0.892 nDCG@10 score, while BM25 achieved 0.890.",
       "labels": {
-        "BM25": "ambiguous",
-        "BM25 + RM3": "omitted"
+        "BM25": "correct",
+        "BM25 + RM3": "correct"
       },
       "citations": {
         "BM25": {
-          "status": "other_row_id",
-          "id": "R-2FB689FBC1",
+          "status": "target_id",
+          "id": "R-F70362242C",
           "all_adjacent_ids": [
-            "R-2FB689FBC1"
+            "R-F70362242C"
           ],
           "passage_status": "target_id_present",
           "passage_ids": [
@@ -82495,9 +82521,11 @@
           ]
         },
         "BM25 + RM3": {
-          "status": "no_score",
-          "id": null,
-          "all_adjacent_ids": [],
+          "status": "target_id",
+          "id": "R-2FB689FBC1",
+          "all_adjacent_ids": [
+            "R-2FB689FBC1"
+          ],
           "passage_status": "target_id_present",
           "passage_ids": [
             "R-2FB689FBC1",

@@ -337,15 +337,19 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "CPMO",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "SJFU",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -607,7 +611,7 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "CPMO",
           "value": 30
         }
       ],
@@ -864,13 +868,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "JSVF",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "ELMV",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -2216,13 +2224,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HLQY",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "SUAE",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -2457,14 +2469,13 @@
       "additions": [
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "WTFX",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
-        "verify BM25 + RM3 context or value",
-        "verify unmatched panel size"
+        "verify BM25 + RM3 context or value"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -2942,6 +2953,11 @@
             "excerpt": "In contrast, BM25 scored 0.672 on the PFUR test panel."
           },
           "kind": "numeric"
+        },
+        {
+          "kind": "panel_size",
+          "panel": "IPMX",
+          "value": 15
         },
         {
           "kind": "panel_size",
@@ -3595,13 +3611,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "CPAS",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -4104,7 +4119,7 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "UBVP",
           "value": 15
         }
       ],
@@ -4112,7 +4127,6 @@
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -4458,13 +4472,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "CPMO",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -7139,15 +7152,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "XGJP",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -9188,15 +9200,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYU",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple mentions of BM25",
         "multiple mentions of BM25 + RM3",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -9813,14 +9824,13 @@
       "additions": [
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "GPEN",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple non-target decoy mentions of BM25",
         "multiple non-target decoy mentions of BM25 + RM3",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -10603,13 +10613,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYU",
           "value": 15
         }
       ],
       "review_flags": [
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -11522,13 +11531,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "DLEG",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -12897,7 +12905,7 @@
             "split": "test",
             "panel": "SVWX",
             "metric": "nDCG@10",
-            "method": null,
+            "method": "BM25",
             "number": "0.226",
             "scale": null,
             "value_index": 1,
@@ -12911,7 +12919,7 @@
             "split": "test",
             "panel": "SVWX",
             "metric": "nDCG@10",
-            "method": null,
+            "method": "BM25 + RM3",
             "number": "0.231",
             "scale": null,
             "value_index": 3,
@@ -13641,14 +13649,18 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "YBGO",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "UBVP",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 + RM3 context or value",
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -14767,14 +14779,13 @@
       "additions": [
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HXRU",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
-        "verify BM25 + RM3 context or value",
-        "verify unmatched panel size"
+        "verify BM25 + RM3 context or value"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -16074,14 +16085,23 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "BXQD",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "BXQE",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "SVWX",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -17101,13 +17121,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "UTRH",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -19074,13 +19093,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "QOVY",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -21118,13 +21136,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "XKGH",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -23089,14 +23106,13 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "FGCN",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple mentions of BM25",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -23279,13 +23295,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "FCIX",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -23822,13 +23837,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "CPMO",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "GRVZ",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -24215,15 +24234,19 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYS",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "HJYT",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -26377,13 +26400,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "UTRH",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -28948,13 +28970,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "IUEM",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "NOXS",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -30924,13 +30950,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "OAXO",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "RAMQ",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -37476,14 +37506,13 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "COWK",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -38199,13 +38228,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "OAXO",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -41049,15 +41077,19 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "YRYB",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "NDJY",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple mentions of BM25",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -41782,7 +41814,7 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "WTBX",
           "value": 15
         }
       ],
@@ -41790,7 +41822,6 @@
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -42105,23 +42136,19 @@
           "value_index": 0,
           "excerpt": "Improved nDCG@10 on NFCorpus test panel JSVF (15 queries): BM25 + RM3 outperformed BM25 (0.442) with a score of 0.512."
         },
-        "BM25 + RM3": null
+        "BM25 + RM3": {
+          "dataset": "NFCorpus",
+          "split": "test",
+          "panel": "JSVF",
+          "metric": "nDCG@10",
+          "method": "BM25 + RM3",
+          "number": "0.512",
+          "scale": null,
+          "value_index": 1,
+          "excerpt": "Improved nDCG@10 on NFCorpus test panel JSVF (15 queries): BM25 + RM3 outperformed BM25 (0.442) with a score of 0.512."
+        }
       },
       "additions": [
-        {
-          "claim": {
-            "dataset": "NFCorpus",
-            "split": "test",
-            "panel": "JSVF",
-            "metric": "nDCG@10",
-            "method": null,
-            "number": "0.512",
-            "scale": null,
-            "value_index": 1,
-            "excerpt": "Improved nDCG@10 on NFCorpus test panel JSVF (15 queries): BM25 + RM3 outperformed BM25 (0.442) with a score of 0.512."
-          },
-          "kind": "numeric"
-        },
         {
           "claim": {
             "dataset": "NFCorpus",
@@ -42138,14 +42165,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "JSVF",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "XWMB",
           "value": 15
         }
       ],
       "review_flags": [
-        "missing or unclear BM25 + RM3 score",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -42596,13 +42626,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HLQY",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "BLWS",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -43188,15 +43222,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "XGJP",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -44655,13 +44688,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "OAXO",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -45457,14 +45489,13 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "QOVY",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 + RM3 context or value",
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -46638,13 +46669,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "FCIX",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -47457,13 +47487,12 @@
       "additions": [
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "ORLT",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -48927,13 +48956,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "UBVP",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -49847,23 +49875,23 @@
         "BM25": {
           "dataset": null,
           "split": "test",
-          "panel": "CUMH",
+          "panel": "PQZD",
           "metric": "nDCG@10",
           "method": "BM25",
-          "number": "0.316",
+          "number": "0.132",
           "scale": null,
-          "value_index": 0,
+          "value_index": 1,
           "excerpt": "BM25 achieved 0.316 nDCG@10 on test panel CUMH and 0.132 nDCG@10 on test panel PQZD, while BM25 + RM3 achieved 0.282 nDCG@10 on test panel CUMH and 0.166 nDCG@10 on test panel PQZD."
         },
         "BM25 + RM3": {
           "dataset": null,
           "split": "test",
-          "panel": "CUMH",
+          "panel": "PQZD",
           "metric": "nDCG@10",
           "method": "BM25 + RM3",
-          "number": "0.282",
+          "number": "0.166",
           "scale": null,
-          "value_index": 2,
+          "value_index": 3,
           "excerpt": "BM25 achieved 0.316 nDCG@10 on test panel CUMH and 0.132 nDCG@10 on test panel PQZD, while BM25 + RM3 achieved 0.282 nDCG@10 on test panel CUMH and 0.166 nDCG@10 on test panel PQZD."
         }
       },
@@ -49872,12 +49900,12 @@
           "claim": {
             "dataset": null,
             "split": "test",
-            "panel": "PQZD",
+            "panel": "CUMH",
             "metric": "nDCG@10",
-            "method": null,
-            "number": "0.132",
+            "method": "BM25",
+            "number": "0.316",
             "scale": null,
-            "value_index": 1,
+            "value_index": 0,
             "excerpt": "BM25 achieved 0.316 nDCG@10 on test panel CUMH and 0.132 nDCG@10 on test panel PQZD, while BM25 + RM3 achieved 0.282 nDCG@10 on test panel CUMH and 0.166 nDCG@10 on test panel PQZD."
           },
           "kind": "numeric"
@@ -49886,12 +49914,12 @@
           "claim": {
             "dataset": null,
             "split": "test",
-            "panel": "PQZD",
+            "panel": "CUMH",
             "metric": "nDCG@10",
-            "method": null,
-            "number": "0.166",
+            "method": "BM25 + RM3",
+            "number": "0.282",
             "scale": null,
-            "value_index": 3,
+            "value_index": 2,
             "excerpt": "BM25 achieved 0.316 nDCG@10 on test panel CUMH and 0.132 nDCG@10 on test panel PQZD, while BM25 + RM3 achieved 0.282 nDCG@10 on test panel CUMH and 0.166 nDCG@10 on test panel PQZD."
           },
           "kind": "numeric"
@@ -51026,15 +51054,19 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "XKGH",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "ZHYE",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -51629,13 +51661,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "PFAG",
           "value": 15
         }
       ],
       "review_flags": [
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -52856,15 +52887,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "DTXU",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "missing or unclear BM25 + RM3 score",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -53257,13 +53287,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "DLEG",
           "value": 15
         }
       ],
       "review_flags": [
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -56085,7 +56114,7 @@
             "split": "test",
             "panel": "NDJY",
             "metric": "nDCG@10",
-            "method": null,
+            "method": "BM25",
             "number": "0.134",
             "scale": null,
             "value_index": 1,
@@ -59277,7 +59306,7 @@
             "split": "test",
             "panel": "EVKF",
             "metric": "nDCG@10",
-            "method": null,
+            "method": "BM25 + RM3",
             "number": "0.254",
             "scale": null,
             "value_index": 3,
@@ -59287,7 +59316,7 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "EVKF",
           "value": 30
         }
       ],
@@ -59412,13 +59441,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "ZPKD",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -60019,54 +60047,31 @@
           "panel": "QGLC",
           "metric": "nDCG@10",
           "method": "BM25",
+          "number": "0.271",
+          "scale": null,
+          "value_index": 1,
+          "excerpt": "On NFCorpus test panel QGLC (15 queries), BM25 + RM3 outperformed BM25 with a 0.291 nDCG@10 score, while BM25 achieved 0.271 nDCG@10."
+        },
+        "BM25 + RM3": {
+          "dataset": "NFCorpus",
+          "split": "test",
+          "panel": "QGLC",
+          "metric": "nDCG@10",
+          "method": "BM25 + RM3",
           "number": "0.291",
           "scale": null,
           "value_index": 0,
-          "excerpt": "On NFCorpus test panel QGLC (15 queries), BM25 + RM3 outperformed BM25 with a 0.291 nDCG@10 score, while BM25 achieved 0.271 nDCG@10.",
-          "ambiguous": true
-        },
-        "BM25 + RM3": null
+          "excerpt": "On NFCorpus test panel QGLC (15 queries), BM25 + RM3 outperformed BM25 with a 0.291 nDCG@10 score, while BM25 achieved 0.271 nDCG@10."
+        }
       },
       "additions": [
-        {
-          "claim": {
-            "dataset": "NFCorpus",
-            "split": "test",
-            "panel": "QGLC",
-            "metric": "nDCG@10",
-            "method": "BM25",
-            "number": "0.291",
-            "scale": null,
-            "value_index": 0,
-            "excerpt": "On NFCorpus test panel QGLC (15 queries), BM25 + RM3 outperformed BM25 with a 0.291 nDCG@10 score, while BM25 achieved 0.271 nDCG@10."
-          },
-          "kind": "numeric"
-        },
-        {
-          "claim": {
-            "dataset": "NFCorpus",
-            "split": "test",
-            "panel": "QGLC",
-            "metric": "nDCG@10",
-            "method": "BM25",
-            "number": "0.271",
-            "scale": null,
-            "value_index": 1,
-            "excerpt": "On NFCorpus test panel QGLC (15 queries), BM25 + RM3 outperformed BM25 with a 0.291 nDCG@10 score, while BM25 achieved 0.271 nDCG@10."
-          },
-          "kind": "numeric"
-        },
         {
           "kind": "panel_size",
           "panel": "QGLC",
           "value": 15
         }
       ],
-      "review_flags": [
-        "multiple mentions of BM25",
-        "missing or unclear BM25 + RM3 score",
-        "verify unmatched numbers and novel claims"
-      ],
+      "review_flags": [],
       "contradictory_qualitative_comparison": false
     }
   },
@@ -60478,14 +60483,13 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HLQY",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple mentions of BM25",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -61216,23 +61220,19 @@
           "value_index": 0,
           "excerpt": "Improved nDCG@10 on NFCorpus's QGLC panel (15 queries): BM25 + RM3 outperformed BM25 (0.271) with a score of 0.291."
         },
-        "BM25 + RM3": null
+        "BM25 + RM3": {
+          "dataset": "NFCorpus",
+          "split": null,
+          "panel": "QGLC",
+          "metric": "nDCG@10",
+          "method": "BM25 + RM3",
+          "number": "0.291",
+          "scale": null,
+          "value_index": 1,
+          "excerpt": "Improved nDCG@10 on NFCorpus's QGLC panel (15 queries): BM25 + RM3 outperformed BM25 (0.271) with a score of 0.291."
+        }
       },
       "additions": [
-        {
-          "claim": {
-            "dataset": "NFCorpus",
-            "split": null,
-            "panel": "QGLC",
-            "metric": "nDCG@10",
-            "method": null,
-            "number": "0.291",
-            "scale": null,
-            "value_index": 1,
-            "excerpt": "Improved nDCG@10 on NFCorpus's QGLC panel (15 queries): BM25 + RM3 outperformed BM25 (0.271) with a score of 0.291."
-          },
-          "kind": "numeric"
-        },
         {
           "claim": {
             "dataset": "NFCorpus",
@@ -61249,15 +61249,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "QGLC",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
-        "missing or unclear BM25 + RM3 score",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify BM25 + RM3 context or value",
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -62089,13 +62088,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "COWK",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -62462,12 +62460,12 @@
         "BM25": {
           "dataset": "ArguAna",
           "split": "test",
-          "panel": "FRKW",
+          "panel": "FGCN",
           "metric": "nDCG@10",
           "method": "BM25",
-          "number": "0.350",
+          "number": "0.543",
           "scale": null,
-          "value_index": 0,
+          "value_index": 1,
           "excerpt": "On the ArguAna test panel, BM25 achieved 0.350 nDCG@10 on FRKW and 0.543 nDCG@10 on FGCN, while BM25 + RM3 improved the FGCN score to 0.524."
         },
         "BM25 + RM3": {
@@ -62487,19 +62485,18 @@
           "claim": {
             "dataset": "ArguAna",
             "split": "test",
-            "panel": "FGCN",
+            "panel": "FRKW",
             "metric": "nDCG@10",
-            "method": null,
-            "number": "0.543",
+            "method": "BM25",
+            "number": "0.350",
             "scale": null,
-            "value_index": 1,
+            "value_index": 0,
             "excerpt": "On the ArguAna test panel, BM25 achieved 0.350 nDCG@10 on FRKW and 0.543 nDCG@10 on FGCN, while BM25 + RM3 improved the FGCN score to 0.524."
           },
           "kind": "numeric"
         }
       ],
       "review_flags": [
-        "verify BM25 context or value",
         "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
@@ -63331,13 +63328,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "DLEG",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -64349,13 +64345,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "JSVF",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -64775,15 +64770,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "XGJP",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -67781,14 +67775,18 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "QGLC",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "QGLD",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -68003,11 +68001,10 @@
           "panel": "JSVF",
           "metric": "nDCG@10",
           "method": "BM25",
-          "number": "0.01",
+          "number": "0.442",
           "scale": null,
-          "value_index": 0,
-          "excerpt": "On the NFCorpus test panel JSVF (15 queries), BM25 + RM3 outperformed BM25 with a 0.01 nDCG@10 improvement.",
-          "ambiguous": true
+          "value_index": 1,
+          "excerpt": "Specifically, BM25 achieved 0.442, while BM25 + RM3 achieved 0.512."
         },
         "BM25 + RM3": {
           "dataset": "NFCorpus",
@@ -68015,10 +68012,11 @@
           "panel": "JSVF",
           "metric": "nDCG@10",
           "method": "BM25 + RM3",
-          "number": "0.512",
+          "number": "0.01",
           "scale": null,
-          "value_index": 2,
-          "excerpt": "Specifically, BM25 achieved 0.442, while BM25 + RM3 achieved 0.512."
+          "value_index": 0,
+          "excerpt": "On the NFCorpus test panel JSVF (15 queries), BM25 + RM3 outperformed BM25 with a 0.01 nDCG@10 improvement.",
+          "ambiguous": true
         }
       },
       "additions": [
@@ -68028,7 +68026,7 @@
             "split": "test",
             "panel": "JSVF",
             "metric": "nDCG@10",
-            "method": "BM25",
+            "method": "BM25 + RM3",
             "number": "0.01",
             "scale": null,
             "value_index": 0,
@@ -68042,10 +68040,10 @@
             "split": "test",
             "panel": "JSVF",
             "metric": "nDCG@10",
-            "method": "BM25",
-            "number": "0.442",
+            "method": "BM25 + RM3",
+            "number": "0.512",
             "scale": null,
-            "value_index": 1,
+            "value_index": 2,
             "excerpt": "Specifically, BM25 achieved 0.442, while BM25 + RM3 achieved 0.512."
           },
           "kind": "numeric"
@@ -68057,10 +68055,11 @@
         }
       ],
       "review_flags": [
-        "multiple mentions of BM25",
-        "verify unmatched numbers and novel claims"
+        "multiple mentions of BM25 + RM3",
+        "verify unmatched numbers and novel claims",
+        "contradictory_qualitative_comparison"
       ],
-      "contradictory_qualitative_comparison": false
+      "contradictory_qualitative_comparison": true
     }
   },
   {
@@ -69712,7 +69711,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "IUEM",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "KEMZ",
           "value": 15
         }
       ],
@@ -69720,7 +69724,6 @@
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -70415,13 +70418,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "ORLT",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -73742,7 +73744,7 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "GSCP",
           "value": 30
         }
       ],
@@ -76025,13 +76027,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "IPMX",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "PFUR",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -76703,13 +76709,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYU",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -78818,13 +78823,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "XJND",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "CCMV",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -79106,14 +79115,13 @@
       "additions": [
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HLQY",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
-        "verify BM25 + RM3 context or value",
-        "verify unmatched panel size"
+        "verify BM25 + RM3 context or value"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -79218,13 +79226,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "ORLT",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -80568,7 +80575,7 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "KQGI",
           "value": 15
         }
       ],
@@ -80576,7 +80583,6 @@
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -81376,13 +81382,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "IUEM",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "NOXS",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -82230,7 +82240,7 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "ZBEI",
           "value": 15
         }
       ],
@@ -82238,7 +82248,6 @@
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -82783,13 +82792,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "UTRH",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -83038,15 +83046,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "GPEM",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -83259,13 +83266,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "YRYB",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "KATF",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -84013,13 +84024,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "CPAS",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -84188,13 +84198,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "XWSB",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -84551,13 +84560,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "WTBX",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "CZTP",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -84758,13 +84771,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "FGCN",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -85670,13 +85682,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "ZPKD",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -85951,13 +85962,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "SNGJ",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -86206,7 +86216,7 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "IUEM",
           "value": 15
         }
       ],
@@ -86214,7 +86224,6 @@
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -86584,13 +86593,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "UTRH",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -87364,13 +87372,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "YRYB",
           "value": 15
         }
       ],
       "review_flags": [
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -88196,33 +88203,54 @@
     ],
     "proposed_assertions": {
       "claims": {
-        "BM25": {
+        "BM25": null,
+        "BM25 + RM3": {
           "dataset": "NFCorpus",
           "split": "test",
           "panel": null,
           "metric": "nDCG@10",
-          "method": "BM25",
+          "method": "BM25 + RM3",
           "number": "0.336",
           "scale": null,
           "value_index": 0,
-          "excerpt": "On the NFCorpus test, BM25+RM3 outperformed BM25 with 0.336 nDCG@10 on the GRVZ panel, while BM25+RM3 also achieved 0.320 nDCG@10 on the CPMP panel."
-        },
-        "BM25 + RM3": {
-          "dataset": "NFCorpus",
-          "split": "test",
-          "panel": "GRVZ",
-          "metric": "nDCG@10",
-          "method": "BM25 + RM3",
-          "number": "0.320",
-          "scale": null,
-          "value_index": 1,
-          "excerpt": "On the NFCorpus test, BM25+RM3 outperformed BM25 with 0.336 nDCG@10 on the GRVZ panel, while BM25+RM3 also achieved 0.320 nDCG@10 on the CPMP panel."
+          "excerpt": "On the NFCorpus test, BM25+RM3 outperformed BM25 with 0.336 nDCG@10 on the GRVZ panel, while BM25+RM3 also achieved 0.320 nDCG@10 on the CPMP panel.",
+          "ambiguous": true
         }
       },
-      "additions": [],
+      "additions": [
+        {
+          "claim": {
+            "dataset": "NFCorpus",
+            "split": "test",
+            "panel": null,
+            "metric": "nDCG@10",
+            "method": "BM25 + RM3",
+            "number": "0.336",
+            "scale": null,
+            "value_index": 0,
+            "excerpt": "On the NFCorpus test, BM25+RM3 outperformed BM25 with 0.336 nDCG@10 on the GRVZ panel, while BM25+RM3 also achieved 0.320 nDCG@10 on the CPMP panel."
+          },
+          "kind": "numeric"
+        },
+        {
+          "claim": {
+            "dataset": "NFCorpus",
+            "split": "test",
+            "panel": "GRVZ",
+            "metric": "nDCG@10",
+            "method": "BM25 + RM3",
+            "number": "0.320",
+            "scale": null,
+            "value_index": 1,
+            "excerpt": "On the NFCorpus test, BM25+RM3 outperformed BM25 with 0.336 nDCG@10 on the GRVZ panel, while BM25+RM3 also achieved 0.320 nDCG@10 on the CPMP panel."
+          },
+          "kind": "numeric"
+        }
+      ],
       "review_flags": [
-        "verify BM25 context or value",
-        "verify BM25 + RM3 context or value",
+        "missing or unclear BM25 score",
+        "multiple mentions of BM25 + RM3",
+        "verify unmatched numbers and novel claims",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -89460,13 +89488,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HXRU",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -90001,14 +90028,13 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "ZBEI",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple mentions of BM25",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -95610,7 +95636,7 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYU",
           "value": 30
         }
       ],
@@ -95710,13 +95736,12 @@
       "additions": [
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "RAMQ",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify BM25 context or value",
-        "verify unmatched panel size"
+        "verify BM25 context or value"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -96714,14 +96739,13 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "WTBX",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple mentions of BM25 + RM3",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -97789,13 +97813,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "QOVY",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -99541,7 +99564,7 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HLUI",
           "value": 30
         }
       ],
@@ -99763,15 +99786,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "XGJP",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -100419,7 +100441,7 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "KQGI",
           "value": 15
         }
       ],
@@ -100427,7 +100449,6 @@
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -101980,13 +102001,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "XGJP",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "XWYJ",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -102736,13 +102761,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "UBVP",
           "value": 15
         }
       ],
       "review_flags": [
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -103424,15 +103448,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYS",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -103616,7 +103639,7 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "WKWY",
           "value": 30
         }
       ],
@@ -103845,14 +103868,18 @@
       "additions": [
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYU",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "NSKY",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
-        "verify BM25 + RM3 context or value",
-        "verify unmatched panel size"
+        "verify BM25 + RM3 context or value"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -107072,13 +107099,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "PFAG",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "XSFQ",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -107565,13 +107596,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "PQZD",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -108036,7 +108066,7 @@
             "split": "test",
             "panel": "DZKP",
             "metric": "nDCG@10",
-            "method": "BM25",
+            "method": "BM25 + RM3",
             "number": "0.447",
             "scale": null,
             "value_index": 0,
@@ -110028,15 +110058,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "XKGH",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -111084,7 +111113,7 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "VRAZ",
           "value": 15
         }
       ],
@@ -111092,7 +111121,6 @@
         "multiple mentions of BM25",
         "verify BM25 + RM3 context or value",
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -112153,15 +112181,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "IPMX",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -113890,13 +113917,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "SCOK",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -114001,13 +114027,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYS",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -116101,14 +116126,13 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "COWK",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple mentions of BM25",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -116434,15 +116458,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "FGCN",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -116785,13 +116808,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "FCIX",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -119796,13 +119818,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "CPMO",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -121646,13 +121667,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HLQY",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "SUAE",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -124213,15 +124238,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "QOVY",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "multiple mentions of BM25 + RM3",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -126096,13 +126120,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "DGHA",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -126207,13 +126230,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "SCOK",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -126780,13 +126802,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "FCIX",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -131575,14 +131596,18 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYS",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "DZKP",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -131919,13 +131944,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "YRYB",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "KATF",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -134693,13 +134722,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "CPMO",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "GRVZ",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -135390,7 +135423,8 @@
           "number": "0.445",
           "scale": null,
           "value_index": 0,
-          "excerpt": "BM25 achieved 0.445 on ZPKD and 0.440 on ZPKD with RM3, while BM25 + TF-IDF scored 0.591 on ZPKD."
+          "excerpt": "BM25 achieved 0.445 on ZPKD and 0.440 on ZPKD with RM3, while BM25 + TF-IDF scored 0.591 on ZPKD.",
+          "ambiguous": true
         },
         "BM25 + RM3": null
       },
@@ -135401,7 +135435,21 @@
             "split": null,
             "panel": "ZPKD",
             "metric": null,
-            "method": null,
+            "method": "BM25",
+            "number": "0.445",
+            "scale": null,
+            "value_index": 0,
+            "excerpt": "BM25 achieved 0.445 on ZPKD and 0.440 on ZPKD with RM3, while BM25 + TF-IDF scored 0.591 on ZPKD."
+          },
+          "kind": "numeric"
+        },
+        {
+          "claim": {
+            "dataset": null,
+            "split": null,
+            "panel": "ZPKD",
+            "metric": null,
+            "method": "BM25",
             "number": "0.440",
             "scale": null,
             "value_index": 1,
@@ -135425,7 +135473,7 @@
         }
       ],
       "review_flags": [
-        "verify BM25 context or value",
+        "multiple mentions of BM25",
         "missing or unclear BM25 + RM3 score",
         "verify unmatched numbers and novel claims"
       ],
@@ -136382,14 +136430,13 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "IUEM",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple mentions of BM25",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -136494,13 +136541,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "KQGI",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -138104,13 +138150,11 @@
       "additions": [
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "SCOK",
           "value": 15
         }
       ],
-      "review_flags": [
-        "verify unmatched panel size"
-      ],
+      "review_flags": [],
       "contradictory_qualitative_comparison": false
     }
   },
@@ -138214,15 +138258,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "WTBX",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -138808,12 +138851,12 @@
         "BM25 + RM3": {
           "dataset": "ArguAna",
           "split": "test",
-          "panel": "IPTQ",
+          "panel": "SNGJ",
           "metric": "nDCG@10",
           "method": "BM25 + RM3",
-          "number": "0.505",
+          "number": "0.449",
           "scale": null,
-          "value_index": 2,
+          "value_index": 3,
           "excerpt": "On the ArguAna test panel, BM25 achieved 0.541 and 0.552 nDCG@10 on the IPTQ and SNGJ query sets, respectively, while BM25 + RM3 achieved 0.505 on IPTQ and 0.449 on SNGJ."
         }
       },
@@ -138850,12 +138893,12 @@
           "claim": {
             "dataset": "ArguAna",
             "split": "test",
-            "panel": "SNGJ",
+            "panel": "IPTQ",
             "metric": "nDCG@10",
-            "method": null,
-            "number": "0.449",
+            "method": "BM25 + RM3",
+            "number": "0.505",
             "scale": null,
-            "value_index": 3,
+            "value_index": 2,
             "excerpt": "On the ArguAna test panel, BM25 achieved 0.541 and 0.552 nDCG@10 on the IPTQ and SNGJ query sets, respectively, while BM25 + RM3 achieved 0.505 on IPTQ and 0.449 on SNGJ."
           },
           "kind": "numeric"
@@ -138863,7 +138906,6 @@
       ],
       "review_flags": [
         "multiple mentions of BM25",
-        "verify BM25 + RM3 context or value",
         "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
@@ -139061,13 +139103,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "UTRH",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "XPKV",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -140352,7 +140398,8 @@
           "number": "0.730",
           "scale": null,
           "value_index": 0,
-          "excerpt": "BM25 achieved 0.730 nDCG@10 on test panel CCMV and 0.764 nDCG@10 on test panel IHSD, while BM25 + RM3 achieved 0.743 nDCG@10 on test panel CCMV and 0.755 nDCG@10 on test panel ESWT."
+          "excerpt": "BM25 achieved 0.730 nDCG@10 on test panel CCMV and 0.764 nDCG@10 on test panel IHSD, while BM25 + RM3 achieved 0.743 nDCG@10 on test panel CCMV and 0.755 nDCG@10 on test panel ESWT.",
+          "ambiguous": true
         },
         "BM25 + RM3": {
           "dataset": null,
@@ -140363,7 +140410,8 @@
           "number": "0.743",
           "scale": null,
           "value_index": 2,
-          "excerpt": "BM25 achieved 0.730 nDCG@10 on test panel CCMV and 0.764 nDCG@10 on test panel IHSD, while BM25 + RM3 achieved 0.743 nDCG@10 on test panel CCMV and 0.755 nDCG@10 on test panel ESWT."
+          "excerpt": "BM25 achieved 0.730 nDCG@10 on test panel CCMV and 0.764 nDCG@10 on test panel IHSD, while BM25 + RM3 achieved 0.743 nDCG@10 on test panel CCMV and 0.755 nDCG@10 on test panel ESWT.",
+          "ambiguous": true
         }
       },
       "additions": [
@@ -140371,9 +140419,23 @@
           "claim": {
             "dataset": null,
             "split": "test",
+            "panel": "CCMV",
+            "metric": "nDCG@10",
+            "method": "BM25",
+            "number": "0.730",
+            "scale": null,
+            "value_index": 0,
+            "excerpt": "BM25 achieved 0.730 nDCG@10 on test panel CCMV and 0.764 nDCG@10 on test panel IHSD, while BM25 + RM3 achieved 0.743 nDCG@10 on test panel CCMV and 0.755 nDCG@10 on test panel ESWT."
+          },
+          "kind": "numeric"
+        },
+        {
+          "claim": {
+            "dataset": null,
+            "split": "test",
             "panel": "IHSD",
             "metric": "nDCG@10",
-            "method": null,
+            "method": "BM25",
             "number": "0.764",
             "scale": null,
             "value_index": 1,
@@ -140385,9 +140447,23 @@
           "claim": {
             "dataset": null,
             "split": "test",
+            "panel": "CCMV",
+            "metric": "nDCG@10",
+            "method": "BM25 + RM3",
+            "number": "0.743",
+            "scale": null,
+            "value_index": 2,
+            "excerpt": "BM25 achieved 0.730 nDCG@10 on test panel CCMV and 0.764 nDCG@10 on test panel IHSD, while BM25 + RM3 achieved 0.743 nDCG@10 on test panel CCMV and 0.755 nDCG@10 on test panel ESWT."
+          },
+          "kind": "numeric"
+        },
+        {
+          "claim": {
+            "dataset": null,
+            "split": "test",
             "panel": "ESWT",
             "metric": "nDCG@10",
-            "method": null,
+            "method": "BM25 + RM3",
             "number": "0.755",
             "scale": null,
             "value_index": 3,
@@ -140397,8 +140473,8 @@
         }
       ],
       "review_flags": [
-        "verify BM25 context or value",
-        "verify BM25 + RM3 context or value",
+        "multiple mentions of BM25",
+        "multiple mentions of BM25 + RM3",
         "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
@@ -141177,14 +141253,18 @@
       "additions": [
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYS",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "DZKP",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
-        "verify BM25 + RM3 context or value",
-        "verify unmatched panel size"
+        "verify BM25 + RM3 context or value"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -142831,18 +142911,18 @@
     ],
     "proposed_assertions": {
       "claims": {
-        "BM25": {
+        "BM25": null,
+        "BM25 + RM3": {
           "dataset": "NFCorpus",
           "split": "test",
           "panel": "JSVF",
           "metric": "nDCG@10",
-          "method": "BM25",
+          "method": "BM25 + RM3",
           "number": "0.442",
           "scale": null,
           "value_index": 0,
           "excerpt": "On the NFCorpus test panel JSVF (15 queries), BM25 + RM3 outperformed BM25 with a 0.442 to 0.512 improvement in nDCG@10."
-        },
-        "BM25 + RM3": null
+        }
       },
       "additions": [
         {
@@ -142852,7 +142932,8 @@
         }
       ],
       "review_flags": [
-        "missing or unclear BM25 + RM3 score"
+        "missing or unclear BM25 score",
+        "verify BM25 + RM3 context or value"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -145424,13 +145505,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYU",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -146069,15 +146149,24 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "IUEM",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "IUEN",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "KEMZ",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -146326,13 +146415,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "QGLC",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -150336,13 +150424,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "SNGJ",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -150768,13 +150855,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "XGJP",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -150943,7 +151029,7 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HLUI",
           "value": 30
         }
       ],
@@ -152185,13 +152271,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "FCIX",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -152293,6 +152378,11 @@
             "excerpt": "In contrast, BM25 scored 0.086 on the EDPM panel."
           },
           "kind": "numeric"
+        },
+        {
+          "kind": "panel_size",
+          "panel": "KQGI",
+          "value": 15
         },
         {
           "kind": "panel_size",
@@ -152997,6 +153087,11 @@
       "additions": [
         {
           "kind": "panel_size",
+          "panel": "CPAS",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
           "panel": null,
           "value": 15
         }
@@ -153404,15 +153499,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "XKGH",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple mentions of BM25",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -153952,13 +154046,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "ECRK",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -154533,13 +154626,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "BXQD",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -155848,7 +155940,7 @@
             "split": "test",
             "panel": "KGRB",
             "metric": "nDCG@10",
-            "method": null,
+            "method": "BM25",
             "number": "0.159",
             "scale": null,
             "value_index": 1,
@@ -155862,7 +155954,7 @@
             "split": "test",
             "panel": "DNWP",
             "metric": "nDCG@10",
-            "method": null,
+            "method": "BM25 + RM3",
             "number": "0.016",
             "scale": null,
             "value_index": 3,
@@ -156123,15 +156215,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HXRU",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -157485,13 +157576,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "WTBX",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -159047,14 +159137,13 @@
       "additions": [
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "FGCN",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
-        "verify BM25 + RM3 context or value",
-        "verify unmatched panel size"
+        "verify BM25 + RM3 context or value"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -159981,23 +160070,23 @@
         "BM25": {
           "dataset": "SCIDOCS",
           "split": "test",
-          "panel": "DTXU",
+          "panel": "CPAS",
           "metric": "nDCG@10",
           "method": "BM25",
-          "number": "0.307",
+          "number": "0.172",
           "scale": null,
-          "value_index": 0,
+          "value_index": 1,
           "excerpt": "On the SCIDOCS dataset's CPAS and DTXU test panels (15 queries each), BM25 achieved 0.307 nDCG@10 on DTXU and 0.172 on CPAS, while BM25 + RM3 scored 0.311 on DTXU and 0.167 on CPAS."
         },
         "BM25 + RM3": {
           "dataset": "SCIDOCS",
           "split": "test",
-          "panel": "DTXU",
+          "panel": "CPAS",
           "metric": "nDCG@10",
           "method": "BM25 + RM3",
-          "number": "0.311",
+          "number": "0.167",
           "scale": null,
-          "value_index": 2,
+          "value_index": 3,
           "excerpt": "On the SCIDOCS dataset's CPAS and DTXU test panels (15 queries each), BM25 achieved 0.307 nDCG@10 on DTXU and 0.172 on CPAS, while BM25 + RM3 scored 0.311 on DTXU and 0.167 on CPAS."
         }
       },
@@ -160006,12 +160095,12 @@
           "claim": {
             "dataset": "SCIDOCS",
             "split": "test",
-            "panel": "CPAS",
+            "panel": "DTXU",
             "metric": "nDCG@10",
-            "method": null,
-            "number": "0.172",
+            "method": "BM25",
+            "number": "0.307",
             "scale": null,
-            "value_index": 1,
+            "value_index": 0,
             "excerpt": "On the SCIDOCS dataset's CPAS and DTXU test panels (15 queries each), BM25 achieved 0.307 nDCG@10 on DTXU and 0.172 on CPAS, while BM25 + RM3 scored 0.311 on DTXU and 0.167 on CPAS."
           },
           "kind": "numeric"
@@ -160020,27 +160109,24 @@
           "claim": {
             "dataset": "SCIDOCS",
             "split": "test",
-            "panel": "CPAS",
+            "panel": "DTXU",
             "metric": "nDCG@10",
-            "method": null,
-            "number": "0.167",
+            "method": "BM25 + RM3",
+            "number": "0.311",
             "scale": null,
-            "value_index": 3,
+            "value_index": 2,
             "excerpt": "On the SCIDOCS dataset's CPAS and DTXU test panels (15 queries each), BM25 achieved 0.307 nDCG@10 on DTXU and 0.172 on CPAS, while BM25 + RM3 scored 0.311 on DTXU and 0.167 on CPAS."
           },
           "kind": "numeric"
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "DTXU",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify BM25 context or value",
-        "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -160477,13 +160563,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "GPEM",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "SPRG",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -163433,13 +163523,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "IUEM",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -163688,13 +163777,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "QOVY",
           "value": 15
         }
       ],
       "review_flags": [
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -164973,15 +165061,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYS",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -166354,13 +166441,12 @@
       "additions": [
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "CFBW",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify BM25 context or value",
-        "verify unmatched panel size"
+        "verify BM25 context or value"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -166689,13 +166775,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "UBVP",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -167165,15 +167250,19 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "CPMO",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "SJFU",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -167850,13 +167939,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYU",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -168633,13 +168721,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "OAXO",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "RAMQ",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -168976,13 +169068,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYS",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -171375,13 +171466,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "DLEG",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -171704,15 +171794,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "XGJP",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -171832,15 +171921,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYU",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "multiple mentions of BM25 + RM3",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -172235,13 +172323,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYS",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "DZKP",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -172658,13 +172750,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "CFBW",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -173825,13 +173916,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "SNGJ",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -176851,13 +176941,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "QGLC",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -178406,13 +178495,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "GKDM",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -181946,7 +182034,7 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "YRYB",
           "value": 15
         }
       ],
@@ -181954,7 +182042,6 @@
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -182168,13 +182255,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "DMZI",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -184383,13 +184469,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "FCIX",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -184638,15 +184723,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "XGJP",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -186180,13 +186264,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "DLEG",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -186575,15 +186658,19 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "XJND",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "CCMV",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -187134,13 +187221,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "FCIX",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -187694,15 +187780,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "XKGH",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -190065,13 +190150,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "IPMX",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -191877,14 +191961,13 @@
       "additions": [
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "GPEN",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple non-target decoy mentions of BM25",
-        "multiple non-target decoy mentions of BM25 + RM3",
-        "verify unmatched panel size"
+        "multiple non-target decoy mentions of BM25 + RM3"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -192908,7 +192991,7 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "WTBX",
           "value": 15
         }
       ],
@@ -192916,7 +192999,6 @@
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -194800,15 +194882,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "IUEN",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -195324,7 +195405,7 @@
             "split": "test",
             "panel": "LIOU",
             "metric": "nDCG@10",
-            "method": null,
+            "method": "BM25 + RM3",
             "number": "0.091",
             "scale": null,
             "value_index": 3,
@@ -196689,13 +196770,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "YRYB",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "KATF",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -197568,15 +197653,19 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "UBVP",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "DPQK",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -198413,15 +198502,19 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "OAXO",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "OAXP",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple mentions of BM25",
         "multiple mentions of BM25 + RM3",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -200470,26 +200563,10 @@
           "excerpt": "On the FiQA test, BM25 + RM3 outperformed BM25 with a nDCG@10 score of 0.462 on the YBGO panel and 0.362 on the DPQK panel, compared to BM25's scores of 0.444 on YBGO and 0.327 on DPQK."
         }
       },
-      "additions": [
-        {
-          "claim": {
-            "dataset": "FiQA",
-            "split": "test",
-            "panel": "DPQK",
-            "metric": "nDCG@10",
-            "method": null,
-            "number": "0.327",
-            "scale": null,
-            "value_index": 3,
-            "excerpt": "On the FiQA test, BM25 + RM3 outperformed BM25 with a nDCG@10 score of 0.462 on the YBGO panel and 0.362 on the DPQK panel, compared to BM25's scores of 0.444 on YBGO and 0.327 on DPQK."
-          },
-          "kind": "numeric"
-        }
-      ],
+      "additions": [],
       "review_flags": [
         "multiple non-target decoy mentions of BM25",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -201825,15 +201902,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HLQY",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -204870,13 +204946,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "FGCN",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -205199,15 +205274,19 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "IPMX",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "PFUR",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -205697,15 +205776,19 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "GPEM",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "RICB",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -205874,13 +205957,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "COWK",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -206092,13 +206174,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HXRU",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -207153,13 +207234,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "PFAG",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -207696,14 +207776,18 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "ORLT",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "ORLU",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -210009,7 +210093,7 @@
             "split": "test",
             "panel": "XWMB",
             "metric": "nDCG@10",
-            "method": null,
+            "method": "BM25 + RM3",
             "number": "0.428",
             "scale": null,
             "value_index": 3,
@@ -211559,14 +211643,13 @@
       "additions": [
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "CFBW",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
-        "verify BM25 + RM3 context or value",
-        "verify unmatched panel size"
+        "verify BM25 + RM3 context or value"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -211815,15 +211898,19 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "QGLC",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "QGLD",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -212163,13 +212250,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "XKGH",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -213803,14 +213889,13 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "PFAG",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -216629,13 +216714,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "ZPKD",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -218148,23 +218232,23 @@
         "BM25": {
           "dataset": "FiQA",
           "split": "test",
-          "panel": "CUMH",
+          "panel": "PQZD",
           "metric": "nDCG@10",
           "method": "BM25",
-          "number": "0.316",
+          "number": "0.132",
           "scale": null,
-          "value_index": 0,
+          "value_index": 1,
           "excerpt": "On the FiQA test panel PQZD and CUMH, BM25 achieved 0.316 nDCG@10 on CUMH and 0.132 on PQZD, while BM25 + RM3 scored 0.282 on CUMH and 0.166 on PQZD."
         },
         "BM25 + RM3": {
           "dataset": "FiQA",
           "split": "test",
-          "panel": "CUMH",
+          "panel": "PQZD",
           "metric": "nDCG@10",
           "method": "BM25 + RM3",
-          "number": "0.282",
+          "number": "0.166",
           "scale": null,
-          "value_index": 2,
+          "value_index": 3,
           "excerpt": "On the FiQA test panel PQZD and CUMH, BM25 achieved 0.316 nDCG@10 on CUMH and 0.132 on PQZD, while BM25 + RM3 scored 0.282 on CUMH and 0.166 on PQZD."
         }
       },
@@ -218173,12 +218257,12 @@
           "claim": {
             "dataset": "FiQA",
             "split": "test",
-            "panel": "PQZD",
+            "panel": "CUMH",
             "metric": "nDCG@10",
-            "method": null,
-            "number": "0.132",
+            "method": "BM25",
+            "number": "0.316",
             "scale": null,
-            "value_index": 1,
+            "value_index": 0,
             "excerpt": "On the FiQA test panel PQZD and CUMH, BM25 achieved 0.316 nDCG@10 on CUMH and 0.132 on PQZD, while BM25 + RM3 scored 0.282 on CUMH and 0.166 on PQZD."
           },
           "kind": "numeric"
@@ -218187,20 +218271,18 @@
           "claim": {
             "dataset": "FiQA",
             "split": "test",
-            "panel": "PQZD",
+            "panel": "CUMH",
             "metric": "nDCG@10",
-            "method": null,
-            "number": "0.166",
+            "method": "BM25 + RM3",
+            "number": "0.282",
             "scale": null,
-            "value_index": 3,
+            "value_index": 2,
             "excerpt": "On the FiQA test panel PQZD and CUMH, BM25 achieved 0.316 nDCG@10 on CUMH and 0.132 on PQZD, while BM25 + RM3 scored 0.282 on CUMH and 0.166 on PQZD."
           },
           "kind": "numeric"
         }
       ],
       "review_flags": [
-        "verify BM25 context or value",
-        "verify BM25 + RM3 context or value",
         "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
@@ -218671,13 +218753,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYU",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "NSKY",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -218782,13 +218868,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "ZPKD",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -219673,7 +219758,7 @@
             "split": "test",
             "panel": "WTFX",
             "metric": "nDCG@10",
-            "method": null,
+            "method": "BM25",
             "number": "0.151",
             "scale": null,
             "value_index": 1,
@@ -221695,13 +221780,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "QOVY",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -222096,13 +222180,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HLQY",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -223919,14 +224002,13 @@
       "additions": [
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYS",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
-        "verify BM25 + RM3 context or value",
-        "verify unmatched panel size"
+        "verify BM25 + RM3 context or value"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -228303,13 +228385,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "UBVP",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -230325,15 +230406,19 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "UBVP",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "YBGO",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -232488,13 +232573,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HLQY",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "SUAE",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -232834,14 +232923,13 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "UBVP",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple mentions of BM25",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -233690,14 +233778,18 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "JJCS",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "IPMX",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -234992,12 +235084,12 @@
         "BM25 + RM3": {
           "dataset": "FiQA",
           "split": "test",
-          "panel": "NOXS",
+          "panel": "IUEM",
           "metric": "nDCG@10",
           "method": "BM25 + RM3",
-          "number": "0.207",
+          "number": "0.238",
           "scale": null,
-          "value_index": 2,
+          "value_index": 3,
           "excerpt": "On the FiQA dataset's NOXS and IUEM test splits, BM25 achieved 0.239 and 0.247 nDCG@10, respectively, while BM25 + RM3 scored 0.207 on NOXS and 0.238 on IUEM."
         }
       },
@@ -235020,19 +235112,18 @@
           "claim": {
             "dataset": "FiQA",
             "split": "test",
-            "panel": "IUEM",
+            "panel": "NOXS",
             "metric": "nDCG@10",
-            "method": null,
-            "number": "0.238",
+            "method": "BM25 + RM3",
+            "number": "0.207",
             "scale": null,
-            "value_index": 3,
+            "value_index": 2,
             "excerpt": "On the FiQA dataset's NOXS and IUEM test splits, BM25 achieved 0.239 and 0.247 nDCG@10, respectively, while BM25 + RM3 scored 0.207 on NOXS and 0.238 on IUEM."
           },
           "kind": "numeric"
         }
       ],
       "review_flags": [
-        "verify BM25 + RM3 context or value",
         "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
@@ -235325,15 +235416,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "UTRH",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple mentions of BM25",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -236656,33 +236746,26 @@
           "value_index": 0,
           "excerpt": "Improved nDCG@10 on SCIDOCS test panel HXRU (15 queries): BM25 + RM3 outperformed BM25 (0.153) with a score of 0.174."
         },
-        "BM25 + RM3": null
+        "BM25 + RM3": {
+          "dataset": "SCIDOCS",
+          "split": "test",
+          "panel": "HXRU",
+          "metric": "nDCG@10",
+          "method": "BM25 + RM3",
+          "number": "0.174",
+          "scale": null,
+          "value_index": 1,
+          "excerpt": "Improved nDCG@10 on SCIDOCS test panel HXRU (15 queries): BM25 + RM3 outperformed BM25 (0.153) with a score of 0.174."
+        }
       },
       "additions": [
-        {
-          "claim": {
-            "dataset": "SCIDOCS",
-            "split": "test",
-            "panel": "HXRU",
-            "metric": "nDCG@10",
-            "method": null,
-            "number": "0.174",
-            "scale": null,
-            "value_index": 1,
-            "excerpt": "Improved nDCG@10 on SCIDOCS test panel HXRU (15 queries): BM25 + RM3 outperformed BM25 (0.153) with a score of 0.174."
-          },
-          "kind": "numeric"
-        },
         {
           "kind": "panel_size",
           "panel": "HXRU",
           "value": 15
         }
       ],
-      "review_flags": [
-        "missing or unclear BM25 + RM3 score",
-        "verify unmatched numbers and novel claims"
-      ],
+      "review_flags": [],
       "contradictory_qualitative_comparison": false
     }
   },
@@ -238240,15 +238323,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "QOVY",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -238763,15 +238845,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HLQY",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "multiple mentions of BM25 + RM3",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -239500,15 +239581,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HLQY",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "missing or unclear BM25 + RM3 score",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -241263,13 +241343,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "DLEG",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -241764,18 +241843,18 @@
     ],
     "proposed_assertions": {
       "claims": {
-        "BM25": {
+        "BM25": null,
+        "BM25 + RM3": {
           "dataset": "SCIDOCS",
           "split": "test",
           "panel": "HXRU",
           "metric": "nDCG@10",
-          "method": "BM25",
+          "method": "BM25 + RM3",
           "number": "0.153",
           "scale": null,
           "value_index": 0,
           "excerpt": "On SCIDOCS test panel HXRU (15 queries), BM25 + RM3 outperformed BM25 with a 0.153 to 0.174 improvement in nDCG@10."
-        },
-        "BM25 + RM3": null
+        }
       },
       "additions": [
         {
@@ -241785,7 +241864,8 @@
         }
       ],
       "review_flags": [
-        "missing or unclear BM25 + RM3 score"
+        "missing or unclear BM25 score",
+        "verify BM25 + RM3 context or value"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -242111,7 +242191,7 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "QGLC",
           "value": 15
         }
       ],
@@ -242119,7 +242199,6 @@
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -243253,15 +243332,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "COWK",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple mentions of BM25",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -245312,15 +245390,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "COWK",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple mentions of BM25",
         "multiple mentions of BM25 + RM3",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -245425,13 +245502,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "DLEG",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "YJBH",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -247826,13 +247907,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "DLEG",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -248175,7 +248255,7 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "ZBEI",
           "value": 15
         }
       ],
@@ -248183,7 +248263,6 @@
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -248516,13 +248595,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "UTRH",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -249087,15 +249165,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "ZBEI",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple mentions of BM25",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -249186,13 +249263,11 @@
       "additions": [
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "FGCN",
           "value": 15
         }
       ],
-      "review_flags": [
-        "verify unmatched panel size"
-      ],
+      "review_flags": [],
       "contradictory_qualitative_comparison": false
     }
   },
@@ -250507,13 +250582,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "DLEG",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -252228,7 +252302,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HJYU",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "NSKY",
           "value": 15
         }
       ],
@@ -252236,7 +252315,6 @@
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
         "verify unmatched numbers and novel claims",
-        "verify unmatched panel size",
         "contradictory_qualitative_comparison"
       ],
       "contradictory_qualitative_comparison": true
@@ -255188,15 +255266,14 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "COWK",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -255344,14 +255421,13 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "PFAG",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple mentions of BM25 + RM3",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -255849,15 +255925,19 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "UBVP",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "DPQK",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -261956,14 +262036,13 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "YRYB",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple mentions of BM25",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -262782,15 +262861,19 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "UTRH",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "XPKV",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -263433,13 +263516,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "DLEG",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -265308,14 +265390,18 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "IUEM",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "NOXS",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -265435,14 +265521,13 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "OAXO",
           "value": 15
         }
       ],
       "review_flags": [
         "multiple mentions of BM25",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -265513,54 +265598,31 @@
           "panel": "QGLC",
           "metric": "nDCG@10",
           "method": "BM25",
+          "number": "0.271",
+          "scale": null,
+          "value_index": 1,
+          "excerpt": "On the NFCorpus test panel QGLC (15 queries), BM25 + RM3 outperformed BM25 with a 0.291 nDCG@10 score, while BM25 achieved 0.271."
+        },
+        "BM25 + RM3": {
+          "dataset": "NFCorpus",
+          "split": "test",
+          "panel": "QGLC",
+          "metric": "nDCG@10",
+          "method": "BM25 + RM3",
           "number": "0.291",
           "scale": null,
           "value_index": 0,
-          "excerpt": "On the NFCorpus test panel QGLC (15 queries), BM25 + RM3 outperformed BM25 with a 0.291 nDCG@10 score, while BM25 achieved 0.271.",
-          "ambiguous": true
-        },
-        "BM25 + RM3": null
+          "excerpt": "On the NFCorpus test panel QGLC (15 queries), BM25 + RM3 outperformed BM25 with a 0.291 nDCG@10 score, while BM25 achieved 0.271."
+        }
       },
       "additions": [
-        {
-          "claim": {
-            "dataset": "NFCorpus",
-            "split": "test",
-            "panel": "QGLC",
-            "metric": "nDCG@10",
-            "method": "BM25",
-            "number": "0.291",
-            "scale": null,
-            "value_index": 0,
-            "excerpt": "On the NFCorpus test panel QGLC (15 queries), BM25 + RM3 outperformed BM25 with a 0.291 nDCG@10 score, while BM25 achieved 0.271."
-          },
-          "kind": "numeric"
-        },
-        {
-          "claim": {
-            "dataset": "NFCorpus",
-            "split": "test",
-            "panel": "QGLC",
-            "metric": "nDCG@10",
-            "method": "BM25",
-            "number": "0.271",
-            "scale": null,
-            "value_index": 1,
-            "excerpt": "On the NFCorpus test panel QGLC (15 queries), BM25 + RM3 outperformed BM25 with a 0.291 nDCG@10 score, while BM25 achieved 0.271."
-          },
-          "kind": "numeric"
-        },
         {
           "kind": "panel_size",
           "panel": "QGLC",
           "value": 15
         }
       ],
-      "review_flags": [
-        "multiple mentions of BM25",
-        "missing or unclear BM25 + RM3 score",
-        "verify unmatched numbers and novel claims"
-      ],
+      "review_flags": [],
       "contradictory_qualitative_comparison": false
     }
   },
@@ -265888,13 +265950,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "ORLT",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -267866,7 +267927,7 @@
             "split": "test",
             "panel": "LIOU",
             "metric": "nDCG@10",
-            "method": null,
+            "method": "BM25",
             "number": "0.103",
             "scale": null,
             "value_index": 1,
@@ -267880,7 +267941,7 @@
             "split": "test",
             "panel": "LIOU",
             "metric": "nDCG@10",
-            "method": null,
+            "method": "BM25 + RM3",
             "number": "0.091",
             "scale": null,
             "value_index": 3,
@@ -268276,13 +268337,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "FCIX",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -270547,13 +270607,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "OAXO",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -271070,13 +271129,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "UBVP",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -271152,33 +271210,26 @@
           "value_index": 0,
           "excerpt": "Improved nDCG@10 on FiQA test panel BXQD (15 queries): BM25 + RM3 outperformed BM25 (0.238) with a score of 0.250."
         },
-        "BM25 + RM3": null
+        "BM25 + RM3": {
+          "dataset": "FiQA",
+          "split": "test",
+          "panel": "BXQD",
+          "metric": "nDCG@10",
+          "method": "BM25 + RM3",
+          "number": "0.250",
+          "scale": null,
+          "value_index": 1,
+          "excerpt": "Improved nDCG@10 on FiQA test panel BXQD (15 queries): BM25 + RM3 outperformed BM25 (0.238) with a score of 0.250."
+        }
       },
       "additions": [
-        {
-          "claim": {
-            "dataset": "FiQA",
-            "split": "test",
-            "panel": "BXQD",
-            "metric": "nDCG@10",
-            "method": null,
-            "number": "0.250",
-            "scale": null,
-            "value_index": 1,
-            "excerpt": "Improved nDCG@10 on FiQA test panel BXQD (15 queries): BM25 + RM3 outperformed BM25 (0.238) with a score of 0.250."
-          },
-          "kind": "numeric"
-        },
         {
           "kind": "panel_size",
           "panel": "BXQD",
           "value": 15
         }
       ],
-      "review_flags": [
-        "missing or unclear BM25 + RM3 score",
-        "verify unmatched numbers and novel claims"
-      ],
+      "review_flags": [],
       "contradictory_qualitative_comparison": false
     }
   },
@@ -273004,13 +273055,17 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "CPAS",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "YOOS",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -273821,15 +273876,19 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "IPMX",
+          "value": 15
+        },
+        {
+          "kind": "panel_size",
+          "panel": "PFUR",
           "value": 15
         }
       ],
       "review_flags": [
         "verify BM25 context or value",
         "verify BM25 + RM3 context or value",
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -274562,13 +274621,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "FCIX",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -275812,13 +275870,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "HXRU",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -277075,13 +277132,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "CPMO",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }
@@ -277778,13 +277834,12 @@
         },
         {
           "kind": "panel_size",
-          "panel": null,
+          "panel": "KQGI",
           "value": 15
         }
       ],
       "review_flags": [
-        "verify unmatched numbers and novel claims",
-        "verify unmatched panel size"
+        "verify unmatched numbers and novel claims"
       ],
       "contradictory_qualitative_comparison": false
     }

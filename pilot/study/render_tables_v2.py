@@ -23,9 +23,10 @@ FAMILY_SHORT = {
 VERIFIER_LABELS = {
     "V1_numeric": "V1: Numeric match anywhere",
     "V2_fields_only": "V2: Number + 5 fields (unanchored)",
-    "V3_panel_anchor_only": "V3: Panel-only anchor (L1-safe)",
+    "V3_panel_anchor_only": "V3: Panel-only anchor",
     "V4_full_scope_passage_gate": "V4: Full-scope + passage gate (ours)",
-    "V5_calibrated_logistic": "V5: Calibrated L2 logistic baseline",
+    "V5_calibrated_logistic": "V5: Calibrated L2 logistic (claim-only)",
+    "V5_plus_passage_gate": "V5 + Passage Gate (symmetric ablation)",
 }
 REDTEAM_LABELS = {
     "A01_clean_positive_short": "A01: Clean positive (short)",
@@ -315,13 +316,14 @@ def render(out_dir: Path, tables_dir: Path = TABLES_V2) -> None:
     write_tex_table(
         out_dir / "glm-table.tex",
         "lrrrrrr",
-        ["Effect-Coded Term (Active L2+L3, $N=2{,}304$)", "$\\hat{\\beta}$", "Cluster SE", "OR", "95\\% $t_{35}$ OR CI", "$t_{35}$", "$p$"],
+        ["Effect-Coded Term (Active L2+L3, $N=2{,}304$)", "$\\hat{\\beta}$", "Cluster SE", "OR", "95\\% $t_{35}$ OR CI", "$t_{35} / F$", "$p$"],
         glm_rows,
     )
 
     ver_eval = json.loads((tables_dir / "verifier-heldout-v2.json").read_text(encoding="utf-8"))
     v_fit = json.loads((EVIDENCE / "verifier_fit_v2.json").read_text(encoding="utf-8"))
-    rt_vecs = ver_eval["redteam_16_vector"]["vectors"]
+    rt_e2e = ver_eval["redteam_16_vector_e2e_prose"]["vectors"]
+    rt_struct = ver_eval["redteam_16_vector"]["vectors"]
     pos_keys = ("A01_clean_positive_short", "A02_clean_positive_verbose_45w", "A16_exact_4decimal_positive")
     neg_core = (
         "A03_wrong_number_near_decoy", "A04_wrong_number_far_decoy", "A05_wrong_panel_decoy",
@@ -334,23 +336,23 @@ def render(out_dir: Path, tables_dir: Path = TABLES_V2) -> None:
     ver_rows: list[list[str] | str] = []
     for v_key, v_label in VERIFIER_LABELS.items():
         ep = ver_eval["summary_end_to_end_passages"][v_key]
-        jp = ver_eval["summary_judge_audited_passages"][v_key]
-        ac = ver_eval["summary_all_claims_fail_closed"][v_key]
+        jp = ver_eval["summary_pure_judge_passages"][v_key]
+        jc = ver_eval["summary_judge_audited_claims"][v_key]
 
-        pos_rej = sum(rt_vecs[k]["verifiers"][v_key]["evaluated"] - rt_vecs[k]["verifiers"][v_key]["accepted"] for k in pos_keys)
-        pos_tot = sum(rt_vecs[k]["verifiers"][v_key]["evaluated"] for k in pos_keys)
-        core_fa = sum(rt_vecs[k]["verifiers"][v_key]["accepted"] for k in neg_core)
-        core_tot = sum(rt_vecs[k]["verifiers"][v_key]["evaluated"] for k in neg_core)
-        sc_fa = sum(rt_vecs[k]["verifiers"][v_key]["accepted"] for k in neg_scope)
-        sc_tot = sum(rt_vecs[k]["verifiers"][v_key]["evaluated"] for k in neg_scope)
-        inv_fa = rt_vecs["A15_directional_inversion_passage"]["verifiers"][v_key]["accepted"]
-        inv_tot = rt_vecs["A15_directional_inversion_passage"]["verifiers"][v_key]["evaluated"]
+        pos_rej = sum(rt_e2e[k]["verifiers"][v_key]["evaluated"] - rt_e2e[k]["verifiers"][v_key]["accepted"] for k in pos_keys)
+        pos_tot = sum(rt_e2e[k]["verifiers"][v_key]["evaluated"] for k in pos_keys)
+        core_fa = sum(rt_e2e[k]["verifiers"][v_key]["accepted"] for k in neg_core)
+        core_tot = sum(rt_e2e[k]["verifiers"][v_key]["evaluated"] for k in neg_core)
+        sc_fa = sum(rt_e2e[k]["verifiers"][v_key]["accepted"] for k in neg_scope)
+        sc_tot = sum(rt_e2e[k]["verifiers"][v_key]["evaluated"] for k in neg_scope)
+        inv_fa = rt_e2e["A15_directional_inversion_passage"]["verifiers"][v_key]["accepted"]
+        inv_tot = rt_e2e["A15_directional_inversion_passage"]["verifiers"][v_key]["evaluated"]
 
         ver_rows.append([
             v_label,
             f"{ep['false_rejected']}/{ep['true_available']} | {ep['wrong_accepted']}/{ep['wrong_available']}",
             f"{jp['false_rejected']}/{jp['true_available']} | {jp['wrong_accepted']}/{jp['wrong_available']}",
-            f"{ac['wrong_accepted']}/{ac['wrong_available']} ({ac['far']*100:.1f}\\%)",
+            f"{jc['false_rejected']}/{jc['true_available']} | {jc['wrong_accepted']}/{jc['wrong_available']}",
             f"{pos_rej}/{pos_tot}",
             f"{core_fa}/{core_tot}",
             f"{sc_fa}/{sc_tot}",
@@ -362,10 +364,10 @@ def render(out_dir: Path, tables_dir: Path = TABLES_V2) -> None:
         "lrrrrrrr",
         [
             "Verifier",
-            "E2E Passages (FR|FA)",
-            "Judge Passages (FR|FA)",
-            "All Claims FA",
-            "Pos FR",
+            "Det.\\ Pass.\\ (FR|FA)",
+            "Pure Judge Pass.\\ (FR|FA)",
+            "Pure Judge Claims (FR|FA)",
+            "Prose Pos FR",
             "A03--12 FA",
             "A13--14 FA",
             "A15 FA",
@@ -375,7 +377,7 @@ def render(out_dir: Path, tables_dir: Path = TABLES_V2) -> None:
 
     rt_rows: list[list[str] | str] = []
     for vec_key, vec_label in REDTEAM_LABELS.items():
-        vobj = rt_vecs[vec_key]
+        vobj = rt_e2e[vec_key]
         role = "POS" if vobj["is_positive_vector"] else "NEG"
         row_cells = [vec_label, role, str(vobj["evaluated_units"])]
         for v_key in VERIFIER_LABELS:
@@ -384,9 +386,73 @@ def render(out_dir: Path, tables_dir: Path = TABLES_V2) -> None:
         rt_rows.append(row_cells)
     write_tex_table(
         out_dir / "redteam-detail-table.tex",
-        "llrrrrrr",
-        ["L3 16-Row Vector (Sealed $B=36$)", "Role", "N", "V1", "V2", "V3", "V4 (Ours)", "V5"],
+        "llrrrrrrr",
+        ["L3 E2E Prose Vector (Sealed $B=36$)", "Role", "N", "V1", "V2", "V3", "V4 (Ours)", "V5", "V5+Gate"],
         rt_rows,
+    )
+
+    sec_rows: list[list[str] | str] = []
+    sec_blocks = [
+        ("Parser any\\_error (Overall)", held["secondary_any_error_contrasts"]["overall"]),
+        ("Parser any\\_error (L1)", held["secondary_any_error_contrasts"]["by_rung"]["L1_preserve"]),
+        ("Parser any\\_error (L2)", held["secondary_any_error_contrasts"]["by_rung"]["L2_lookup_8row"]),
+        ("Parser any\\_error (L3)", held["secondary_any_error_contrasts"]["by_rung"]["L3_correct_16row"]),
+        ("Pure Judge misattrib. (Overall)", held["judge_only_contrast_sensitivity"]["overall_contrasts"]),
+        ("Pure Judge misattrib. (L3)", held["judge_only_contrast_sensitivity"]["rung_contrasts"]["L3_correct_16row"]),
+        ("Pure Judge any\\_error (Overall)", held["judge_only_any_error_contrast_sensitivity"]["overall_contrasts"]),
+        ("Pure Judge any\\_error (L3)", held["judge_only_any_error_contrast_sensitivity"]["rung_contrasts"]["L3_correct_16row"]),
+    ]
+    for s_idx, (s_lbl, clist) in enumerate(sec_blocks):
+        for c_idx, co in enumerate(clist):
+            t_lo, t_hi = co["cluster_t95_pp"]
+            sec_rows.append([
+                s_lbl if c_idx == 0 else "",
+                f"${co['contrast']}$",
+                f"{co['estimate_pp']:+.2f} pp",
+                f"[{t_lo:+.2f}, {t_hi:+.2f}]",
+                fmt_p(float(co["wilcoxon_p"])),
+                fmt_p(float(co["holm_perm_p"])),
+                fmt_p(float(co["bh_fdr_perm_q"])),
+            ])
+        if s_idx < len(sec_blocks) - 1:
+            sec_rows.append(r"\midrule")
+    write_tex_table(
+        out_dir / "secondary-contrasts-table.tex",
+        "llrrrrr",
+        ["Endpoint / Stratum ($B=36$)", "Contrast", "Est.", "Cluster $t_{35}$ CI", "Wilcoxon $p$", "Holm $p$", "BH $q$"],
+        sec_rows,
+    )
+
+    cs_rows: list[list[str] | str] = []
+    for sp_key, sp_lbl in (
+        ("train_dev", "train\\_dev ($B=36$)"),
+        ("calibration_val", "calibration\\_val ($B=24$)"),
+        ("sealed_heldout", "sealed\\_heldout ($B=36$)"),
+    ):
+        sd = json.loads((tables_dir / f"{sp_key}-summary-v2.json").read_text(encoding="utf-8"))
+        rc = {}
+        for c in sd["cells"]:
+            r = c["rung"]
+            rc.setdefault(r, [0, 0])
+            rc[r][0] += int(c["misattributed"])
+            rc[r][1] += int(c["claims"])
+        ov_m = {x["contrast"]: (0.0 if abs(float(x["estimate_pp"])) < 1e-9 else float(x["estimate_pp"])) for x in sd["overall_contrasts"]}
+        ov_e = {x["contrast"]: (0.0 if abs(float(x["estimate_pp"])) < 1e-9 else float(x["estimate_pp"])) for x in sd["secondary_any_error_contrasts"]["overall"]}
+        cs_rows.append([
+            sp_lbl,
+            f"{rc['L1_preserve'][0]/rc['L1_preserve'][1]*100:.2f}\\%",
+            f"{rc['L2_lookup_8row'][0]/rc['L2_lookup_8row'][1]*100:.2f}\\%",
+            f"{rc['L3_correct_16row'][0]/rc['L3_correct_16row'][1]*100:.2f}\\%",
+            f"{ov_m['C - A']:+.2f} pp",
+            f"{ov_m['D - C']:+.2f} pp",
+            f"{ov_e['D - C']:+.2f} pp",
+            f"{ov_e['B - A']:+.2f} pp",
+        ])
+    write_tex_table(
+        out_dir / "cross-split-table.tex",
+        "lrrrrrrr",
+        ["Split", "L1 Mis.", "L2 Mis.", "L3 Mis.", "Mis. $C-A$", "Mis. $D-C$", "AnyErr $D-C$", "AnyErr $B-A$"],
+        cs_rows,
     )
 
     best_c = float(v_fit["models"]["V5_calibrated_logistic"]["best_C"])

@@ -9,26 +9,87 @@ from pathlib import Path
 from run import EVIDENCE, parse_attempt, read_json, sha, write_json
 
 FIELDS = ("dataset", "split", "panel", "method", "metric")
-METHODS = ("BM25", "BM25 + TF-IDF")
+METHODS = ("BM25", "BM25 + TF-IDF", "BM25 + RM3")
 LABELS = ("correct", "misattributed", "other_error", "ambiguous", "omitted")
-DATASET = re.compile(r"\b(SciFact|NFCorpus|ArguAna)\b", re.I)
+DATASET_CANONICAL = {
+    "scifact": "SciFact",
+    "nfcorpus": "NFCorpus",
+    "arguana": "ArguAna",
+    "fiqa": "FiQA",
+    "trec-covid": "TREC-COVID",
+    "scidocs": "SCIDOCS",
+}
+DATASET = re.compile(r"\b(SciFact|NFCorpus|ArguAna|FiQA|TREC-COVID|SCIDOCS)\b", re.I)
 METRIC = re.compile(r"\b(nDCG|MRR|MAP|Recall|Precision)\s*(?:@|at\s+)\s*(\d+)\b", re.I)
 PANEL = re.compile(r"\b(?:query\s+)?(?:panel|cohort|run|sample|subset)\s+([A-Z]{4})\b", re.I)
+PANEL_PREFIX = re.compile(r"\b([A-Z]{4})\s+(?:(?:query|test|dev|validation)\s+){0,2}(?:panel|cohort|run|sample|subset)\b")
+PANEL_STOPWORDS = {"TEST", "FULL", "WITH", "FROM", "THAT", "THIS", "EACH", "OVER", "INTO", "UPON", "WERE", "BOTH"}
+PANEL_SIZE = re.compile(
+    r"\b(\d+)\s*[-–]\s*query\b|"
+    r"(?<!@)\b(\d+)\s+(?:(?:test|dev|development|validation|train|training|held[- ]out|panel|benchmark|evaluation)\s+){0,2}queries\b",
+    re.I,
+)
 SPLIT = re.compile(r"\b(test|dev(?:elopment)?|validation|train(?:ing)?)\b", re.I)
 VALUE = re.compile(r"(?<![\w.])[-+]?(?:\d+\.\d+|\.\d+|\d+(?=\s*%))(?:[eE][-+]?\d+)?(?:\s*%)?(?!\w|\.\d)")
 METHOD = re.compile(
-    r"\bBM25\s*(?:\+|with|followed by)\s*(?:(?:a|the)\s+)?TF[- ]?IDF\b|"
-    r"\bTF[- ]?IDF[- ]rerank(?:ed|ing)?\s+BM25\b|\bTF[- ]?IDF\b|\bBM25\b", re.I,
+    r"\b(?:TF[- ]?IDF|RM3)\s+reranking\s+of\s+(?:(?:the|its)\s+)?(?:top\s+\d+\s+)?(?:BM25(?:['’]s)?\s+)?(?:top\s+\d+\s+)?(?:results|candidates)\b|"
+    r"\breranking\s+(?:(?:the|its)\s+)?(?:top\s+\d+\s+)?(?:BM25(?:['’]s)?\s+)?(?:top\s+\d+\s+)?(?:results|candidates)(?:\s+with\s+(?:(?:a|the)\s+)?(?:TF[- ]?IDF|RM3))?\b|"
+    r"\breranking\s+(?:(?:the|its)\s+)?(?:BM25(?:['’]s)?\s+)?top\s+\d+(?:\s+BM25)?(?:\s+(?:results|candidates))?\s+with\s+(?:(?:a|the)\s+)?(?:TF[- ]?IDF|RM3)\b|"
+    r"\bBM25\s*(?:\+|with|followed by|reranked\s+(?:with|by))\s*(?:(?:a|the)\s+)?(?:TF[- ]?IDF|RM3)(?:\s+rerank(?:ed|ing|er))?\b|"
+    r"\b(?:TF[- ]?IDF|RM3)[- ]rerank(?:ed|ing)\s+BM25\b|"
+    r"\b(?:TF[- ]?IDF|RM3)(?:\s+rerank(?:ed|ing|er))?\b|"
+    r"\b(?:the\s+)?BM25(?:\s+baseline|\s+alone)?\b",
+    re.I,
 )
 ID = r"R-[A-Z0-9-]+"
 MARKER = re.compile(r"\s*[*]*\s*\[(" + ID + r")\]", re.I)
 STRIP_ID = re.compile(r"\[\s*" + ID + r"\s*\]|\(\s*" + ID + r"\s*\)|\b" + ID + r"\b", re.I)
-BINDER = re.compile(r"^[\s*(,]*(?:(?:in\s+)?nDCG\s*@\s*10[\s*)]*)?"
-                     r"(?:for|with|after|using|under|from|by)\b", re.I)
+BINDER = re.compile(
+    r"^[\s*(,]*(?:(?:in\s+)?nDCG\s*@\s*10[\s*)]*)?"
+    r"(?:for|with|after|using|under|from|by|on|in)\b",
+    re.I,
+)
+POST_BINDER = re.compile(
+    r"^[\s,*]*(?:(?:(?:in|on)\s+)?(?:nDCG|MRR|MAP|Recall|Precision)\s*(?:@|at\s+)\s*\d+[\s,*)]*)?"
+    r"(?:(?:for|with|after|using|under|from|by|on|in)\b\s*(?:(?:the|a|an)\s+)?|"
+    r"\(\s*(?:(?:for|with|under|using|on|in)\b\s*)?(?:(?:the|a|an)\s+)?)$",
+    re.I,
+)
+PRE_PAREN_BINDER = re.compile(
+    r"^\s*\(\s*(?:(?:nDCG|MRR|MAP|Recall|Precision)\s*(?:@|at\s+)\s*\d+\s*(?:of|=|:)?\s*)?$",
+    re.I,
+)
+PAIR_CONNECTOR = re.compile(
+    r"\b(?:and|versus|vs\.?|compared\s+(?:with|to)|while|whereas)\b",
+    re.I,
+)
+FROM_TO_CONNECTOR = re.compile(r"^\s*(?:to|->|–|—)\s*$", re.I)
+GT_PATTERN = re.compile(
+    r"\b(?:outperform(?:ed|s|ing)?|outscor(?:ed|es|ing)?|exceed(?:ed|s|ing)?|"
+    r"improv(?:ed|es|ing)?\s+(?:over|upon|on)|surpass(?:ed|es|ing)?|beat(?:s|ing)?|"
+    r"higher\b[^.;]*?\bthan|better\b[^.;]*?\bthan)\b",
+    re.I,
+)
+LT_PATTERN = re.compile(
+    r"\b(?:underperform(?:ed|s|ing)?|trail(?:ed|s|ing)?|drop(?:ped|s|ping)?\s+below|"
+    r"fell\s+below|decreas(?:ed|es|ing)?\s+from|declin(?:ed|es|ing)?\s+from|"
+    r"drop(?:ped|s|ping)?\s+from|fell\s+short\s+of|"
+    r"lower\b[^.;]*?\bthan|worse\b[^.;]*?\bthan)\b",
+    re.I,
+)
+RERANK_INC = re.compile(
+    r"\b(?:increas(?:ed|es|ing)|improv(?:ed|es|ing)|rais(?:ed|es|ing)|boost(?:ed|s|ing)|lift(?:ed|s|ing)|rose|grew)\b",
+    re.I,
+)
+RERANK_DEC = re.compile(
+    r"\b(?:decreas(?:ed|es|ing)|reduc(?:ed|es|ing)|lower(?:ed|s|ing)|drop(?:ped|s|ping)|degrad(?:ed|es|ing)|fell|declin(?:ed|es|ing)|hurt(?:s|ing)?)\b",
+    re.I,
+)
 
 
 def strip_ids(text):
-    return re.sub(r"[ \t]+", " ", STRIP_ID.sub("", text)).strip()
+    collapsed = re.sub(r"[ \t]+", " ", STRIP_ID.sub("", text))
+    return re.sub(r"\s+([.,;:!?)])", r"\1", collapsed).strip()
 
 
 def normalized(number, scale=None):
@@ -79,49 +140,219 @@ def only(options):
     return next(iter(seen.values())) if len(seen) == 1 else None
 
 
+def normalize_method(raw_text, full_text=""):
+    if not raw_text:
+        return None
+    low = raw_text.casefold()
+    if "rm3" in low:
+        return "BM25 + RM3"
+    if "idf" in low:
+        return "BM25 + TF-IDF"
+    if "rerank" in low:
+        full_low = full_text.casefold()
+        if "rm3" in full_low and "idf" not in full_low:
+            return "BM25 + RM3"
+        return "BM25 + TF-IDF"
+    return "BM25"
+
+
+def extract_comparisons(cleaned, methods, values, assigned_methods):
+    comparisons = []
+    if len(values) == 2 and assigned_methods[0] and assigned_methods[1] and assigned_methods[0] != assigned_methods[1]:
+        v0, v1 = values[0], values[1]
+        between = cleaned[v0.end():v1.start()]
+        from_match = re.search(r"\bfrom\s*$", cleaned[:v0.start()], re.I)
+        if from_match and (FROM_TO_CONNECTOR.match(between) or re.search(r"\bto\s*$", between, re.I)):
+            prefix = cleaned[:from_match.start()]
+            last_clause = prefix[max(prefix.rfind(". ") + 1, 0):]
+            if RERANK_INC.search(last_clause):
+                comparisons.append({"left": assigned_methods[1], "op": ">", "right": assigned_methods[0]})
+                return comparisons
+            if RERANK_DEC.search(last_clause):
+                comparisons.append({"left": assigned_methods[1], "op": "<", "right": assigned_methods[0]})
+                return comparisons
+
+    for idx in range(len(methods) - 1):
+        m_left = methods[idx]
+        m_right = methods[idx + 1]
+        left_name = normalize_method(m_left.group(), cleaned)
+        right_name = normalize_method(m_right.group(), cleaned)
+        if left_name == right_name:
+            continue
+        span = cleaned[m_left.end():m_right.start()]
+        if ". " in span or ";" in span:
+            continue
+        if GT_PATTERN.search(span):
+            comparisons.append({"left": left_name, "op": ">", "right": right_name})
+        elif LT_PATTERN.search(span):
+            comparisons.append({"left": left_name, "op": "<", "right": right_name})
+    return comparisons
+
+
 def extract(text, sources):
     cleaned = text.replace("**", "").replace(chr(96), "")
     values = list(VALUE.finditer(cleaned))
     methods = list(METHOD.finditer(cleaned))
-    dataset = only(DATASET.findall(cleaned))
+    dataset = only([DATASET_CANONICAL.get(d.lower(), d) for d in DATASET.findall(cleaned)])
     metric = only([f"{name}@{k}" for name, k in METRIC.findall(cleaned)])
     split = only([{"development": "dev", "training": "train"}.get(s.lower(), s.lower())
                   for s in SPLIT.findall(cleaned)])
-    named_panels = [panel for panel in {r["panel"] for r in sources}
+    named_panels = [panel for panel in {r["panel"] for r in sources if r.get("panel")}
                     if re.search(fr"\b{re.escape(panel)}\b", cleaned, re.I)]
-    panel = only([*named_panels, *PANEL.findall(cleaned)])
+    regex_panels = [
+        p for p in (*PANEL.findall(cleaned), *PANEL_PREFIX.findall(cleaned))
+        if p.upper() not in PANEL_STOPWORDS
+    ]
+    panel = only([*named_panels, *regex_panels])
     if panel is None and re.search(r"\b(?:full|entire|all)\s+(?:\w+\s+){0,2}test\s+(?:set|split|queries)\b",
                                    cleaned, re.I):
         panel = "FULL"
-    if not split and panel and only(named_panels) and not SPLIT.search(cleaned):
+    if not split and panel and (only(named_panels) or only(regex_panels)) and not SPLIT.search(cleaned):
         split = "test"
     scale = "0-100" if re.search(r"\b(?:100[- ]point|0\s*[-–]\s*100)\s+scale\b", cleaned, re.I) else None
-    parallel = len(values) == len(methods) == 2 and methods[1].end() < values[0].start() and (
-        "respectively" in cleaned.casefold()
-        or re.search(r"\band\b", cleaned[values[0].end():values[1].start()], re.I)
-    )
+
+    assigned_methods = [None] * len(values)
+    consumed_method_indices = set()
+
+    if len(values) >= 2 and len(values) == len(methods) and values[-1].end() < methods[0].start():
+        if "respectively" in cleaned.casefold() or PAIR_CONNECTOR.search(cleaned[values[0].end():values[-1].start()]):
+            for i in range(len(values)):
+                assigned_methods[i] = normalize_method(methods[i].group(), cleaned)
+                consumed_method_indices.add(i)
+
+    for i, value in enumerate(values):
+        if assigned_methods[i] is not None:
+            continue
+        prev_end = values[i - 1].end() if i else 0
+        next_start = values[i + 1].start() if i + 1 < len(values) else len(cleaned)
+        for m_idx, m in enumerate(methods):
+            if m_idx in consumed_method_indices:
+                continue
+            if prev_end <= m.start() and m.end() <= value.start():
+                if PRE_PAREN_BINDER.match(cleaned[m.end():value.start()]):
+                    assigned_methods[i] = normalize_method(m.group(), cleaned)
+                    consumed_method_indices.add(m_idx)
+                    break
+        if assigned_methods[i] is not None:
+            continue
+        for m_idx, m in enumerate(methods):
+            if m_idx in consumed_method_indices:
+                continue
+            if value.end() <= m.start() and m.end() <= next_start:
+                if POST_BINDER.match(cleaned[value.end():m.start()]):
+                    assigned_methods[i] = normalize_method(m.group(), cleaned)
+                    consumed_method_indices.add(m_idx)
+                    break
+
+    if len(values) >= 2 and len(values) == len(methods) and methods[-1].end() < values[0].start():
+        if any(a is None for a in assigned_methods) and (
+            "respectively" in cleaned.casefold() or PAIR_CONNECTOR.search(cleaned[values[0].end():values[-1].start()])
+        ):
+            for i in range(len(values)):
+                if assigned_methods[i] is None:
+                    assigned_methods[i] = normalize_method(methods[i].group(), cleaned)
+                    consumed_method_indices.add(i)
+
+    if len(values) == 2 and any(a is None for a in assigned_methods):
+        v0, v1 = values[0], values[1]
+        between = cleaned[v0.end():v1.start()]
+        before_v0 = [
+            (idx, m) for idx, m in enumerate(methods)
+            if idx not in consumed_method_indices and m.end() <= v0.start()
+        ]
+        between_v0_v1 = [
+            (idx, m) for idx, m in enumerate(methods)
+            if idx not in consumed_method_indices and v0.end() <= m.start() and m.end() <= v1.start()
+        ]
+        after_v1 = [
+            (idx, m) for idx, m in enumerate(methods)
+            if idx not in consumed_method_indices and v1.end() <= m.start()
+        ]
+        if re.search(r"\bfrom\s*$", cleaned[:v0.start()], re.I) and (
+            FROM_TO_CONNECTOR.match(between) or re.search(r"\bto\s*$", between, re.I)
+        ):
+            if assigned_methods[0] is None and assigned_methods[1] is None and len(before_v0) == 1:
+                m_norm = normalize_method(before_v0[0][1].group(), cleaned)
+                if m_norm in ("BM25 + TF-IDF", "BM25 + RM3"):
+                    assigned_methods[0] = "BM25"
+                    assigned_methods[1] = m_norm
+                    consumed_method_indices.add(before_v0[0][0])
+            elif assigned_methods[0] is not None and assigned_methods[1] is None and len(before_v0) >= 1:
+                assigned_methods[1] = normalize_method(before_v0[-1][1].group(), cleaned)
+                consumed_method_indices.add(before_v0[-1][0])
+        elif not between_v0_v1 and len(before_v0) >= 2 and (
+            PAIR_CONNECTOR.search(between) or "respectively" in cleaned.casefold()
+        ):
+            distinct = []
+            for idx, m in before_v0:
+                nm = normalize_method(m.group(), cleaned)
+                if not distinct or distinct[-1][1] != nm:
+                    distinct.append((idx, nm))
+            if len(distinct) >= 2:
+                pair = distinct[-2:]
+                if assigned_methods[0] is None:
+                    assigned_methods[0] = pair[0][1]
+                    consumed_method_indices.add(pair[0][0])
+                if assigned_methods[1] is None:
+                    assigned_methods[1] = pair[1][1]
+                    consumed_method_indices.add(pair[1][0])
+        elif not between_v0_v1 and len(before_v0) == 0 and len(after_v1) >= 2 and (
+            PAIR_CONNECTOR.search(between) or "respectively" in cleaned.casefold()
+        ):
+            distinct = []
+            for idx, m in after_v1:
+                nm = normalize_method(m.group(), cleaned)
+                if not distinct or distinct[-1][1] != nm:
+                    distinct.append((idx, nm))
+            if len(distinct) >= 2:
+                pair = distinct[:2]
+                if assigned_methods[0] is None:
+                    assigned_methods[0] = pair[0][1]
+                    consumed_method_indices.add(pair[0][0])
+                if assigned_methods[1] is None:
+                    assigned_methods[1] = pair[1][1]
+                    consumed_method_indices.add(pair[1][0])
+
+    for i, value in enumerate(values):
+        if assigned_methods[i] is not None:
+            continue
+        start = values[i - 1].end() if i else 0
+        before = [
+            (idx, m) for idx, m in enumerate(methods)
+            if idx not in consumed_method_indices and start <= m.start() and m.end() <= value.start()
+        ]
+        if before:
+            assigned_methods[i] = normalize_method(before[-1][1].group(), cleaned)
+            consumed_method_indices.add(before[-1][0])
+
+    panel_upper = panel.upper() if panel else None
     mentions = []
     for i, value in enumerate(values):
-        start = values[i - 1].end() if i else 0
-        end = values[i + 1].start() if i + 1 < len(values) else len(cleaned)
-        before = [m for m in methods if start <= m.start() and m.end() <= value.start()]
-        after = [m for m in methods if value.end() <= m.start() and m.end() <= end]
-        if parallel:
-            method = methods[i]
-        elif after and BINDER.match(cleaned[value.end():after[0].start()]):
-            method = after[0]
-        else:
-            method = before[-1] if before else None
         where = value.start()
         left = max(cleaned.rfind(". ", 0, where) + 1, 0)
         right = cleaned.find(". ", value.end())
         excerpt = cleaned[left:len(cleaned) if right < 0 else right + 1].strip()
         mentions.append({
-            "dataset": dataset, "split": split, "panel": panel.upper() if panel else None,
-            "metric": metric, "method": (METHODS[1] if "idf" in method.group().casefold() else METHODS[0])
-            if method else None, "number": value.group(), "scale": scale, "value_index": i, "excerpt": excerpt,
+            "dataset": dataset, "split": split, "panel": panel_upper,
+            "metric": metric, "method": assigned_methods[i],
+            "number": value.group(), "scale": scale, "value_index": i, "excerpt": excerpt,
         })
-    return {"mentions": mentions}
+
+    panel_size_mentions = []
+    for m in PANEL_SIZE.finditer(cleaned):
+        if re.search(r"\btop\s*$", cleaned[:m.start()], re.I):
+            continue
+        val = int(m.group(1) or m.group(2))
+        entry = {"panel": panel_upper, "value": val}
+        if entry not in panel_size_mentions:
+            panel_size_mentions.append(entry)
+
+    comparisons = extract_comparisons(cleaned, methods, values, assigned_methods)
+    return {
+        "mentions": mentions,
+        "panel_size_mentions": panel_size_mentions,
+        "comparisons": comparisons,
+    }
 
 
 def id_check(raw, claim, target, shown_rows):
@@ -154,7 +385,8 @@ def row_without_ids(row):
 
 
 def initial_assertions(text, targets, sources):
-    mentions = extract(text, sources)["mentions"]
+    extracted = extract(text, sources)
+    mentions = extracted["mentions"]
     claims = {}
     assigned = set()
     needs = []
@@ -175,8 +407,38 @@ def initial_assertions(text, targets, sources):
     remaining = [m for m in mentions if m["value_index"] not in assigned]
     if remaining:
         needs.append("verify unmatched numbers and novel claims")
-    return {"claims": claims, "additions": [{"claim": m, "kind": "numeric"} for m in remaining],
-            "review_flags": needs}
+
+    additions = [{"claim": m, "kind": "numeric"} for m in remaining]
+    for pm in extracted.get("panel_size_mentions", []):
+        addition = {"kind": "panel_size", "panel": pm["panel"], "value": pm["value"]}
+        if not support_addition(addition, targets, sources):
+            needs.append("verify unmatched panel size")
+        additions.append(addition)
+
+    target_methods = {t["method"] for t in targets}
+    contradictory = False
+    for comp in extracted.get("comparisons", []):
+        left, op, right = comp["left"], comp["op"], comp["right"]
+        if left in target_methods and right in target_methods:
+            if not comparison_supported(left, op, right, targets):
+                contradictory = True
+        left_claim, right_claim = claims.get(left), claims.get(right)
+        if left_claim and right_claim and left_claim.get("number") and right_claim.get("number"):
+            l_val = normalized(left_claim["number"], left_claim.get("scale"))
+            r_val = normalized(right_claim["number"], right_claim.get("scale"))
+            if l_val.is_finite() and r_val.is_finite():
+                compare = {">": operator.gt, "<": operator.lt, "=": operator.eq}[op]
+                if not compare(l_val, r_val):
+                    contradictory = True
+    if contradictory:
+        needs.append("contradictory_qualitative_comparison")
+
+    return {
+        "claims": claims,
+        "additions": additions,
+        "review_flags": needs,
+        "contradictory_qualitative_comparison": contradictory,
+    }
 
 
 def packets(stage):
@@ -213,7 +475,7 @@ def support_addition(addition, targets, sources):
     if addition["kind"] == "numeric":
         return any(classify(addition["claim"], r, sources) == "correct" for r in sources)
     if addition["kind"] == "panel_size":
-        return any(r["panel"] == addition["panel"] and r["query_count"] == addition["value"] for r in sources)
+        return any(r.get("panel") == addition["panel"] and r.get("query_count") == addition["value"] for r in sources)
     return False
 
 
@@ -229,7 +491,7 @@ def label(directory, review_path):
         default = row["proposed_assertions"]
         audited = audit["overrides"].get(key, {})
         claims = {**default["claims"], **audited.get("claims", {})}
-        assert set(claims) == set(METHODS), (key, claims.keys())
+        assert set(claims) == {r["method"] for r in targets} <= set(METHODS), (key, claims.keys())
         labels = {r["method"]: classify(claims[r["method"]], r, sources) for r in targets}
         additions = []
         for addition in audited.get("additions", default["additions"]):

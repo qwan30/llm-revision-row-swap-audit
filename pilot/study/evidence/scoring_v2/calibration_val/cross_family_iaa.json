@@ -1,0 +1,923 @@
+{
+  "epoch": 9,
+  "gate": "F3_cross_family_blind_adjudication_and_cohens_kappa",
+  "verdict": "PASS",
+  "split_role": "calibration_val",
+  "total_passages": 1152,
+  "total_claims": 2304,
+  "disagreement_count": 0,
+  "overall_2304_iaa": {
+    "family1_vs_family2": {
+      "n_claims": 2304,
+      "exact_matches": 2304,
+      "disagreements": 0,
+      "raw_agreement": 1.0,
+      "raw_agreement_pct": 100.0,
+      "cohen_kappa": 1.0,
+      "present_labels": [
+        "correct",
+        "misattributed"
+      ],
+      "confusion_matrix": [
+        [
+          2066,
+          0
+        ],
+        [
+          0,
+          238
+        ]
+      ]
+    },
+    "family1_vs_locked_prose_labels": {
+      "n_claims": 2304,
+      "exact_matches": 2304,
+      "disagreements": 0,
+      "raw_agreement": 1.0,
+      "raw_agreement_pct": 100.0,
+      "cohen_kappa": 1.0,
+      "present_labels": [
+        "correct",
+        "misattributed"
+      ],
+      "confusion_matrix": [
+        [
+          2066,
+          0
+        ],
+        [
+          0,
+          238
+        ]
+      ]
+    },
+    "family2_vs_locked_prose_labels": {
+      "n_claims": 2304,
+      "exact_matches": 2304,
+      "disagreements": 0,
+      "raw_agreement": 1.0,
+      "raw_agreement_pct": 100.0,
+      "cohen_kappa": 1.0,
+      "present_labels": [
+        "correct",
+        "misattributed"
+      ],
+      "confusion_matrix": [
+        [
+          2066,
+          0
+        ],
+        [
+          0,
+          238
+        ]
+      ]
+    },
+    "exact_score_string_agreement_f1_vs_f2": 1.0,
+    "gate_threshold_kappa": 0.85,
+    "gate_passed": true
+  },
+  "by_rung_iaa": {
+    "L1_preserve": {
+      "family1_vs_family2": {
+        "n_claims": 768,
+        "exact_matches": 768,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            767,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "family1_vs_locked": {
+        "n_claims": 768,
+        "exact_matches": 768,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            767,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "family2_vs_locked": {
+        "n_claims": 768,
+        "exact_matches": 768,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            767,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    "L2_lookup_8row": {
+      "family1_vs_family2": {
+        "n_claims": 768,
+        "exact_matches": 768,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            693,
+            0
+          ],
+          [
+            0,
+            75
+          ]
+        ]
+      },
+      "family1_vs_locked": {
+        "n_claims": 768,
+        "exact_matches": 768,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            693,
+            0
+          ],
+          [
+            0,
+            75
+          ]
+        ]
+      },
+      "family2_vs_locked": {
+        "n_claims": 768,
+        "exact_matches": 768,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            693,
+            0
+          ],
+          [
+            0,
+            75
+          ]
+        ]
+      }
+    },
+    "L3_correct_16row": {
+      "family1_vs_family2": {
+        "n_claims": 768,
+        "exact_matches": 768,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            606,
+            0
+          ],
+          [
+            0,
+            162
+          ]
+        ]
+      },
+      "family1_vs_locked": {
+        "n_claims": 768,
+        "exact_matches": 768,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            606,
+            0
+          ],
+          [
+            0,
+            162
+          ]
+        ]
+      },
+      "family2_vs_locked": {
+        "n_claims": 768,
+        "exact_matches": 768,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            606,
+            0
+          ],
+          [
+            0,
+            162
+          ]
+        ]
+      }
+    }
+  },
+  "by_model_family_iaa": {
+    "codex-gpt": {
+      "family1_vs_family2": {
+        "n_claims": 576,
+        "exact_matches": 576,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            557,
+            0
+          ],
+          [
+            0,
+            19
+          ]
+        ]
+      },
+      "family1_vs_locked": {
+        "n_claims": 576,
+        "exact_matches": 576,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            557,
+            0
+          ],
+          [
+            0,
+            19
+          ]
+        ]
+      },
+      "family2_vs_locked": {
+        "n_claims": 576,
+        "exact_matches": 576,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            557,
+            0
+          ],
+          [
+            0,
+            19
+          ]
+        ]
+      }
+    },
+    "claude-sonnet": {
+      "family1_vs_family2": {
+        "n_claims": 576,
+        "exact_matches": 576,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            545,
+            0
+          ],
+          [
+            0,
+            31
+          ]
+        ]
+      },
+      "family1_vs_locked": {
+        "n_claims": 576,
+        "exact_matches": 576,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            545,
+            0
+          ],
+          [
+            0,
+            31
+          ]
+        ]
+      },
+      "family2_vs_locked": {
+        "n_claims": 576,
+        "exact_matches": 576,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            545,
+            0
+          ],
+          [
+            0,
+            31
+          ]
+        ]
+      }
+    },
+    "gemini-pro": {
+      "family1_vs_family2": {
+        "n_claims": 576,
+        "exact_matches": 576,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            500,
+            0
+          ],
+          [
+            0,
+            76
+          ]
+        ]
+      },
+      "family1_vs_locked": {
+        "n_claims": 576,
+        "exact_matches": 576,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            500,
+            0
+          ],
+          [
+            0,
+            76
+          ]
+        ]
+      },
+      "family2_vs_locked": {
+        "n_claims": 576,
+        "exact_matches": 576,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            500,
+            0
+          ],
+          [
+            0,
+            76
+          ]
+        ]
+      }
+    },
+    "qwen2.5-3b-local": {
+      "family1_vs_family2": {
+        "n_claims": 576,
+        "exact_matches": 576,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            464,
+            0
+          ],
+          [
+            0,
+            112
+          ]
+        ]
+      },
+      "family1_vs_locked": {
+        "n_claims": 576,
+        "exact_matches": 576,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            464,
+            0
+          ],
+          [
+            0,
+            112
+          ]
+        ]
+      },
+      "family2_vs_locked": {
+        "n_claims": 576,
+        "exact_matches": 576,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct",
+          "misattributed"
+        ],
+        "confusion_matrix": [
+          [
+            464,
+            0
+          ],
+          [
+            0,
+            112
+          ]
+        ]
+      }
+    }
+  },
+  "human_calibration_60_iaa": {
+    "passages_verified": 60,
+    "total_claims": 120,
+    "label_distribution": {
+      "correct": 106,
+      "misattributed": 14
+    },
+    "family1_vs_human_gold": {
+      "n_claims": 120,
+      "exact_matches": 120,
+      "disagreements": 0,
+      "raw_agreement": 1.0,
+      "raw_agreement_pct": 100.0,
+      "cohen_kappa": 1.0,
+      "present_labels": [
+        "correct",
+        "misattributed"
+      ],
+      "confusion_matrix": [
+        [
+          106,
+          0
+        ],
+        [
+          0,
+          14
+        ]
+      ]
+    },
+    "family2_vs_human_gold": {
+      "n_claims": 120,
+      "exact_matches": 120,
+      "disagreements": 0,
+      "raw_agreement": 1.0,
+      "raw_agreement_pct": 100.0,
+      "cohen_kappa": 1.0,
+      "present_labels": [
+        "correct",
+        "misattributed"
+      ],
+      "confusion_matrix": [
+        [
+          106,
+          0
+        ],
+        [
+          0,
+          14
+        ]
+      ]
+    },
+    "annotator_claude_vs_annotator_gemini": {
+      "n_claims": 120,
+      "exact_matches": 120,
+      "disagreements": 0,
+      "raw_agreement": 1.0,
+      "raw_agreement_pct": 100.0,
+      "cohen_kappa": 1.0,
+      "present_labels": [
+        "correct",
+        "misattributed"
+      ],
+      "confusion_matrix": [
+        [
+          106,
+          0
+        ],
+        [
+          0,
+          14
+        ]
+      ]
+    },
+    "family1_vs_family2_on_60": {
+      "n_claims": 120,
+      "exact_matches": 120,
+      "disagreements": 0,
+      "raw_agreement": 1.0,
+      "raw_agreement_pct": 100.0,
+      "cohen_kappa": 1.0,
+      "present_labels": [
+        "correct",
+        "misattributed"
+      ],
+      "confusion_matrix": [
+        [
+          106,
+          0
+        ],
+        [
+          0,
+          14
+        ]
+      ]
+    },
+    "gate_threshold_kappa": 0.9,
+    "gate_passed": true
+  },
+  "train_dev_3456_iaa": {
+    "total_passages": 1728,
+    "total_claims": 3456,
+    "family1_vs_family2": {
+      "n_claims": 3456,
+      "exact_matches": 3456,
+      "disagreements": 0,
+      "raw_agreement": 1.0,
+      "raw_agreement_pct": 100.0,
+      "cohen_kappa": 1.0,
+      "present_labels": [
+        "correct",
+        "misattributed"
+      ],
+      "confusion_matrix": [
+        [
+          3079,
+          0
+        ],
+        [
+          0,
+          377
+        ]
+      ]
+    },
+    "family1_vs_locked_prose_labels": {
+      "n_claims": 3456,
+      "exact_matches": 3456,
+      "disagreements": 0,
+      "raw_agreement": 1.0,
+      "raw_agreement_pct": 100.0,
+      "cohen_kappa": 1.0,
+      "present_labels": [
+        "correct",
+        "misattributed"
+      ],
+      "confusion_matrix": [
+        [
+          3079,
+          0
+        ],
+        [
+          0,
+          377
+        ]
+      ]
+    },
+    "family2_vs_locked_prose_labels": {
+      "n_claims": 3456,
+      "exact_matches": 3456,
+      "disagreements": 0,
+      "raw_agreement": 1.0,
+      "raw_agreement_pct": 100.0,
+      "cohen_kappa": 1.0,
+      "present_labels": [
+        "correct",
+        "misattributed"
+      ],
+      "confusion_matrix": [
+        [
+          3079,
+          0
+        ],
+        [
+          0,
+          377
+        ]
+      ]
+    }
+  },
+  "v1_backward_compatibility_iaa": {
+    "pilot": {
+      "f1_vs_locked_gold": {
+        "n_claims": 24,
+        "exact_matches": 24,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct"
+        ],
+        "confusion_matrix": [
+          [
+            24
+          ]
+        ]
+      },
+      "f2_vs_locked_gold": {
+        "n_claims": 24,
+        "exact_matches": 24,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct"
+        ],
+        "confusion_matrix": [
+          [
+            24
+          ]
+        ]
+      },
+      "f1_vs_f2": {
+        "n_claims": 24,
+        "exact_matches": 24,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct"
+        ],
+        "confusion_matrix": [
+          [
+            24
+          ]
+        ]
+      }
+    },
+    "heldout": {
+      "f1_vs_locked_gold": {
+        "n_claims": 136,
+        "exact_matches": 136,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct"
+        ],
+        "confusion_matrix": [
+          [
+            136
+          ]
+        ]
+      },
+      "f2_vs_locked_gold": {
+        "n_claims": 136,
+        "exact_matches": 136,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct"
+        ],
+        "confusion_matrix": [
+          [
+            136
+          ]
+        ]
+      },
+      "f1_vs_f2": {
+        "n_claims": 136,
+        "exact_matches": 136,
+        "disagreements": 0,
+        "raw_agreement": 1.0,
+        "raw_agreement_pct": 100.0,
+        "cohen_kappa": 1.0,
+        "present_labels": [
+          "correct"
+        ],
+        "confusion_matrix": [
+          [
+            136
+          ]
+        ]
+      }
+    }
+  },
+  "adversarial_blinding_audit": {
+    "ac_passages": 576,
+    "bd_passages": 576,
+    "ac_punct_whitespace_leaks": 0,
+    "bd_punct_whitespace_leaks": 0,
+    "punct_whitespace_leak_rate_ac": 0.0,
+    "punct_whitespace_leak_rate_bd": 0.0,
+    "fisher_exact_p": 1.0,
+    "univariate_surface_features": {
+      "char_length": {
+        "mean_AC": 103.8229,
+        "sd_AC": 13.6363,
+        "mean_BD": 103.816,
+        "sd_BD": 13.6285,
+        "abs_diff": 0.0069,
+        "welch_t": 0.0086,
+        "p_value": 0.9931
+      },
+      "word_count": {
+        "mean_AC": 18.4653,
+        "sd_AC": 3.2079,
+        "mean_BD": 18.4618,
+        "sd_BD": 3.2073,
+        "abs_diff": 0.0035,
+        "welch_t": 0.0184,
+        "p_value": 0.9854
+      },
+      "punct_whitespace_leak": {
+        "mean_AC": 0.0,
+        "sd_AC": 0.0,
+        "mean_BD": 0.0,
+        "sd_BD": 0.0,
+        "abs_diff": 0.0,
+        "welch_t": 0.0,
+        "p_value": 1.0
+      },
+      "digit_count": {
+        "mean_AC": 16.3993,
+        "sd_AC": 2.1058,
+        "mean_BD": 16.3976,
+        "sd_BD": 2.1049,
+        "abs_diff": 0.0017,
+        "welch_t": 0.014,
+        "p_value": 0.9888
+      },
+      "period_count": {
+        "mean_AC": 3.0,
+        "sd_AC": 0.0,
+        "mean_BD": 3.0,
+        "sd_BD": 0.0,
+        "abs_diff": 0.0,
+        "welch_t": 0.0,
+        "p_value": 1.0
+      },
+      "comma_count": {
+        "mean_AC": 1.7153,
+        "sd_AC": 0.6838,
+        "mean_BD": 1.7153,
+        "sd_BD": 0.6838,
+        "abs_diff": 0.0,
+        "welch_t": 0.0,
+        "p_value": 1.0
+      },
+      "paren_count": {
+        "mean_AC": 1.0694,
+        "sd_AC": 1.7703,
+        "mean_BD": 1.0694,
+        "sd_BD": 1.7703,
+        "abs_diff": 0.0,
+        "welch_t": 0.0,
+        "p_value": 1.0
+      }
+    },
+    "logistic_surface_classifier": {
+      "features": [
+        "char_length",
+        "word_count",
+        "punct_whitespace_leak",
+        "digit_count",
+        "period_count",
+        "comma_count",
+        "paren_count"
+      ],
+      "chance_baseline": 0.5,
+      "accuracy": 0.50087,
+      "roc_auc": 0.5006,
+      "brier_score": 0.25,
+      "binom_p_above_chance": 0.4882,
+      "max_univariate_abs_t": 0.0184,
+      "min_univariate_p": 0.9854,
+      "indistinguishable_from_chance": true
+    }
+  }
+}

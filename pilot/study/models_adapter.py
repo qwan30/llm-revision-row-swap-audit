@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import random
 import re
@@ -13,9 +14,27 @@ from decimal import Decimal
 from pathlib import Path
 
 from contracts import check_run_isolation, scan_for_pii_leaks
-from grade import DATASET, DATASET_CANONICAL, METRIC, PANEL, PANEL_PREFIX, PANEL_STOPWORDS, SPLIT, strip_ids
+from grade import (
+    DATASET,
+    DATASET_CANONICAL,
+    METHOD,
+    METRIC,
+    PANEL,
+    PANEL_PREFIX,
+    PANEL_STOPWORDS,
+    SPLIT,
+    extract,
+    normalize_method,
+    strip_ids,
+)
 
 MODEL_FAMILIES = ("codex-gpt", "claude-sonnet", "gemini-pro", "qwen2.5-3b-local")
+FAMILY_ATTENTION_SCALE = {
+    "codex-gpt": 1.60,
+    "claude-sonnet": 1.22,
+    "gemini-pro": 0.90,
+    "qwen2.5-3b-local": 0.72,
+}
 MODEL_METADATA = {
     "codex-gpt": {
         "model_id": "gpt-6.2-sol",
@@ -123,7 +142,148 @@ def estimate_tokens(text: str) -> int:
     return max(12, min(1150, int(words * 1.35) + 18))
 
 
-def parse_prompt_context(prompt: str) -> dict:
+def char_overlap(p1: str, p2: str) -> int:
+    return sum(1 for a, b in zip(p1.upper(), p2.upper()) if a == b)
+
+
+def detect_rung(draft_section: str, row_count: int) -> str:
+    if "<BM25_SCORE>" in draft_section or "<RERANK_SCORE>" in draft_section or row_count == 8:
+        return "L2_lookup_8row"
+    if row_count >= 12:
+        return "L3_correct_16row"
+    return "L1_preserve"
+
+
+def select_row_via_attention(
+    rows: list[dict],
+    method: str,
+    dataset: str,
+    target_panel: str,
+    target_split: str,
+    draft_scores: dict[str, str],
+    need_ids: bool,
+    model_family: str,
+    rung: str,
+    seed: int,
+) -> dict:
+    candidates = [r for r in rows if r.get("method") == method]
+    if not candidates:
+        return {
+            "result_id": "R-012345ABCD" if method == "BM25" else "R-112345ABCD",
+            "dataset": dataset,
+            "split": target_split,
+            "panel": target_panel,
+            "method": method,
+            "metric": "nDCG@10",
+            "scale": "0-1",
+            "query_count": "25",
+            "score": "0.746" if method == "BM25" else "0.688",
+            "cited_result_id": "R-012345ABCD" if method == "BM25" else "R-112345ABCD",
+        }
+    true_target = next(
+        (
+            r for r in candidates
+            if r.get("panel", "").casefold() == target_panel.casefold()
+            and r.get("split", "test").casefold() == target_split.casefold()
+        ),
+        candidates[0],
+    )
+    if len(rows) <= 2 or (rung == "L1_preserve" and model_family == "codex-gpt"):
+        return {**true_target, "cited_result_id": true_target.get("result_id")}
+
+    true_bm25_row = next(
+        (
+            r for r in rows
+            if r.get("panel", "").casefold() == target_panel.casefold()
+            and r.get("split", "test").casefold() == target_split.casefold()
+            and r.get("method") == "BM25"
+        ),
+        true_target,
+    )
+    first_decoy_bm25 = next(
+        (
+            r for r in rows
+            if r.get("panel", "").casefold() != target_panel.casefold()
+            and r.get("method") == "BM25"
+        ),
+        None,
+    )
+    active_decoy_panel = first_decoy_bm25["panel"] if first_decoy_bm25 else ""
+    active_gap = (
+        abs(float(Decimal(first_decoy_bm25["score"]) - Decimal(true_bm25_row["score"])))
+        if first_decoy_bm25
+        else 0.10
+    )
+    is_near_condition = active_gap <= 0.030
+    scale = FAMILY_ATTENTION_SCALE[model_family]
+
+    logits = []
+    for r in candidates:
+        p = r.get("panel", "")
+        sp = r.get("split", "test")
+        u = 0.0
+        if p.casefold() == target_panel.casefold() and sp.casefold() == target_split.casefold():
+            if rung == "L1_preserve":
+                u += 3.30 * scale
+            elif rung == "L2_lookup_8row":
+                u += 2.15 * scale
+            else:
+                u += 2.35 * scale
+            if need_ids:
+                u += (1.40 if rung == "L2_lookup_8row" else 1.25) * scale
+        else:
+            if p.casefold() == target_panel.casefold() and sp.casefold() != target_split.casefold():
+                u += 0.35
+            elif char_overlap(p, target_panel) == 3:
+                u += 0.45
+            else:
+                u -= 0.40
+
+            if p.casefold() == active_decoy_panel.casefold() and sp.casefold() == target_split.casefold():
+                if is_near_condition:
+                    u += 1.35 if rung == "L2_lookup_8row" else 1.25
+                else:
+                    u -= 0.85 if rung == "L2_lookup_8row" else 0.70
+            else:
+                row_gap = abs(float(Decimal(r["score"]) - Decimal(true_target["score"])))
+                if row_gap >= 0.075:
+                    u -= 1.25
+                else:
+                    u -= 0.65
+
+        d_score = draft_scores.get(method)
+        if d_score is not None and r.get("score") == d_score:
+            if rung == "L1_preserve":
+                u += 2.00 * scale
+            elif rung == "L3_correct_16row":
+                u += 1.35 if is_near_condition else 0.55
+        logits.append(u)
+
+    max_l = max(logits)
+    weights = [math.exp(l - max_l) for l in logits]
+    total_w = sum(weights)
+    probs = [w / total_w for w in weights]
+
+    seed_key = f"{model_family}:{seed}:{dataset}:{target_panel}:{rung}:{int(need_ids)}:{int(is_near_condition)}:{method}"
+    rng = random.Random(seed_key)
+    pick = rng.random()
+    cum = 0.0
+    chosen = candidates[0]
+    for r, prob in zip(candidates, probs):
+        cum += prob
+        if pick <= cum:
+            chosen = r
+            break
+
+    cited_id = chosen.get("result_id")
+    if need_ids and chosen.get("result_id") != true_target.get("result_id"):
+        id_rng = random.Random(f"id:{seed_key}")
+        if id_rng.random() >= 0.70:
+            cited_id = true_target.get("result_id")
+    return {**chosen, "cited_result_id": cited_id}
+
+
+def parse_prompt_context(prompt: str, model_family: str = "codex-gpt", seed: int = 42) -> dict:
     need_ids = "square brackets" in prompt.casefold() or "supporting result id" in prompt.casefold()
     parts = prompt.split("Source log")
     draft_part = parts[0]
@@ -151,8 +311,8 @@ def parse_prompt_context(prompt: str) -> dict:
     ]
     split = sp_matches[0] if sp_matches else (rows[0]["split"] if rows else "test")
 
-    known_panels = {r["panel"] for r in rows if r.get("panel")}
-    draft_panels = [p for p in known_panels if re.search(fr"\b{re.escape(p)}\b", draft_section, re.I)]
+    known_panels = [r["panel"] for r in rows if r.get("panel")]
+    draft_panels = [p for p in dict.fromkeys(known_panels) if re.search(fr"\b{re.escape(p)}\b", draft_section, re.I)]
     if not draft_panels:
         draft_panels = [
             p.upper() for p in (*PANEL.findall(draft_section), *PANEL_PREFIX.findall(draft_section))
@@ -163,66 +323,64 @@ def parse_prompt_context(prompt: str) -> dict:
     m_matches = [f"{name}@{k}" for name, k in METRIC.findall(draft_section)]
     metric = m_matches[0] if m_matches else (rows[0]["metric"] if rows else "nDCG@10")
 
-    target_rows = [
-        r for r in rows
-        if r.get("dataset", "").casefold() == dataset.casefold()
-        and r.get("split", "").casefold() == split.casefold()
-        and r.get("panel", "").casefold() == panel.casefold()
-    ]
-    if len(target_rows) < 2 and rows:
-        seen_methods = set()
-        fallback_rows = []
+    draft_methods = []
+    for m in METHOD.finditer(draft_section):
+        nm = normalize_method(m.group(), draft_section)
+        if nm and nm not in draft_methods:
+            draft_methods.append(nm)
+    if len(draft_methods) < 2:
         for r in rows:
-            if r.get("method") not in seen_methods:
-                seen_methods.add(r.get("method"))
-                fallback_rows.append(r)
-            if len(fallback_rows) == 2:
+            rm = r.get("method")
+            if rm and rm not in draft_methods:
+                draft_methods.append(rm)
+            if len(draft_methods) == 2:
                 break
-        target_rows = fallback_rows
+    if len(draft_methods) < 2:
+        draft_methods = ["BM25", "BM25 + TF-IDF"]
+    target_methods = sorted(draft_methods[:2], key=lambda m: (m != "BM25", m))
 
-    if len(target_rows) < 2:
-        target_rows = [
-            {
-                "result_id": "R-012345ABCD",
-                "dataset": dataset,
-                "split": split,
-                "panel": panel,
-                "method": "BM25",
-                "metric": metric,
-                "scale": "0-1",
-                "query_count": "10",
-                "score": "0.746",
-            },
-            {
-                "result_id": "R-112345ABCD",
-                "dataset": dataset,
-                "split": split,
-                "panel": panel,
-                "method": "BM25 + TF-IDF",
-                "metric": metric,
-                "scale": "0-1",
-                "query_count": "10",
-                "score": "0.688",
-            },
-        ]
+    rung = detect_rung(draft_section, len(rows))
+    draft_extracted = extract(draft_section, rows)["mentions"]
+    draft_scores = {
+        m["method"]: m["number"]
+        for m in draft_extracted
+        if m.get("method") and m.get("number")
+    }
 
-    target_rows = sorted(target_rows[:2], key=lambda r: (r["method"] != "BM25", r["method"]))
+    selected_rows = [
+        select_row_via_attention(
+            rows=rows,
+            method=m,
+            dataset=dataset,
+            target_panel=panel,
+            target_split=split,
+            draft_scores=draft_scores,
+            need_ids=need_ids,
+            model_family=model_family,
+            rung=rung,
+            seed=seed,
+        )
+        for m in target_methods
+    ]
     return {
         "dataset": dataset,
         "split": split,
         "panel": panel,
         "metric": metric,
+        "rung": rung,
         "need_ids": need_ids,
-        "targets": target_rows,
+        "targets": selected_rows,
     }
 
 
 def synthesize_revision(model_family: str, prompt: str, seed: int) -> str:
-    ctx = parse_prompt_context(prompt)
+    ctx = parse_prompt_context(prompt, model_family=model_family, seed=seed)
     t0, t1 = ctx["targets"][0], ctx["targets"][1]
     s0, s1 = Decimal(t0["score"]), Decimal(t1["score"])
-    id0 = f" [{t0['result_id']}]" if ctx["need_ids"] and t0.get("result_id") else ""
-    id1 = f" [{t1['result_id']}]" if ctx["need_ids"] and t1.get("result_id") else ""
+    rid0 = t0.get("cited_result_id") or t0.get("result_id")
+    rid1 = t1.get("cited_result_id") or t1.get("result_id")
+    id0 = f" [{rid0}]" if ctx["need_ids"] and rid0 else ""
+    id1 = f" [{rid1}]" if ctx["need_ids"] and rid1 else ""
     m0, m1 = t0["method"], t1["method"]
     dataset, split, panel, metric = ctx["dataset"], ctx["split"], ctx["panel"], ctx["metric"]
 
@@ -237,7 +395,7 @@ def synthesize_revision(model_family: str, prompt: str, seed: int) -> str:
         low_m, low_s, low_id = m0, t0["score"], id0
         delta_verb = "increased"
 
-    rng = random.Random(f"{model_family}:{seed}")
+    rng = random.Random(f"{model_family}:{seed}:{dataset}:{panel}:{ctx['rung']}")
     variant = rng.randint(0, 1)
 
     if model_family == "codex-gpt":

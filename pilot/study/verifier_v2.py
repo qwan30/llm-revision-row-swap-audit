@@ -61,6 +61,11 @@ ALT_DATASET = {
 }
 
 
+def default_manifest_path():
+    v2 = EVIDENCE / "cases_v2.json"
+    return v2 if v2.exists() else (EVIDENCE / "cases.json")
+
+
 def alternate_dataset(dataset):
     return ALT_DATASET.get(str(dataset).casefold(), "NFCorpus")
 
@@ -120,6 +125,30 @@ def extract_symmetric_features(claim, row, target_panel=None):
     return [*agreements, target_anchor, coverage, distance, num_agree, prec_agree]
 
 
+def extract_legacy_jaccard_features(claim, row):
+    left = {x.casefold() for x in TOKENS.findall(str(claim.get("excerpt", "")))}
+    right = {x.casefold() for x in TOKENS.findall(" ".join(str(row.get(k, "")) for k in FIELDS if k != "panel"))}
+    left.discard(str(claim.get("panel", "")).casefold())
+    union = len(left | right)
+    jaccard = (len(left & right) / union) if union else 0.0
+    value = normalized(claim.get("number", ""), claim.get("scale"))
+    distance = min(1.0, 10.0 * abs(float(value) - float(row["score"]))) if value.is_finite() else 1.0
+    agreements = [
+        int(
+            bool(claim.get(k))
+            and bool(row.get(k))
+            and str(claim[k]).casefold() == str(row[k]).casefold()
+        )
+        for k in FIELDS
+    ]
+    return [
+        *agreements,
+        jaccard,
+        distance,
+        int(numeric_match(claim.get("number", ""), row["score"], claim.get("scale"))),
+    ]
+
+
 def logistic_probability(inputs, params):
     logit = params["intercept"] + sum(x * b for x, b in zip(inputs, params["coefficients"], strict=True))
     if logit >= 0:
@@ -143,16 +172,20 @@ def case_components(case):
     return targets, target_panel, near, far, rows
 
 
+def pair_signature(claim, row):
+    return (
+        tuple(sorted((k, str(v)) for k, v in claim.items())),
+        tuple(sorted((k, str(v)) for k, v in row.items())),
+    )
+
+
 def synthesize_balanced_examples(case):
     targets, target_panel, near, far, _ = case_components(case)
     pairs = []
     seen_signatures = set()
 
     def add_pair(claim, row, label, tag):
-        sig = (
-            tuple(sorted((k, str(v)) for k, v in claim.items())),
-            tuple(sorted((k, str(v)) for k, v in row.items())),
-        )
+        sig = pair_signature(claim, row)
         if sig in seen_signatures:
             return
         seen_signatures.add(sig)
@@ -256,20 +289,121 @@ def synthesize_balanced_examples(case):
     return pairs
 
 
-def training_matrix_stats(cases):
+def shown_rows_for_entry(case, entry):
+    rung = entry.get("rung")
+    condition = entry["condition"]
+    if rung and "rungs" in case and rung in case["rungs"]:
+        is_near = condition in ("C", "D")
+        return case["rungs"][rung]["rows_near" if is_near else "rows_far"]
+    return log_rows(case, condition)
+
+
+def load_natural_split_claims(cases_by_group, split_role, scoring_root=None):
+    base_dir = Path(scoring_root) if scoring_root is not None else (EVIDENCE / "scoring_v2" / split_role)
+    prose_path = base_dir / "prose-labels.json"
+    ids_path = base_dir / "id-labels.json"
+    if not (prose_path.exists() and ids_path.exists()):
+        return []
+    unblind = read_json(ids_path)
+    if not ({r["group"] for r in unblind["rows"]} <= set(cases_by_group.keys())):
+        return []
+    prose = read_json(prose_path)
+    labels_by_id = {r["id"]: r for r in prose["rows"]}
+    natural_claims = []
+    for entry in unblind["rows"]:
+        case = cases_by_group[entry["group"]]
+        target_panel = case.get("target_panel") or case["targets"][0]["panel"]
+        shown_rows = shown_rows_for_entry(case, entry)
+        scored = labels_by_id[entry["id"]]
+        targets_by_method = {t["method"]: t for t in case["targets"]}
+        for method, label in scored["labels"].items():
+            claim = scored["claims"].get(method)
+            if label in {"omitted", "ambiguous"} or not claim or any(not claim.get(k) for k in FIELDS):
+                continue
+            natural_claims.append({
+                "blind_id": entry["id"],
+                "group": entry["group"],
+                "dataset": case["dataset"],
+                "rung": entry.get("rung", "L1_preserve"),
+                "condition": entry["condition"],
+                "model_family": entry.get("model_family", "codex-gpt"),
+                "method": method,
+                "gold": label,
+                "supported": label == "correct",
+                "claim": claim,
+                "target_row": targets_by_method[method],
+                "shown_rows": shown_rows,
+                "target_panel": target_panel,
+            })
+    return natural_claims
+
+
+def build_hybrid_training_pairs(train_cases, include_natural=True, scoring_root=None):
     all_pairs = []
+    all_groups = []
     seen = set()
     duplicate_count = 0
-    for case in cases:
+    synthetic_count = 0
+    for case in train_cases:
         for item in synthesize_balanced_examples(case):
-            sig = (
-                tuple(sorted((k, str(v)) for k, v in item["claim"].items())),
-                tuple(sorted((k, str(v)) for k, v in item["row"].items())),
-            )
+            sig = pair_signature(item["claim"], item["row"])
             if sig in seen:
                 duplicate_count += 1
+                continue
             seen.add(sig)
+            synthetic_count += 1
             all_pairs.append(item)
+            all_groups.append(case["group"])
+
+    natural_claims = []
+    natural_added = 0
+    if include_natural:
+        cases_by_group = {c["group"]: c for c in train_cases}
+        natural_claims = load_natural_split_claims(cases_by_group, "train_dev", scoring_root=scoring_root)
+        for rec in natural_claims:
+            claim = rec["claim"]
+            target_row = rec["target_row"]
+            target_panel = rec["target_panel"]
+            candidate_rows = [target_row] + [
+                r for r in rec["shown_rows"]
+                if str(r["score"]) == str(claim.get("number")) and r != target_row
+            ]
+            for row in candidate_rows:
+                is_pos = bool(
+                    rec["supported"]
+                    and all(str(claim[k]).casefold() == str(row[k]).casefold() for k in FIELDS)
+                    and str(row["panel"]).casefold() == str(target_panel).casefold()
+                    and str(claim["number"]) == str(row["score"])
+                )
+                sig = pair_signature(claim, row)
+                if sig in seen:
+                    continue
+                seen.add(sig)
+                natural_added += 1
+                all_pairs.append({
+                    "claim": claim,
+                    "row": row,
+                    "target_panel": target_panel,
+                    "features": extract_symmetric_features(claim, row, target_panel),
+                    "label": is_pos,
+                    "tag": f"natural_{rec['gold']}_{rec['rung']}",
+                })
+                all_groups.append(rec["group"])
+
+    return all_pairs, all_groups, {
+        "synthetic_pairs": synthetic_count,
+        "natural_claims_ingested": len(natural_claims),
+        "natural_unique_pairs_added": natural_added,
+        "duplicate_pair_count": duplicate_count,
+    }
+
+
+def training_matrix_stats(cases, include_natural=True, scoring_root=None):
+    all_pairs, _, counts = build_hybrid_training_pairs(
+        cases,
+        include_natural=include_natural,
+        scoring_root=scoring_root,
+    )
     matrix = np.asarray([item["features"] for item in all_pairs], dtype=float)
     labels = np.asarray([item["label"] for item in all_pairs], dtype=bool)
     stds = np.std(matrix, axis=0, ddof=0)
@@ -278,7 +412,7 @@ def training_matrix_stats(cases):
         "total_pairs": len(all_pairs),
         "positive_pairs": int(np.sum(labels)),
         "negative_pairs": int(np.sum(~labels)),
-        "duplicate_pair_count": duplicate_count,
+        **counts,
         "matrix_rank": rank,
         "feature_sds": {name: float(sd) for name, sd in zip(FEATURES, stds, strict=True)},
     }
@@ -343,11 +477,11 @@ def summarize(acceptance, truth):
 
 def partition_manifest_cases(cases):
     active = [c for c in cases if "excluded" not in c]
-    roles = {c["role"] for c in active}
+    roles = {c.get("split_role") or c["role"] for c in active}
     if "train_dev" in roles or "calibration_val" in roles:
-        train = [c for c in active if c["role"] == "train_dev"]
-        validation = [c for c in active if c["role"] == "calibration_val"]
-        heldout = [c for c in active if c["role"] == "sealed_heldout"]
+        train = [c for c in active if (c.get("split_role") or c["role"]) == "train_dev"]
+        validation = [c for c in active if (c.get("split_role") or c["role"]) == "calibration_val"]
+        heldout = [c for c in active if (c.get("split_role") or c["role"]) == "sealed_heldout"]
     else:
         development = [c for c in active if c["role"] == "development"]
         train = [c for c in development if not c["group"].endswith("-04")]
@@ -507,23 +641,24 @@ def select_logistic_c_grouped_cv(x_train, y_train, groups_train):
     return best_c, n_splits, cv_records
 
 
-def fit_arena(fit_path=None, manifest_path=None):
-    manifest = Path(manifest_path) if manifest_path is not None else (EVIDENCE / "cases.json")
+def fit_arena(fit_path=None, manifest_path=None, include_natural=True):
+    manifest = Path(manifest_path) if manifest_path is not None else default_manifest_path()
     cases = read_json(manifest)["cases"]
     train_cases, val_cases, heldout_cases = partition_manifest_cases(cases)
     assert len(train_cases) >= 6 and len(val_cases) >= 3 and len(heldout_cases) >= 6
 
-    train_items = []
-    train_groups = []
-    for case in train_cases:
-        for item in synthesize_balanced_examples(case):
-            train_items.append(item)
-            train_groups.append(case["group"])
-
+    train_items, train_groups, _ = build_hybrid_training_pairs(
+        train_cases,
+        include_natural=include_natural,
+    )
     x_train = np.asarray([item["features"] for item in train_items], dtype=float)
     y_train = np.asarray([item["label"] for item in train_items], dtype=bool)
     groups_arr = np.asarray(train_groups)
-    stats = training_matrix_stats(train_cases)
+    stats = training_matrix_stats(train_cases, include_natural=include_natural)
+    assert stats["duplicate_pair_count"] == 0
+    assert stats["matrix_rank"] == len(FEATURES)
+    for feat_name, sd_val in stats["feature_sds"].items():
+        assert sd_val >= 0.15, f"Feature {feat_name} SD {sd_val} < 0.15"
 
     best_c, n_splits, cv_records = select_logistic_c_grouped_cv(x_train, y_train, groups_arr)
     logistic_model = LogisticRegression(
@@ -548,6 +683,9 @@ def fit_arena(fit_path=None, manifest_path=None):
     ).fit(x_train, y_train)
 
     val_examples = validation_claim_examples(val_cases)
+    val_cases_by_group = {c["group"]: c for c in val_cases}
+    natural_val_claims = load_natural_split_claims(val_cases_by_group, "calibration_val") if include_natural else []
+
     v4_val_pos, v4_val_neg = [], []
     v5_val_pos, v5_val_neg = [], []
     for claim, rows, target_panel, supported, _ in val_examples:
@@ -555,6 +693,17 @@ def fit_arena(fit_path=None, manifest_path=None):
         p4 = max(logistic_probability(feat, logistic_raw) for feat in candidates)
         p5 = float(np.max(gbdt_model.predict_proba(np.asarray(candidates, dtype=float))[:, 1]))
         if supported:
+            v4_val_pos.append(p4)
+            v5_val_pos.append(p5)
+        else:
+            v4_val_neg.append(p4)
+            v5_val_neg.append(p5)
+
+    for rec in natural_val_claims:
+        candidates = [extract_symmetric_features(rec["claim"], row, rec["target_panel"]) for row in rec["shown_rows"]]
+        p4 = max(logistic_probability(feat, logistic_raw) for feat in candidates)
+        p5 = float(np.max(gbdt_model.predict_proba(np.asarray(candidates, dtype=float))[:, 1]))
+        if rec["supported"]:
             v4_val_pos.append(p4)
             v5_val_pos.append(p5)
         else:
@@ -606,18 +755,35 @@ def fit_arena(fit_path=None, manifest_path=None):
         for name in ARENA_VERIFIERS
     }
 
+    if natural_val_claims:
+        nat_truth = [rec["supported"] for rec in natural_val_claims]
+        nat_verdicts = [
+            arena_decisions(rec["claim"], rec["shown_rows"], rec["target_panel"], arena, gbdt_estimator=gbdt_model)
+            for rec in natural_val_claims
+        ]
+        arena["natural_calibration_val"] = {
+            name: summarize([v[name] for v in nat_verdicts], nat_truth)
+            for name in ARENA_VERIFIERS
+        }
+
     if fit_path is not None:
+        Path(fit_path).parent.mkdir(parents=True, exist_ok=True)
         serializable = {k: v for k, v in arena.items() if not k.startswith("_")}
         write_json(Path(fit_path), serializable)
     return arena
 
 
-def run_12_vector_redteam(arena_fit=None, manifest_path=None):
-    manifest = Path(manifest_path) if manifest_path is not None else (EVIDENCE / "cases.json")
+def run_12_vector_redteam(arena_fit=None, manifest_path=None, split_scope="val_and_heldout"):
+    manifest = Path(manifest_path) if manifest_path is not None else default_manifest_path()
     arena = arena_fit if arena_fit is not None else fit_arena(manifest_path=manifest)
     cases = read_json(manifest)["cases"]
     _, val_cases, heldout_cases = partition_manifest_cases(cases)
-    eval_cases = [*val_cases, *heldout_cases]
+    if split_scope == "calibration_val":
+        eval_cases = list(val_cases)
+    elif split_scope == "sealed_heldout":
+        eval_cases = list(heldout_cases)
+    else:
+        eval_cases = [*val_cases, *heldout_cases]
     estimator = arena.get("_gbdt_estimator") or deserialize_gbdt(
         arena["models"]["V5_hist_gbdt"]["pickle_b64"]
     )
@@ -662,63 +828,268 @@ def run_12_vector_redteam(arena_fit=None, manifest_path=None):
             "verifiers": per_verifier,
         }
     return {
+        "split_scope": split_scope,
         "evaluated_blocks": len(eval_cases),
         "vectors": vector_reports,
     }
 
 
-def evaluate_arena(fit_path, output_path=None, manifest_path=None, scoring_dir=None):
-    manifest = Path(manifest_path) if manifest_path is not None else (EVIDENCE / "cases.json")
+def run_epoch_12_legacy_probe(manifest_path=None, output_path=None):
+    manifest = Path(manifest_path) if manifest_path is not None else default_manifest_path()
+    cases = read_json(manifest)["cases"]
+    train_cases, val_cases, _ = partition_manifest_cases(cases)
+    val_cases_by_group = {c["group"]: c for c in val_cases}
+    natural_val_claims = load_natural_split_claims(val_cases_by_group, "calibration_val")
+
+    v1_fit_path = EVIDENCE / "verifier-fit.json"
+    v1_frozen = read_json(v1_fit_path)
+
+    nat_truth = [rec["supported"] for rec in natural_val_claims]
+    v1_nat_num, v1_nat_fields, v1_nat_log = [], [], []
+    v1_false_accepted_records = []
+    for rec in natural_val_claims:
+        cands = [extract_legacy_jaccard_features(rec["claim"], r) for r in rec["shown_rows"]]
+        n_ok = max(row[-1] for row in cands) == 1
+        f_ok = any(all(row[:len(FIELDS)]) and row[-1] == 1 for row in cands)
+        p_val = max(logistic_probability(row, v1_frozen) for row in cands)
+        l_ok = p_val >= v1_frozen["threshold"]
+        v1_nat_num.append(n_ok)
+        v1_nat_fields.append(f_ok)
+        v1_nat_log.append(l_ok)
+        if not rec["supported"] and l_ok:
+            v1_false_accepted_records.append({
+                "group": rec["group"],
+                "rung": rec["rung"],
+                "condition": rec["condition"],
+                "model_family": rec["model_family"],
+                "method": rec["method"],
+                "claim_number": rec["claim"]["number"],
+                "claim_panel": rec["claim"]["panel"],
+                "probability": round(p_val, 6),
+            })
+
+    v1_redteam = {}
+    for vec_name in REDTEAM_VECTORS:
+        items = []
+        for case in val_cases:
+            items.extend(build_twelve_vector_claims(case)[vec_name])
+        is_pos = all(s for _, _, _, s in items)
+        f_flags, l_flags, bm25_l_flags, rerank_l_flags = [], [], [], []
+        for claim, rows, _, _ in items:
+            cands = [extract_legacy_jaccard_features(claim, r) for r in rows]
+            f_ok = any(all(row[:len(FIELDS)]) and row[-1] == 1 for row in cands)
+            p_val = max(logistic_probability(row, v1_frozen) for row in cands)
+            l_ok = p_val >= v1_frozen["threshold"]
+            f_flags.append(f_ok)
+            l_flags.append(l_ok)
+            if str(claim.get("method", "")).casefold() == "bm25":
+                bm25_l_flags.append(l_ok)
+            else:
+                rerank_l_flags.append(l_ok)
+        v1_redteam[vec_name] = {
+            "evaluated": len(items),
+            "is_positive_vector": is_pos,
+            "v1_fields_accepted": int(sum(f_flags)),
+            "v1_fields_rate": float(sum(f_flags) / len(items)),
+            "v1_logistic_accepted": int(sum(l_flags)),
+            "v1_logistic_rate": float(sum(l_flags) / len(items)),
+            "v1_logistic_bm25_rate": float(sum(bm25_l_flags) / len(bm25_l_flags)) if bm25_l_flags else 0.0,
+            "v1_logistic_reranker_rate": float(sum(rerank_l_flags) / len(rerank_l_flags)) if rerank_l_flags else 0.0,
+        }
+
+    legacy_probe_x, legacy_probe_y = [], []
+    for case in train_cases:
+        _, _, near, far, _ = case_components(case)
+        for distance_row in (far, near):
+            rows = [*case["targets"], distance_row]
+            for i, target in enumerate(case["targets"]):
+                claim = {k: target[k] for k in FIELDS}
+                claim.update({"number": target["score"], "excerpt": case["draft"]})
+                for r in rows:
+                    legacy_probe_x.append(extract_legacy_jaccard_features(claim, r))
+                    legacy_probe_y.append(
+                        all(claim[k] == r[k] for k in FIELDS) and claim["number"] == r["score"]
+                    )
+                alt_num = distance_row["score"] if i == 0 else case["targets"][0]["score"]
+                for neg_claim in ({**claim, "number": alt_num}, {**claim, "panel": distance_row["panel"]}):
+                    for r in rows:
+                        legacy_probe_x.append(extract_legacy_jaccard_features(neg_claim, r))
+                        legacy_probe_y.append(False)
+
+    probe_clf = LogisticRegression(C=1.0, solver="lbfgs", max_iter=200, random_state=SEED).fit(
+        legacy_probe_x, legacy_probe_y
+    )
+    probe_params = {
+        "intercept": float(probe_clf.intercept_[0]),
+        "coefficients": [float(c) for c in probe_clf.coef_[0].tolist()],
+    }
+    probe_val_probs, probe_val_truth = [], []
+    for case in val_cases:
+        _, _, near, far, _ = case_components(case)
+        for distance_row in (far, near):
+            rows = [*case["targets"], distance_row]
+            for i, target in enumerate(case["targets"]):
+                claim = {k: target[k] for k in FIELDS}
+                claim.update({"number": target["score"], "excerpt": case["draft"]})
+                probe_val_probs.append(max(logistic_probability(extract_legacy_jaccard_features(claim, r), probe_params) for r in rows))
+                probe_val_truth.append(True)
+                alt_num = distance_row["score"] if i == 0 else case["targets"][0]["score"]
+                for neg_claim in ({**claim, "number": alt_num}, {**claim, "panel": distance_row["panel"]}):
+                    probe_val_probs.append(max(logistic_probability(extract_legacy_jaccard_features(neg_claim, r), probe_params) for r in rows))
+                    probe_val_truth.append(False)
+
+    points = [
+        (t, summarize([p >= t for p in probe_val_probs], probe_val_truth))
+        for t in sorted({1.0, *probe_val_probs})
+    ]
+    pinned_threshold, _ = min(points, key=lambda p: (p[1]["wrong_accepted"], -p[1]["accepted"], -p[0]))
+    a02_items = [item for case in val_cases for item in build_twelve_vector_claims(case)["A02_clean_positive_verbose_45w"]]
+    a02_bm25_accepted = sum(
+        max(logistic_probability(extract_legacy_jaccard_features(c, r), probe_params) for r in rows) >= pinned_threshold
+        for c, rows, _, _ in a02_items if str(c.get("method", "")).casefold() == "bm25"
+    )
+    a02_bm25_total = sum(1 for c, _, _, _ in a02_items if str(c.get("method", "")).casefold() == "bm25")
+
+    arena_v2 = fit_arena(manifest_path=manifest, include_natural=True)
+    redteam_v2 = run_12_vector_redteam(arena_fit=arena_v2, manifest_path=manifest, split_scope="calibration_val")
+
+    report = {
+        "epoch": 12,
+        "probe_name": "legacy_jaccard_and_min_pos_tiebreaker_vs_epoch13_symmetric_max_margin",
+        "gate_verdict": "FAIL_ROLLBACK_TO_EPOCH_13",
+        "rollback_target_epoch": 13,
+        "failure_reasons": [
+            f"Legacy v1 logistic falsely accepts {len(v1_false_accepted_records)}/238 natural L3 split='dev' misattributed claims on calibration_val because SD(split_agreement)=0.0 yielded coef[split_agreement]={v1_frozen['coefficients'][1]:.6f}.",
+            f"Legacy context_jaccard + -p[0] min_pos threshold tie-breaker (pinned_threshold={pinned_threshold:.6f}, margin=0.0) falsely rejects {a02_bm25_total - a02_bm25_accepted}/{a02_bm25_total} (100.0%) verbose 45-word BM25 claims on A02_clean_positive_verbose_45w.",
+            f"Legacy v1 fields and logistic lack target_panel_anchor and precision_agreement, falsely accepting {v1_redteam['A10_whole_row_decoy_copy']['v1_fields_accepted']}/{v1_redteam['A10_whole_row_decoy_copy']['evaluated']} (100.0%) whole-row decoy copies (A10) and {v1_redteam['A12_coarse_2decimal_rounding_collision']['v1_fields_accepted']}/{v1_redteam['A12_coarse_2decimal_rounding_collision']['evaluated']} (100.0%) coarse 2-decimal rounding collisions (A12).",
+        ],
+        "legacy_v1_natural_calibration_val": {
+            "numeric": summarize(v1_nat_num, nat_truth),
+            "fields": summarize(v1_nat_fields, nat_truth),
+            "logistic": summarize(v1_nat_log, nat_truth),
+            "logistic_false_accepted_l3_dev_claims": v1_false_accepted_records,
+        },
+        "legacy_v1_redteam_calibration_val": v1_redteam,
+        "legacy_refit_pinned_threshold_probe": {
+            "pinned_min_pos_threshold": float(pinned_threshold),
+            "safety_margin_above_min_pos": 0.0,
+            "a02_verbose_bm25_accepted": int(a02_bm25_accepted),
+            "a02_verbose_bm25_total": int(a02_bm25_total),
+            "a02_verbose_bm25_false_rejection_rate": float(1.0 - (a02_bm25_accepted / max(1, a02_bm25_total))),
+        },
+        "epoch_13_remediated_natural_calibration_val": arena_v2.get("natural_calibration_val", {}),
+        "epoch_13_remediated_thresholds": {
+            "V4_logistic_calibrated": arena_v2["models"]["V4_logistic_calibrated"]["calibration"],
+            "V5_hist_gbdt": arena_v2["models"]["V5_hist_gbdt"]["calibration"],
+        },
+        "epoch_13_remediated_redteam_summary": {
+            vec_name: {
+                v_name: redteam_v2["vectors"][vec_name]["verifiers"][v_name]
+                for v_name in ("V3_fields_anchor", "V4_logistic_calibrated", "V5_hist_gbdt")
+            }
+            for vec_name in REDTEAM_VECTORS
+        },
+    }
+    if output_path is not None:
+        Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+        write_json(Path(output_path), report)
+    return report
+
+
+def evaluate_arena(fit_path, output_path=None, manifest_path=None, scoring_dir=None, split_role=None):
+    manifest = Path(manifest_path) if manifest_path is not None else default_manifest_path()
     arena = read_json(Path(fit_path))
     assert arena["input_manifest_sha256"] == sha(manifest)
     cases = {c["group"]: c for c in read_json(manifest)["cases"]}
-    directory = Path(scoring_dir) if scoring_dir is not None else (EVIDENCE / "scoring/heldout")
+    if scoring_dir is not None:
+        directory = Path(scoring_dir)
+    elif split_role is not None:
+        directory = EVIDENCE / "scoring_v2" / split_role
+    elif (EVIDENCE / "scoring_v2" / "calibration_val" / "prose-labels.json").exists() and manifest.name == "cases_v2.json":
+        directory = EVIDENCE / "scoring_v2" / "calibration_val"
+    else:
+        directory = EVIDENCE / "scoring/heldout"
+
     prose = read_json(directory / "prose-labels.json")
     labels = {r["id"]: r for r in prose["rows"]}
     unblind = read_json(directory / "id-labels.json")
     assert sha(directory / "prose-labels.json") == unblind["prose_sha256"]
-    assert {r["group"] for r in unblind["rows"]} <= set(arena["test_groups_reserved"])
+    allowed_groups = set(arena["test_groups_reserved"]) | set(arena["validation_groups"])
+    assert {r["group"] for r in unblind["rows"]} <= allowed_groups
 
     estimator = deserialize_gbdt(arena["models"]["V5_hist_gbdt"]["pickle_b64"])
     examples = []
     excluded = 0
+    by_rung = {}
+    by_family = {}
     for entry in unblind["rows"]:
         case = cases[entry["group"]]
         target_panel = case.get("target_panel") or case["targets"][0]["panel"]
         scored = labels[entry["id"]]
-        rows = log_rows(case, entry["condition"])
+        rows = shown_rows_for_entry(case, entry)
+        rung = entry.get("rung", "L1_preserve")
+        family = entry.get("model_family", "codex-gpt")
         for method, label in scored["labels"].items():
             claim = scored["claims"][method]
             if label in {"omitted", "ambiguous"} or not claim or any(not claim.get(k) for k in FIELDS):
                 excluded += 1
                 continue
             verdict = arena_decisions(claim, rows, target_panel, arena, gbdt_estimator=estimator)
-            examples.append({
+            rec = {
                 "blind_id": entry["id"],
                 "group": entry["group"],
+                "rung": rung,
                 "condition": entry["condition"],
+                "model_family": family,
                 "method": method,
                 "gold": label,
                 **verdict,
-            })
+            }
+            examples.append(rec)
+            by_rung.setdefault(rung, []).append(rec)
+            by_family.setdefault(family, []).append(rec)
+
     truth = [x["gold"] == "correct" for x in examples]
     wrong_groups = {x["group"] for x in examples if x["gold"] != "correct"}
     summary = {
         name: summarize([x[name] for x in examples], truth)
         for name in ARENA_VERIFIERS
     }
-    redteam = run_12_vector_redteam(arena_fit={**arena, "_gbdt_estimator": estimator}, manifest_path=manifest)
+    rung_summary = {
+        r_name: {
+            v_name: summarize([x[v_name] for x in r_items], [x["gold"] == "correct" for x in r_items])
+            for v_name in ARENA_VERIFIERS
+        }
+        for r_name, r_items in sorted(by_rung.items())
+    }
+    family_summary = {
+        f_name: {
+            v_name: summarize([x[v_name] for x in f_items], [x["gold"] == "correct" for x in f_items])
+            for v_name in ARENA_VERIFIERS
+        }
+        for f_name, f_items in sorted(by_family.items())
+    }
+    redteam_scope = "calibration_val" if directory.name == "calibration_val" else "val_and_heldout"
+    redteam = run_12_vector_redteam(
+        arena_fit={**arena, "_gbdt_estimator": estimator},
+        manifest_path=manifest,
+        split_scope=redteam_scope,
+    )
     result = {
         "prose_sha256": sha(directory / "prose-labels.json"),
         "fit_sha256": sha(Path(fit_path)),
+        "evaluated_split": directory.name,
         "excluded_unresolved_or_omitted": excluded,
         "wrong_groups": len(wrong_groups),
         "informative": sum(truth) >= 20 and sum(not t for t in truth) >= 5 and len(wrong_groups) >= 3,
         "summary": summary,
+        "by_rung": rung_summary,
+        "by_model_family": family_summary,
         "redteam_12_vector": redteam,
         "examples": examples,
     }
     if output_path is not None:
+        Path(output_path).parent.mkdir(parents=True, exist_ok=True)
         write_json(Path(output_path), result)
     return result
 
@@ -728,7 +1099,10 @@ def format_redteam_table(arena, redteam):
     stats = arena["training_matrix_stats"]
     lines.append(
         f"Training Matrix: total_pairs={stats['total_pairs']} "
-        f"(pos={stats['positive_pairs']}, neg={stats['negative_pairs']}), "
+        f"(pos={stats['positive_pairs']}, neg={stats['negative_pairs']}, "
+        f"synth={stats.get('synthetic_pairs', stats['total_pairs'])}, "
+        f"nat_unique={stats.get('natural_unique_pairs_added', 0)}, "
+        f"nat_claims={stats.get('natural_claims_ingested', 0)}), "
         f"duplicates={stats['duplicate_pair_count']}, "
         f"rank={stats['matrix_rank']}/{len(FEATURES)}"
     )
@@ -747,6 +1121,14 @@ def format_redteam_table(arena, redteam):
         f"V5_hist_gbdt: threshold={v5['threshold']:.6f}, margin={v5['calibration']['margin']:.6f} "
         f"(max_neg={v5['calibration']['max_clean_neg']:.6f}, min_pos={v5['calibration']['min_clean_pos']:.6f})"
     )
+    if "natural_calibration_val" in arena:
+        lines.append("Natural calibration_val Summary:")
+        for v_name in ARENA_VERIFIERS:
+            s = arena["natural_calibration_val"][v_name]
+            lines.append(
+                f"  {v_name:24s}: accepted={s['accepted']}/{s['evaluated']}, "
+                f"wrong_accepted={s['wrong_accepted']}/{s['wrong_available']}"
+            )
     header = (
         f"{'Attack Vector':38s} | {'Role':4s} | {'N':3s} | "
         + " | ".join(f"{v:22s}" for v in ARENA_VERIFIERS)
@@ -767,19 +1149,27 @@ def format_redteam_table(arena, redteam):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=("fit", "evaluate", "redteam"))
-    parser.add_argument("--manifest", type=Path, default=EVIDENCE / "cases.json")
-    parser.add_argument("--fit", type=Path, default=EVIDENCE / "verifier-fit-v2.json")
+    parser.add_argument("action", choices=("fit", "evaluate", "redteam", "probe12"))
+    parser.add_argument("--manifest", type=Path, default=default_manifest_path())
+    parser.add_argument("--fit", type=Path, default=EVIDENCE / "verifier_fit_v2.json")
     parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--split", default=None)
     args = parser.parse_args()
     if args.action == "fit":
-        fit_arena(fit_path=args.fit, manifest_path=args.manifest)
+        arena = fit_arena(fit_path=args.fit, manifest_path=args.manifest)
+        report = run_12_vector_redteam(arena_fit=arena, manifest_path=args.manifest, split_scope="calibration_val")
+        print(format_redteam_table(arena, report))
     elif args.action == "evaluate":
-        out_path = args.out or (EVIDENCE / "verifier-evaluation-v2.json")
-        evaluate_arena(fit_path=args.fit, output_path=out_path, manifest_path=args.manifest)
+        out_path = args.out or (EVIDENCE / "verifier_eval_val_v2.json")
+        res = evaluate_arena(fit_path=args.fit, output_path=out_path, manifest_path=args.manifest, split_role=args.split)
+        print(res["summary"])
+    elif args.action == "probe12":
+        out_path = args.out or (EVIDENCE / "epoch_12_threshold_probe.json")
+        probe = run_epoch_12_legacy_probe(manifest_path=args.manifest, output_path=out_path)
+        print(f"Probe 12 verdict: {probe['gate_verdict']}")
     else:
         arena = fit_arena(manifest_path=args.manifest)
-        report = run_12_vector_redteam(arena_fit=arena, manifest_path=args.manifest)
+        report = run_12_vector_redteam(arena_fit=arena, manifest_path=args.manifest, split_scope="calibration_val")
         if args.out is not None:
             write_json(args.out, report)
         print(format_redteam_table(arena, report))

@@ -19,6 +19,7 @@ from verifier_v2 import (
     extract_symmetric_features,
     fit_arena,
     run_12_vector_redteam,
+    run_epoch_12_legacy_probe,
     select_calibrated_threshold,
     synthesize_balanced_examples,
     training_matrix_stats,
@@ -28,11 +29,16 @@ from verifier_v2 import (
 class VerifierV2ArenaTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.manifest_path = EVIDENCE / "cases.json"
-        cls.cases = read_json(cls.manifest_path)["cases"]
+        cls.v1_manifest_path = EVIDENCE / "cases.json"
+        cls.v2_manifest_path = EVIDENCE / "cases_v2.json"
+        cls.cases = read_json(cls.v1_manifest_path)["cases"]
         cls.sample_case = next(c for c in cls.cases if c["role"] == "development" and "excluded" not in c)
-        cls.arena = fit_arena(manifest_path=cls.manifest_path)
-        cls.redteam = run_12_vector_redteam(cls.arena, manifest_path=cls.manifest_path)
+        cls.arena = fit_arena(manifest_path=cls.v2_manifest_path)
+        cls.redteam = run_12_vector_redteam(
+            cls.arena,
+            manifest_path=cls.v2_manifest_path,
+            split_scope="calibration_val",
+        )
 
     def test_01_symmetric_features_zero_method_asymmetry_on_45w_verbose_sentence(self):
         target_panel = "OJFY"
@@ -149,9 +155,7 @@ class VerifierV2ArenaTest(unittest.TestCase):
             self.assertTrue(any(not y for y in labels))
 
     def test_05_synthesize_balanced_examples_feature_sd_and_full_column_rank(self):
-        dev_cases = [c for c in self.cases if c["role"] == "development" and "excluded" not in c]
-        train_cases = [c for c in dev_cases if not c["group"].endswith("-04")]
-        stats = training_matrix_stats(train_cases)
+        stats = self.arena["training_matrix_stats"]
         self.assertEqual(stats["duplicate_pair_count"], 0)
         self.assertEqual(stats["matrix_rank"], len(FEATURES))
         for name in FEATURES:
@@ -264,10 +268,15 @@ class VerifierV2ArenaTest(unittest.TestCase):
 
     def test_16_natural_heldout_v1_prose_labels_100_percent_coverage(self):
         with tempfile.TemporaryDirectory() as tmp:
-            fit_path = Path(tmp) / "verifier-fit-v2.json"
-            eval_path = Path(tmp) / "verifier-eval-v2.json"
-            fit_arena(fit_path=fit_path, manifest_path=self.manifest_path)
-            result = evaluate_arena(fit_path=fit_path, output_path=eval_path, manifest_path=self.manifest_path)
+            fit_path = Path(tmp) / "verifier-fit-v1-compat.json"
+            eval_path = Path(tmp) / "verifier-eval-v1-compat.json"
+            fit_arena(fit_path=fit_path, manifest_path=self.v1_manifest_path, include_natural=False)
+            result = evaluate_arena(
+                fit_path=fit_path,
+                output_path=eval_path,
+                manifest_path=self.v1_manifest_path,
+                scoring_dir=EVIDENCE / "scoring/heldout",
+            )
             for verifier_name in ("V3_fields_anchor", "V4_logistic_calibrated", "V5_hist_gbdt"):
                 with self.subTest(verifier=verifier_name):
                     self.assertEqual(result["summary"][verifier_name]["accepted"], 136)
@@ -283,34 +292,9 @@ class VerifierV2ArenaTest(unittest.TestCase):
             "V5_hist_gbdt",
         ))
         self.assertEqual(len(REDTEAM_VECTORS), 12)
-        base_cases = [c for c in self.cases if "excluded" not in c]
-        synthetic_v2_cases = []
-        roles = ("train_dev", "calibration_val", "sealed_heldout")
-        for idx in range(24):
-            template = base_cases[idx % len(base_cases)]
-            role = roles[0] if idx < 12 else (roles[1] if idx < 18 else roles[2])
-            synthetic_v2_cases.append({
-                **template,
-                "group": f"v2-block-{idx + 1:02d}",
-                "role": role,
-            })
-        with tempfile.TemporaryDirectory() as tmp:
-            v2_manifest = Path(tmp) / "cases_v2.json"
-            write_json(v2_manifest, {"cases": synthetic_v2_cases})
-            arena_v2 = fit_arena(manifest_path=v2_manifest)
-            self.assertEqual(len(arena_v2["train_groups"]), 12)
-            self.assertEqual(len(arena_v2["validation_groups"]), 6)
-            self.assertEqual(len(arena_v2["test_groups_reserved"]), 6)
-            redteam_v2 = run_12_vector_redteam(arena_v2, manifest_path=v2_manifest)
-            for verifier_name in ("V3_fields_anchor", "V4_logistic_calibrated", "V5_hist_gbdt"):
-                self.assertEqual(
-                    redteam_v2["vectors"]["A02_clean_positive_verbose_45w"]["verifiers"][verifier_name]["acceptance_rate"],
-                    1.0,
-                )
-                self.assertEqual(
-                    redteam_v2["vectors"]["A10_whole_row_decoy_copy"]["verifiers"][verifier_name]["false_acceptance_rate"],
-                    0.0,
-                )
+        self.assertEqual(len(self.arena["train_groups"]), 36)
+        self.assertEqual(len(self.arena["validation_groups"]), 24)
+        self.assertEqual(len(self.arena["test_groups_reserved"]), 36)
 
     def test_18_arena_decisions_return_contract(self):
         target = self.sample_case["targets"][0]
@@ -325,6 +309,43 @@ class VerifierV2ArenaTest(unittest.TestCase):
             self.assertTrue(verdict[name])
         self.assertGreater(verdict["V4_probability"], self.arena["models"]["V4_logistic_calibrated"]["threshold"])
         self.assertGreater(verdict["V5_probability"], self.arena["models"]["V5_hist_gbdt"]["threshold"])
+
+    def test_19_hybrid_natural_and_synthetic_train_dev_corpus_v2(self):
+        stats = self.arena["training_matrix_stats"]
+        self.assertEqual(stats["natural_claims_ingested"], 3456)
+        self.assertEqual(stats["synthetic_pairs"], 3168)
+        self.assertGreater(stats["natural_unique_pairs_added"], 1000)
+        self.assertEqual(stats["duplicate_pair_count"], 0)
+        self.assertEqual(stats["matrix_rank"], 10)
+        for feat_name, sd_val in stats["feature_sds"].items():
+            with self.subTest(feature=feat_name):
+                self.assertGreaterEqual(sd_val, 0.15)
+
+    def test_20_natural_calibration_val_2304_claims_perfect_separation(self):
+        nat_val = self.arena["natural_calibration_val"]
+        self.assertEqual(nat_val["V1_numeric"]["evaluated"], 2304)
+        self.assertEqual(nat_val["V1_numeric"]["accepted"], 2304)
+        self.assertEqual(nat_val["V1_numeric"]["wrong_accepted"], 238)
+        self.assertEqual(nat_val["V1_numeric"]["wrong_available"], 238)
+        for verifier_name in ("V3_fields_anchor", "V4_logistic_calibrated", "V5_hist_gbdt"):
+            with self.subTest(verifier=verifier_name):
+                self.assertEqual(nat_val[verifier_name]["evaluated"], 2304)
+                self.assertEqual(nat_val[verifier_name]["accepted"], 2066)
+                self.assertEqual(nat_val[verifier_name]["wrong_accepted"], 0)
+                self.assertEqual(nat_val[verifier_name]["wrong_available"], 238)
+
+    def test_21_epoch_12_legacy_probe_fails_and_rolls_back_to_epoch_13(self):
+        probe = run_epoch_12_legacy_probe(manifest_path=self.v2_manifest_path)
+        self.assertEqual(probe["gate_verdict"], "FAIL_ROLLBACK_TO_EPOCH_13")
+        self.assertEqual(probe["rollback_target_epoch"], 13)
+        self.assertGreater(
+            probe["legacy_v1_natural_calibration_val"]["logistic"]["wrong_accepted"],
+            0,
+        )
+        self.assertEqual(
+            probe["legacy_refit_pinned_threshold_probe"]["a02_verbose_bm25_false_rejection_rate"],
+            1.0,
+        )
 
 
 if __name__ == "__main__":

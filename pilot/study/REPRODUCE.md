@@ -4,7 +4,7 @@ This directory contains the complete, double-blind, self-contained code, pre-reg
 
 ## 1. Deterministic Unit Tests & Confirmatory Replay (No GPU Required)
 
-All 66 unit tests (62 offline without raw BEIR corpus downloads), cryptographic pre-registration verification (`24/24` bit-for-bit SHA-256 match across all locked files), statistical contrasts, cluster-robust GLMs, 5-fold out-of-fold blinding audits, 6-verifier arena and end-to-end raw-prose 16-vector red-team evaluations, tables, and figures replay deterministically from the recorded evidence (`tables_v2/` is the canonical harmonized analysis source; `verifier-heldout-v2.json` retains `summary_judge_audited_passages` as a backwards-compatible alias of `summary_pure_judge_passages`):
+All 66 unit tests (62 offline without raw BEIR corpus downloads), cryptographic pre-registration verification (`24/24` bit-for-bit SHA-256 match across all locked files), statistical contrasts, cluster-robust GLMs, 5-fold out-of-fold blinding audits, 6-verifier arena and end-to-end raw-prose 16-vector red-team evaluations, tables, and figures replay deterministically from the recorded evidence (`tables_v2/` is the canonical harmonized 10,000-resample analysis source (`evidence/runs_v2/*/summary.json` is an intermediate run-time 2,000-resample summary); `verifier-heldout-v2.json` retains `summary_judge_audited_passages` as a backwards-compatible alias of `summary_pure_judge_passages`):
 
 ```bash
 cd pilot/study

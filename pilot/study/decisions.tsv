@@ -1,4 +1,4 @@
-date_vietnam	phase	decision	evidence_and_rationale
+date_utc	phase	decision	evidence_and_rationale
 2026-11-20	setup	Use local BEIR scores and explicitly vary the query panel of one BM25 decoy.	A single decoy changes the run coordinates while retaining its method, query count, metric and placement. Reserve query-disjoint groups before deriving drafts.
 2026-11-20	setup	Keep ArguAna qrels for five missing corpus document IDs.	Pinned qrels and corpus contain 1406 test queries, with five absent relevant document IDs. Count these as zero retrieval gain and retain their ideal gain. Prevent self-retrieval on 1298 overlapping IDs.
 2026-11-20	setup	Use gpt-6.2-sol with low reasoning in Codex CLI 0.169.0.	Second smoke used empty work directory, read-only sandbox and disabled shell, plugin, image, project instructions and web capabilities. Preserved both smoke attempts. Warm-up outputs are outside the study.

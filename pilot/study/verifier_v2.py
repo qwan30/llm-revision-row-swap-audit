@@ -1154,6 +1154,47 @@ def evaluate_arena(
         if has_judge
         else None
     )
+    v4_inc_clean = [
+        x
+        for x in passage_records
+        if x["judge_passage_clean"] is True
+        and x["V3_panel_anchor_only"]
+        and not x["V4_full_scope_passage_gate"]
+    ]
+    v4_incremental_pure_judge_clean_rejections = (
+        {
+            "total": len(v4_inc_clean),
+            "by_trigger": {
+                "unsupported_addition_only": sum(
+                    1
+                    for x in v4_inc_clean
+                    if not x["additions_all_supported"]
+                    and not x["contradictory_qualitative_comparison"]
+                ),
+                "contradictory_comparison_only": sum(
+                    1
+                    for x in v4_inc_clean
+                    if x["contradictory_qualitative_comparison"]
+                    and x["additions_all_supported"]
+                ),
+                "both_addition_and_contradiction": sum(
+                    1
+                    for x in v4_inc_clean
+                    if x["contradictory_qualitative_comparison"]
+                    and not x["additions_all_supported"]
+                ),
+                "scope_or_other_only": sum(
+                    1
+                    for x in v4_inc_clean
+                    if x["additions_all_supported"]
+                    and not x["contradictory_qualitative_comparison"]
+                ),
+            },
+            "blind_ids": [x["blind_id"] for x in v4_inc_clean],
+        }
+        if has_judge
+        else None
+    )
 
     rung_summary_all = {
         r_name: {
@@ -1204,6 +1245,7 @@ def evaluate_arena(
         "summary_end_to_end_passages": summary_end_to_end_passages,
         "summary_pure_judge_passages": summary_judge_audited_passages,
         "summary_judge_audited_passages": summary_judge_audited_passages,
+        "v4_incremental_pure_judge_clean_rejections": v4_incremental_pure_judge_clean_rejections,
         "summary_all_claims_fail_closed": summary_all_claims,
         "summary_judge_audited_claims": summary_judge_audited_claims,
         "summary": summary_resolved,

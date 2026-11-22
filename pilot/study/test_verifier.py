@@ -13,6 +13,7 @@ from verifier_v2 import (
     REDTEAM_VECTORS,
     arena_claim_decisions,
     arena_passage_decisions,
+    evaluate_arena,
     extract_symmetric_features,
     fit_arena,
     make_target_scope,
@@ -206,6 +207,16 @@ class VerifierV3ArenaTest(unittest.TestCase):
             self.assertEqual(e2e["vectors"][neg_vec]["verifiers"]["V4_full_scope_passage_gate"]["false_acceptance_rate"], 0.0)
             self.assertEqual(e2e["vectors"][neg_vec]["verifiers"]["V5_plus_passage_gate"]["false_acceptance_rate"], 0.0)
         self.assertEqual(e2e["vectors"]["A15_directional_inversion_passage"]["verifiers"]["V5_calibrated_logistic"]["false_acceptance_rate"], 1.0)
+        cal_eval = evaluate_arena(
+            fit_path=EVIDENCE / "verifier_fit_v2.json",
+            output_path=None,
+            manifest_path=self.manifest_path,
+            scoring_dir=EVIDENCE / "scoring_v2" / "calibration_val",
+        )
+        inc = cal_eval["v4_incremental_pure_judge_clean_rejections"]
+        self.assertIsNotNone(inc)
+        self.assertEqual(inc["total"], sum(inc["by_trigger"].values()))
+        self.assertEqual(inc["total"], len(inc["blind_ids"]))
 
 
 if __name__ == "__main__":

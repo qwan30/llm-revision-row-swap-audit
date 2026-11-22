@@ -61,6 +61,7 @@ def collect_archive_files() -> list[tuple[Path, str]]:
         "evidence/verifier_fit_v2.json",
         "evidence/verifier_eval_val_v2.json",
         "evidence/verifier_eval_heldout_v2.json",
+        "evidence/sealed_heldout-v4-incremental-80-audit.csv",
         "evidence/scoring/pilot/blind-packet.json",
         "evidence/scoring/pilot/id-labels.json",
         "evidence/scoring/pilot/prose-labels.json",

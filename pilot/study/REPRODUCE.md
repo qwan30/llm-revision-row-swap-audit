@@ -9,12 +9,12 @@ All 66 unit tests (62 offline without raw BEIR corpus downloads), cryptographic 
 ```bash
 cd pilot/study
 python -m unittest test_contracts.py test_grade.py test_verifier.py test_analyze_stats.py -v
-python analyze_v2.py --out tables_v2
+python analyze_v2.py --out tables_v2_replay
 python render_tables_v2.py --out paper/generated --tables tables_v2
 python plot_v2.py --cases evidence/cases_v2.json --summary tables_v2/sealed_heldout-summary-v2.json --out-dir paper/generated
 ```
 
-(When raw BEIR corpora are downloaded under `<repo_root>/datasets/beir/<slug>/` two levels above `pilot/study/`, also run `python -m unittest test_ir_baselines.py -v` for all 66/66 tests.)
+(Use `--out tables_v2_replay` for non-mutating clean-room verification or `--out tables_v2` to regenerate the canonical directory; the complete 80-row manual audit of incremental `V4` passage-gate rejections under pure-judge truth is archived in `evidence/sealed_heldout-v4-incremental-80-audit.csv`. When raw BEIR corpora are downloaded under `<repo_root>/datasets/beir/<slug>/` two levels above `pilot/study/`, also run `python -m unittest test_ir_baselines.py -v` for all 66/66 tests.)
 
 `analyze_v2.py` performs an automatic double clean-room replay check confirming `0` byte differences across every CSV, JSON, and audit artifact in `tables_v2/` and verifies `lock_all_matched = True` against `evidence/heldout-v2-lock.json`.
 

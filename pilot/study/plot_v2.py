@@ -68,7 +68,7 @@ def plot_gaps(cases_path: Path, out_path: Path) -> None:
     for ds in DATASETS:
         locs = [i for i, c in enumerate(ordered) if c["dataset"] == ds]
         if locs:
-            centers.append((sum(locs) / len(locs), f"{ds}\n(n=6, 3+/3-)"))
+            centers.append((sum(locs) / len(locs), f"{ds}\n(n=6, 3+/3\u2212)"))
             if locs[-1] < len(ordered) - 1:
                 ax.axhline(locs[-1] + 0.5, color=GRID_GRAY, linewidth=0.8, zorder=1)
 
@@ -76,7 +76,7 @@ def plot_gaps(cases_path: Path, out_path: Path) -> None:
     ax.set(
         xlim=(0.0, 0.236),
         ylim=(len(ordered) - 0.3, -0.7),
-        xlabel="Absolute distance to target BM25 score (nDCG@10; + / - indicates signed decoy direction)",
+        xlabel="Absolute distance to target BM25 score (nDCG@10; + / \u2212 indicates signed decoy direction)",
     )
     ax.spines[["top", "right", "left"]].set_visible(False)
     ax.tick_params(axis="y", length=0)
@@ -84,7 +84,7 @@ def plot_gaps(cases_path: Path, out_path: Path) -> None:
         handles=[
             Line2D([], [], marker="o", color=NAVY, linestyle="none", markersize=6, label="Near decoy [0.003, 0.025]"),
             Line2D([], [], marker="s", color=VERMILION, linestyle="none", markersize=6, label="Far decoy [0.075, 0.220]"),
-            Line2D([0], [0], color=SLATE, linewidth=1.1, label="Within-block paired gap (18+ / 18-)"),
+            Line2D([0], [0], color=SLATE, linewidth=1.1, label="Within-block paired gap (18+ / 18\u2212)"),
         ],
         frameon=False,
         ncols=3,

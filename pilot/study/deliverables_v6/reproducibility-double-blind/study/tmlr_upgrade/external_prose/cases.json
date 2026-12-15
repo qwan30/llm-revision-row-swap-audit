@@ -1,0 +1,3400 @@
+[
+  {
+    "block": "SG00",
+    "split": "train_dev",
+    "paper_id": "1903.07406",
+    "paper_title": "Automatic Classification of Pathology Reports using TF-IDF Features",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "5262",
+    "caption": "TABLE III: Final train and test performance of classification models",
+    "headers": [
+      "Classifier Code",
+      "Micro F-score Train",
+      "Micro F-score Test",
+      "Macro F-score Train",
+      "Macro F-score Test"
+    ],
+    "rows": [
+      [
+        "SVM-L",
+        "0.95",
+        "0.87",
+        "0.28",
+        "0.24"
+      ],
+      [
+        "SVM-RBM",
+        "0.80",
+        "0.75",
+        "0.19",
+        "0.18"
+      ],
+      [
+        "LR",
+        "0.82",
+        "0.78",
+        "0.20",
+        "0.18"
+      ],
+      [
+        "XGBoost",
+        "0.99",
+        "0.92",
+        "0.64",
+        "0.31"
+      ]
+    ],
+    "target_row_index": 3,
+    "target_row_label": "XGBoost",
+    "donor_row_index": 0,
+    "donor_row_label": "SVM-L",
+    "target_col_indices": [
+      2,
+      4
+    ],
+    "target_col_names": [
+      "Micro F-score Test",
+      "Macro F-score Test"
+    ],
+    "target_values": [
+      "0.92",
+      "0.31"
+    ],
+    "stale_values": [
+      "0.87",
+      "0.24"
+    ],
+    "spans": [
+      [
+        241,
+        245
+      ],
+      [
+        293,
+        297
+      ]
+    ],
+    "human_draft": "A classification model is trained to predict the primary diagnosis given the content of the cancer pathology report. We can observe that the XGBoost classifier outperformed all other models for both the micro F-score metric, with a score of 0.92, and the macro F-score metric, with a score of 0.31.",
+    "stale_draft": "A classification model is trained to predict the primary diagnosis given the content of the cancer pathology report. We can observe that the XGBoost classifier outperformed all other models for both the micro F-score metric, with a score of 0.87, and the macro F-score metric, with a score of 0.24.",
+    "masked_draft": "A classification model is trained to predict the primary diagnosis given the content of the cancer pathology report. We can observe that the XGBoost classifier outperformed all other models for both the micro F-score metric, with a score of <VAL_1>, and the macro F-score metric, with a score of <VAL_2>.",
+    "word_count": 50,
+    "table_chars": 238
+  },
+  {
+    "block": "SG01",
+    "split": "calibration_val",
+    "paper_id": "1706.04815",
+    "paper_title": "S-Net: From Answer Extraction to Answer Generation for Machine Reading Comprehension",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "13575",
+    "caption": "Table 2: The performance on the MS-MARCO test set. *Using the ensemble result of extraction models as the input of the synthesis model.",
+    "headers": [
+      "Method",
+      "ROUGE-L",
+      "BLEU-1"
+    ],
+    "rows": [
+      [
+        "FastQAExt",
+        "33.67",
+        "33.93"
+      ],
+      [
+        "Prediction",
+        "37.33",
+        "40.72"
+      ],
+      [
+        "ReasoNet",
+        "38.81",
+        "39.86"
+      ],
+      [
+        "R-Net",
+        "42.89",
+        "42.22"
+      ],
+      [
+        "S-Net (Extraction)",
+        "41.45",
+        "44.08"
+      ],
+      [
+        "S-Net (Extraction, Ensemble)",
+        "42.92",
+        "44.97"
+      ],
+      [
+        "S-Net",
+        "45.23",
+        "43.78"
+      ],
+      [
+        "S-Net*",
+        "46.65",
+        "44.78"
+      ],
+      [
+        "Human Performance",
+        "47",
+        "46"
+      ]
+    ],
+    "target_row_index": 5,
+    "target_row_label": "S-Net (Extraction, Ensemble)",
+    "donor_row_index": 4,
+    "donor_row_label": "S-Net (Extraction)",
+    "target_col_indices": [
+      1,
+      2
+    ],
+    "target_col_names": [
+      "ROUGE-L",
+      "BLEU-1"
+    ],
+    "target_values": [
+      "42.92",
+      "44.97"
+    ],
+    "stale_values": [
+      "41.45",
+      "44.08"
+    ],
+    "spans": [
+      [
+        149,
+        154
+      ],
+      [
+        159,
+        164
+      ]
+    ],
+    "human_draft": "We sum the probability at each position of each single model to decide the ensemble result. Finally we select 13 models for ensemble, which achieves 42.92 and 44.97 in terms of ROUGE-L and BLEU-1, respectively, which achieves the state-of-the-art results of the extraction model.",
+    "stale_draft": "We sum the probability at each position of each single model to decide the ensemble result. Finally we select 13 models for ensemble, which achieves 41.45 and 44.08 in terms of ROUGE-L and BLEU-1, respectively, which achieves the state-of-the-art results of the extraction model.",
+    "masked_draft": "We sum the probability at each position of each single model to decide the ensemble result. Finally we select 13 models for ensemble, which achieves <VAL_1> and <VAL_2> in terms of ROUGE-L and BLEU-1, respectively, which achieves the state-of-the-art results of the extraction model.",
+    "word_count": 44,
+    "table_chars": 278
+  },
+  {
+    "block": "SG02",
+    "split": "sealed_heldout",
+    "paper_id": "1909.01492",
+    "paper_title": "Achieving Verified Robustness to Symbol Substitutionsvia Interval Bound Propagation",
+    "source_file": "test-CL.json",
+    "source_tier": "expert",
+    "source_id": "141",
+    "caption": "Table 1: Experimental results for changes up to δ=3 and δ=2 symbols on SST and AG dataset, respectively. We compare normal training, adversarial training, data augmentation and IBP-verifiable training, using three metrics on the test set: the nominal accuracy, adversarial accuracy, and exhaustively verified accuracy (Oracle) (%).",
+    "headers": [
+      "Training",
+      "Acc.",
+      "SST-Char-Level Adv. Acc.",
+      "Oracle",
+      "Acc.",
+      "SST-Word-Level Adv. Acc.",
+      "Oracle",
+      "Acc.",
+      "AG-Char-Level Adv. Acc.",
+      "Oracle"
+    ],
+    "rows": [
+      [
+        "Normal",
+        "79.8",
+        "36.5",
+        "10.3",
+        "84.8",
+        "71.3",
+        "69.8",
+        "89.5",
+        "75.4",
+        "65.1"
+      ],
+      [
+        "Adversarial",
+        "79.0",
+        "74.9",
+        "25.8",
+        "85.0",
+        "76.8",
+        "74.6",
+        "90.5",
+        "85.5",
+        "81.6"
+      ],
+      [
+        "Data aug.",
+        "79.8",
+        "37.8",
+        "13.7",
+        "85.4",
+        "72.7",
+        "71.6",
+        "88.4",
+        "77.5",
+        "72.0"
+      ],
+      [
+        "Verifiable (IBP)",
+        "74.2",
+        "73.1",
+        "73.1",
+        "81.7",
+        "77.2",
+        "76.5",
+        "87.6",
+        "87.1",
+        "87.1"
+      ]
+    ],
+    "target_row_index": 1,
+    "target_row_label": "Adversarial",
+    "donor_row_index": 3,
+    "donor_row_label": "Verifiable (IBP)",
+    "target_col_indices": [
+      2,
+      5
+    ],
+    "target_col_names": [
+      "SST-Char-Level Adv. Acc.",
+      "SST-Word-Level Adv. Acc."
+    ],
+    "target_values": [
+      "74.9",
+      "76.8"
+    ],
+    "stale_values": [
+      "73.1",
+      "77.2"
+    ],
+    "spans": [
+      [
+        321,
+        325
+      ],
+      [
+        328,
+        332
+      ]
+    ],
+    "human_draft": "Table 1 shows the results of IBP training and baseline models under δ = 3 and δ = 24 perturbations on SST and AG News, respectively. In Table 1, comparing adversarial accuracy with exhaustive verification accuracy (oracle), we observe that although adversarial training is effective at defending against HotFlip attacks (74.9 / 76.8 / 85.5%), the oracle adversarial accuracy under exhaustive testing (25.8 / 74.6 / 81.6%) is much lower in SST-character / SST-word / AG-character level, respectively.",
+    "stale_draft": "Table 1 shows the results of IBP training and baseline models under δ = 3 and δ = 24 perturbations on SST and AG News, respectively. In Table 1, comparing adversarial accuracy with exhaustive verification accuracy (oracle), we observe that although adversarial training is effective at defending against HotFlip attacks (73.1 / 77.2 / 85.5%), the oracle adversarial accuracy under exhaustive testing (25.8 / 74.6 / 81.6%) is much lower in SST-character / SST-word / AG-character level, respectively.",
+    "masked_draft": "Table 1 shows the results of IBP training and baseline models under δ = 3 and δ = 24 perturbations on SST and AG News, respectively. In Table 1, comparing adversarial accuracy with exhaustive verification accuracy (oracle), we observe that although adversarial training is effective at defending against HotFlip attacks (<VAL_1> / <VAL_2> / 85.5%), the oracle adversarial accuracy under exhaustive testing (25.8 / 74.6 / 81.6%) is much lower in SST-character / SST-word / AG-character level, respectively.",
+    "word_count": 78,
+    "table_chars": 434
+  },
+  {
+    "block": "SG03",
+    "split": "sealed_heldout",
+    "paper_id": "1902.07282",
+    "paper_title": "Semantic Neural Machine Translation using AMR",
+    "source_file": "train.json",
+    "source_tier": "expert",
+    "source_id": "123",
+    "caption": "Table 3: Test performance. NC-v11 represents training only with the NC-v11 data, while Full means using the full training data. * represents significant Koehn (2004) result (p<0.01) over Seq2seq. ↓ indicates the lower the better.",
+    "headers": [
+      "System",
+      "NC-v11 BLEU",
+      "NC-v11 TER↓",
+      "NC-v11 Meteor",
+      "Full BLEU",
+      "Full TER↓",
+      "Full Meteor"
+    ],
+    "rows": [
+      [
+        "OpenNMT-tf",
+        "15.1",
+        "0.6902",
+        "0.3040",
+        "24.3",
+        "0.5567",
+        "0.4225"
+      ],
+      [
+        "Transformer-tf",
+        "17.1",
+        "0.6647",
+        "0.3578",
+        "25.1",
+        "0.5537",
+        "0.4344"
+      ],
+      [
+        "Seq2seq",
+        "16.0",
+        "0.6695",
+        "0.3379",
+        "23.7",
+        "0.5590",
+        "0.4258"
+      ],
+      [
+        "Dual2seq-LinAMR",
+        "17.3",
+        "0.6530",
+        "0.3612",
+        "24.0",
+        "0.5643",
+        "0.4246"
+      ],
+      [
+        "Duel2seq-SRL",
+        "17.2",
+        "0.6591",
+        "0.3644",
+        "23.8",
+        "0.5626",
+        "0.4223"
+      ],
+      [
+        "Dual2seq-Dep",
+        "17.8",
+        "0.6516",
+        "0.3673",
+        "25.0",
+        "0.5538",
+        "0.4328"
+      ],
+      [
+        "Dual2seq",
+        "*19.2*",
+        "0.6305",
+        "0.3840",
+        "*25.5*",
+        "0.5480",
+        "0.4376"
+      ]
+    ],
+    "target_row_index": 5,
+    "target_row_label": "Dual2seq-Dep",
+    "donor_row_index": 1,
+    "donor_row_label": "Transformer-tf",
+    "target_col_indices": [
+      1,
+      4
+    ],
+    "target_col_names": [
+      "NC-v11 BLEU",
+      "Full BLEU"
+    ],
+    "target_values": [
+      "17.8",
+      "25.0"
+    ],
+    "stale_values": [
+      "17.1",
+      "25.1"
+    ],
+    "spans": [
+      [
+        215,
+        219
+      ],
+      [
+        293,
+        297
+      ]
+    ],
+    "human_draft": "Dual2seq-LinAMR shows much worse performance than our model and only slightly outperforms the Seq2seq baseline. Encoding dependency trees instead of AMRs, Dual2seq-Dep shows a larger performance gap with our model (17.8 vs 19.2) on small-scale training data than on large-scale training data (25.0 vs 25.5).",
+    "stale_draft": "Dual2seq-LinAMR shows much worse performance than our model and only slightly outperforms the Seq2seq baseline. Encoding dependency trees instead of AMRs, Dual2seq-Dep shows a larger performance gap with our model (17.1 vs 19.2) on small-scale training data than on large-scale training data (25.1 vs 25.5).",
+    "masked_draft": "Dual2seq-LinAMR shows much worse performance than our model and only slightly outperforms the Seq2seq baseline. Encoding dependency trees instead of AMRs, Dual2seq-Dep shows a larger performance gap with our model (<VAL_1> vs 19.2) on small-scale training data than on large-scale training data (<VAL_2> vs 25.5).",
+    "word_count": 45,
+    "table_chars": 527
+  },
+  {
+    "block": "SG04",
+    "split": "sealed_heldout",
+    "paper_id": "2001.09604",
+    "paper_title": "Factors Influencing Perceived Fairness in Algorithmic Decision-Making: Algorithm Outcomes, Development Procedures, and Individual Differences",
+    "source_file": "test-Other.json",
+    "source_tier": "expert",
+    "source_id": "508",
+    "caption": "Table 3: Regression models predicting perceived fairness from (un)favorable outcome to an individual (Model 1), (un)biased treatment across groups (Model 2), and both factors together (Model 3).",
+    "headers": [
+      "",
+      "Perceived Fairness Model 1",
+      "Perceived Fairness Model 2",
+      "Perceived Fairness Model 3"
+    ],
+    "rows": [
+      [
+        "",
+        "Coef.(S.E.)",
+        "Coef.(S.E.)",
+        "Coef.(S.E.)"
+      ],
+      [
+        "Unfavorable Outcome",
+        "",
+        "",
+        ""
+      ],
+      [
+        "vs. Favorable Outcome",
+        "-1.040∗∗∗ (0.112)",
+        "",
+        "-1.034∗∗∗ (0.111)"
+      ],
+      [
+        "Biased Treatment",
+        "",
+        "",
+        ""
+      ],
+      [
+        "vs. Unbiased Treatment",
+        "",
+        "-0.410∗∗∗ (0.119)",
+        "-0.396∗∗∗ (0.111)"
+      ],
+      [
+        "Self-expected Pass",
+        "",
+        "",
+        ""
+      ],
+      [
+        "vs. Self-expected Fail",
+        "0.682∗∗∗ (0.127)",
+        "0.637∗∗∗ (0.135)",
+        "0.655∗∗∗ (0.126)"
+      ],
+      [
+        "Constant",
+        "4.063∗∗∗ (0.122)",
+        "3.785∗∗∗ (0.133)",
+        "4.278∗∗∗ (0.135)"
+      ],
+      [
+        "R2",
+        "0.164",
+        "0.059",
+        "0.182"
+      ],
+      [
+        "Adjusted R2",
+        "0.161",
+        "0.055",
+        "0.177"
+      ],
+      [
+        "Note:",
+        "∗p<0.05; ∗∗p<0.01; ∗∗∗p<0.001",
+        "∗p<0.05; ∗∗p<0.01; ∗∗∗p<0.001",
+        "∗p<0.05; ∗∗p<0.01; ∗∗∗p<0.001"
+      ]
+    ],
+    "target_row_index": 9,
+    "target_row_label": "Adjusted R2",
+    "donor_row_index": 8,
+    "donor_row_label": "R2",
+    "target_col_indices": [
+      1,
+      2
+    ],
+    "target_col_names": [
+      "Perceived Fairness Model 1",
+      "Perceived Fairness Model 2"
+    ],
+    "target_values": [
+      "0.161",
+      "0.055"
+    ],
+    "stale_values": [
+      "0.164",
+      "0.059"
+    ],
+    "spans": [
+      [
+        193,
+        198
+      ],
+      [
+        220,
+        225
+      ]
+    ],
+    "human_draft": "We compared the adjusted R2 for models 1 and 2, finding that algorithm outcome explains more variance of the perceived fairness than whether the algorithm is biased or not (model 1 adjusted R2=0.161, model 2 adjusted R2=0.055). Model 3 compares the effect more explicitly.",
+    "stale_draft": "We compared the adjusted R2 for models 1 and 2, finding that algorithm outcome explains more variance of the perceived fairness than whether the algorithm is biased or not (model 1 adjusted R2=0.164, model 2 adjusted R2=0.059). Model 3 compares the effect more explicitly.",
+    "masked_draft": "We compared the adjusted R2 for models 1 and 2, finding that algorithm outcome explains more variance of the perceived fairness than whether the algorithm is biased or not (model 1 adjusted R2=<VAL_1>, model 2 adjusted R2=<VAL_2>). Model 3 compares the effect more explicitly.",
+    "word_count": 44,
+    "table_chars": 655
+  },
+  {
+    "block": "SG05",
+    "split": "sealed_heldout",
+    "paper_id": "1808.09468",
+    "paper_title": "Learning To Split and Rephrase From Wikipedia Edit History",
+    "source_file": "test-CL.json",
+    "source_tier": "expert",
+    "source_id": "336",
+    "caption": "Table 4: Corpus-level BLEU scores on the validation sets for the same model architecture trained on different data.",
+    "headers": [
+      "↓train/eval→",
+      "WebSplit 1.0",
+      "WikiSplit"
+    ],
+    "rows": [
+      [
+        "Source",
+        "58.0",
+        "73.4"
+      ],
+      [
+        "SplitHalf",
+        "54.9",
+        "71.7"
+      ],
+      [
+        "WebSplit",
+        "35.3",
+        "4.2"
+      ],
+      [
+        "WikiSplit",
+        "59.4",
+        "76.0"
+      ],
+      [
+        "Both",
+        "61.4",
+        "76.1"
+      ]
+    ],
+    "target_row_index": 2,
+    "target_row_label": "WebSplit",
+    "donor_row_index": 1,
+    "donor_row_label": "SplitHalf",
+    "target_col_indices": [
+      1,
+      2
+    ],
+    "target_col_names": [
+      "WebSplit 1.0",
+      "WikiSplit"
+    ],
+    "target_values": [
+      "35.3",
+      "4.2"
+    ],
+    "stale_values": [
+      "54.9",
+      "71.7"
+    ],
+    "spans": [
+      [
+        146,
+        150
+      ],
+      [
+        267,
+        270
+      ]
+    ],
+    "human_draft": "We compare three training configurations: WEBSPLIT only, WIKISPLIT only, and BOTH, which is simply their concatenation. The WEBSPLIT model scores 35.3 BLEU on the WebSplit validation set but fails to generalize beyond its narrow domain, as evidenced by reaching only 4.2 BLEU on the WikiSplit validation set.",
+    "stale_draft": "We compare three training configurations: WEBSPLIT only, WIKISPLIT only, and BOTH, which is simply their concatenation. The WEBSPLIT model scores 54.9 BLEU on the WebSplit validation set but fails to generalize beyond its narrow domain, as evidenced by reaching only 71.7 BLEU on the WikiSplit validation set.",
+    "masked_draft": "We compare three training configurations: WEBSPLIT only, WIKISPLIT only, and BOTH, which is simply their concatenation. The WEBSPLIT model scores <VAL_1> BLEU on the WebSplit validation set but fails to generalize beyond its narrow domain, as evidenced by reaching only <VAL_2> BLEU on the WikiSplit validation set.",
+    "word_count": 47,
+    "table_chars": 149
+  },
+  {
+    "block": "SG06",
+    "split": "sealed_heldout",
+    "paper_id": "1912.05304",
+    "paper_title": "Learning Agent Communication under Limited Bandwidth by Message Pruning",
+    "source_file": "test-Other.json",
+    "source_tier": "expert",
+    "source_id": "157",
+    "caption": "Table 1: The average results of 10 experiments on traffic control tasks. For models named as Gated-*, dynamic thresholds with β=0.8 are used. The “delay” indicates the timesteps to complete the simulation. The “# C” indicates the number of collisions.",
+    "headers": [
+      "",
+      "Simple Traffic Control (4 cars) reward",
+      "Simple Traffic Control (4 cars) delay",
+      "Simple Traffic Control (4 cars) # C",
+      "Simple Traffic Control (4 cars) message",
+      "Moderate Traffic Control (8 cars) reward",
+      "Moderate Traffic Control (8 cars) delay",
+      "Moderate Traffic Control (8 cars) # C",
+      "Moderate Traffic Control (8 cars) message",
+      "Complex Traffic Control (16 cars) reward",
+      "Complex Traffic Control (16 cars) delay",
+      "Complex Traffic Control (16 cars) # C",
+      "Complex Traffic Control (16 cars) message"
+    ],
+    "rows": [
+      [
+        "CommNet",
+        "-129.2",
+        "45.6",
+        "2.3",
+        "100.0%",
+        "-573.4",
+        "61.6",
+        "6.8",
+        "100.0%",
+        "-4278.8",
+        "82.1",
+        "16.5",
+        "100.0%"
+      ],
+      [
+        "AMP",
+        "-97.1",
+        "41.8",
+        "1.2",
+        "100.0%",
+        "-1950.6",
+        "100.0",
+        "0.9",
+        "100.0%",
+        "-6391.5",
+        "100.0",
+        "2.1",
+        "100.0%"
+      ],
+      [
+        "ACML",
+        "-37.6",
+        "31.2",
+        "1.9",
+        "100.0%",
+        "-103.5",
+        "43.1",
+        "1.7",
+        "100.0%",
+        "-2824.9",
+        "66.4",
+        "7.2",
+        "100.0%"
+      ],
+      [
+        "ACML-mean",
+        "-32.9",
+        "29.3",
+        "2.0",
+        "100.0%",
+        "-96.1",
+        "40.2",
+        "3.9",
+        "100.0%",
+        "-2661.5",
+        "61.4",
+        "9.4",
+        "100.0%"
+      ],
+      [
+        "ACML-attention",
+        "-24.5",
+        "28.8",
+        "1.6",
+        "100.0%",
+        "-91.8",
+        "39.6",
+        "1.3",
+        "100.0%",
+        "-2359.7",
+        "52.9",
+        "6.8",
+        "100.0%"
+      ],
+      [
+        "Gated-CommNet",
+        "-88.4",
+        "41.1",
+        "1.7",
+        "22.8%",
+        "-476.7",
+        "47.2",
+        "2.5",
+        "34.3%",
+        "-3529.4",
+        "73.0",
+        "15.7",
+        "29.3%"
+      ],
+      [
+        "Gated-AMP",
+        "-59.9",
+        "37.1",
+        "1.3",
+        "18.6%",
+        "-988.6",
+        "65.3",
+        "1.6",
+        "23.7%",
+        "-2870.5",
+        "65.5",
+        "7.9",
+        "19.1%"
+      ],
+      [
+        "Gated-ACML",
+        "-14.6",
+        "21.0",
+        "2.4",
+        "23.9%",
+        "-69.4",
+        "32.3",
+        "2.1",
+        "29.8%",
+        "-2101.1",
+        "48.6",
+        "11.3",
+        "25.8%"
+      ],
+      [
+        "ATOC",
+        "-19.7",
+        "25.9",
+        "1.9",
+        "37.3%",
+        "-77.5",
+        "35.6",
+        "2.4",
+        "63.7%",
+        "-2481.2",
+        "54.8",
+        "14.9",
+        "112.5%"
+      ]
+    ],
+    "target_row_index": 2,
+    "target_row_label": "ACML",
+    "donor_row_index": 3,
+    "donor_row_label": "ACML-mean",
+    "target_col_indices": [
+      2,
+      6
+    ],
+    "target_col_names": [
+      "Simple Traffic Control (4 cars) delay",
+      "Moderate Traffic Control (8 cars) delay"
+    ],
+    "target_values": [
+      "31.2",
+      "43.1"
+    ],
+    "stale_values": [
+      "29.3",
+      "40.2"
+    ],
+    "spans": [
+      [
+        125,
+        129
+      ],
+      [
+        131,
+        135
+      ]
+    ],
+    "human_draft": "We notice that ACML drives the cars with a relatively larger speed to complete the simulation with the smallest delay (i.e., 31.2, 43.1 and 66.4 for three scenarios, respectively). Besides, although its collision is not the smallest, ACML manages to achieve relatively smaller collisions (i.e., 1.9, 1.7 and 7.2 for three scenarios), since avoiding collision is also in favor of the total reward.",
+    "stale_draft": "We notice that ACML drives the cars with a relatively larger speed to complete the simulation with the smallest delay (i.e., 29.3, 40.2 and 66.4 for three scenarios, respectively). Besides, although its collision is not the smallest, ACML manages to achieve relatively smaller collisions (i.e., 1.9, 1.7 and 7.2 for three scenarios), since avoiding collision is also in favor of the total reward.",
+    "masked_draft": "We notice that ACML drives the cars with a relatively larger speed to complete the simulation with the smallest delay (i.e., <VAL_1>, <VAL_2> and 66.4 for three scenarios, respectively). Besides, although its collision is not the smallest, ACML manages to achieve relatively smaller collisions (i.e., 1.9, 1.7 and 7.2 for three scenarios), since avoiding collision is also in favor of the total reward.",
+    "word_count": 63,
+    "table_chars": 1411
+  },
+  {
+    "block": "SG07",
+    "split": "sealed_heldout",
+    "paper_id": "1810.02229",
+    "paper_title": "Italian Event Detection Goes Deep Learning",
+    "source_file": "test-CL.json",
+    "source_tier": "expert",
+    "source_id": "404",
+    "caption": "Table 3: Results for Bubtask B Main Task - Event detection and classification.",
+    "headers": [
+      "Embedding Parameter",
+      "Strict Evaluation R",
+      "Strict Evaluation P",
+      "Strict Evaluation F1",
+      "Strict Evaluation F1-class",
+      "Relaxed Evaluation R",
+      "Relaxed Evaluation P",
+      "Relaxed Evaluation F1",
+      "Relaxed Evaluation F1-class"
+    ],
+    "rows": [
+      [
+        "Berardi2015_w2v",
+        "0.868",
+        "0.868",
+        "0.868",
+        "0.705",
+        "0.892",
+        "0.892",
+        "0.892",
+        "0.725"
+      ],
+      [
+        "Berardi2015_Glove",
+        "0.848",
+        "0.872",
+        "0.860",
+        "0.697",
+        "0.870",
+        "0.895",
+        "0.882",
+        "0.714"
+      ],
+      [
+        "Fastext-It",
+        "0.897",
+        "0.863",
+        "0.880",
+        "0.736",
+        "0.921",
+        "0.887",
+        "0.903",
+        "0.756"
+      ],
+      [
+        "ILC-ItWack",
+        "0.831",
+        "0.884",
+        "0.856",
+        "0.702",
+        "0.860",
+        "0.914",
+        "0.886",
+        "0.725"
+      ],
+      [
+        "DH-FBK_100",
+        "0.855",
+        "0.859",
+        "0.857",
+        "0.685",
+        "0.881",
+        "0.885",
+        "0.883",
+        "0.705"
+      ],
+      [
+        "FBK-HLT@EVENTI 2014",
+        "0.850",
+        "0.884",
+        "0.867",
+        "0.671",
+        "0.868",
+        "0.902",
+        "0.884",
+        "0.685"
+      ]
+    ],
+    "target_row_index": 2,
+    "target_row_label": "Fastext-It",
+    "donor_row_index": 0,
+    "donor_row_label": "Berardi2015_w2v",
+    "target_col_indices": [
+      3,
+      7
+    ],
+    "target_col_names": [
+      "Strict Evaluation F1",
+      "Relaxed Evaluation F1"
+    ],
+    "target_values": [
+      "0.880",
+      "0.903"
+    ],
+    "stale_values": [
+      "0.868",
+      "0.892"
+    ],
+    "spans": [
+      [
+        121,
+        126
+      ],
+      [
+        153,
+        158
+      ]
+    ],
+    "human_draft": "Results for the experiments are illustrated in Table 3. The network obtains the best F1 score, both for detection (F1 of 0.880 for strict evaluation and 0.903 for relaxed evaluation with Fastext-It embeddings) and for classification (F1-class of 0.756 for strict evaluation, and 0.751 for relaxed evaluation with Fastext-It embeddings).",
+    "stale_draft": "Results for the experiments are illustrated in Table 3. The network obtains the best F1 score, both for detection (F1 of 0.868 for strict evaluation and 0.892 for relaxed evaluation with Fastext-It embeddings) and for classification (F1-class of 0.756 for strict evaluation, and 0.751 for relaxed evaluation with Fastext-It embeddings).",
+    "masked_draft": "Results for the experiments are illustrated in Table 3. The network obtains the best F1 score, both for detection (F1 of <VAL_1> for strict evaluation and <VAL_2> for relaxed evaluation with Fastext-It embeddings) and for classification (F1-class of 0.756 for strict evaluation, and 0.751 for relaxed evaluation with Fastext-It embeddings).",
+    "word_count": 50,
+    "table_chars": 686
+  },
+  {
+    "block": "SG08",
+    "split": "sealed_heldout",
+    "paper_id": "1904.09076",
+    "paper_title": "Suggestion Mining from Online Reviews using ULMFiT",
+    "source_file": "train.json",
+    "source_tier": "expert",
+    "source_id": "69",
+    "caption": "Table 3: Performance of different models on the provided train and test dataset for Sub Task A.",
+    "headers": [
+      "Model",
+      "F1 (train)",
+      "F1 (test)"
+    ],
+    "rows": [
+      [
+        "Multinomial Naive Bayes (using Count Vectorizer)",
+        "0.641",
+        "0.517"
+      ],
+      [
+        "Logistic Regression (using Count Vectorizer)",
+        "0.679",
+        "0.572"
+      ],
+      [
+        "SVM (Linear Kernel) (using TfIdf Vectorizer)",
+        "0.695",
+        "0.576"
+      ],
+      [
+        "LSTM (128 LSTM Units)",
+        "0.731",
+        "0.591"
+      ],
+      [
+        "Provided Baseline",
+        "0.720",
+        "0.267"
+      ],
+      [
+        "ULMFit*",
+        "0.861",
+        "0.701"
+      ]
+    ],
+    "target_row_index": 5,
+    "target_row_label": "ULMFit*",
+    "donor_row_index": 3,
+    "donor_row_label": "LSTM (128 LSTM Units)",
+    "target_col_indices": [
+      1,
+      2
+    ],
+    "target_col_names": [
+      "F1 (train)",
+      "F1 (test)"
+    ],
+    "target_values": [
+      "0.861",
+      "0.701"
+    ],
+    "stale_values": [
+      "0.731",
+      "0.591"
+    ],
+    "spans": [
+      [
+        162,
+        167
+      ],
+      [
+        210,
+        215
+      ]
+    ],
+    "human_draft": "Table 3, shows the performances of all the models that we trained on the provided training dataset. The ULMFiT model achieved the best results with a F1-score of 0.861 on the training dataset and a F1-score of 0.701 on the test dataset.",
+    "stale_draft": "Table 3, shows the performances of all the models that we trained on the provided training dataset. The ULMFiT model achieved the best results with a F1-score of 0.731 on the training dataset and a F1-score of 0.591 on the test dataset.",
+    "masked_draft": "Table 3, shows the performances of all the models that we trained on the provided training dataset. The ULMFiT model achieved the best results with a F1-score of <VAL_1> on the training dataset and a F1-score of <VAL_2> on the test dataset.",
+    "word_count": 42,
+    "table_chars": 313
+  },
+  {
+    "block": "SG09",
+    "split": "sealed_heldout",
+    "paper_id": "1912.12408",
+    "paper_title": "RoadTagger: Robust Road Attribute Inference with Graph Neural Networks",
+    "source_file": "test-Other.json",
+    "source_tier": "expert",
+    "source_id": "70",
+    "caption": "Table 1: Performance of RoadTagger and different CNN image classifier baselines. In the table, we highlight both the best and the second best results.",
+    "headers": [
+      "Schemes CNN Image Classifier (naive baseline)",
+      "# of Lane Acc. 71.8%",
+      "Gain -",
+      "Road Type Acc. 89.1%",
+      "Gain -",
+      "ALE 0.374",
+      "Reduction -"
+    ],
+    "rows": [
+      [
+        "- with smoothing post-processing",
+        "74.1%",
+        "2.3%",
+        "90.6%",
+        "1.5%",
+        "0.337",
+        "9.8%"
+      ],
+      [
+        "- with MRF post-processing",
+        "73.7%",
+        "1.9%",
+        "92.2%",
+        "3.1%",
+        "0.355",
+        "5.1%"
+      ],
+      [
+        "CNN Image Classifier (1.5x receptive field)",
+        "71.8%",
+        "0.0%",
+        "90.1%",
+        "1.0%",
+        "0.367",
+        "1.9%"
+      ],
+      [
+        "- with smoothing post-processing",
+        "74.0%",
+        "2.2%",
+        "91.1%",
+        "2.0%",
+        "0.340",
+        "9.1%"
+      ],
+      [
+        "- with MRF post-processing",
+        "74.1%",
+        "2.3%",
+        "92.9%",
+        "3.8%",
+        "0.340",
+        "9.1%"
+      ],
+      [
+        "CNN Image Classifier (2.0x receptive field)",
+        "68.8%",
+        "-2.0%",
+        "89.1%",
+        "0.0%",
+        "0.393",
+        "-5.1%"
+      ],
+      [
+        "- with smoothing post-processing",
+        "70.6%",
+        "-1.2%",
+        "89.9%",
+        "0.8%",
+        "0.371",
+        "0.8%"
+      ],
+      [
+        "- with MRF post-processing",
+        "70.2%",
+        "-1.6%",
+        "91.6%",
+        "2.5%",
+        "0.386",
+        "-3.2%"
+      ],
+      [
+        "RoadTagger (ours)",
+        "77.2%",
+        "5.4%",
+        "93.1%",
+        "4.0%",
+        "0.291",
+        "22.2%"
+      ]
+    ],
+    "target_row_index": 8,
+    "target_row_label": "RoadTagger (ours)",
+    "donor_row_index": 4,
+    "donor_row_label": "- with MRF post-processing",
+    "target_col_indices": [
+      1,
+      3
+    ],
+    "target_col_names": [
+      "# of Lane Acc. 71.8%",
+      "Road Type Acc. 89.1%"
+    ],
+    "target_values": [
+      "77.2",
+      "93.1"
+    ],
+    "stale_values": [
+      "74.1",
+      "92.9"
+    ],
+    "spans": [
+      [
+        230,
+        234
+      ],
+      [
+        272,
+        276
+      ]
+    ],
+    "human_draft": "As shown in the table, RoadTagger surpasses all the CNN image classifier based baselines. Compared with the baseline using only CNN image classifier, RoadTagger improves the inference accuracy of the number of lanes from 71.8% to 77.2%, and of the road type from 89.1% to 93.1%.",
+    "stale_draft": "As shown in the table, RoadTagger surpasses all the CNN image classifier based baselines. Compared with the baseline using only CNN image classifier, RoadTagger improves the inference accuracy of the number of lanes from 71.8% to 74.1%, and of the road type from 89.1% to 92.9%.",
+    "masked_draft": "As shown in the table, RoadTagger surpasses all the CNN image classifier based baselines. Compared with the baseline using only CNN image classifier, RoadTagger improves the inference accuracy of the number of lanes from 71.8% to <VAL_1>%, and of the road type from 89.1% to <VAL_2>%.",
+    "word_count": 46,
+    "table_chars": 832
+  },
+  {
+    "block": "SG10",
+    "split": "sealed_heldout",
+    "paper_id": "2004.07437",
+    "paper_title": "Non-Autoregressive Machine Translation with Latent Alignments",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "10432",
+    "caption": "Table 5: WMT’14 En-De BLEU comparison for distillation base vs big Transformer, and number of decoding iterations.",
+    "headers": [
+      "Model",
+      "Iterations",
+      "En→De",
+      "De→En"
+    ],
+    "rows": [
+      [
+        "Transformer (Base)",
+        "n",
+        "27.8",
+        "31.2"
+      ],
+      [
+        "Transformer (Big)",
+        "n",
+        "29.5",
+        "32.2"
+      ],
+      [
+        "Imputer (Base Distillation)",
+        "2",
+        "27.3",
+        "30.3"
+      ],
+      [
+        "",
+        "4",
+        "27.9",
+        "30.9"
+      ],
+      [
+        "",
+        "8",
+        "27.9",
+        "31.1"
+      ],
+      [
+        "",
+        "n",
+        "28.3",
+        "31.2"
+      ],
+      [
+        "Imputer (Big Distillation)",
+        "2",
+        "27.5",
+        "30.2"
+      ],
+      [
+        "",
+        "4",
+        "28.0",
+        "31.0"
+      ],
+      [
+        "",
+        "8",
+        "28.2",
+        "31.3"
+      ],
+      [
+        "",
+        "n",
+        "28.4",
+        "31.4"
+      ]
+    ],
+    "target_row_index": 6,
+    "target_row_label": "Imputer (Big Distillation)",
+    "donor_row_index": 2,
+    "donor_row_label": "Imputer (Base Distillation)",
+    "target_col_indices": [
+      2,
+      3
+    ],
+    "target_col_names": [
+      "En→De",
+      "De→En"
+    ],
+    "target_values": [
+      "27.5",
+      "30.2"
+    ],
+    "stale_values": [
+      "27.3",
+      "30.3"
+    ],
+    "spans": [
+      [
+        145,
+        149
+      ],
+      [
+        168,
+        172
+      ]
+    ],
+    "human_draft": "We also observe robustness of our Imputer model when we reduce the number of decoding iterations from 8 to 2. Using just 2 iterations, we obtain 27.5 BLEU on En→De and 30.2 BLEU on De→En. These results were trained with distillation from a big Transformer model.",
+    "stale_draft": "We also observe robustness of our Imputer model when we reduce the number of decoding iterations from 8 to 2. Using just 2 iterations, we obtain 27.3 BLEU on En→De and 30.3 BLEU on De→En. These results were trained with distillation from a big Transformer model.",
+    "masked_draft": "We also observe robustness of our Imputer model when we reduce the number of decoding iterations from 8 to 2. Using just 2 iterations, we obtain <VAL_1> BLEU on En→De and <VAL_2> BLEU on De→En. These results were trained with distillation from a big Transformer model.",
+    "word_count": 46,
+    "table_chars": 312
+  },
+  {
+    "block": "SG11",
+    "split": "sealed_heldout",
+    "paper_id": "1905.13453",
+    "paper_title": "MultiQA: An Empirical Investigation of Generalization and Transfer in Reading Comprehension",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "5277",
+    "caption": "Table 5: EM on the development set, where each row uses the same question with a different context, and AllContexts is a union of the other 3 datasets.",
+    "headers": [
+      "",
+      "TQA-G",
+      "TQA-U",
+      "TQA-W"
+    ],
+    "rows": [
+      [
+        "TQA-G",
+        "60.7",
+        "53.6",
+        "43.3"
+      ],
+      [
+        "TQA-U",
+        "57.2",
+        "53.1",
+        "39.9"
+      ],
+      [
+        "TQA-W",
+        "48.4",
+        "44.6",
+        "50.1"
+      ],
+      [
+        "AllContexts",
+        "67.7",
+        "54.4",
+        "54.7"
+      ]
+    ],
+    "target_row_index": 0,
+    "target_row_label": "TQA-G",
+    "donor_row_index": 1,
+    "donor_row_label": "TQA-U",
+    "target_col_indices": [
+      1,
+      3
+    ],
+    "target_col_names": [
+      "TQA-G",
+      "TQA-W"
+    ],
+    "target_values": [
+      "60.7",
+      "43.3"
+    ],
+    "stale_values": [
+      "57.2",
+      "39.9"
+    ],
+    "spans": [
+      [
+        263,
+        267
+      ],
+      [
+        315,
+        319
+      ]
+    ],
+    "human_draft": "First, we observe that context augmentation substantially improves performance (especially for TQA-G and TQA-W). Second, generalization is sensitive to the context type: performance substantially drops when training on one context type and evaluating on another (60.7→ 48.4 for TQA-G, 53.1→44.6 for TQA-U, and 50.1→43.3 for TQA-W).",
+    "stale_draft": "First, we observe that context augmentation substantially improves performance (especially for TQA-G and TQA-W). Second, generalization is sensitive to the context type: performance substantially drops when training on one context type and evaluating on another (57.2→ 48.4 for TQA-G, 53.1→44.6 for TQA-U, and 50.1→39.9 for TQA-W).",
+    "masked_draft": "First, we observe that context augmentation substantially improves performance (especially for TQA-G and TQA-W). Second, generalization is sensitive to the context type: performance substantially drops when training on one context type and evaluating on another (<VAL_1>→ 48.4 for TQA-G, 53.1→44.6 for TQA-U, and 50.1→<VAL_2> for TQA-W).",
+    "word_count": 46,
+    "table_chars": 138
+  },
+  {
+    "block": "SG12",
+    "split": "sealed_heldout",
+    "paper_id": "1902.02192",
+    "paper_title": "Non-Monotonic Sequential Text Generation",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "6651",
+    "caption": "Table 4: Word Reordering results on Persona-Chat, reported according to Bleu score, F1 score, and percent exact match.",
+    "headers": [
+      "Oracle",
+      "Validation Bleu",
+      "Validation F1",
+      "Validation EM",
+      "Test Bleu",
+      "Test F1",
+      "Test EM"
+    ],
+    "rows": [
+      [
+        "left-right",
+        "46.6",
+        "0.910",
+        "0.230",
+        "46.3",
+        "0.903",
+        "0.208"
+      ],
+      [
+        "uniform",
+        "44.7",
+        "0.968",
+        "0.209",
+        "44.3",
+        "0.960",
+        "0.197"
+      ],
+      [
+        "annealed",
+        "46.8",
+        "0.960",
+        "0.230",
+        "46.0",
+        "0.950",
+        "0.212"
+      ]
+    ],
+    "target_row_index": 0,
+    "target_row_label": "left-right",
+    "donor_row_index": 1,
+    "donor_row_label": "uniform",
+    "target_col_indices": [
+      4,
+      6
+    ],
+    "target_col_names": [
+      "Test Bleu",
+      "Test EM"
+    ],
+    "target_values": [
+      "46.3",
+      "0.208"
+    ],
+    "stale_values": [
+      "44.3",
+      "0.197"
+    ],
+    "spans": [
+      [
+        233,
+        237
+      ],
+      [
+        266,
+        271
+      ]
+    ],
+    "human_draft": "The uniform and annealed policies outperform the left-right policy in F1 score (0.96 and 0.95 vs. 0.903). The policy trained using the annealed oracle also matches the left-right policy’s performance in terms of Bleu score (46.0 vs. 46.3) and exact match (0.212 vs. 0.208).",
+    "stale_draft": "The uniform and annealed policies outperform the left-right policy in F1 score (0.96 and 0.95 vs. 0.903). The policy trained using the annealed oracle also matches the left-right policy’s performance in terms of Bleu score (46.0 vs. 44.3) and exact match (0.212 vs. 0.197).",
+    "masked_draft": "The uniform and annealed policies outperform the left-right policy in F1 score (0.96 and 0.95 vs. 0.903). The policy trained using the annealed oracle also matches the left-right policy’s performance in terms of Bleu score (46.0 vs. <VAL_1>) and exact match (0.212 vs. <VAL_2>).",
+    "word_count": 44,
+    "table_chars": 254
+  },
+  {
+    "block": "SG13",
+    "split": "sealed_heldout",
+    "paper_id": "2004.04225",
+    "paper_title": "Measuring Emotions in the COVID-19 Real World Worry Dataset",
+    "source_file": "medium_dev.json",
+    "source_tier": "medium",
+    "source_id": "3118",
+    "caption": "Table 4: Results for regression modeling for long and short texts.",
+    "headers": [
+      "Model",
+      "Long MAE",
+      "Long R2",
+      "Short MAE",
+      "Short R2"
+    ],
+    "rows": [
+      [
+        "Anxiety - TFIDF",
+        "1.65",
+        "0.16",
+        "1.82",
+        "-0.01"
+      ],
+      [
+        "Anxiety - POS",
+        "1.79",
+        "0.04",
+        "1.84",
+        "0.00"
+      ],
+      [
+        "Fear - TFIDF",
+        "1.71",
+        "0.15",
+        "1.85",
+        "0.00"
+      ],
+      [
+        "Fear - POS",
+        "1.83",
+        "0.05",
+        "1.87",
+        "0.01"
+      ],
+      [
+        "Sadness - TFIDF",
+        "1.75",
+        "0.12",
+        "1.90",
+        "-0.02"
+      ],
+      [
+        "Sadness - POS",
+        "1.88",
+        "0.02",
+        "1.91",
+        "-0.01"
+      ],
+      [
+        "Worry - TFIDF",
+        "1.26",
+        "0.16",
+        "1.38",
+        "-0.03"
+      ],
+      [
+        "Worry - POS",
+        "1.35",
+        "0.03",
+        "1.37",
+        "0.01"
+      ]
+    ],
+    "target_row_index": 5,
+    "target_row_label": "Sadness - POS",
+    "donor_row_index": 3,
+    "donor_row_label": "Fear - POS",
+    "target_col_indices": [
+      1,
+      3
+    ],
+    "target_col_names": [
+      "Long MAE",
+      "Short MAE"
+    ],
+    "target_values": [
+      "1.88",
+      "1.91"
+    ],
+    "stale_values": [
+      "1.83",
+      "1.87"
+    ],
+    "spans": [
+      [
+        60,
+        64
+      ],
+      [
+        142,
+        146
+      ]
+    ],
+    "human_draft": "We observe MAEs ranging between 1.26 (worry with TFIDF) and 1.88 (sadness with POS) for the long texts, and between 1.37 (worry with POS) and 1.91 (sadness with POS) for the short texts. We furthermore observe that the models perform best in predicting the worry scores for both long and short texts.",
+    "stale_draft": "We observe MAEs ranging between 1.26 (worry with TFIDF) and 1.83 (sadness with POS) for the long texts, and between 1.37 (worry with POS) and 1.87 (sadness with POS) for the short texts. We furthermore observe that the models perform best in predicting the worry scores for both long and short texts.",
+    "masked_draft": "We observe MAEs ranging between 1.26 (worry with TFIDF) and <VAL_1> (sadness with POS) for the long texts, and between 1.37 (worry with POS) and <VAL_2> (sadness with POS) for the short texts. We furthermore observe that the models perform best in predicting the worry scores for both long and short texts.",
+    "word_count": 52,
+    "table_chars": 387
+  },
+  {
+    "block": "SG14",
+    "split": "sealed_heldout",
+    "paper_id": "1906.03497",
+    "paper_title": "This Email Could Save Your Life: Introducing the Task of Email Subject Line Generation",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "9426",
+    "caption": "Table 6: Correlation analysis between the automatic scores and the human evaluation.",
+    "headers": [
+      "",
+      "Pearson’s r",
+      "Spearman’s ρ"
+    ],
+    "rows": [
+      [
+        "ESQE",
+        "0.49",
+        "0.46"
+      ],
+      [
+        "ROUGE-1 F1",
+        "0.44",
+        "0.43"
+      ],
+      [
+        "METEOR",
+        "0.40",
+        "0.40"
+      ],
+      [
+        "Inter-Rater Agreement",
+        "0.64",
+        "0.58"
+      ]
+    ],
+    "target_row_index": 3,
+    "target_row_label": "Inter-Rater Agreement",
+    "donor_row_index": 0,
+    "donor_row_label": "ESQE",
+    "target_col_indices": [
+      1,
+      2
+    ],
+    "target_col_names": [
+      "Pearson’s r",
+      "Spearman’s ρ"
+    ],
+    "target_values": [
+      "0.64",
+      "0.58"
+    ],
+    "stale_values": [
+      "0.49",
+      "0.46"
+    ],
+    "spans": [
+      [
+        206,
+        210
+      ],
+      [
+        231,
+        235
+      ]
+    ],
+    "human_draft": "We also report the inter-rater agreement in the last row by checking the correlation between the third human rating and the average of the other two. We find that the inter-rater agreement is moderate with 0.64 for Pearson’s r and 0.58 for Spearman’s ρ.",
+    "stale_draft": "We also report the inter-rater agreement in the last row by checking the correlation between the third human rating and the average of the other two. We find that the inter-rater agreement is moderate with 0.49 for Pearson’s r and 0.46 for Spearman’s ρ.",
+    "masked_draft": "We also report the inter-rater agreement in the last row by checking the correlation between the third human rating and the average of the other two. We find that the inter-rater agreement is moderate with <VAL_1> for Pearson’s r and <VAL_2> for Spearman’s ρ.",
+    "word_count": 44,
+    "table_chars": 130
+  },
+  {
+    "block": "SG15",
+    "split": "sealed_heldout",
+    "paper_id": "1706.02459",
+    "paper_title": "Improving Semantic Relevance for Sequence-to-Sequence Learning of Chinese Social Media Text Summarization",
+    "source_file": "medium_dev.json",
+    "source_tier": "medium",
+    "source_id": "1862",
+    "caption": "Table 1: Results of our model and baseline systems. Our models achieve substantial improvement of all ROUGE scores over baseline systems. (W: Word level; C: Character level).",
+    "headers": [
+      "Model",
+      "ROUGE-1",
+      "ROUGE-2",
+      "ROUGE-L"
+    ],
+    "rows": [
+      [
+        "RNN (W) Hu et al. ( 2015 )",
+        "17.7",
+        "8.5",
+        "15.8"
+      ],
+      [
+        "RNN (C) Hu et al. ( 2015 )",
+        "21.5",
+        "8.9",
+        "18.6"
+      ],
+      [
+        "RNN context (W) Hu et al. ( 2015 )",
+        "26.8",
+        "16.1",
+        "24.1"
+      ],
+      [
+        "RNN context (C) Hu et al. ( 2015 )",
+        "29.9",
+        "17.4",
+        "27.2"
+      ],
+      [
+        "RNN context + SRB (C)",
+        "32.1",
+        "18.9",
+        "29.2"
+      ],
+      [
+        "+Attention (C)",
+        "33.3",
+        "20.0",
+        "30.1"
+      ]
+    ],
+    "target_row_index": 5,
+    "target_row_label": "+Attention (C)",
+    "donor_row_index": 4,
+    "donor_row_label": "RNN context + SRB (C)",
+    "target_col_indices": [
+      1,
+      2
+    ],
+    "target_col_names": [
+      "ROUGE-1",
+      "ROUGE-2"
+    ],
+    "target_values": [
+      "33.3",
+      "20.0"
+    ],
+    "stale_values": [
+      "32.1",
+      "18.9"
+    ],
+    "spans": [
+      [
+        71,
+        75
+      ],
+      [
+        96,
+        100
+      ]
+    ],
+    "human_draft": "With a gated attention encoder, SRB achieves a better performance with 33.3 F-score of ROUGE-1, 20.0 ROUGE-2 and 30.1 ROUGE-L. It shows that the gated attention reduces noisy and unimportant information, so that the remaining information represents a clear idea of source text. The better representation of encoder leads to a better semantic relevance evaluation by the similarity function.",
+    "stale_draft": "With a gated attention encoder, SRB achieves a better performance with 32.1 F-score of ROUGE-1, 18.9 ROUGE-2 and 30.1 ROUGE-L. It shows that the gated attention reduces noisy and unimportant information, so that the remaining information represents a clear idea of source text. The better representation of encoder leads to a better semantic relevance evaluation by the similarity function.",
+    "masked_draft": "With a gated attention encoder, SRB achieves a better performance with <VAL_1> F-score of ROUGE-1, <VAL_2> ROUGE-2 and 30.1 ROUGE-L. It shows that the gated attention reduces noisy and unimportant information, so that the remaining information represents a clear idea of source text. The better representation of encoder leads to a better semantic relevance evaluation by the similarity function.",
+    "word_count": 59,
+    "table_chars": 320
+  },
+  {
+    "block": "SG16",
+    "split": "sealed_heldout",
+    "paper_id": "1807.11906",
+    "paper_title": "Effective Parallel Corpus Mining using Bilingual Sentence Embeddings",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "4446",
+    "caption": "Table 2: Precision at N (P@N) results on the evaluation set for models built using the random negatives and (M) hard negatives. Models attempt to select the true translation target for a source sentence against 10M randomly selected targets.",
+    "headers": [
+      "Negative Selection Approach",
+      "en-fr P@1",
+      "en-fr P@3",
+      "en-fr P@10",
+      "en-es P@1",
+      "en-es P@3",
+      "en-es P@10"
+    ],
+    "rows": [
+      [
+        "Random Negatives",
+        "70.49",
+        "80.03",
+        "86.39",
+        "67.81",
+        "77.37",
+        "84.42"
+      ],
+      [
+        "Random Negatives (Augmented)",
+        "70.67",
+        "79.99",
+        "86.14",
+        "70.47",
+        "79.79",
+        "86.33"
+      ],
+      [
+        "(5) Hard Negatives",
+        "78.31",
+        "85.30",
+        "89.52",
+        "73.46",
+        "82.37",
+        "87.75"
+      ],
+      [
+        "(10) Hard Negatives",
+        "77.06",
+        "84.04",
+        "88.70",
+        "74.92",
+        "83.29",
+        "88.14"
+      ],
+      [
+        "(20) Hard Negatives",
+        "78.29",
+        "85.06",
+        "89.58",
+        "74.84",
+        "82.86",
+        "88.23"
+      ]
+    ],
+    "target_row_index": 0,
+    "target_row_label": "Random Negatives",
+    "donor_row_index": 1,
+    "donor_row_label": "Random Negatives (Augmented)",
+    "target_col_indices": [
+      1,
+      4
+    ],
+    "target_col_names": [
+      "en-fr P@1",
+      "en-es P@1"
+    ],
+    "target_values": [
+      "70.49",
+      "67.81"
+    ],
+    "stale_values": [
+      "70.67",
+      "70.47"
+    ],
+    "spans": [
+      [
+        122,
+        127
+      ],
+      [
+        143,
+        148
+      ]
+    ],
+    "human_draft": "The model with random negatives provides a strong baseline for finding the right translation target, with a P@1 metric of 70.49% for en-fr and 67.81% for en-es. The augmented random negative model performs better than the base random negative model for en-es.",
+    "stale_draft": "The model with random negatives provides a strong baseline for finding the right translation target, with a P@1 metric of 70.67% for en-fr and 70.47% for en-es. The augmented random negative model performs better than the base random negative model for en-es.",
+    "masked_draft": "The model with random negatives provides a strong baseline for finding the right translation target, with a P@1 metric of <VAL_1>% for en-fr and <VAL_2>% for en-es. The augmented random negative model performs better than the base random negative model for en-es.",
+    "word_count": 42,
+    "table_chars": 446
+  },
+  {
+    "block": "SG17",
+    "split": "sealed_heldout",
+    "paper_id": "1904.07293",
+    "paper_title": "Latent Code and Text-based Generative Adversarial Networks for Soft-text Generation",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "8026",
+    "caption": "Table 7: Forward (F) and Reverse (R) perplexity (PPL) results for the SNLI and COCO datasets using synthetic sentences of maximum length 15 and 20 respectively.",
+    "headers": [
+      "Models",
+      "F-PPL SNLI",
+      "R-PPL SNLI",
+      "F-PPL COCO",
+      "R-PPL COCO"
+    ],
+    "rows": [
+      [
+        "Real",
+        "16.01",
+        "-",
+        "67.05",
+        "-"
+      ],
+      [
+        "AAE",
+        "74.56",
+        "48.04",
+        "83.34",
+        "257.21"
+      ],
+      [
+        "ARAE",
+        "66.70",
+        "315.58",
+        "64.63",
+        "185.20"
+      ],
+      [
+        "IWGAN",
+        "193.30",
+        "53.96",
+        "94.95",
+        "80.99"
+      ],
+      [
+        "Soft-GAN",
+        "110.95",
+        "142.13",
+        "61.42",
+        "170.17"
+      ],
+      [
+        "LATEXT-GAN I",
+        "86.24",
+        "56.78",
+        "51.39",
+        "158.21"
+      ],
+      [
+        "LATEXT-GAN II",
+        "53.22",
+        "144.80",
+        "63.32",
+        "203.39"
+      ],
+      [
+        "LATEXT-GAN III",
+        "54.80",
+        "143.42",
+        "71.60",
+        "214.76"
+      ]
+    ],
+    "target_row_index": 0,
+    "target_row_label": "Real",
+    "donor_row_index": 6,
+    "donor_row_label": "LATEXT-GAN II",
+    "target_col_indices": [
+      1,
+      3
+    ],
+    "target_col_names": [
+      "F-PPL SNLI",
+      "F-PPL COCO"
+    ],
+    "target_values": [
+      "16.01",
+      "67.05"
+    ],
+    "stale_values": [
+      "53.22",
+      "63.32"
+    ],
+    "spans": [
+      [
+        48,
+        53
+      ],
+      [
+        58,
+        63
+      ]
+    ],
+    "human_draft": "The perplexities of the LMs using real data are 16.01 and 67.05 for the SNLI and the COCO datasets respectively reported in F-PPL column. From the tables, we can note the models with lower forward perplexities (higher fluency) for the synthetic samples tend to have higher reverse perplexities except the AAE-based models Cifka et al. and/or the IWGAN.",
+    "stale_draft": "The perplexities of the LMs using real data are 53.22 and 63.32 for the SNLI and the COCO datasets respectively reported in F-PPL column. From the tables, we can note the models with lower forward perplexities (higher fluency) for the synthetic samples tend to have higher reverse perplexities except the AAE-based models Cifka et al. and/or the IWGAN.",
+    "masked_draft": "The perplexities of the LMs using real data are <VAL_1> and <VAL_2> for the SNLI and the COCO datasets respectively reported in F-PPL column. From the tables, we can note the models with lower forward perplexities (higher fluency) for the synthetic samples tend to have higher reverse perplexities except the AAE-based models Cifka et al. and/or the IWGAN.",
+    "word_count": 58,
+    "table_chars": 389
+  },
+  {
+    "block": "SG18",
+    "split": "sealed_heldout",
+    "paper_id": "1703.02504",
+    "paper_title": "Leveraging Large Amounts of Weakly Supervised Data for Multi-Language Sentiment Classification",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "3864",
+    "caption": "Table 2: F1-scores of compared methods on the test sets. The highest scores among the three proposed models are highlighted in bold face. ML-CNN and FML-CNN are two variants of the method presented in Section 5.1.",
+    "headers": [
+      "Method",
+      "Language English",
+      "Language French",
+      "Language German",
+      "Language Italian"
+    ],
+    "rows": [
+      [
+        "SL-CNN",
+        "63.49",
+        "64.79",
+        "65.09",
+        "67.79"
+      ],
+      [
+        "ML-CNN",
+        "61.61",
+        "-",
+        "63.62",
+        "64.73"
+      ],
+      [
+        "FML-CNN",
+        "61.03",
+        "-",
+        "63.19",
+        "64.80"
+      ],
+      [
+        "RF",
+        "48.60",
+        "53.86",
+        "52.40",
+        "52.71"
+      ],
+      [
+        "SENSEI-LIF",
+        "62.96",
+        "-",
+        "-",
+        "-"
+      ],
+      [
+        "UNIMELB",
+        "61.67",
+        "-",
+        "-",
+        "-"
+      ]
+    ],
+    "target_row_index": 0,
+    "target_row_label": "SL-CNN",
+    "donor_row_index": 3,
+    "donor_row_label": "RF",
+    "target_col_indices": [
+      3,
+      2
+    ],
+    "target_col_names": [
+      "Language German",
+      "Language French"
+    ],
+    "target_values": [
+      "65.09",
+      "64.79"
+    ],
+    "stale_values": [
+      "52.40",
+      "53.86"
+    ],
+    "spans": [
+      [
+        166,
+        171
+      ],
+      [
+        186,
+        191
+      ]
+    ],
+    "human_draft": "The fully-trained SL-CNNs significantly outperforms the other methods in all four languages. The best F1-score was achieved for Italian (67.79%), followed by German (65.09%) and French (64.79%), while the system for English reached only 62.26%. The proposed SL-CNNs outperform the corresponding baselines from literature and RF.",
+    "stale_draft": "The fully-trained SL-CNNs significantly outperforms the other methods in all four languages. The best F1-score was achieved for Italian (67.79%), followed by German (52.40%) and French (53.86%), while the system for English reached only 62.26%. The proposed SL-CNNs outperform the corresponding baselines from literature and RF.",
+    "masked_draft": "The fully-trained SL-CNNs significantly outperforms the other methods in all four languages. The best F1-score was achieved for Italian (67.79%), followed by German (<VAL_1>%) and French (<VAL_2>%), while the system for English reached only 62.26%. The proposed SL-CNNs outperform the corresponding baselines from literature and RF.",
+    "word_count": 46,
+    "table_chars": 284
+  },
+  {
+    "block": "SG19",
+    "split": "sealed_heldout",
+    "paper_id": "1707.02459",
+    "paper_title": "Improving Multilingual Named Entity Recognition with Wikipedia Entity Type Mapping",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "4026",
+    "caption": "Table 4: Experimental results for Portuguese NER.",
+    "headers": [
+      "NER System",
+      "Test (News) All",
+      "Test (News) Unseen"
+    ],
+    "rows": [
+      [
+        "",
+        "100%",
+        "80%"
+      ],
+      [
+        "Baseline",
+        "60.1",
+        "50.2"
+      ],
+      [
+        "DC(2)",
+        "66.0",
+        "58.8"
+      ],
+      [
+        "DC(3)",
+        "62.2",
+        "53.4"
+      ],
+      [
+        "PP(2)",
+        "60.9",
+        "51.4"
+      ],
+      [
+        "Joint",
+        "63.1",
+        "54.5"
+      ],
+      [
+        "DF(1)",
+        "62.4",
+        "52.7"
+      ],
+      [
+        "DF(2)",
+        "61.3",
+        "51.9"
+      ]
+    ],
+    "target_row_index": 1,
+    "target_row_label": "Baseline",
+    "donor_row_index": 4,
+    "donor_row_label": "PP(2)",
+    "target_col_indices": [
+      1,
+      2
+    ],
+    "target_col_names": [
+      "Test (News) All",
+      "Test (News) Unseen"
+    ],
+    "target_values": [
+      "60.1",
+      "50.2"
+    ],
+    "stale_values": [
+      "60.9",
+      "51.4"
+    ],
+    "spans": [
+      [
+        126,
+        130
+      ],
+      [
+        164,
+        168
+      ]
+    ],
+    "human_draft": "Because the system is trained with little human-annotated training data, the performance of the baseline system achieves only 60.1 F1 score on all the entities and 50.2 F1 score on the unseen entities (80% of all the entities). In this case, the more aggressive decoding constraint approach DC(2) achieves the best improvement among the Wikipedia-based approaches, which improves the baseline by 5.9 F1 score on all the entities and by 8.6 F1 score on the unseen entities.",
+    "stale_draft": "Because the system is trained with little human-annotated training data, the performance of the baseline system achieves only 60.9 F1 score on all the entities and 51.4 F1 score on the unseen entities (80% of all the entities). In this case, the more aggressive decoding constraint approach DC(2) achieves the best improvement among the Wikipedia-based approaches, which improves the baseline by 5.9 F1 score on all the entities and by 8.6 F1 score on the unseen entities.",
+    "masked_draft": "Because the system is trained with little human-annotated training data, the performance of the baseline system achieves only <VAL_1> F1 score on all the entities and <VAL_2> F1 score on the unseen entities (80% of all the entities). In this case, the more aggressive decoding constraint approach DC(2) achieves the best improvement among the Wikipedia-based approaches, which improves the baseline by 5.9 F1 score on all the entities and by 8.6 F1 score on the unseen entities.",
+    "word_count": 77,
+    "table_chars": 206
+  },
+  {
+    "block": "SG20",
+    "split": "sealed_heldout",
+    "paper_id": "2006.00593",
+    "paper_title": "BPGC at SemEval-2020 Task 11: Propaganda Detection in News Articles with Multi-Granularity Knowledge Sharing and Linguistic Features based Ensemble Learning",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "8111",
+    "caption": "Table 3: Class-wise F1 scores on the development set",
+    "headers": [
+      "",
+      "LR",
+      "LSTM",
+      "LSTM (Glove)",
+      "CNN-LSTM (Glove)",
+      "BERT",
+      "BERT-LR",
+      "RoBERTa"
+    ],
+    "rows": [
+      [
+        "micro F1",
+        "0.514",
+        "0.490",
+        "0.554",
+        "0.485",
+        "0.578",
+        "0.584",
+        "0.550"
+      ],
+      [
+        "Appeal_to_Authority",
+        "0.063",
+        "0.077",
+        "0.000",
+        "0.000",
+        "0.000",
+        "0.400",
+        "0.118"
+      ],
+      [
+        "Appeal_to_fear-prejudice",
+        "0.160",
+        "0.205",
+        "0.292",
+        "0.321",
+        "0.376",
+        "0.372",
+        "0.317"
+      ],
+      [
+        "Bandwagon, Reductio_ad_hitlerum",
+        "0.286",
+        "0.000",
+        "0.431",
+        "0.000",
+        "0.500",
+        "0.484",
+        "0.000"
+      ],
+      [
+        "Black-and-White_Fallacy",
+        "0.167",
+        "0.051",
+        "0.154",
+        "0.000",
+        "0.154",
+        "0.145",
+        "0.000"
+      ],
+      [
+        "Causal_Oversimplification",
+        "0.341",
+        "0.341",
+        "0.358",
+        "0.143",
+        "0.250",
+        "0.258",
+        "0.320"
+      ],
+      [
+        "Doubt",
+        "0.444",
+        "0.431",
+        "0.493",
+        "0.497",
+        "0.517",
+        "0.479",
+        "0.503"
+      ],
+      [
+        "Exaggeration, Minimisation",
+        "0.371",
+        "0.313",
+        "0.443",
+        "0.417",
+        "0.418",
+        "0.377",
+        "0.447"
+      ],
+      [
+        "Flag-Waving",
+        "0.679",
+        "0.671",
+        "0.714",
+        "0.663",
+        "0.728",
+        "0.735",
+        "0.745"
+      ],
+      [
+        "Loaded_Language",
+        "0.712",
+        "0.662",
+        "0.703",
+        "0.691",
+        "0.725",
+        "0.720",
+        "0.699"
+      ],
+      [
+        "Name_Calling, labelling",
+        "0.591",
+        "0.539",
+        "0.645",
+        "0.682",
+        "0.693",
+        "0.700",
+        "0.691"
+      ],
+      [
+        "Repetition",
+        "0.350",
+        "0.198",
+        "0.251",
+        "0.099",
+        "0.264",
+        "0.412",
+        "0.0546"
+      ],
+      [
+        "Slogans",
+        "0.190",
+        "0.400",
+        "0.485",
+        "0.070",
+        "0.523",
+        "0.501",
+        "0.419"
+      ],
+      [
+        "Thought-terminating_Cliches",
+        "0.061",
+        "0.121",
+        "0.000",
+        "0.000",
+        "0.167",
+        "0.240",
+        "0.111"
+      ],
+      [
+        "Whataboutism, Straw_Men, Red_Herring",
+        "0.100",
+        "0.053",
+        "0.059",
+        "0.067",
+        "0.049",
+        "0.292",
+        "0.0588"
+      ]
+    ],
+    "target_row_index": 0,
+    "target_row_label": "micro F1",
+    "donor_row_index": 10,
+    "donor_row_label": "Name_Calling, labelling",
+    "target_col_indices": [
+      1,
+      2
+    ],
+    "target_col_names": [
+      "LR",
+      "LSTM"
+    ],
+    "target_values": [
+      "0.514",
+      "0.490"
+    ],
+    "stale_values": [
+      "0.591",
+      "0.539"
+    ],
+    "spans": [
+      [
+        100,
+        105
+      ],
+      [
+        267,
+        272
+      ]
+    ],
+    "human_draft": "Machine learning models (logistic regression) achieve a relatively lower micro averaged F1 score of 0.514 on the development set, but give non-zero scores for all the classes. Stacked LSTM networks with randomly initialized embeddings do not achieve any improvement (0.490) on the development-set and conceive near-zero scores for multiple classes as well.",
+    "stale_draft": "Machine learning models (logistic regression) achieve a relatively lower micro averaged F1 score of 0.591 on the development set, but give non-zero scores for all the classes. Stacked LSTM networks with randomly initialized embeddings do not achieve any improvement (0.539) on the development-set and conceive near-zero scores for multiple classes as well.",
+    "masked_draft": "Machine learning models (logistic regression) achieve a relatively lower micro averaged F1 score of <VAL_1> on the development set, but give non-zero scores for all the classes. Stacked LSTM networks with randomly initialized embeddings do not achieve any improvement (<VAL_2>) on the development-set and conceive near-zero scores for multiple classes as well.",
+    "word_count": 52,
+    "table_chars": 1220
+  },
+  {
+    "block": "SG21",
+    "split": "sealed_heldout",
+    "paper_id": "1909.00140",
+    "paper_title": "Question-type Driven Question Generation",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "12621",
+    "caption": "Table 3: Experimental results of our model comparing with previous methods on two datasets.",
+    "headers": [
+      "Dataset Model",
+      "SQuAD BLEU-1",
+      "SQuAD BLEU-2",
+      "SQuAD BLEU-3",
+      "SQuAD BLEU-4",
+      "MARCO BLEU-1",
+      "MARCO BLEU-2",
+      "MARCO BLEU-3",
+      "MARCO BLEU-4"
+    ],
+    "rows": [
+      [
+        "NQG++ Zhou et al. ( 2017 )",
+        "-",
+        "-",
+        "-",
+        "13.29",
+        "-",
+        "-",
+        "-",
+        "-"
+      ],
+      [
+        "question word generate model Sun et al. ( 2018 )",
+        "42.10",
+        "27.52",
+        "20.14",
+        "15.36",
+        "46.59",
+        "33.46",
+        "24.57",
+        "18.73"
+      ],
+      [
+        "Hybrid model Sun et al. ( 2018 )",
+        "43.02",
+        "28.14",
+        "20.51",
+        "15.64",
+        "48.24",
+        "35.95",
+        "25.79",
+        "19.45"
+      ],
+      [
+        "Maxout Pointer (sentence) Zhao et al. ( 2018 )",
+        "44.51",
+        "29.07",
+        "21.06",
+        "15.82",
+        "-",
+        "-",
+        "-",
+        "16.02"
+      ],
+      [
+        "Our Model",
+        "Our Model",
+        "Our Model",
+        "Our Model",
+        "Our Model",
+        "Our Model",
+        "Our Model",
+        "Our Model",
+        "Our Model"
+      ],
+      [
+        "Feature-rich pointer generator (Baseline)",
+        "41.25",
+        "26.76",
+        "19.53",
+        "14.89",
+        "54.04",
+        "36.68",
+        "26.62",
+        "20.15"
+      ],
+      [
+        "Question-type driven model (Unified-model)",
+        "43.11",
+        "29.13",
+        "21.39",
+        "16.31",
+        "55.67",
+        "38.16",
+        "28.12",
+        "21.59"
+      ]
+    ],
+    "target_row_index": 6,
+    "target_row_label": "Question-type driven model (Unified-model)",
+    "donor_row_index": 2,
+    "donor_row_label": "Hybrid model Sun et al. ( 2018 )",
+    "target_col_indices": [
+      4,
+      8
+    ],
+    "target_col_names": [
+      "SQuAD BLEU-4",
+      "MARCO BLEU-4"
+    ],
+    "target_values": [
+      "16.31",
+      "21.59"
+    ],
+    "stale_values": [
+      "15.64",
+      "19.45"
+    ],
+    "spans": [
+      [
+        322,
+        327
+      ],
+      [
+        341,
+        346
+      ]
+    ],
+    "human_draft": "Main Results By incorporating the question type prediction, our model obtains obvious performance gain over the baseline model, with 1.42 points gain on SQuAD and 1.44 on MARCO. Comparing with previous methods, our model outperforms the existing best methods, achieving new state-of-the-art results on both datasets, with 16.31 on SQuAD and 21.59 on MARCO.",
+    "stale_draft": "Main Results By incorporating the question type prediction, our model obtains obvious performance gain over the baseline model, with 1.42 points gain on SQuAD and 1.44 on MARCO. Comparing with previous methods, our model outperforms the existing best methods, achieving new state-of-the-art results on both datasets, with 15.64 on SQuAD and 19.45 on MARCO.",
+    "masked_draft": "Main Results By incorporating the question type prediction, our model obtains obvious performance gain over the baseline model, with 1.42 points gain on SQuAD and 1.44 on MARCO. Comparing with previous methods, our model outperforms the existing best methods, achieving new state-of-the-art results on both datasets, with <VAL_1> on SQuAD and <VAL_2> on MARCO.",
+    "word_count": 54,
+    "table_chars": 824
+  },
+  {
+    "block": "SG22",
+    "split": "sealed_heldout",
+    "paper_id": "1911.06489",
+    "paper_title": "Improving Distant Supervised Relation Extraction by Dynamic Neural Network",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "10797",
+    "caption": "Table 5: Accuracy (%) of Hits@K on relations with training instances fewer than 100/200.",
+    "headers": [
+      "# Instances Hits@K",
+      "<100 10",
+      "<100 15",
+      "<100 20",
+      "<200 10",
+      "<200 15",
+      "<200 20"
+    ],
+    "rows": [
+      [
+        "PCNN+ATT",
+        "<5.0",
+        "7.4",
+        "40.7",
+        "17.2",
+        "24.2",
+        "51.5"
+      ],
+      [
+        "PCNN+HATT",
+        "29.6",
+        "51.9",
+        "61.1",
+        "41.4",
+        "60.6",
+        "68.2"
+      ],
+      [
+        "PCNN+KATT",
+        "35.3",
+        "62.4",
+        "65.1",
+        "43.2",
+        "61.3",
+        "69.2"
+      ],
+      [
+        "DNNRE",
+        "57.6",
+        "62.1",
+        "66.7",
+        "64.1",
+        "68.0",
+        "71.8"
+      ]
+    ],
+    "target_row_index": 3,
+    "target_row_label": "DNNRE",
+    "donor_row_index": 2,
+    "donor_row_label": "PCNN+KATT",
+    "target_col_indices": [
+      1,
+      4
+    ],
+    "target_col_names": [
+      "<100 10",
+      "<200 10"
+    ],
+    "target_values": [
+      "57.6",
+      "64.1"
+    ],
+    "stale_values": [
+      "35.3",
+      "43.2"
+    ],
+    "spans": [
+      [
+        66,
+        70
+      ],
+      [
+        76,
+        80
+      ]
+    ],
+    "human_draft": "PCNN+HATT Han et al. In particular, we observe that DNNRE achieve 57.6% and 64.1% accuracies for Hits@10. That is, more than half of true classes of the long-tail samples can be predicted into the first 10 candidate relation recommended by DNNRE, which outperforms other works significantly at least 20% absolute improvement.",
+    "stale_draft": "PCNN+HATT Han et al. In particular, we observe that DNNRE achieve 35.3% and 43.2% accuracies for Hits@10. That is, more than half of true classes of the long-tail samples can be predicted into the first 10 candidate relation recommended by DNNRE, which outperforms other works significantly at least 20% absolute improvement.",
+    "masked_draft": "PCNN+HATT Han et al. In particular, we observe that DNNRE achieve <VAL_1>% and <VAL_2>% accuracies for Hits@10. That is, more than half of true classes of the long-tail samples can be predicted into the first 10 candidate relation recommended by DNNRE, which outperforms other works significantly at least 20% absolute improvement.",
+    "word_count": 51,
+    "table_chars": 280
+  },
+  {
+    "block": "SG23",
+    "split": "sealed_heldout",
+    "paper_id": "1408.6179",
+    "paper_title": "Evaluating Neural Word Representations inTensor-Based Compositional Settings",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "9953",
+    "caption": "Table 4: Results for sentence similarity. There is no statistically significant difference between KS14 addition and NWE addition (the second best result).",
+    "headers": [
+      "Method",
+      "GS11",
+      "KS14",
+      "NWE"
+    ],
+    "rows": [
+      [
+        "Verb only",
+        "0.491",
+        "0.602",
+        "0.561"
+      ],
+      [
+        "Addition",
+        "0.682",
+        "0.732",
+        "0.689"
+      ],
+      [
+        "Multiplication",
+        "0.597",
+        "0.321",
+        "0.341"
+      ],
+      [
+        "Kronecker",
+        "0.581",
+        "0.408",
+        "0.561"
+      ],
+      [
+        "Relational",
+        "0.558",
+        "0.437",
+        "0.618"
+      ],
+      [
+        "Copy subject",
+        "0.370",
+        "0.448",
+        "0.405"
+      ],
+      [
+        "Copy object",
+        "0.571",
+        "0.306",
+        "0.655"
+      ],
+      [
+        "Frobenius add.",
+        "0.566",
+        "0.460",
+        "0.585"
+      ],
+      [
+        "Frobenius mult.",
+        "0.525",
+        "0.226",
+        "0.387"
+      ],
+      [
+        "Frobenius outer",
+        "0.560",
+        "0.439",
+        "0.622"
+      ]
+    ],
+    "target_row_index": 1,
+    "target_row_label": "Addition",
+    "donor_row_index": 6,
+    "donor_row_label": "Copy object",
+    "target_col_indices": [
+      1,
+      3
+    ],
+    "target_col_names": [
+      "GS11",
+      "NWE"
+    ],
+    "target_values": [
+      "0.682",
+      "0.689"
+    ],
+    "stale_values": [
+      "0.571",
+      "0.655"
+    ],
+    "spans": [
+      [
+        256,
+        261
+      ],
+      [
+        266,
+        271
+      ]
+    ],
+    "human_draft": "Again, the best performing vector space is KS14, but this time with addition: the Spearman ρ correlation score with averaged human judgements is 0.732. Addition was the means for the other vector spaces to achieve top performance as well: GS11 and NWE got 0.682 and 0.689 respectively.",
+    "stale_draft": "Again, the best performing vector space is KS14, but this time with addition: the Spearman ρ correlation score with averaged human judgements is 0.732. Addition was the means for the other vector spaces to achieve top performance as well: GS11 and NWE got 0.571 and 0.655 respectively.",
+    "masked_draft": "Again, the best performing vector space is KS14, but this time with addition: the Spearman ρ correlation score with averaged human judgements is 0.732. Addition was the means for the other vector spaces to achieve top performance as well: GS11 and NWE got <VAL_1> and <VAL_2> respectively.",
+    "word_count": 47,
+    "table_chars": 393
+  },
+  {
+    "block": "SG24",
+    "split": "sealed_heldout",
+    "paper_id": "1508.01211",
+    "paper_title": "Listen, Attend and Spell",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "12805",
+    "caption": "Table 1: WER comparison on the clean and noisy Google voice search task. The CLDNN-HMM system is the state-of-the-art system, the Listen, Attend and Spell (LAS) models are decoded with a beam size of 32. Language Model (LM) rescoring was applied to our beams, and a sampling trick was applied to bridge the gap between training and inference.",
+    "headers": [
+      "Model",
+      "Clean WER",
+      "Noisy WER"
+    ],
+    "rows": [
+      [
+        "CLDNN-HMM",
+        "8.0",
+        "8.9"
+      ],
+      [
+        "LAS",
+        "16.2",
+        "19.0"
+      ],
+      [
+        "LAS + LM Rescoring",
+        "12.6",
+        "14.7"
+      ],
+      [
+        "LAS + Sampling",
+        "14.1",
+        "16.5"
+      ],
+      [
+        "LAS + Sampling + LM Rescoring",
+        "10.3",
+        "12.0"
+      ]
+    ],
+    "target_row_index": 4,
+    "target_row_label": "LAS + Sampling + LM Rescoring",
+    "donor_row_index": 2,
+    "donor_row_label": "LAS + LM Rescoring",
+    "target_col_indices": [
+      1,
+      2
+    ],
+    "target_col_names": [
+      "Clean WER",
+      "Noisy WER"
+    ],
+    "target_values": [
+      "10.3",
+      "12.0"
+    ],
+    "stale_values": [
+      "12.6",
+      "14.7"
+    ],
+    "spans": [
+      [
+        181,
+        185
+      ],
+      [
+        191,
+        195
+      ]
+    ],
+    "human_draft": "This improved our results on the clean and noisy test sets to 14.1% and 16.5% WER respectively when no language model rescoring was used. With language model rescoring, we achevied 10.3% and 12.0% WER on the clean and noisy test sets, respectively.",
+    "stale_draft": "This improved our results on the clean and noisy test sets to 14.1% and 16.5% WER respectively when no language model rescoring was used. With language model rescoring, we achevied 12.6% and 14.7% WER on the clean and noisy test sets, respectively.",
+    "masked_draft": "This improved our results on the clean and noisy test sets to 14.1% and 16.5% WER respectively when no language model rescoring was used. With language model rescoring, we achevied <VAL_1>% and <VAL_2>% WER on the clean and noisy test sets, respectively.",
+    "word_count": 42,
+    "table_chars": 175
+  },
+  {
+    "block": "SG25",
+    "split": "sealed_heldout",
+    "paper_id": "1910.08916",
+    "paper_title": "PT-CoDE: Pre-trained Context-Dependent Encoder for Utterance-level Emotion Recognition",
+    "source_file": "medium_dev.json",
+    "source_tier": "medium",
+    "source_id": "597",
+    "caption": "Table 2: Testing results of CoDE on the CoCo task.",
+    "headers": [
+      "Model",
+      "R5@1",
+      "R5@2",
+      "R11@1",
+      "R11@2"
+    ],
+    "rows": [
+      [
+        "PT-CoDE small",
+        "70.8",
+        "88.0",
+        "56.2",
+        "72.7"
+      ],
+      [
+        "PT-CoDE mid",
+        "73.8",
+        "89.7",
+        "60.4",
+        "76.4"
+      ],
+      [
+        "PT-CoDE large",
+        "77.2",
+        "91.3",
+        "64.2",
+        "79.1"
+      ]
+    ],
+    "target_row_index": 0,
+    "target_row_label": "PT-CoDE small",
+    "donor_row_index": 1,
+    "donor_row_label": "PT-CoDE mid",
+    "target_col_indices": [
+      1,
+      3
+    ],
+    "target_col_names": [
+      "R5@1",
+      "R11@1"
+    ],
+    "target_values": [
+      "70.8",
+      "56.2"
+    ],
+    "stale_values": [
+      "73.8",
+      "60.4"
+    ],
+    "spans": [
+      [
+        222,
+        226
+      ],
+      [
+        267,
+        271
+      ]
+    ],
+    "human_draft": "Note that, we fix the word embedding layer during pre-training to focus on the utterance encoder and the conversation encoder. Testing Results. For the small model PT-CoDEsmall, it is able to select the correct answer for 70.8% instances with 5 candidate answers and 56.2% with 11 candidates.",
+    "stale_draft": "Note that, we fix the word embedding layer during pre-training to focus on the utterance encoder and the conversation encoder. Testing Results. For the small model PT-CoDEsmall, it is able to select the correct answer for 73.8% instances with 5 candidate answers and 60.4% with 11 candidates.",
+    "masked_draft": "Note that, we fix the word embedding layer during pre-training to focus on the utterance encoder and the conversation encoder. Testing Results. For the small model PT-CoDEsmall, it is able to select the correct answer for <VAL_1>% instances with 5 candidate answers and <VAL_2>% with 11 candidates.",
+    "word_count": 47,
+    "table_chars": 159
+  },
+  {
+    "block": "SG26",
+    "split": "sealed_heldout",
+    "paper_id": "1610.02124",
+    "paper_title": "There’s No Comparison: Reference-less Evaluation Metricsin Grammatical Error Correction",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "9671",
+    "caption": "Table 1: Correlation between the human and metric rankings.",
+    "headers": [
+      "Metric",
+      "Spearman’s ρ",
+      "Pearson’s r"
+    ],
+    "rows": [
+      [
+        "GLEU",
+        "0.852",
+        "0.838"
+      ],
+      [
+        "ER",
+        "0.852",
+        "0.829"
+      ],
+      [
+        "LT",
+        "0.808",
+        "0.811"
+      ],
+      [
+        "I-measure",
+        "0.769",
+        "0.753"
+      ],
+      [
+        "LFM",
+        "0.780",
+        "0.742"
+      ],
+      [
+        "M2",
+        "0.648",
+        "0.641"
+      ]
+    ],
+    "target_row_index": 5,
+    "target_row_label": "M2",
+    "donor_row_index": 3,
+    "donor_row_label": "I-measure",
+    "target_col_indices": [
+      1,
+      2
+    ],
+    "target_col_names": [
+      "Spearman’s ρ",
+      "Pearson’s r"
+    ],
+    "target_values": [
+      "0.648",
+      "0.641"
+    ],
+    "stale_values": [
+      "0.769",
+      "0.753"
+    ],
+    "spans": [
+      [
+        406,
+        411
+      ],
+      [
+        415,
+        420
+      ]
+    ],
+    "human_draft": "GLEU has the strongest correlation with the human ranking (ρ=0.852, r=0.838), followed closely by ER, which has slightly lower Pearson correlation ( r=0.829) but equally as strong rank correlation, which is arguably more important when comparing different systems. I-measure and LFM have similar strength correlations, and M2 is the lowest performing metric, even though its correlation is still strong (ρ=0.648, r=0.641).",
+    "stale_draft": "GLEU has the strongest correlation with the human ranking (ρ=0.852, r=0.838), followed closely by ER, which has slightly lower Pearson correlation ( r=0.829) but equally as strong rank correlation, which is arguably more important when comparing different systems. I-measure and LFM have similar strength correlations, and M2 is the lowest performing metric, even though its correlation is still strong (ρ=0.769, r=0.753).",
+    "masked_draft": "GLEU has the strongest correlation with the human ranking (ρ=0.852, r=0.838), followed closely by ER, which has slightly lower Pearson correlation ( r=0.829) but equally as strong rank correlation, which is arguably more important when comparing different systems. I-measure and LFM have similar strength correlations, and M2 is the lowest performing metric, even though its correlation is still strong (ρ=<VAL_1>, r=<VAL_2>).",
+    "word_count": 61,
+    "table_chars": 159
+  },
+  {
+    "block": "SG27",
+    "split": "sealed_heldout",
+    "paper_id": "1906.07601",
+    "paper_title": "Curriculum-based transfer learning for an effective end-to-end spoken language understanding and domain portability",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "9094",
+    "caption": "Table 1: Performance of end-to-end SLU system in greedy decoding on the MEDIA test",
+    "headers": [
+      "Training chain",
+      "CER",
+      "CVER"
+    ],
+    "rows": [
+      [
+        "SFM",
+        "39.8",
+        "52.1"
+      ],
+      [
+        "ASR∙ SFM",
+        "23.7",
+        "30.3"
+      ],
+      [
+        "ASR∙ SFP+ M∙ SFM",
+        "22.2",
+        "28.8"
+      ],
+      [
+        "ASR∙ NER∙ SFP+ M∙ SFM",
+        "21.6",
+        "27.7"
+      ]
+    ],
+    "target_row_index": 1,
+    "target_row_label": "ASR∙ SFM",
+    "donor_row_index": 2,
+    "donor_row_label": "ASR∙ SFP+ M∙ SFM",
+    "target_col_indices": [
+      1,
+      2
+    ],
+    "target_col_names": [
+      "CER",
+      "CVER"
+    ],
+    "target_values": [
+      "23.7",
+      "30.3"
+    ],
+    "stale_values": [
+      "22.2",
+      "28.8"
+    ],
+    "spans": [
+      [
+        244,
+        248
+      ],
+      [
+        261,
+        265
+      ]
+    ],
+    "human_draft": "CVER is very close to CER but evaluate concept/value pairs instead of evaluating only concepts. Initializing weights pretrained on the ASR task (ASR) before training SFM very strongly reduces both CER and CVER, since the system ASR∙SFM reaches 23.7% of CER and 30.3% of CVER.",
+    "stale_draft": "CVER is very close to CER but evaluate concept/value pairs instead of evaluating only concepts. Initializing weights pretrained on the ASR task (ASR) before training SFM very strongly reduces both CER and CVER, since the system ASR∙SFM reaches 22.2% of CER and 28.8% of CVER.",
+    "masked_draft": "CVER is very close to CER but evaluate concept/value pairs instead of evaluating only concepts. Initializing weights pretrained on the ASR task (ASR) before training SFM very strongly reduces both CER and CVER, since the system ASR∙SFM reaches <VAL_1>% of CER and <VAL_2>% of CVER.",
+    "word_count": 45,
+    "table_chars": 135
+  },
+  {
+    "block": "SG28",
+    "split": "sealed_heldout",
+    "paper_id": "1907.02427",
+    "paper_title": "Multi-Task Learning for Coherence Modeling",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "3263",
+    "caption": "Table 4: Results of the binary discrimination task on the WSJ. * indicates significance (p<0.01) over all the other models based on the randomization test. Egrid models are significantly worse than MTLSOX and Concatgrs on the PRA metric and significantly worse than all models on TPRA.999Joty et al. (2018) reported 0.885 PRA for their Egrid CNNlex, which we were unable to replicate using their code; however, this is still lower compared to our results.",
+    "headers": [
+      "Model",
+      "PRA",
+      "TPRA"
+    ],
+    "rows": [
+      [
+        "Egrid CNNext",
+        "0.876",
+        "0.656"
+      ],
+      [
+        "Egrid CNNlex",
+        "0.846",
+        "0.566"
+      ],
+      [
+        "LC",
+        "0.741",
+        "0.728"
+      ],
+      [
+        "STL",
+        "0.877",
+        "0.893"
+      ],
+      [
+        "MTL",
+        "0.932*",
+        "0.941*"
+      ],
+      [
+        "MTLSOX",
+        "0.899",
+        "0.913"
+      ],
+      [
+        "Concatgrs",
+        "0.896",
+        "0.908"
+      ]
+    ],
+    "target_row_index": 4,
+    "target_row_label": "MTL",
+    "donor_row_index": 5,
+    "donor_row_label": "MTLSOX",
+    "target_col_indices": [
+      1,
+      2
+    ],
+    "target_col_names": [
+      "PRA",
+      "TPRA"
+    ],
+    "target_values": [
+      "0.932",
+      "0.941"
+    ],
+    "stale_values": [
+      "0.899",
+      "0.913"
+    ],
+    "spans": [
+      [
+        266,
+        271
+      ],
+      [
+        280,
+        285
+      ]
+    ],
+    "human_draft": "Binary Classification. The results demonstrate the effectiveness of our MTL approach using a supervision signal at the bottom layers based on the words’ GR types, which significantly outperforms all other approaches and achieves state-of-the-art results on the WSJ (0.932 PRA and 0.941 TPRA).",
+    "stale_draft": "Binary Classification. The results demonstrate the effectiveness of our MTL approach using a supervision signal at the bottom layers based on the words’ GR types, which significantly outperforms all other approaches and achieves state-of-the-art results on the WSJ (0.899 PRA and 0.913 TPRA).",
+    "masked_draft": "Binary Classification. The results demonstrate the effectiveness of our MTL approach using a supervision signal at the bottom layers based on the words’ GR types, which significantly outperforms all other approaches and achieves state-of-the-art results on the WSJ (<VAL_1> PRA and <VAL_2> TPRA).",
+    "word_count": 43,
+    "table_chars": 186
+  },
+  {
+    "block": "SG29",
+    "split": "sealed_heldout",
+    "paper_id": "2006.01209",
+    "paper_title": "Learning Constraints for Structured Prediction Using Rectifier Networks",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "6008",
+    "caption": "Table 5: Effectiveness of learned constraints for the synthetic ILP experiments.",
+    "headers": [
+      "",
+      "Number of ReLUs 2",
+      "Number of ReLUs 3",
+      "Number of ReLUs 4",
+      "Number of ReLUs 5",
+      "Number of ReLUs 6",
+      "Number of ReLUs 7",
+      "Number of ReLUs 8",
+      "Number of ReLUs 9",
+      "Number of ReLUs 10"
+    ],
+    "rows": [
+      [
+        "binary classification acc. (%)",
+        "85.1",
+        "87.3",
+        "92.1",
+        "90.3",
+        "95.0",
+        "94.3",
+        "94.1",
+        "97.7",
+        "98.0"
+      ],
+      [
+        "bitwise solution acc. (%)",
+        "81.1",
+        "80.9",
+        "81.9",
+        "80.2",
+        "81.0",
+        "82.3",
+        "81.1",
+        "83.2",
+        "83.5"
+      ],
+      [
+        "original constr. satisfied (%)",
+        "70.3",
+        "69.8",
+        "72.7",
+        "70.4",
+        "70.1",
+        "71.1",
+        "71.4",
+        "74.4",
+        "74.3"
+      ],
+      [
+        "learned constr. satisfied (%)",
+        "95.6",
+        "98.6",
+        "98.7",
+        "99.1",
+        "97.4",
+        "98.9",
+        "99.9",
+        "99.1",
+        "99.4"
+      ]
+    ],
+    "target_row_index": 2,
+    "target_row_label": "original constr. satisfied (%)",
+    "donor_row_index": 1,
+    "donor_row_label": "bitwise solution acc. (%)",
+    "target_col_indices": [
+      2,
+      8
+    ],
+    "target_col_names": [
+      "Number of ReLUs 3",
+      "Number of ReLUs 9"
+    ],
+    "target_values": [
+      "69.8",
+      "74.4"
+    ],
+    "stale_values": [
+      "80.9",
+      "83.2"
+    ],
+    "spans": [
+      [
+        47,
+        51
+      ],
+      [
+        52,
+        56
+      ]
+    ],
+    "human_draft": "Solutions based on learned constraints satisfy 69.8–74.4% of the original constraints. In contrast, the baseline solutions satisfy 55.3% of the original constraints. The last row lists the percentage of the gold solutions satisfying the learned constraints. We see that the gold solutions almost always satisfy the learned constraints.",
+    "stale_draft": "Solutions based on learned constraints satisfy 80.9–83.2% of the original constraints. In contrast, the baseline solutions satisfy 55.3% of the original constraints. The last row lists the percentage of the gold solutions satisfying the learned constraints. We see that the gold solutions almost always satisfy the learned constraints.",
+    "masked_draft": "Solutions based on learned constraints satisfy <VAL_1>–<VAL_2>% of the original constraints. In contrast, the baseline solutions satisfy 55.3% of the original constraints. The last row lists the percentage of the gold solutions satisfying the learned constraints. We see that the gold solutions almost always satisfy the learned constraints.",
+    "word_count": 48,
+    "table_chars": 551
+  },
+  {
+    "block": "SG30",
+    "split": "sealed_heldout",
+    "paper_id": "1908.05859",
+    "paper_title": "Dually Interactive Matching Network for Personalized Response Selection in Retrieval-Based Chatbots",
+    "source_file": "medium_train.json",
+    "source_tier": "medium",
+    "source_id": "5363",
+    "caption": "Table 4: Ablation tests of removing either persona-response matching or context-response matching in the DIM model conditioned on original self personas.",
+    "headers": [
+      "",
+      "hits@1",
+      "MRR"
+    ],
+    "rows": [
+      [
+        "DIM",
+        "78.8",
+        "86.7"
+      ],
+      [
+        "- persona",
+        "63.8",
+        "75.8"
+      ],
+      [
+        "- context",
+        "48.8",
+        "60.9"
+      ]
+    ],
+    "target_row_index": 2,
+    "target_row_label": "- context",
+    "donor_row_index": 1,
+    "donor_row_label": "- persona",
+    "target_col_indices": [
+      1,
+      2
+    ],
+    "target_col_names": [
+      "hits@1",
+      "MRR"
+    ],
+    "target_values": [
+      "48.8",
+      "60.9"
+    ],
+    "stale_values": [
+      "63.8",
+      "75.8"
+    ],
+    "spans": [
+      [
+        241,
+        245
+      ],
+      [
+        261,
+        265
+      ]
+    ],
+    "human_draft": "It is reasonable that the context-persona matching is more important because contexts provide the fundamental semantic descriptions for response selection. On the other hand, the single persona-response matching can also achieve a hits@1 of 48.8% and an MRR of 60.9%, which shows the usefulness of utilizing persona information to select the best-matched response.",
+    "stale_draft": "It is reasonable that the context-persona matching is more important because contexts provide the fundamental semantic descriptions for response selection. On the other hand, the single persona-response matching can also achieve a hits@1 of 63.8% and an MRR of 75.8%, which shows the usefulness of utilizing persona information to select the best-matched response.",
+    "masked_draft": "It is reasonable that the context-persona matching is more important because contexts provide the fundamental semantic descriptions for response selection. On the other hand, the single persona-response matching can also achieve a hits@1 of <VAL_1>% and an MRR of <VAL_2>%, which shows the usefulness of utilizing persona information to select the best-matched response.",
+    "word_count": 53,
+    "table_chars": 81
+  },
+  {
+    "block": "SG31",
+    "split": "sealed_heldout",
+    "paper_id": "1612.05131",
+    "paper_title": "Parsing with Context Enhancement and Future Reward Reranking",
+    "source_file": "medium_dev.json",
+    "source_tier": "medium",
+    "source_id": "2407",
+    "caption": "Table 3. The results of the parsers. The different systems are taken from: ZM2014(Zhang and McDonald [31]); Dyer2015(Dyer et al. [10]); Zhang2016(Zhang et al. [35]); Wang2016(Wang et al. [28]); Kiperwasser2016(Kiperwasser et al. [15]); Wu2016(Wu et al. [29]); Cheng2016(Cheng et al. [5]); Sheng2014(Sheng et al. [22]); LZ2014 (Le and Zuidema [16]); Zhu2015(Zhu et al. [37]); Zhou2016 (Zhou et al. [36])",
+    "headers": [
+      "",
+      "PTB-YM UAS",
+      "PTB-YM LAS",
+      "CTB UAS",
+      "CTB LAS",
+      "Parsing (sec/sent)",
+      "Complexity"
+    ],
+    "rows": [
+      [
+        "PScorer",
+        "93.05",
+        "",
+        "87.73",
+        "",
+        "0.011",
+        "O( n3)"
+      ],
+      [
+        "PBase",
+        "93.13",
+        "92.05",
+        "87.23",
+        "85.95",
+        "0.004",
+        "O( n)"
+      ],
+      [
+        "PCH",
+        "93.58",
+        "92.64",
+        "87.82",
+        "86.54",
+        "0.012",
+        "O( n)"
+      ],
+      [
+        "PBase, Global",
+        "93.95",
+        "92.84",
+        "88.67",
+        "87.27",
+        "0.222",
+        "O( n3)+"
+      ],
+      [
+        "PCH, Global",
+        "94.33",
+        "93.37",
+        "88.89",
+        "87.58",
+        "0.235",
+        "O( n3)+"
+      ],
+      [
+        "ZM2014",
+        "93.57",
+        "92.48",
+        "87.96",
+        "86.34",
+        "",
+        "O( n3)+"
+      ],
+      [
+        "Dyer2015",
+        "",
+        "",
+        "87.2",
+        "85.7",
+        "0.010",
+        "O( n)"
+      ],
+      [
+        "Zhang2016",
+        "93.31",
+        "92.23",
+        "87.65",
+        "86.17",
+        "",
+        "O( n3)+"
+      ],
+      [
+        "Wang2016",
+        "93.51",
+        "92.45",
+        "87.55",
+        "86.23",
+        "0.038",
+        "O( n3)"
+      ],
+      [
+        "Kiperwasser2016",
+        "",
+        "",
+        "87.6",
+        "86.1",
+        "",
+        "O( n3)"
+      ],
+      [
+        "Wu2016",
+        "",
+        "",
+        "87.33",
+        "85.97",
+        "",
+        "O( n)"
+      ],
+      [
+        "Cheng2016",
+        "",
+        "",
+        "88.1",
+        "85.7",
+        "",
+        "O( n2)+"
+      ],
+      [
+        "Sheng2014",
+        "93.37",
+        "",
+        "89.16",
+        "",
+        "11.78",
+        "O( n4)+"
+      ],
+      [
+        "LZ2014",
+        "93.12",
+        "",
+        "",
+        "",
+        "",
+        "O( n3)"
+      ],
+      [
+        "Zhu2015",
+        "93.83",
+        "",
+        "85.7",
+        "",
+        "",
+        "O( n)+"
+      ],
+      [
+        "Zhou2016",
+        "93.61",
+        "",
+        "",
+        "",
+        "0.062",
+        "O( n)+"
+      ]
+    ],
+    "target_row_index": 4,
+    "target_row_label": "PCH, Global",
+    "donor_row_index": 3,
+    "donor_row_label": "PBase, Global",
+    "target_col_indices": [
+      3,
+      1
+    ],
+    "target_col_names": [
+      "CTB UAS",
+      "PTB-YM UAS"
+    ],
+    "target_values": [
+      "88.89",
+      "94.33"
+    ],
+    "stale_values": [
+      "88.67",
+      "93.95"
+    ],
+    "spans": [
+      [
+        21,
+        26
+      ],
+      [
+        272,
+        277
+      ]
+    ],
+    "human_draft": "UAS of PCH,Global is 88.89% for CTB5, which is lower than that of Sheng2014. However, since their parser employed the second order reranked model, its complexity is higher than O(n4) and its parsing speed is lower than that of PCH,Global. For PTB-YM, UAS of PCH,Global is 94.33%, which is higher than that of other parsers.",
+    "stale_draft": "UAS of PCH,Global is 88.67% for CTB5, which is lower than that of Sheng2014. However, since their parser employed the second order reranked model, its complexity is higher than O(n4) and its parsing speed is lower than that of PCH,Global. For PTB-YM, UAS of PCH,Global is 93.95%, which is higher than that of other parsers.",
+    "masked_draft": "UAS of PCH,Global is <VAL_1>% for CTB5, which is lower than that of Sheng2014. However, since their parser employed the second order reranked model, its complexity is higher than O(n4) and its parsing speed is lower than that of PCH,Global. For PTB-YM, UAS of PCH,Global is <VAL_2>%, which is higher than that of other parsers.",
+    "word_count": 55,
+    "table_chars": 870
+  }
+]

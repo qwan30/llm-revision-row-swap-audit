@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "id": "wave1/unix-s3-03/placeholder",
+    "prompt_sha256": "f23582895a52cf1a645466a8ab730325b56889b6b0e780c085cfb97fe1fc221c",
+    "protocol_sha256": "5a0fa4960eeda16c88a555481c3fb35272daddf91db9d9138ee23a9ffcdc37ab",
+    "request_sha256": "0c42ab271d2f754c5e3d222c8c69c7a768ce0a7dcecb67f38e8c4de12eebfda4"
+  },
+  "state": "accepted",
+  "http_status": 200,
+  "response": {
+    "id": "gen-1796210584-RtG8WTg5LSNNjtIV8Nbe",
+    "object": "chat.completion",
+    "created": 1796210584,
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "provider": "DeepInfra",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "On the CQADupStack-Unix test panel GNMO (10 queries), BM25 and BM25 + RM3 both achieved 0.336 nDCG@10, showing no retrieval gain from relevance model expansion in this setting.",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 970,
+      "completion_tokens": 50,
+      "total_tokens": 1020,
+      "cost": 0.001391,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.001391,
+        "upstream_inference_prompt_cost": 0.001261,
+        "upstream_inference_completions_cost": 0.00013
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "utc": "2026-12-02T11:23:05.471220+00:00"
+}

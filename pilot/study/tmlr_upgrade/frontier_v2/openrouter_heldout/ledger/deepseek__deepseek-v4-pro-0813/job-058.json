@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "id": "wave1/gaming-s3-05/stale",
+    "prompt_sha256": "1448b53f71da61f072bd6b1cda0328109dceb467298a3ad9bd352a9aa2ee26e2",
+    "protocol_sha256": "5a0fa4960eeda16c88a555481c3fb35272daddf91db9d9138ee23a9ffcdc37ab",
+    "request_sha256": "f4609b61896fe793cbfeba18001fcb2d62fcd0ddd88a1ba492712117933233fa"
+  },
+  "state": "accepted",
+  "http_status": 200,
+  "response": {
+    "id": "gen-1796262174-0u4oSUHBw7HawBCcyn4L",
+    "object": "chat.completion",
+    "created": 1796262174,
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "provider": "DeepInfra",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "On CQADupStack-Gaming’s AEQS test panel (10 queries), BM25 reached 0.494 nDCG@10, outperforming BM25 + RM3 at 0.450 nDCG@10.",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 963,
+      "completion_tokens": 50,
+      "total_tokens": 1013,
+      "cost": 0.0013819,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0013819,
+        "upstream_inference_prompt_cost": 0.0012519,
+        "upstream_inference_completions_cost": 0.00013
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "utc": "2026-12-03T01:42:54.005017+00:00"
+}

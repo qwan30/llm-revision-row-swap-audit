@@ -1,0 +1,3 @@
+# Comparative conclusion
+
+The strongest editor for these fixed templates is direct lookup. The copy baseline and four LLMs show why stale-token recurrence and correctness must be reported separately. A learned entailment filter catches all 12 selected known schema misses while raising false rejection in the original cohort. The external TabFact test shows the same transferred cutoff rejects half the entailed claims in this 48-table sample. Neither the structural gate nor generation effect was transportable to that benchmark without changing the research question. Published results provide context and were kept outside the matched comparison. The six tables, normalized prompt-level edits and new one-token receipts are in this directory.

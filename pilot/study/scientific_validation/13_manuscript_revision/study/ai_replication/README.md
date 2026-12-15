@@ -1,0 +1,18 @@
+# Study 3 supplementary blind AI rating
+
+Two Codex sessions using the same model family independently graded 144 passages sampled from 360. The source table and the target were visible. The grading packets omitted the experimental arm, editor family, verifier decisions and the other rater's labels. Both original CSVs are reproduced here with their pre-comparison SHA-256 values in `rater-sha256.json`. The file hashes identify the ratings. They do not establish model-family diversity or independence of model errors. The original human rating sheets remain blank.
+
+Run from the extracted study directory:
+
+```sh
+python ai_replication/test_reconciliation.py
+python ai_replication/replay.py
+```
+
+Replay compares the returned text and table fields with the two original blank templates and verifies every sampled ID against the sample manifest. It first emits `agreement.json` from the five unreconciled fields. Its per-field Cohen's kappa is null when both raters use a single constant category. A separate AI adjudicator checked the 13 direction disagreements against the named source rows before merging ratings with item-level verifier decisions. The resulting ledger, `adjudication.csv`, contains one decision and reason per disputed ID. Its SHA-256 is locked in the replay script. Both endpoints already agreed on all 144 items.
+
+The script reconstructs base factual and strict schema decisions using the archived prompt outputs, their 16-row tables and the base verifier setting, then cross-checks the factual decision against the post-freeze cache. The conclusions refer to these samples and this rating method. The released `results.json` also reports the four available legacy gates, calibrated Scoped MiniCheck and Bespoke-MiniCheck-7B, and the conjunction of each learned verifier with the schema gate against each rating endpoint.
+
+The design samples 12 of 30 passages without replacement in each of 12 strata. The reported FAR and FRR are ratios of stratified Horvitz–Thompson totals. This sample has the same expansion weight (2.5) for every row. For interior estimates the intervals use the original stratum-linearized estimator, finite-population correction and t quantile. For zero observed events, the variance estimate collapses. The reported conservative bound instead inverts the probability of missing all events under the sampling design. For a fixed total event count K, the code maximizes this probability over possible allocations of the K events to strata. Each extra event in a stratum with N units, n sampled and k assigned events multiplies its zero-hit probability by (N−n−k)/(N−k). The factors fall with k, so selecting the K largest available factors gives the maximum. The 0.025-tail upper bound is seven events in this population. Dividing by the observed eligible count gives a conservative percentage bound because the true eligible population contains at least that many items. At 100% the calculation applies to the complement. A missing denominator gives a null estimate and interval. The finite-population calculation captures sampling uncertainty only. Agreement between AI raters cannot quantify shared label bias.
+
+For a later pair of genuine human returns, record their hashes in a new JSON object keyed by their distinct filenames before comparing them. Run `reconcile.py` with separate output paths, explicit human provenance, those hashes and the human returns. Use `--agreement-only` before resolving disputes. The final run takes a CSV containing the blind ID, all five resolved grades and a reason for every disputed item, plus a verifier decision map. The original release includes the blank templates for the three supported cohorts.

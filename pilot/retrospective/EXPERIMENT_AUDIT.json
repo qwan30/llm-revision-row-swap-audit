@@ -1,0 +1,73 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "FAIL",
+  "overall_verdict": "fail",
+  "integrity_status": "fail",
+  "reason_code": "origin_split_leakage_and_evaluator_sensitive_claims",
+  "summary": "Archived v2 counts reproduce; origin overlap, evaluator sensitivity and inconsistent release evidence block confirmatory claims.",
+  "audited_input_hashes": {
+    "pilot/study/protocol_v2.md": "sha256:8672e4af2c1e18b8bfe59ba6cc034a8c6d2b7163fcf0957b11e927a5925fb1e6",
+    "pilot/study/ir_baselines.py": "sha256:0e9aae0e4679af3ed2f0e8f87ac7d692387fdc72ef2f81403c9f2bb05d37b1ba",
+    "pilot/study/difficulty_ladder.py": "sha256:f7c64b5d6046282d16ce296213f8410158a38df62c6d95d49e2c3c2f0f25a5c9",
+    "pilot/study/run_v2.py": "sha256:ad7630ea2b420b88fb7721a69640507c3b63c5e5a61f482868d3bf9b8b58c23f",
+    "pilot/study/models_adapter.py": "sha256:c03ec66b67589dab08a018b9b173c205739ad7137b42d9d14e8f7321cd16c2a9",
+    "pilot/study/analyze_v2.py": "sha256:5f629e57d361894b28f4ad2c3795cc877eedaf3759ea4037c648f14d073b5937",
+    "pilot/study/verifier_v2.py": "sha256:15dee6bd35ccfd9899b8cf376809d19fdd92d8f0546d0b61658dab4ca28ca5da",
+    "pilot/study/evidence/cases_v2.json": "sha256:c23888e07c21d969ffb21778f31651c9935cd7d1dc1f58de64314e200ecc19f5",
+    "pilot/study/evidence/heldout-v2-lock.json": "sha256:321c441b6ca8b9393fe268ac035e84b502f947937e12a6ded0a1732410104160",
+    "pilot/study/evidence/runs_v2/sealed_heldout/runs.json": "sha256:596ca87ba4dcd3aa7600d55d8901c025e2cfbcd6cfec3e2715ac116fd3fe3b19",
+    "pilot/study/evidence/scoring_v2/sealed_heldout/prose-labels.json": "sha256:242bc1a1c59870c55edf0a287229ed11c09ffc1f9c8b945378535b07ee6acb2c",
+    "pilot/study/evidence/scoring_v2/sealed_heldout/cross_family_iaa.json": "sha256:edf2b347a6e9bb6caefc4bb6b9b1350155be1838aa3fc81059b93912de4a2f53",
+    "pilot/study/evidence/verifier_eval_heldout_v2.json": "sha256:44895b9306d4874d32c1d6bb0318902d8573e2f1bc47724dcae248e27094099b",
+    "pilot/study/tables_v2/sealed_heldout-contrasts-v2.csv": "sha256:f7d0baf5496c7a0abeeec769d1ab3c399ef397464c2eba2e9d839730a85af558"
+  },
+  "trace_path": ".aris/traces/experiment-audit/2026-11-21_run01",
+  "agent_id": "01a1fdc7-c7b3-75b2-a9bd-c1940578867b",
+  "verdict_id": "01a1fdc7-c7b3-75b2-a9bd-c1940578867b",
+  "executor_model": "gpt-6.2-sol",
+  "executor_family": "openai",
+  "reviewer_model": "gpt-6.2-astra",
+  "reviewer_family": "openai",
+  "reviewer_reasoning": "ultra",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "generated_at": "2026-11-21T11:12:34.526Z",
+  "date": "2026-11-21",
+  "checks": {
+    "gt_provenance": {
+      "status": "fail",
+      "details": "47 held-out COVID topics, 44 shared with train and 39 with calibration; 288 dev-labelled rows use test scores."
+    },
+    "score_normalization": {
+      "status": "pass",
+      "details": "BEIR qrels define the ideal DCG denominator."
+    },
+    "result_existence": {
+      "status": "fail",
+      "details": "35 archived v2 tables replay; local v1/v2 release contents and TeX contrasts conflicted at inspection."
+    },
+    "dead_code": {
+      "status": "fail",
+      "details": "Zero-valued family regressors in canonical GLM and hardcoded zero count for stderr warnings."
+    },
+    "scope": {
+      "status": "fail",
+      "details": "Overlapping block inputs, composite task differences, and direction changes under alternate labels."
+    },
+    "eval_type": "real_gt retrieval; constructed manuscript stress test using real local inference; automated parser/neural labels and synthetic counterfactuals"
+  },
+  "claims": [
+    {
+      "id": "rung-order",
+      "impact": "supported descriptively by both scorers"
+    },
+    {
+      "id": "near-far-and-citation",
+      "impact": "needs qualification; directional conclusion sensitive to scorer"
+    },
+    {
+      "id": "learned-verifier-superiority",
+      "impact": "unsupported; anchored rule and learned verifiers tie under this rubric"
+    }
+  ]
+}

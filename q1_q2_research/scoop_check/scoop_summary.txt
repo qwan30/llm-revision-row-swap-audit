@@ -1,0 +1,167 @@
+=== q1.txt (first 12 lines) ===
+py : usage: search_papers.py [-h] [--query QUERY] [--queries QUERIES] --start-year
+At line:3 char:1
++ py -3.12 $SEARCH --query "quantized embeddings hybrid retrieval recip ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (usage: search_p...S] --start-year:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+                        START_YEAR --end-year END_YEAR
+                        [--max-papers MAX_PAPERS]
+                        [--sources {arxiv,dblp,open_alex,openreview,semantic_scholar,crossref} 
+[{arxiv,dblp,open_alex,openreview,semantic_scholar,crossref} ...]]
+                        [--no-parallel] [--start-date START_DATE]
+  json exists: False size=0
+=== q2.txt (first 12 lines) ===
+py : usage: search_papers.py [-h] [--query QUERY] [--queries QUERIES] --start-year
+At line:4 char:1
++ py -3.12 $SEARCH --query "binary quantization Matryoshka dense retrie ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (usage: search_p...S] --start-year:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+                        START_YEAR --end-year END_YEAR
+                        [--max-papers MAX_PAPERS]
+                        [--sources {arxiv,dblp,open_alex,openreview,semantic_scholar,crossref} 
+[{arxiv,dblp,open_alex,openreview,semantic_scholar,crossref} ...]]
+                        [--no-parallel] [--start-date START_DATE]
+  json exists: False size=0
+=== q3.txt (first 12 lines) ===
+py : usage: search_papers.py [-h] [--query QUERY] [--queries QUERIES] --start-year
+At line:5 char:1
++ py -3.12 $SEARCH --query "tie breaking rank fusion selective rescorin ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (usage: search_p...S] --start-year:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+                        START_YEAR --end-year END_YEAR
+                        [--max-papers MAX_PAPERS]
+                        [--sources {arxiv,dblp,open_alex,openreview,semantic_scholar,crossref} 
+[{arxiv,dblp,open_alex,openreview,semantic_scholar,crossref} ...]]
+                        [--no-parallel] [--start-date START_DATE]
+  json exists: False size=0
+
+=== DEDUPLICATED PAPER-SEARCH RESULTS: 0 ===
+
+=== WEB SCOOP-CHECK RESULTS ===
+
+--- web_s1_ties_rrf.json (ok=True, n=8) ---
+  * Hamming Distance for Hybrid Search in SQLite
+    URL: https://notnotp.com/notes/hamming-distance-for-hybrid-search-in-sqlite/
+    Text: This article shows how I implemented semantic search in SQLite using binary embeddings and Hamming distance, enabling hybrid search without external vector databases.    SQLite's FTS5 extension provides excellent text search with BM25 ranking. However, it doesn't support semantic search, which means
+  * SQLite is Enough. Lexical, Semantic, and Hybrid Search with scrydb
+    URL: https://arxiv.org/html/2608.24060
+    Text: ## 3 Efficient Semantic Search Within SQLite  Semantic search becomes practically feasible within SQLite through binarization of the embeddings and comparison via the Hamming distance, with int8 scalar quantization as an intermediate precision. We refer the reader to earlier work for details on how 
+  * Hybrid Search in Postgres: pgvector, BM25, RRF, and What Actually Moves Recall | Alejandro Morales
+    URL: https://alejandro.software/blog/hybrid-search-postgres-pgvector-bm25
+    Text: The mixedbread and Hugging Face measurements on a 1024-dimension model remain the clearest ... In pgvector that is an HNSW index on `binary_quantize(embedding)::bit(N)` with `bit_hamming_ops` for the shortlist, then an exact reorder on the stored `vector`.  ---
+  * Quanta: A Self-Contained Python Library for Hybrid Retrieval over Quantised Embeddings, Lexical Indexes, and Knowledge Graphs
+    URL: https://arxiv.org/html/2609.18248v1
+    Text: The legs emit incommensurable quantities. Cosine similarity is bounded and, for a competent encoder over a topical corpus, concentrated near the upper end of its range; BM25 is unbounded and grows with query length and collection statistics; inverse hop distance is a property of the graph and the se
+  * Reciprocal rank fusion | OpenSearch Documentation
+    URL: https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/rrf/
+    Text: Introduced 2.19  Reciprocal rank fusion (RRF) combines the results of multiple query clauses using each document’s position in each result list rather than its relevance score. A document that appears near the top of several result lists receives a higher combined score than a document that appears 
+  * Reciprocal rank fusion
+    URL: https://docs.pinecone.io/guides/search/reciprocal-rank-fusion
+    Text: RRF scores each document by summing `1 / (k + rank)` across every ranking it appears in, where `rank` is the document's ... A document absent from a ranking gets nothing from it. Because only rank position matters, scores never need to be normalized.  ---
+  * Improving information retrieval in the Elastic Stack: Hybrid retrieval | Elasticsearch Labs
+    URL: https://www.elastic.co/search-labs/blog/improving-information-retrieval-elastic-stack-hybrid
+    Text: Reciprocal Rank Fusion increases average NDCG@10 by 1.4% ... Also, importantly the result is either better or similar to BM25 alone for all test data sets. ... This is mitigated by the fact that BM25 retrieval is typically faster than semantic retrieval.  ---
+  * Hybrid Search in Qdrant
+    URL: https://qdrant.tech/documentation/search-tuning/hybrid-search/
+    Text: Dense similarity and ... A fixed weight on the raw scores may balance one query but let BM25 dominate another. No single raw-score weight preserves the same balance across both.  The dense scale stays similar, but the BM25 scale shifts across queries.
+
+--- web_s2_selective_rescore.json (ok=True, n=8) ---
+  * Binary and Scalar Embedding Quantization for Significantly Faster & Cheaper Retrieval
+    URL: https://huggingface.co/blog/embedding-quantization
+    Text: ### Binary Quantization   Unlike quantization in models where you reduce the precision of weights, quantization for embeddings refers to a post-processing step for the embeddings themselves. In particular, binary quantization refers to the conversion of the `float32` values in an embedding to 1-bit 
+  * Binary Quantization & Rescoring: 96% Less Memory, Faster Search | MongoDB
+    URL: https://www.mongodb.com/company/blog/product-release-announcements/binary-quantization-rescoring-96-less-memory-faster-search
+    Text: Meanwhile, binary quantization—converting a float point into  ...  ## Binary quantization with rescoring: Balance cost and accuracy  Compared to scalar quantization, binary quantization further reduces memory usage, leading to lower costs and improved scalability—but also a decline in search accurac
+  * Rescored binary vector search in Neo4j: search more with less memory
+    URL: https://neo4j.com/blog/genai/rescored-binary-vector-search-in-neo4j-search-more-with-less-memory/
+    Text: ## How rescored binary works  The high-level approach behind rescored binary is to  1. perform an initial expanded search using highly compressed vectors (binary quantized vectors) to produce candidate results. 2. the candidates are then rescored using their full-precision vectors.  This allows us t
+  * Matryoshka 🤝 Binary vectors: Slash vector search costs with Vespa | Vespa Blog
+    URL: https://blog.vespa.ai/combining-matryoshka-with-binary-quantization-using-embedder/
+    Text: ## Adaptive retrieval  The multiple vector representations from the same model inference can be used in an adaptive retrieval pipeline. In such a pipeline, the coarse-level representation is used for efficient candidate retrieval and the finer representation in ranking phases.  This type of ranking 
+  * Don't Binarize the Query
+    URL: https://muninn.austegard.com/blog/dont-binarize-the-query.html
+    Text: ## The setup, briefly  Semantic search stores a vector per document. Binary quantization shrinks those vectors by keeping only the sign of each number — positive or negative, one bit each. A 1024-dimension vector goes from 4,096 bytes to 128. Thirty-two times smaller, and on the model I tested it co
+  * Embedding Quantization: Binary, Scalar and Product Quantization
+    URL: https://semanticsearchguide.com/embeddings/embedding-quantization/
+    Text: ## How does rescoring recover recall after quantization?  Rescoring recovers recall by fetching more candidates than requested using the compressed vectors, then re-ranking those candidates with their full-precision vectors. Compression decides the shortlist; the originals decide the order.  Compres
+  * Better Binary Quantization (BBQ): How & why to implement | Elasticsearch Labs
+    URL: https://www.elastic.co/search-labs/blog/bbq-implementation-into-use-case
+    Text: As recommended in this post, rescoring and oversampling are advised when you scale to non-trivial amounts of data because they help maintain high recall accuracy while benefiting from the compression advantages. From Elasticsearch version 8.18, you can do  ---
+  * 
+    URL: https://search.qdrant.tech/md/documentation/manage-data/quantization?s=binary-quantization
+    Text: We recommend using binary quantization with rescoring enabled, because the binary pass alone loses accuracy that rescoring recovers. Keep in mind that if the original vectors are stored on disk, rescoring can significantly decrease search speed.  Additionally, oversampling can be used to tune the tr
+
+--- web_s3_fusion_tax.json (ok=True, n=5) ---
+  * The Fusion Tax: A Diagnostic Analysis of When Hybrid Retrieval Hurts
+    URL: https://arxiv.org/abs/2610.30612
+    Text: For a query $q$, let $\text{NDCG}_{s}(q)$ and $\text{NDCG}_{d}(q)$ denote the nDCG@10 of the sparse and dense retrievers. We classify $q$ into one of four quadrants by whether each retriever places at least one relevant document in its top-10:  - •  Both-Win: $\text{NDCG}_{s}(q)>0$ and $\text{NDCG}_
+  * The Fusion Tax: A Diagnostic Analysis of When Hybrid Retrieval Hurts
+    URL: https://exa.ai/library/publication/h2k4p07zz4h
+    Text: Hybrid retrieval, which fuses a sparse lexical retriever with a dense neural one, is widely recommended in the software documentation surveyed in September 2026, usually with reciprocal rank fusion (RRF), on the strength of aggregate gains. We ask what  ---
+  * The Fusion Tax: A Diagnostic Analysis of When Hybrid Retrieval Hurts
+    URL: https://doi.org/10.1109/access.2026.3743502
+    Text: It is mostly a ranking effect that preserves recall in aggregate, it is most likely on the queries that only one retriever ... We distill these findings into guidance that keys the fusion decision to the measured sparse-dense balance of the target corpus.  ---
+  * The Fusion Tax: A Diagnostic Analysis of When Hybrid Retrieval Hurts
+    URL: https://arxiv.org/html/2610.30612
+    Text: $\tau(q)\;=\;\max\!\big(\text{NDCG}_{s}(q),\;\text{NDCG}_{d}(q)\big)\;-\;\text{NDCG}_{f}(q).$  ...  Fusion hurts $q$ when $\tau(q)>0$ and helps it when $\tau(q)<0$; this sign convention (positive is harm) is used in every table and figure. Because BEIR corpora carry multiple, often graded, relevant 
+  * The Fusion Tax: A Diagnostic Analysis of When Hybrid Retrieval Hurts — code, per-query runs, summary results, and supplementary material (v2.2, IEEE Access resubmission)
+    URL: https://doi.org/10.5281/zenodo.22298900
+    Text: Code, pinned environment, per-query retrieval runs, summary result files, tables, figures, and supplementary material for "The Fusion Tax: A Diagnostic Analysis of When Hybrid Retrieval Hurts" (submitted to IEEE Access, manuscript Access-2026-34033,
+
+--- web_s4_rrf_ties.json (ok=True, n=8) ---
+  * fusion.rs - source
+    URL: https://docs.rs/ruffle/latest/src/ruffle/weighting/fusion.rs.html
+    Text: ``` 1//! Weighted reciprocal-rank fusion. 2//! 3//! The fusion stays RRF, keeping its scale-freedom and bounded, rank-shaped per-channel 4//! contribution, with per-channel weights added: 5//! 6//! ```text 7//! score(d) = Σ_c  w_c / (η + rank_c(d)) 8//! ``` 9//! 10//! An item absent from a channel's
+  * Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods
+    URL: https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf
+    Text: RRF simply sorts the documents according to a naive scoring formula. Given a set D of documents to be ranked and a set of rankings R, each a permutation on 1..|D|, we compute  RRFscore(d ∈ D) = X r∈R  1 k + r(d)  ,  where k = 60 was fixed during a pilot investigation and not altered during subsequen
+  * An Analysis of Fusion Functions for Hybrid Retrieval
+    URL: https://arxiv.org/abs/2210.11934
+    Text: It is arguable in this case whether rank is a stronger signal of relevance than score, a measurement in a metric space where distance matters greatly. We intuit that, such distortion of distances may result in a loss of valuable information that would lead  ---
+  * Reciprocal rank fusion
+    URL: https://docs.pinecone.io/guides/search/reciprocal-rank-fusion
+    Text: RRF scores each document by summing `1 / (k + rank)` across every ranking it appears in, where `rank` is the document's 1-based position in that ranking and `k` is a ... A document ranked highly in multiple searches accumulates the highest fused score.  ---
+  * Computing Information Retrieval Performance Measures Efficiently in the Presence of Tied Scores
+    URL: https://marc.najork.org/papers/ecir2008.pdf
+    Text: ### Computing Information Retrieval Performance Measures Efficiently in the Presence of Tied Scores  Frank McSherry and Marc Najork Microsoft Research, Mountain View CA 94043, USA  Abstract. The Information Retrieval community uses a variety of per formance measures to evaluate the effectiveness of 
+  * Reciprocal Rank Fusion | Handbook | Everything Happens
+    URL: https://everythinghappens.org/handbuch/en/23-agents-und-retrieval/reciprocal-rank-fusion/
+    Text: Documents that do not occur in a list contribute nothing. 4. Sum over all lists the term 1 / (k + r_i(d)) into the RRF score of d. 5. Sort all documents by descending RRF score; ties are resolved via a deterministic tie-breaker (e.g., doc ID).  ...  | tie_breaker | doc_id | Determines the order when
+  * The Treatment of Ties in Rank-Biased Overlap
+    URL: https://doi.org/10.1145/3626772.3657700
+    Text: ## Abstract  Rank-Biased Overlap ( ) is a similarity measure for indefinite rankings: it is top-weighted, and can be computed when only a prefix of the rankings is known or when they have only some items in common. It is widely used for instance to analyze differences between search engines by compa
+  * Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods
+    URL: https://cormack.uwaterloo.ca/cormacksigir09-rrf
+    Text: ### 1. RECIPROCAL RANK FUSION  While supervised learning-to-rank methods have garnered much attention of late, unsupervised methods are attractive because they require no training examples. In the search for such a method we came up with Reciprocal Rank Fu sion (RRF) to serve as a baseline. We found
+
+--- web_s5_adaptive_rescore.json (ok=True, n=8) ---
+  * Matryoshka 🤝 Binary vectors: Slash vector search costs with Vespa | Vespa Blog
+    URL: https://blog.vespa.ai/combining-matryoshka-with-binary-quantization-using-embedder/
+    Text: ## Adaptive retrieval  The multiple vector representations from the same model inference can be used in an adaptive retrieval pipeline. In such a pipeline, the coarse-level representation is used for efficient candidate retrieval and the finer representation in ranking phases.  This type of ranking 
+  * Compress Vectors Using Quantization - Foundry IQ (Azure AI Search) | Microsoft Learn
+    URL: https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-quantization
+    Text: ## Supported rescoring techniques  Rescoring is an optional technique used to offset information loss due to vector quantization. During query execution, it uses oversampling to pick up extra vectors, and supplemental information to rescore initial results found by the query. Supplemental informatio
+  * Binary and Scalar Embedding Quantization for Significantly Faster & Cheaper Retrieval
+    URL: https://huggingface.co/blog/embedding-quantization
+    Text: Yamada et al. (2021) introduced a rescore step, which they called rerank, to boost the performance. They proposed that the `float32` query embedding could be compared with the binary document embeddings using dot-product. In practice, we first retrieve `rescore_multiplier * top_k` results with the b
+  * Binary Quantization & Rescoring: 96% Less Memory, Faster Search | MongoDB
+    URL: https://www.mongodb.com/company/blog/product-release-announcements/binary-quantization-rescoring-96-less-memory-faster-search
+    Text: To mitigate this, when “binary” is chosen in the “quantization” index parameter, Atlas Vector Search incorporates an automatic rescoring step, which involves re-ranking a subset of the top binary vector search results using their full-precision counterparts, ensuring that the final search results ar
+  * 
+    URL: https://search.qdrant.tech/md/documentation/manage-data/quantization?s=binary-quantization
+    Text: Limits of this run. ... The run used 1-bit binary quantization only; the 1.5-bit and 2-bit encodings and asymmetric quantization added in v1.15 were not part of it and are designed to reduce exactly the ... Rescoring is not a guarantee of accuracy: it can only reorder candidates the binary pass alre
+  * Rescored binary vector search in Neo4j: search more with less memory
+    URL: https://neo4j.com/blog/genai/rescored-binary-vector-search-in-neo4j-search-more-with-less-memory/
+    Text: ## How rescored binary works  The high-level approach behind rescored binary is to  1. perform an initial expanded search using highly compressed vectors (binary quantized vectors) to produce candidate results. 2. the candidates are then rescored using their full-precision vectors.  This allows us t
+  * 009 · Binary quantization + two-stage rerank (the Exa funnel)
+    URL: https://vector-search.fuxing.dev/notes/009-binary-rerank
+    Text: Perf record: `009-binary-rerank.json`. Cohere v3 Wikipedia, 1,000,000 × 1024-d, cosine (unit-norm → L2/dot), measured on the Granite Rapids box (memory-bound).  ## What we did  Binary quantization (1 bit/dim = sign), Hamming distance via XOR + popcount, then the two-stage funnel: binary scan → top-C
+  * 
+    URL: https://search.qdrant.tech/md/documentation/manage-data/quantization/?s=binary-quantization
+    Text: Setup. 100,000 vectors sampled at random from the DBpedia OpenAI 1M dataset, embedded with `text-embedding-3-large` at 1024, 1536, and 3072 dimensions and `text-embedding-3-small` at 512, 1024, and 1536 dimensions. ... Limits 1 and 5 were excluded from the averages.  Results. Rescoring improved accu

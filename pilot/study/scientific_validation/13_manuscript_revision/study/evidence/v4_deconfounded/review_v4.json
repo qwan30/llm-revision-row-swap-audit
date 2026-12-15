@@ -1,0 +1,14 @@
+{
+  "run_id": "study2-v4-deconfounded-20261122",
+  "manifest_sha256": "2034adfe7ddd29be96c4ad92324914277612c1ec2bf21544cb04f82db82d63da",
+  "reviewer_session": "independent-method-reviewer-gate3-v4",
+  "verdict": "pass",
+  "audit_notes": [
+    "Pre-freeze isolation verified: zero sealed_heldout generation, adjudication, MiniCheck, receipt, or analysis files exist in evidence/v4_deconfounded/; study2_runner_v4.py blocks run-heldout behind verify_freeze.py and live frozen_code SHA-256 parity.",
+    "Strict unit disjointness verified in lineage_v4.tsv and study2_substrate.py: 5,017 unique subforum:query_id rows across 36 blocks (6 train_dev, 6 calibration_val, 24 sealed_heldout), usage_role == 'unit' on 100% of rows, 0 cross-split reuse, 0 cross-block reuse, and 0 within-block panel overlap across 9x10-query panels per block.",
+    "Sub-Experiment 2A verified: orthogonal 3x3 crossing of Draft State (preserve, placeholder, neutral stale from bg1) x Table Size (3, 8, 16 rows) on B=12 disjoint sealed_heldout blocks (blocks 03-04 across 6 CQADupStack subforums) with Holm m=4 multiplicity adjustment and 12-block t_11 plus 6-domain t_5 CIs.",
+    "Sub-Experiment 2B verified: orthogonal within-block 2x2 crossing of Proximity (Near [0.003, 0.025] vs Far [0.075, 0.220]) x Sign (+ vs -) across all B=24 sealed_heldout common-support blocks under identical neutral-stale draft and identical seed-locked vertical row-order frame, with Holm m=3 multiplicity adjustment and +-5.0 pp TOST equivalence.",
+    "Sub-Experiment 2C verified: 24-row multi-metric (nDCG@10 + MRR@10, with Recall@100 and non-target panel/dev distractors) revisions on B=12 sealed_heldout blocks (blocks 05-06 per subforum) under greedy (seed=42, temp=0.0) and 3-seed stochastic (temp=0.7, seeds 101/202/303) decoding, plus 96-passage cross-family 2-annotator IAA and FRR-matched verifier arena against MiniCheck-DeBERTa-v3-Large and zero-shot cross-family LLM-Verifier.",
+    "Pilot controls verified: pilot-pos-01 and pilot-neg-01 completed on train_dev block physics-01 via real llama-server (b12602-vulkan) Qwen2.5-7B-Instruct GGUF inference (source_kind == 'model') with exact SHA-256 prompt/revision/model parity across pilot_controls_in.json, pilot_controls_out.json, pilot_receipts_v4.jsonl, and freeze_v4.json; V4 accepted positive control and rejected negative control fail-closed."
+  ]
+}

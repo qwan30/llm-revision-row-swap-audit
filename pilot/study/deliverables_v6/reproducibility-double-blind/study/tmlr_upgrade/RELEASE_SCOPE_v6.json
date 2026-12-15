@@ -1,0 +1,43 @@
+{
+  "version": 6,
+  "branch": "feat/paper1-q1-unified",
+  "base_tag": "arr-2027-01-rc1",
+  "base_commit": "3c7615cdef6de13e3e76841f140681ed5a9394fc",
+  "target_venue": "Transactions on Machine Learning Research",
+  "track": "double-blind",
+  "human_label_plan": "Use existing labels. Public human entailment labels apply only to TabFact. The 144-passage AI-assisted semantic assessment remains supplementary.",
+  "local_evidence": {
+    "receipt": "evidence/analysis_receipt_v6.json",
+    "run_id": "paper1-v6-local",
+    "units": "five local configurations from four model families; paired contrasts within 30 blocks or articles per task",
+    "source_results": {
+      "tmlr_upgrade/external_prose/result.json": "ebbf435a2a44ee0fb49dbccb7b7b461875d83235ba989b800b216f68d8772715",
+      "tmlr_upgrade/external_verifier/tabfact200_results.json": "787cda20ad92d7626facab39ee3f02d21941345fbbda396a45e8505376c833bf",
+      "tmlr_upgrade/frontier_v2/frontier_aggregate_v6.json": "cf589f42e4f11573ad7e4b1aab1fb1cb971b9146db741213730a4f67e6092b42",
+      "tmlr_upgrade/frontier_v2/quantization_control_result.json": "ca501bfd02a02000b31dc5806ba6b576f6917271606f1b25ff98e92f654e9129",
+      "tmlr_upgrade/study3c/result.json": "d8664381afca60d07f1c25f29f81440a1c03c7b051e3bb5b73f6231fd01d9fdb"
+    },
+    "scientific_limitations": [
+      "Study 3C and SciGen have verified native input digests but lack independent contemporaneous method reviews.",
+      "Wave 1 uses differing Phi token caps across quantizations. Two Q8 strata reference a prior manifest whose original bytes were unavailable."
+    ]
+  },
+  "requested_hosted_extension": {
+    "scope_as_of": "after development smoke tests on 2026-12-02",
+    "matched_prompt_sha256": "0065f162441d16ed99d74cfeccb1ce96da111fcb6a395f48f5aa2c1cc2d05201",
+    "prompts_per_model": 180,
+    "models": [
+      "deepseek/deepseek-v4.1-flash-1017",
+      "deepseek/deepseek-v4-pro-0813",
+      "google/gemini-4-hydrogen",
+      "google/gemini-4-neon",
+      "openai/gpt-6.2-sol",
+      "anthropic/claude-sonnet-5.5",
+      "anthropic/claude-opus-5.5"
+    ],
+    "followup_design": "Use the frozen task prompts. Record OpenRouter route, returned revision, reasoning, completion, nonempty answer, truncation, and billed cost. Count incomplete and truncated model outputs according to the frozen endpoint rubric. Preserve unknown outcomes explicitly.",
+    "heldout_at_scope_creation": 0,
+    "batch_or_standard": "owner decision pending at scope creation",
+    "scope_of_budget_at_creation": "smoke tests only; USD 0.15"
+  }
+}

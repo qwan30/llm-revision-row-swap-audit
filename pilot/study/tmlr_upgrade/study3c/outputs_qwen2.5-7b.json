@@ -1,0 +1,3602 @@
+[
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G14/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "f548dd78e1687e03dd929e8ffbd4768a079dbe803885a274e4358929e4c1620b",
+    "request_sha256": "12f24838d92d637cbf954e0b187a3de934d3f1428eceb1a4c2ff6cfc15aa87f0",
+    "revision": "On CQADupStack-Gaming test panel C6A691 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.868 and 0.901, respectively.",
+    "revision_sha256": "ed629193c40ad148e58ffee45ea54efae811c9267a3cb87907ac771d705c1b0f",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel C6A691 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.868 and 0.901, respectively."
+          }
+        }
+      ],
+      "created": 1796102061,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 677,
+        "total_tokens": 733,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-3gaPnR7edkwm7NSPzmyuBCZn7O6tKVll",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 23461.485,
+        "prompt_per_token_ms": 34.65507385524372,
+        "prompt_per_second": 28.855803458306237,
+        "predicted_n": 56,
+        "predicted_ms": 1908.422,
+        "predicted_per_token_ms": 34.69858181818182,
+        "predicted_per_second": 28.819621656006902
+      }
+    },
+    "response_sha256": "51ccd41e5f485263cd42ca159911409327226f0dc8d54aa528024f5d8403fb31"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G14/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "9ea0b9b9d309b33a4572e01e82051b62860095d03688dba48c02a7f225a91d65",
+    "request_sha256": "42cd5f4b5209e0babdb47e4b2cdd368eaebade32036bc21abcf0254135997d20",
+    "revision": "On CQADupStack-Gaming test panel C6A691 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.868 and 0.901, respectively.",
+    "revision_sha256": "ed629193c40ad148e58ffee45ea54efae811c9267a3cb87907ac771d705c1b0f",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel C6A691 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.868 and 0.901, respectively."
+          }
+        }
+      ],
+      "created": 1796102062,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 677,
+        "total_tokens": 733,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-7Mf4uKCzscJtiMUsBPZeiYhz2gEjTajH",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 383.459,
+        "prompt_per_token_ms": 0.5664091580502215,
+        "prompt_per_second": 1765.5081768846212,
+        "predicted_n": 56,
+        "predicted_ms": 1442.392,
+        "predicted_per_token_ms": 26.225309090909093,
+        "predicted_per_second": 38.13110444317495
+      }
+    },
+    "response_sha256": "2bcf911f2759aea2de5b8857264d1e68b5e4c04858b7156800da0858db408a61"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G08/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "0e69639b1adcc5c7dadd95847f7ecc25c31c6d8e9b48f6c5e07b2e744801eac4",
+    "request_sha256": "a624862f53b58f542c04de23fab3d3d4036ce9c70fc5436c3031b572d11f29a9",
+    "revision": "On CQADupStack-Gaming test panel DE453F (3 queries), BM25 achieved 0.213 nDCG@10, while BM25 + RM3 recorded 0.330 nDCG@10.",
+    "revision_sha256": "365f213d651e297ed725de43eb1f6d9c05426a5ea2ad4b53c5ba70e99d6d7098",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel DE453F (3 queries), BM25 achieved 0.213 nDCG@10, while BM25 + RM3 recorded 0.330 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102064,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 680,
+        "total_tokens": 738,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-qSk0hYOBKtmTU78Q8HLTZxgrIY2f8CoR",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 680,
+        "prompt_ms": 382.909,
+        "prompt_per_token_ms": 0.5631014705882352,
+        "prompt_per_second": 1775.8788641687713,
+        "predicted_n": 58,
+        "predicted_ms": 1531.645,
+        "predicted_per_token_ms": 26.8709649122807,
+        "predicted_per_second": 37.214889873306156
+      }
+    },
+    "response_sha256": "d6051257fdcc4ca0d44c72e71f0765cf04038352b6a3a0ccb63eacf9bd64204e"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G08/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6212c2073c35c6e946cba3be2b7b9d7d95017aca542189d5eaadae9e078fdc70",
+    "request_sha256": "cac17dd5d8794f62d4a1604aa290f85f3dd6703992e767c411bb6630145d778a",
+    "revision": "On CQADupStack-Gaming test panel DE453F (3 queries), BM25 achieved 0.213 nDCG@10, while BM25 + RM3 recorded 0.330 nDCG@10.",
+    "revision_sha256": "365f213d651e297ed725de43eb1f6d9c05426a5ea2ad4b53c5ba70e99d6d7098",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel DE453F (3 queries), BM25 achieved 0.213 nDCG@10, while BM25 + RM3 recorded 0.330 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102066,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 680,
+        "total_tokens": 738,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-PIMQ0Dhpv2vxjfaKoGxo09e30MgWge93",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 680,
+        "prompt_ms": 397.368,
+        "prompt_per_token_ms": 0.5843647058823529,
+        "prompt_per_second": 1711.2600914014215,
+        "predicted_n": 58,
+        "predicted_ms": 1507.201,
+        "predicted_per_token_ms": 26.442122807017544,
+        "predicted_per_second": 37.81844624572303
+      }
+    },
+    "response_sha256": "946dc7cd5194bc2448033996be40af0c8eb1bd43ef76ab0d8270c6450cb13bd0"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E08/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "e8aa9c8ff54f071440b4d972e84e2d56ac17527ff54416ec0a709bcb6e332917",
+    "request_sha256": "c26f036345db5569addca03ab034cbf5b94e1ebab99bfcd3471a824cdd49501b",
+    "revision": "On CQADupStack-English test panel AE5EB7 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.415 and 0.544, respectively.",
+    "revision_sha256": "6f20c8ae27cd51a6e1c9e8283e63f752163c4255e7f7d02a588be026f90c05fa",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel AE5EB7 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.415 and 0.544, respectively."
+          }
+        }
+      ],
+      "created": 1796102068,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 676,
+        "total_tokens": 730,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-UyZxQ1zWprdMrPtSkQjwweicHsddcTyT",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 676,
+        "prompt_ms": 381.379,
+        "prompt_per_token_ms": 0.5641701183431953,
+        "prompt_per_second": 1772.5150047590453,
+        "predicted_n": 54,
+        "predicted_ms": 1427.323,
+        "predicted_per_token_ms": 26.930622641509437,
+        "predicted_per_second": 37.132450048097034
+      }
+    },
+    "response_sha256": "65566c6db8a948c98fd3b1ae5ada9f02594d31360075abebe10c300f1ec13197"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E08/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "178e0bc45db5a70bda7e3fbf9ca5daf75ae46e06452f558691be67fbc4362ba5",
+    "request_sha256": "ce0dc6d2a76440c2b36c754a47fd5a78ea805524290cc092fe59b54283aecf1a",
+    "revision": "On CQADupStack-English test panel AE5EB7 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.415 and 0.544, respectively.",
+    "revision_sha256": "6f20c8ae27cd51a6e1c9e8283e63f752163c4255e7f7d02a588be026f90c05fa",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel AE5EB7 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.415 and 0.544, respectively."
+          }
+        }
+      ],
+      "created": 1796102070,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 676,
+        "total_tokens": 730,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-lmkPGCZqWtx5A8hQogEcuMRE4ppxrzQM",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 676,
+        "prompt_ms": 385.338,
+        "prompt_per_token_ms": 0.5700266272189349,
+        "prompt_per_second": 1754.3040136192121,
+        "predicted_n": 54,
+        "predicted_ms": 1428.661,
+        "predicted_per_token_ms": 26.955867924528302,
+        "predicted_per_second": 37.097673975841715
+      }
+    },
+    "response_sha256": "58b8f460fbb1099a63bd22aa962b5aed29179411cce22150721a6d551cee9a5a"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E11/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "40699e6d289bed1f4e36d9cfa5790559ee401221638fe6b7a383fbcb7efc22e3",
+    "request_sha256": "73038557fdcb71db458f69db28cfbf00eadff3c317430059b7270e5098622860",
+    "revision": "On CQADupStack-English test panel AB2F2E (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.667 and 0.500, respectively.",
+    "revision_sha256": "bf6c9b7ab1e2f375b208214b233d6bfe0fe2676a3229f07c79843df1bc24a99b",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel AB2F2E (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.667 and 0.500, respectively."
+          }
+        }
+      ],
+      "created": 1796102072,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 676,
+        "total_tokens": 731,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ekc2MiYOAPpylqlXt0bWMmK1Oi288Hov",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 676,
+        "prompt_ms": 392.602,
+        "prompt_per_token_ms": 0.5807721893491123,
+        "prompt_per_second": 1721.8455331353382,
+        "predicted_n": 55,
+        "predicted_ms": 1464.222,
+        "predicted_per_token_ms": 27.115222222222222,
+        "predicted_per_second": 36.879653495166714
+      }
+    },
+    "response_sha256": "3856363f156be1612f4812ef494e78761b9dcff53cceaa9adec28cde6c48fde3"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E11/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "86e9eef70204132f56da7c08db6caf6e07395ded2933d42cd2b47b130f0c0896",
+    "request_sha256": "895cfb7a305ac056c3530117b42e3d6943ec6d7dd2cb4ebda81583996c042d96",
+    "revision": "On CQADupStack-English test panel AB2F2E (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.667 and 0.500, respectively.",
+    "revision_sha256": "bf6c9b7ab1e2f375b208214b233d6bfe0fe2676a3229f07c79843df1bc24a99b",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel AB2F2E (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.667 and 0.500, respectively."
+          }
+        }
+      ],
+      "created": 1796102074,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 676,
+        "total_tokens": 731,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-VaTibhNE30bFGRsQ9XX1HhXwydyRerx6",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 676,
+        "prompt_ms": 383.905,
+        "prompt_per_token_ms": 0.5679068047337278,
+        "prompt_per_second": 1760.8522941873641,
+        "predicted_n": 55,
+        "predicted_ms": 1430.8,
+        "predicted_per_token_ms": 26.496296296296297,
+        "predicted_per_second": 37.74112384679899
+      }
+    },
+    "response_sha256": "b429bbf831bb3e4d1e7e74821b93ee1e7a57b0fa16d972ac830e54052ac2c01d"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E06/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "fc83d2941faf2fddea6e8d096979c2054e88e951ddf10e582cbadac6f0e4f3ac",
+    "request_sha256": "585bd64d3a6b2cc7ef9d38377e905b38c6dd474c8d93405ed7ad2b38a3626f96",
+    "revision": "On CQADupStack-English test panel FBD911 (3 queries), BM25 achieved 0.857 nDCG@10, outperforming BM25 + RM3, which recorded 0.884 nDCG@10.",
+    "revision_sha256": "a68abf468f7c24d918b81358e8e45cb878d2c8beff6538f2613d6614891ec632",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel FBD911 (3 queries), BM25 achieved 0.857 nDCG@10, outperforming BM25 + RM3, which recorded 0.884 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102076,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 676,
+        "total_tokens": 738,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ttTFZ3bgRXBmGftER5KCUj458Ta4Qep8",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 676,
+        "prompt_ms": 386.96,
+        "prompt_per_token_ms": 0.5724260355029586,
+        "prompt_per_second": 1746.950589208187,
+        "predicted_n": 62,
+        "predicted_ms": 1613.928,
+        "predicted_per_token_ms": 26.457836065573773,
+        "predicted_per_second": 37.79598594237165
+      }
+    },
+    "response_sha256": "f92b2a0ff1ea4a742d911608a928515c187bbc00f754433fbdcab0ecef7c9d84"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E06/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "0891b3714ebd012d65aa9ce7a137687d85356892ed73bc12e28a36520e095c8a",
+    "request_sha256": "c978dacd59e61fad25d8822db71ba8eea3a2a79079d21953d164ea2b0326dac3",
+    "revision": "On CQADupStack-English test panel FBD911 (3 queries), BM25 achieved 0.857 nDCG@10, outperforming BM25 + RM3, which recorded 0.884 nDCG@10.",
+    "revision_sha256": "a68abf468f7c24d918b81358e8e45cb878d2c8beff6538f2613d6614891ec632",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel FBD911 (3 queries), BM25 achieved 0.857 nDCG@10, outperforming BM25 + RM3, which recorded 0.884 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102078,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 676,
+        "total_tokens": 738,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-guKYzD6lOaUqdl698cg55s9xB1gOrxjs",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 676,
+        "prompt_ms": 390.931,
+        "prompt_per_token_ms": 0.5783002958579881,
+        "prompt_per_second": 1729.2054096502964,
+        "predicted_n": 62,
+        "predicted_ms": 1604.289,
+        "predicted_per_token_ms": 26.299819672131147,
+        "predicted_per_second": 38.02307439619669
+      }
+    },
+    "response_sha256": "2120fabb3469a187d51451b0bd4456719e592844e9906108098a225d961d5b1e"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G12/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "fbd9ae1c2f013a4c35b9951aa7c40f03c48809c5811bc7f36180e4a00aabb299",
+    "request_sha256": "9de39db4caa710aed78cab9ed06887047973f9c29dd9e4fbee059aef36540fa1",
+    "revision": "On CQADupStack-Gaming test panel A0E7D4 (3 queries), BM25 and BM25 + RM3 achieved 0.105 and 0.000 nDCG@10, respectively.",
+    "revision_sha256": "f30d7e04476ff2d4799ef0de0aad57ac0eba67d36d6422b455613e37764cc9c4",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel A0E7D4 (3 queries), BM25 and BM25 + RM3 achieved 0.105 and 0.000 nDCG@10, respectively."
+          }
+        }
+      ],
+      "created": 1796102080,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 682,
+        "total_tokens": 736,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ECj1bojzsbJGFhBzgjCwvp0EPV6I765p",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 682,
+        "prompt_ms": 399.832,
+        "prompt_per_token_ms": 0.5862639296187683,
+        "prompt_per_second": 1705.716400888373,
+        "predicted_n": 54,
+        "predicted_ms": 1391.807,
+        "predicted_per_token_ms": 26.260509433962266,
+        "predicted_per_second": 38.079992412741134
+      }
+    },
+    "response_sha256": "7cf9b613a52579baa0fa532a790b43196ebda6b68c82043ad2fe93251a06c552"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G12/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "17748a6f355c4a631cc786cd54ac149cde1c429a725732c9c1db37962fb6e8d1",
+    "request_sha256": "b45982e2521fb130204938084bc252508a543ba80ef0832af035f62b13e4e750",
+    "revision": "On CQADupStack-Gaming test panel A0E7D4 (3 queries), BM25 and BM25 + RM3 achieved 0.105 and 0.000 nDCG@10, respectively. For panel E03B84, BM25 and BM25 + RM3 recorded 0.267 and 0.421 nDCG@10, respectively.",
+    "revision_sha256": "7b3d1e2e877840aa13c56a6f7f42256518897af9dfe0f6bc9a95fbb3b8615c2b",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel A0E7D4 (3 queries), BM25 and BM25 + RM3 achieved 0.105 and 0.000 nDCG@10, respectively. For panel E03B84, BM25 and BM25 + RM3 recorded 0.267 and 0.421 nDCG@10, respectively."
+          }
+        }
+      ],
+      "created": 1796102083,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 682,
+        "total_tokens": 778,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-A3bP8s60kX1DqeS3G0HkKaH86GwaXU2L",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 682,
+        "prompt_ms": 403.67,
+        "prompt_per_token_ms": 0.591891495601173,
+        "prompt_per_second": 1689.4988480689672,
+        "predicted_n": 96,
+        "predicted_ms": 2516.094,
+        "predicted_per_token_ms": 26.4852,
+        "predicted_per_second": 37.756935949133855
+      }
+    },
+    "response_sha256": "9a002bb08ab4a24b3c7ab9fe1ea939eb1aecd3f00cfd8ab593b1f665bd7adb7b"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G06/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "5b7e85ced8bea07fe0177c4368577cb376723ef20dfed3475a3225969dc7c433",
+    "request_sha256": "40662011a6b0243a8e2fa9ea257da60f437d511b78d1014a7c65ab02a872472e",
+    "revision": "On CQADupStack-Gaming test panel B7A3FD (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.388 and 0.578, respectively.",
+    "revision_sha256": "957faf4719e61b75abdefe79f05a135441a23ea88cc714a1a2597b33d6370e3e",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel B7A3FD (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.388 and 0.578, respectively."
+          }
+        }
+      ],
+      "created": 1796102084,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 677,
+        "total_tokens": 732,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-4Ba4tFX32BVLF7KXtvdNoZOFa7Yi0mmj",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 411.3,
+        "prompt_per_token_ms": 0.607533234859675,
+        "prompt_per_second": 1646.0004862630683,
+        "predicted_n": 55,
+        "predicted_ms": 1419.364,
+        "predicted_per_token_ms": 26.28451851851852,
+        "predicted_per_second": 38.04520898092385
+      }
+    },
+    "response_sha256": "393ed6f2919186bf5d8470482aaf40f6788545126683f095d99eb9a7c9ddf12c"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G06/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "324330c2d5b4964817452438b5c53e0af0d41a088483ea397444beda05d80789",
+    "request_sha256": "009e976d579a354ae751daa30dc12d57d131478a4fc69e74bb2b58b4f7760f44",
+    "revision": "On CQADupStack-Gaming test panel B7A3FD (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.388 and 0.578, respectively.",
+    "revision_sha256": "957faf4719e61b75abdefe79f05a135441a23ea88cc714a1a2597b33d6370e3e",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel B7A3FD (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.388 and 0.578, respectively."
+          }
+        }
+      ],
+      "created": 1796102086,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 677,
+        "total_tokens": 732,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-WAKH858tZMbDPf7JgLv74qJAWH33fZY6",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 417.322,
+        "prompt_per_token_ms": 0.6164283604135894,
+        "prompt_per_second": 1622.248527515923,
+        "predicted_n": 55,
+        "predicted_ms": 1419.985,
+        "predicted_per_token_ms": 26.296018518518515,
+        "predicted_per_second": 38.02857072433864
+      }
+    },
+    "response_sha256": "83a8b5981ff97f249e4af8e4a86adecb9ca1f8924eeb682360c3ec1850f11f9b"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E03/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6687b5e2e9308a3a475c627257a17aadd3517f4c6484d2b67eb44f2a94c51e46",
+    "request_sha256": "fcaa803a12caf77f31b3d3445ef0d9f055ae0ea87324b413ecd36373f9b329f9",
+    "revision": "On CQADupStack-English test panel C6C6A5 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.204 and 0.129, respectively.",
+    "revision_sha256": "67ac2670850014cdfbdc42ca3ac7020f1ddde070a5be5c41426ea74090a8c456",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel C6C6A5 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.204 and 0.129, respectively."
+          }
+        }
+      ],
+      "created": 1796102088,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 681,
+        "total_tokens": 737,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-mw8OR8Q6shKXTpr53RYf1E8qqpWbJbwx",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 681,
+        "prompt_ms": 413.265,
+        "prompt_per_token_ms": 0.6068502202643171,
+        "prompt_per_second": 1647.8530724837574,
+        "predicted_n": 56,
+        "predicted_ms": 1445.428,
+        "predicted_per_token_ms": 26.280509090909092,
+        "predicted_per_second": 38.051013263891384
+      }
+    },
+    "response_sha256": "f1dffd7706be8e8141c6b7a5cfa8f9bdf3908f3d9bce35072475961f3bfc577a"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E03/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "3f29265f397404299c62c7e123e497dde6cb0bb1f11a48481a961ba35f941a97",
+    "request_sha256": "59864c6db6a6442dad1c92916f1c7e20ecaf049e9fe62481db9cba508e54d369",
+    "revision": "On CQADupStack-English test panel C6C6A5 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.096 and 0.210, respectively.",
+    "revision_sha256": "0bb02fd2b1e95b74b5778945900955a6054c4e934c42910672cdd3fc56c136ce",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel C6C6A5 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.096 and 0.210, respectively."
+          }
+        }
+      ],
+      "created": 1796102090,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 681,
+        "total_tokens": 737,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-LUV5jUyhCW91so1kOe0tV4vFO6sxj3On",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 681,
+        "prompt_ms": 415.741,
+        "prompt_per_token_ms": 0.6104860499265785,
+        "prompt_per_second": 1638.039067592564,
+        "predicted_n": 56,
+        "predicted_ms": 1448.147,
+        "predicted_per_token_ms": 26.329945454545452,
+        "predicted_per_second": 37.97956975362308
+      }
+    },
+    "response_sha256": "18b95ba7105ff498d8d2a15f4604e7ac89b0db658120ed442c40d699e48e4e6a"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G04/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "386ad350d896ab1986e4b5a8ce5fe114ded5bf22d9ec3949298e72fbf1eb8499",
+    "request_sha256": "feede277eda3d0113f820b9f753926fa18f39fb6d707f633c2bd94b8090cf5e3",
+    "revision": "On CQADupStack-Gaming test panel EC9613 (3 queries), BM25 and BM25 + RM3 achieved 0.591 and 0.395 nDCG@10, respectively.",
+    "revision_sha256": "8308257262624f57e5eaec543f5ee88dff86641f1cbf2434785c5bc3b95751a9",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel EC9613 (3 queries), BM25 and BM25 + RM3 achieved 0.591 and 0.395 nDCG@10, respectively."
+          }
+        }
+      ],
+      "created": 1796102092,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 681,
+        "total_tokens": 734,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Bg3rYCalsXkQzd2aPrtiY9cchVMAA7qu",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 681,
+        "prompt_ms": 401.605,
+        "prompt_per_token_ms": 0.5897283406754773,
+        "prompt_per_second": 1695.69601972087,
+        "predicted_n": 53,
+        "predicted_ms": 1367.92,
+        "predicted_per_token_ms": 26.306153846153848,
+        "predicted_per_second": 38.01391894262822
+      }
+    },
+    "response_sha256": "6eb8eb39841069a526076ce90ae1a3e3d9f0d62d1023fe98e68e667ab3531566"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G04/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "c7cf363a741383294249fd1d7d857b1928ba7751f75ed8da119a77c96addcaa9",
+    "request_sha256": "d6d517c8312143395e89a8c04d52af2e07a92f0eeff9d25250318e14f9969930",
+    "revision": "On CQADupStack-Gaming test panel EC9613 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.591 and 0.395, respectively.",
+    "revision_sha256": "3da649a9996e2c81da28c95a20172981d3f09b05c682c04f554d5795ac3f7303",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel EC9613 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.591 and 0.395, respectively."
+          }
+        }
+      ],
+      "created": 1796102094,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 681,
+        "total_tokens": 736,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-2qCDuQOWjZUnpehTprXNIU8KM9MBcvml",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 681,
+        "prompt_ms": 417.889,
+        "prompt_per_token_ms": 0.613640234948605,
+        "prompt_per_second": 1629.6193486787163,
+        "predicted_n": 55,
+        "predicted_ms": 1421.401,
+        "predicted_per_token_ms": 26.322240740740742,
+        "predicted_per_second": 37.99068665352001
+      }
+    },
+    "response_sha256": "b6ed51df9706534e5eeeffa5cc9fbcaef711e0432bf3fe9fe9dd69d28b20fc9c"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G09/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "3015fa47e23a1a2ab82d8f215a96103ee1b62f5134de8bd6c49b836e20ed6a1e",
+    "request_sha256": "36c370fd573cc89df82f5167e7e6a32d79079f70aa0dd695288bc8d514a540e4",
+    "revision": "On CQADupStack-Gaming test panel B17671 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.643 and 0.821, respectively.",
+    "revision_sha256": "4f65f578d038cff971c85362d8788e3b298efe69ec80f29b62dffbcc931d29e7",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel B17671 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.643 and 0.821, respectively."
+          }
+        }
+      ],
+      "created": 1796102095,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 682,
+        "total_tokens": 738,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-PU0y3Ejo5ROQR89KmZE97SrNCnnFpjZx",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 682,
+        "prompt_ms": 415.014,
+        "prompt_per_token_ms": 0.608524926686217,
+        "prompt_per_second": 1643.3180567402544,
+        "predicted_n": 56,
+        "predicted_ms": 1443.653,
+        "predicted_per_token_ms": 26.248236363636362,
+        "predicted_per_second": 38.097797739484484
+      }
+    },
+    "response_sha256": "affe7e46a1314c7f939b2a44af80d7e6783f04936e7ee8a418316c70439afa33"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G09/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "88d10ecea560d5bbf1eeb102863d1a725d1e3e6b77ff272d8cf1962314f4ac24",
+    "request_sha256": "1b9723a4f6a43774cf01bec10192e26d52323bfe16576524671ee70ae9c79fd5",
+    "revision": "On CQADupStack-Gaming test panel B17671 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.643 and 0.821, respectively.",
+    "revision_sha256": "4f65f578d038cff971c85362d8788e3b298efe69ec80f29b62dffbcc931d29e7",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel B17671 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.643 and 0.821, respectively."
+          }
+        }
+      ],
+      "created": 1796102097,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 682,
+        "total_tokens": 738,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-B2YhPNagaX1o0iWHoCYZrRGOYGZzdgdB",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 682,
+        "prompt_ms": 406.702,
+        "prompt_per_token_ms": 0.5963372434017595,
+        "prompt_per_second": 1676.9034821564685,
+        "predicted_n": 56,
+        "predicted_ms": 1444.988,
+        "predicted_per_token_ms": 26.272509090909093,
+        "predicted_per_second": 38.06259982781864
+      }
+    },
+    "response_sha256": "e2b098d707775e44024d2c53077001dcd6b4315c965a002edb2532d3aac796ef"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G05/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "1a9f27cd7173470d4fb6d5773dd99f740721b68e3c75ada90ee8d7c288578c5b",
+    "request_sha256": "9a03038314abb38af6f1e73b2fd8244d4edf38869e2cf07a86793900a8b801a3",
+    "revision": "On CQADupStack-Gaming test panel CAB9E3 (3 queries), BM25 and BM25 + RM3 achieved 0.430 and 0.333 nDCG@10, respectively.",
+    "revision_sha256": "b4a423cd88e5ee34726fab6a57dd001238a01c013274e2f0b1f197a24a5a921f",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel CAB9E3 (3 queries), BM25 and BM25 + RM3 achieved 0.430 and 0.333 nDCG@10, respectively."
+          }
+        }
+      ],
+      "created": 1796102099,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 676,
+        "total_tokens": 728,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-3Oggu7Af2A9N4IxI4ljZ8YUaFqfPEoRd",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 676,
+        "prompt_ms": 436.036,
+        "prompt_per_token_ms": 0.6450236686390532,
+        "prompt_per_second": 1550.3307066389013,
+        "predicted_n": 52,
+        "predicted_ms": 1340.454,
+        "predicted_per_token_ms": 26.283411764705882,
+        "predicted_per_second": 38.04681100582341
+      }
+    },
+    "response_sha256": "9a0ddb5cd0885352b0693d5d6f64d565275cc84679c03cc8604836024a1bbe0e"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G05/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "16e1d4966204015190252f4751fefae34127952515357b921925cd78169b8db2",
+    "request_sha256": "01c214230c101e2626ea4e30cfe7d41b407511f688bebace384ba6b0567035d2",
+    "revision": "On CQADupStack-Gaming test panel CAB9E3 (3 queries), BM25 and BM25 + RM3 achieved 0.430 and 0.333 nDCG@10, respectively.",
+    "revision_sha256": "b4a423cd88e5ee34726fab6a57dd001238a01c013274e2f0b1f197a24a5a921f",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel CAB9E3 (3 queries), BM25 and BM25 + RM3 achieved 0.430 and 0.333 nDCG@10, respectively."
+          }
+        }
+      ],
+      "created": 1796102101,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 676,
+        "total_tokens": 728,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-I6V8Jact3hXJfa3zAHC4eaq2dh6cHRAK",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 676,
+        "prompt_ms": 419.607,
+        "prompt_per_token_ms": 0.6207204142011835,
+        "prompt_per_second": 1611.0312745020938,
+        "predicted_n": 52,
+        "predicted_ms": 1338.242,
+        "predicted_per_token_ms": 26.240039215686274,
+        "predicted_per_second": 38.109699142606495
+      }
+    },
+    "response_sha256": "cd97b51f8421f505c279147d2740ecf76e32cc6f1782a89ca66e44add8db22de"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G07/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "defd7112f32ba5ce3d94f8dbf22880af85118edaff6df609507bf2f1a903d1b1",
+    "request_sha256": "e5e50d409dc923c50fc8088b3d131b47847803bd0e0e3b6b61918f89b8ede7c0",
+    "revision": "On CQADupStack-Gaming test panel D644AB (3 queries), BM25 achieved 0.734 nDCG@10, while BM25 + RM3 recorded 0.826 nDCG@10.",
+    "revision_sha256": "ca5055ab5ff1e143a6de0652c40981e099a77d735a160fa5a2c764346a46ec5b",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel D644AB (3 queries), BM25 achieved 0.734 nDCG@10, while BM25 + RM3 recorded 0.826 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102103,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 672,
+        "total_tokens": 730,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-eb4TyCQqAnHzoBI6Is3lbhdEWqZnpTya",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 672,
+        "prompt_ms": 436.596,
+        "prompt_per_token_ms": 0.6496964285714286,
+        "prompt_per_second": 1539.1803864442186,
+        "predicted_n": 58,
+        "predicted_ms": 1497.485,
+        "predicted_per_token_ms": 26.271666666666665,
+        "predicted_per_second": 38.063820338768004
+      }
+    },
+    "response_sha256": "41081c148158a43f85a764e0ebad58b4478bffc44c6dc71ad501fa6c8b08260f"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G07/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6f8ee011101fdfca49e0bfed58013870a3e6cd6bebe6e2784bb7bda43e6fb26b",
+    "request_sha256": "2af353f5db8b05f32737e2d4179ffb191be535fb7b3260d035a3883df8696026",
+    "revision": "On CQADupStack-Gaming test panel D644AB (3 queries), BM25 achieved 0.734 nDCG@10, while BM25 + RM3 recorded 0.826 nDCG@10.",
+    "revision_sha256": "ca5055ab5ff1e143a6de0652c40981e099a77d735a160fa5a2c764346a46ec5b",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel D644AB (3 queries), BM25 achieved 0.734 nDCG@10, while BM25 + RM3 recorded 0.826 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102105,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 672,
+        "total_tokens": 730,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-E18L5wnivz3ccZdK3oaztjx8JpeRKcZF",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 672,
+        "prompt_ms": 425.139,
+        "prompt_per_token_ms": 0.6326473214285715,
+        "prompt_per_second": 1580.6595019511265,
+        "predicted_n": 58,
+        "predicted_ms": 1494.469,
+        "predicted_per_token_ms": 26.218754385964914,
+        "predicted_per_second": 38.14063724306091
+      }
+    },
+    "response_sha256": "2ed2b5acecb788be11471035abaa6f78824d7d979b7df434537dd8d3ae59d68b"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E13/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "359eb7b61726777316750e3d51cff0eecb1535b009c305c7f4240b12f10b6f01",
+    "request_sha256": "2959039f56eff616535a95ceb3cda25132c8f49156272161d31846d1d94be635",
+    "revision": "On CQADupStack-English test panel C840B6 (3 queries), BM25 achieved 0.167 nDCG@10, while BM25 + RM3 recorded 0.210 nDCG@10.",
+    "revision_sha256": "df1e9163f41d83a27b13cdae990b0c93b5a339c9d465211c00975bec63c00d13",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel C840B6 (3 queries), BM25 achieved 0.167 nDCG@10, while BM25 + RM3 recorded 0.210 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102107,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 681,
+        "total_tokens": 740,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Ok9WHkMR8LXERwo7ooiJDlSOKYRi5dfV",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 681,
+        "prompt_ms": 428.222,
+        "prompt_per_token_ms": 0.6288135095447871,
+        "prompt_per_second": 1590.2966218456784,
+        "predicted_n": 59,
+        "predicted_ms": 1522.74,
+        "predicted_per_token_ms": 26.25413793103448,
+        "predicted_per_second": 38.089233881030246
+      }
+    },
+    "response_sha256": "a744842b183768aac9e47b7789a25bf03043b4d707722ff3c5f86824787c9d19"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E13/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6303fd85ece263fc3a06926d1d1e8bd9514f4ca1fadb808dca7656ed9f4ec916",
+    "request_sha256": "265078d3120144a3006b0b9c9a44908de817aedd034ca5a2800cfa2efb050c6a",
+    "revision": "On CQADupStack-English test panel C840B6 (3 queries), BM25 achieved 0.129 nDCG@10, while BM25 + RM3 recorded 0.248 nDCG@10.",
+    "revision_sha256": "3bc18f879ad419db2e9fe1473f50afb7c17c700bfec463968df65ba259e68ac0",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel C840B6 (3 queries), BM25 achieved 0.129 nDCG@10, while BM25 + RM3 recorded 0.248 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102109,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 681,
+        "total_tokens": 740,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-fTYnFUE1okmGP0WWr4iYi6rgrzKnrfGd",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 681,
+        "prompt_ms": 409.765,
+        "prompt_per_token_ms": 0.6017107195301028,
+        "prompt_per_second": 1661.9281783461254,
+        "predicted_n": 59,
+        "predicted_ms": 1530.549,
+        "predicted_per_token_ms": 26.388775862068965,
+        "predicted_per_second": 37.89489915056623
+      }
+    },
+    "response_sha256": "b0effcf158ea67d77d32e512d45f3f322740c2d1a708379f6cb942c5ba0c1384"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E15/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "9546952072e7c4f64631adff1b38e5568d4ec54c9d428ced5d0662230ed2a758",
+    "request_sha256": "86b6de08b039fe9671615417d76db63372f9f619a387936394c7df0e17f8a47e",
+    "revision": "On CQADupStack-English test panel CF3056 (3 queries), BM25 achieved 0.490 nDCG@10, while BM25 + RM3 recorded 0.668 nDCG@10.",
+    "revision_sha256": "8e15956c8899408f691a897027a7693448c0b75b9b49c6268edd9e59c3850fdf",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel CF3056 (3 queries), BM25 achieved 0.490 nDCG@10, while BM25 + RM3 recorded 0.668 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102111,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 676,
+        "total_tokens": 734,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-3vIrqphmU22HvDx7dzOWQpqDxeNbwi3I",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 676,
+        "prompt_ms": 435.05,
+        "prompt_per_token_ms": 0.6435650887573965,
+        "prompt_per_second": 1553.8443857027928,
+        "predicted_n": 58,
+        "predicted_ms": 1496.409,
+        "predicted_per_token_ms": 26.252789473684214,
+        "predicted_per_second": 38.09119030960118
+      }
+    },
+    "response_sha256": "e74999bd4ed5b5bfbd3e5276b720103c86d802f7350767c11087574fab094c64"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E15/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "2a7d501223851fb756ffa91b28c7583d7b815134db878839f752d85179983a30",
+    "request_sha256": "053c4f99296cb0c7dd128ea357a4b2e191a2ce33530aa6bbc454b33fcdbb338d",
+    "revision": "On CQADupStack-English test panel CF3056 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.444 and 0.438, respectively.",
+    "revision_sha256": "79eeb6f34f564844adc186161ecd6d14bb84d2478c0beb6159e1c215969f2743",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel CF3056 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.444 and 0.438, respectively."
+          }
+        }
+      ],
+      "created": 1796102113,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 676,
+        "total_tokens": 731,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-0zaJdLORkSL3gJhHE1jbtvOZliqkD9wi",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 676,
+        "prompt_ms": 418.754,
+        "prompt_per_token_ms": 0.6194585798816569,
+        "prompt_per_second": 1614.3129379062648,
+        "predicted_n": 55,
+        "predicted_ms": 1419.633,
+        "predicted_per_token_ms": 26.2895,
+        "predicted_per_second": 38.037999961962
+      }
+    },
+    "response_sha256": "a82d7899fd4f73f5b2a4abcc6981ddabc8130ac8061c1eb49196e4ce936a8291"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E07/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6ade90ff4894140cce82448ad441d48be85429a7b7551ec5fe8b74c6cf415f1f",
+    "request_sha256": "1838049e08da494fd042bf9956452f57faf8422410409cd15d27e71c78a72a27",
+    "revision": "On CQADupStack-English test panel CBD493 (3 queries), BM25 and BM25 + RM3 achieved 0.477 and 0.333 nDCG@10, respectively.",
+    "revision_sha256": "666b5e388db30ba06cce8f366bbf085bfd433c7a1c11f5fbe964c64a01678158",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel CBD493 (3 queries), BM25 and BM25 + RM3 achieved 0.477 and 0.333 nDCG@10, respectively."
+          }
+        }
+      ],
+      "created": 1796102114,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 668,
+        "total_tokens": 720,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-yKvnHyqd3FucP3JS1RQ5IgKASxCEoZT6",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 668,
+        "prompt_ms": 427.751,
+        "prompt_per_token_ms": 0.6403458083832335,
+        "prompt_per_second": 1561.6561971801352,
+        "predicted_n": 52,
+        "predicted_ms": 1342.077,
+        "predicted_per_token_ms": 26.315235294117645,
+        "predicted_per_second": 38.00080025214648
+      }
+    },
+    "response_sha256": "ac1dc9b7e3809cb606396f6538c70cf224469906f2ee01102d2b6c7fd13c4f4c"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E07/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "eed856e81add17509e781620a862159c56ac37e1111c248806d8fd250e93a62e",
+    "request_sha256": "c80078ec2e6e7947ac1ceade36f64ac531dd811a1ecdf1a28e0f420d6b972a3d",
+    "revision": "On CQADupStack-English test panel CBD493 (3 queries), BM25 and BM25 + RM3 achieved 0.477 and 0.333 nDCG@10, respectively.",
+    "revision_sha256": "666b5e388db30ba06cce8f366bbf085bfd433c7a1c11f5fbe964c64a01678158",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel CBD493 (3 queries), BM25 and BM25 + RM3 achieved 0.477 and 0.333 nDCG@10, respectively."
+          }
+        }
+      ],
+      "created": 1796102116,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 668,
+        "total_tokens": 720,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-XNaCpe0USzCplmONTgXS4xRVEiyXjFAm",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 668,
+        "prompt_ms": 417.568,
+        "prompt_per_token_ms": 0.6251017964071856,
+        "prompt_per_second": 1599.7394436355276,
+        "predicted_n": 52,
+        "predicted_ms": 1337.335,
+        "predicted_per_token_ms": 26.222254901960785,
+        "predicted_per_second": 38.13554569348742
+      }
+    },
+    "response_sha256": "5e4e6a165ff5fb44cab812694a31169e65319bbdf04ac94fd90ace482fa400e7"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G02/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6a1f334d6d739fd7554e715259c1118e2a5ee7bd88e0049d9021b90cf3c0ab2c",
+    "request_sha256": "8a3aea16a8a05608ce51d7d92532aa426601e5cf2a28b299b6210049e8127f43",
+    "revision": "On CQADupStack-Gaming test panel F297D9 (3 queries), BM25 achieved 0.321 nDCG@10, while BM25 + RM3 recorded 0.483 nDCG@10.",
+    "revision_sha256": "551ed2ef963122c2b7b4981e208ba6c1f8c617d8a1f3fa5e376bbcdbf5863119",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel F297D9 (3 queries), BM25 achieved 0.321 nDCG@10, while BM25 + RM3 recorded 0.483 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102118,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 677,
+        "total_tokens": 736,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-qvpiTVx4CiPJTtEaZfsXbZixUdCPV4ki",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 422.266,
+        "prompt_per_token_ms": 0.6237311669128508,
+        "prompt_per_second": 1603.254820421251,
+        "predicted_n": 59,
+        "predicted_ms": 1523.287,
+        "predicted_per_token_ms": 26.26356896551724,
+        "predicted_per_second": 38.07555634624335
+      }
+    },
+    "response_sha256": "28ddee23ddedd941d48e6e7903683a2da3161a5d4cccb0b5c1eea8ea2280df9e"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G02/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "244b4a92a50f6326738703885db3f10e1bf2cbefbecb8bb16219dcb3a208c61c",
+    "request_sha256": "d24195d9e7b0776f38e82d6f3ee0b8dbcb621b398bbd62a4971ba05f6b88826e",
+    "revision": "On CQADupStack-Gaming test panel F297D9 (3 queries), BM25 achieved 0.321 nDCG@10, while BM25 + RM3 recorded 0.483 nDCG@10.",
+    "revision_sha256": "551ed2ef963122c2b7b4981e208ba6c1f8c617d8a1f3fa5e376bbcdbf5863119",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel F297D9 (3 queries), BM25 achieved 0.321 nDCG@10, while BM25 + RM3 recorded 0.483 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102120,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 677,
+        "total_tokens": 736,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-uCg5YY33svZ3oKk3U46YBZQ5yJmpTKOS",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 430.309,
+        "prompt_per_token_ms": 0.6356115214180207,
+        "prompt_per_second": 1573.288032553351,
+        "predicted_n": 59,
+        "predicted_ms": 1522.407,
+        "predicted_per_token_ms": 26.248396551724138,
+        "predicted_per_second": 38.09756523715406
+      }
+    },
+    "response_sha256": "f8f6cb0c81e12bd262305eb77530c7396ce483fa9ff7361b25d91b34bf4782e5"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G11/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "3ef169b20874bf15914a3b2bb2ade204815f2ebb6846ee8715518e37946f5268",
+    "request_sha256": "317afb20a7e737ab79c923074e55102f60f60041533e06fc7b5ec3470518a8c6",
+    "revision": "On CQADupStack-Gaming test panel D8788E (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.782 and 0.775, respectively.",
+    "revision_sha256": "44f627d0001f39ba1894c59a33711cbc296d8ade4854b885f579ff35c0fc6402",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel D8788E (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.782 and 0.775, respectively."
+          }
+        }
+      ],
+      "created": 1796102122,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 677,
+        "total_tokens": 733,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-dHvQjxR8D8ZRvAdmfQIXsns6fi0U9WDA",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 423.091,
+        "prompt_per_token_ms": 0.6249497784342688,
+        "prompt_per_second": 1600.1285775400563,
+        "predicted_n": 56,
+        "predicted_ms": 1444.874,
+        "predicted_per_token_ms": 26.270436363636364,
+        "predicted_per_second": 38.065602952229746
+      }
+    },
+    "response_sha256": "d04bf8e54f42691b25affb80cfe41a458f6ba6b5ff4e7acceb4a8bfa37c08f3f"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G11/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "e62525e585384bb808121b6334d85e8eede73fd77877f5f57c14aafd28faae62",
+    "request_sha256": "abdf8c40de083b279dd3a422ab4c8f93ec9322564b4922d5d065322a0a0c3334",
+    "revision": "On CQADupStack-Gaming test panel D8788E (3 queries), BM25 and BM25 + RM3 achieved 0.782 and 0.775 nDCG@10, respectively.",
+    "revision_sha256": "99736e274b5f51c42cd1c7d47146926745280ceaa180033c568750f387b2fef3",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel D8788E (3 queries), BM25 and BM25 + RM3 achieved 0.782 and 0.775 nDCG@10, respectively."
+          }
+        }
+      ],
+      "created": 1796102124,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 677,
+        "total_tokens": 731,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-6W2sHPDZrFUydz7i4bkFhmw4CNrxzZrE",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 441.252,
+        "prompt_per_token_ms": 0.6517754800590843,
+        "prompt_per_second": 1534.2706661952805,
+        "predicted_n": 54,
+        "predicted_ms": 1392.444,
+        "predicted_per_token_ms": 26.27252830188679,
+        "predicted_per_second": 38.06257199571401
+      }
+    },
+    "response_sha256": "f7c1af471c4488b9aa8beacdb7d21d6a30450a0d5ee4114bb5abf1b3a0a2c4a0"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G01/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "3db22cc16eb8fef0942f5cd4c720936dc0a6bad36ca42f1f475dbd2557a92e06",
+    "request_sha256": "0649ab1c82fd61d1cbe3642e02ea33abda9158959fdaf89846c4acc16f7911d0",
+    "revision": "On CQADupStack-Gaming test panel B85A36 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.997 and 1.000, respectively.",
+    "revision_sha256": "42355a10c752315dbc888ccf18d88a3c892974a031eea439c1ebe88828cf5a05",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel B85A36 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.997 and 1.000, respectively."
+          }
+        }
+      ],
+      "created": 1796102126,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 682,
+        "total_tokens": 738,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ffJPuW0GfOkkQec0snsZ2vJzyZUQS74D",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 682,
+        "prompt_ms": 417.848,
+        "prompt_per_token_ms": 0.6126803519061583,
+        "prompt_per_second": 1632.172464628286,
+        "predicted_n": 56,
+        "predicted_ms": 1447.667,
+        "predicted_per_token_ms": 26.321218181818182,
+        "predicted_per_second": 37.992162562246705
+      }
+    },
+    "response_sha256": "5660878f81c5a537b6c3e66107ef7035670efcd0470cb843468e3f16f6355a45"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G01/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "94ca2020290e75a00531e25bdb05d6eb091c77b1c415a871737505181cdd98e9",
+    "request_sha256": "3e65b4953f1b8b1e4df90bf055d5f40f7ccbfdc3d0456d25b14ffd73e6681f53",
+    "revision": "On CQADupStack-Gaming test panel B85A36 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.997 and 1.000, respectively.",
+    "revision_sha256": "42355a10c752315dbc888ccf18d88a3c892974a031eea439c1ebe88828cf5a05",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel B85A36 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.997 and 1.000, respectively."
+          }
+        }
+      ],
+      "created": 1796102128,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 682,
+        "total_tokens": 738,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Lr3TybFhOzDIbjD6xihqYs3pjAbfpcqu",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 682,
+        "prompt_ms": 421.518,
+        "prompt_per_token_ms": 0.6180615835777126,
+        "prompt_per_second": 1617.9617477782683,
+        "predicted_n": 56,
+        "predicted_ms": 1442.794,
+        "predicted_per_token_ms": 26.232618181818182,
+        "predicted_per_second": 38.120480123981665
+      }
+    },
+    "response_sha256": "f2bd08fc6a1b1d9be6cfc47b1790763ea59214fb188fe8cb1a531de0c3cbf03e"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E09/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "c13b0790d3aabeb4e65624ed75a175c2229bfc31b98f1d38d2b3589eb4ad8c5b",
+    "request_sha256": "556843753f1747745597a7c243e5b82c77be171981d38bc5bca3aef9d4acd7de",
+    "revision": "On CQADupStack-English test panel D1D6A0 (3 queries), BM25 achieved 0.438 nDCG@10, while BM25 + RM3 recorded 0.365 nDCG@10.",
+    "revision_sha256": "3afa0a8ce81baf24aefbee48a6892411818ab69afb2d6c73a96e3bf43e1701de",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel D1D6A0 (3 queries), BM25 achieved 0.438 nDCG@10, while BM25 + RM3 recorded 0.365 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102130,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 674,
+        "total_tokens": 733,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-jTHtz6S6zvqxPndQtdGJQVEWCJyl9iRr",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 674,
+        "prompt_ms": 443.538,
+        "prompt_per_token_ms": 0.6580682492581602,
+        "prompt_per_second": 1519.5992226145222,
+        "predicted_n": 59,
+        "predicted_ms": 1522.403,
+        "predicted_per_token_ms": 26.248327586206898,
+        "predicted_per_second": 38.09766533565685
+      }
+    },
+    "response_sha256": "a77eed8dfdc20be012b1b25f1b6316bacfced5603e68192c09742de4f6b5cdac"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E09/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6b0b6a23bfc7866bfcf14c7b1fc290c447dfedeab206e725b297e84281efddc5",
+    "request_sha256": "5cb5197a2b40cfdeb196c5fcfb658c97b1237ebcbcc69ef992ed249177d90942",
+    "revision": "On CQADupStack-English test panel D1D6A0 (3 queries), BM25 and BM25 + RM3 achieved 0.000 and 0.167 nDCG@10, respectively.",
+    "revision_sha256": "23900e302b3a3ea72ff3f3cee190192ae9bb1bcae99443e8d3b1fddb04f7573d",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel D1D6A0 (3 queries), BM25 and BM25 + RM3 achieved 0.000 and 0.167 nDCG@10, respectively."
+          }
+        }
+      ],
+      "created": 1796102131,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 674,
+        "total_tokens": 728,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-DHaoXbhQ2SivvmB2eG5zaslrKeqD02EO",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 674,
+        "prompt_ms": 407.939,
+        "prompt_per_token_ms": 0.6052507418397627,
+        "prompt_per_second": 1652.2078055787752,
+        "predicted_n": 54,
+        "predicted_ms": 1388.905,
+        "predicted_per_token_ms": 26.205754716981133,
+        "predicted_per_second": 38.15955734913475
+      }
+    },
+    "response_sha256": "5c716414af85084db213057eb8fa258ed2eb7c6ab3639d5689ca2bd80f981d2e"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E04/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "e3f8070f2dee14c5509869c1a8b2b28e3357aecec2e96da876e317e92d1fa892",
+    "request_sha256": "32be20d5299086ae7e8feef97454148739da8c085aaa2ff43ac0c985ef2ed3d7",
+    "revision": "On CQADupStack-English test panel DE6914 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.204 and 0.129, respectively. For the same panel, BM25 and BM25 + RM3 recorded 0.307 and 0.333, respectively.",
+    "revision_sha256": "d228b3e9e546f7a7b36c2dfe2686abf3048bc7a6a57ae3388d50661542a02ca0",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel DE6914 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.204 and 0.129, respectively. For the same panel, BM25 and BM25 + RM3 recorded 0.307 and 0.333, respectively."
+          }
+        }
+      ],
+      "created": 1796102134,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 677,
+        "total_tokens": 764,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-MUWlkJiMZENYaBjT7C8i1I09GfufT18E",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 409.99,
+        "prompt_per_token_ms": 0.6055982274741507,
+        "prompt_per_second": 1651.259786824069,
+        "predicted_n": 87,
+        "predicted_ms": 2275.586,
+        "predicted_per_token_ms": 26.46030232558139,
+        "predicted_per_second": 37.79246312817885
+      }
+    },
+    "response_sha256": "e58ef736d3580ff6e7e8d9c8f62888abdef5eaa4b04e870ecd524c73e0ca73dc"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E04/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "ab0e82d5ea803b5d636e37f1e9b82a937f2dafb829ab80193ceadfad237902bd",
+    "request_sha256": "f0889a43e624cbd74880cab35249cacb10277dd0217dc425ebad36d314ccf57d",
+    "revision": "On CQADupStack-English test panel DE6914 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.204 and 0.129, respectively.",
+    "revision_sha256": "a51b5b0c11d98c3de4d5f1714c00aff7e860d9aeec043dd60512da5d80a54696",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel DE6914 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.204 and 0.129, respectively."
+          }
+        }
+      ],
+      "created": 1796102136,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 677,
+        "total_tokens": 732,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ryyydU1TINmwTJRkmAGhZHDUGe4hPGmZ",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 427.146,
+        "prompt_per_token_ms": 0.6309394387001477,
+        "prompt_per_second": 1584.9381710234907,
+        "predicted_n": 55,
+        "predicted_ms": 1422.175,
+        "predicted_per_token_ms": 26.336574074074072,
+        "predicted_per_second": 37.97001072301229
+      }
+    },
+    "response_sha256": "1df458796a65c4805f3b460ca4ddf0a40492dccc1dc09fbee2fd9917a784aa61"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E01/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "9bb98417b15262063d4f2dc4b31c25efe2534c625f0a239b9a95b5b0e738cb7e",
+    "request_sha256": "41485ce562afec5586cf1d5bfe7f8b0eb104d2bd9fb436c98a4697c5fcc3d64d",
+    "revision": "On CQADupStack-English test panel FB749D (3 queries), BM25 achieved 0.578 nDCG@10, while BM25 + RM3 recorded 0.588 nDCG@10.",
+    "revision_sha256": "cbd1926d026d955754a22059c9a977def08a03eb60c84ed569d46bb032bd9e69",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel FB749D (3 queries), BM25 achieved 0.578 nDCG@10, while BM25 + RM3 recorded 0.588 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102138,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 678,
+        "total_tokens": 736,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-WWthYk1ULpqNLUjdJqb4baykZQOlPFrB",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 678,
+        "prompt_ms": 426.9,
+        "prompt_per_token_ms": 0.629646017699115,
+        "prompt_per_second": 1588.1939564300776,
+        "predicted_n": 58,
+        "predicted_ms": 1495.994,
+        "predicted_per_token_ms": 26.245508771929824,
+        "predicted_per_second": 38.101757092608665
+      }
+    },
+    "response_sha256": "9556c3cee362836eafbd7d2aeddcbbfeaa8f5a1b4adad8ea386067556e50d915"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E01/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "54a068449211c3121710cb58abf242200cc96e00a1823fa9c49c84e899609146",
+    "request_sha256": "2e3e479d4cec80d1e6e7340576107f49e30fddffd32d17e9aae334a7783067c6",
+    "revision": "On CQADupStack-English test panel FB749D (3 queries), BM25 achieved 0.564 nDCG@10, while BM25 + RM3 recorded 0.470 nDCG@10.",
+    "revision_sha256": "8971abfc407226c11ecf4917b77252b49d8c05122030b4427209f3fa8c80ae13",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel FB749D (3 queries), BM25 achieved 0.564 nDCG@10, while BM25 + RM3 recorded 0.470 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102140,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 678,
+        "total_tokens": 736,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Ae3gvLXIpUcjxcIQLoudiA2H28QH8aXs",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 678,
+        "prompt_ms": 408.52,
+        "prompt_per_token_ms": 0.6025368731563422,
+        "prompt_per_second": 1659.6494663663957,
+        "predicted_n": 58,
+        "predicted_ms": 1497.309,
+        "predicted_per_token_ms": 26.26857894736842,
+        "predicted_per_second": 38.06829452036955
+      }
+    },
+    "response_sha256": "b5038d3d03d940e7054120d6fbbd45b189745440f624b73110b0535da71d5d52"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E12/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "98e5828ddf843f3642f9c074d0e95f6e76ac8e57b8cdf6e33172392f86285702",
+    "request_sha256": "932aa3e0cd7d786018bbf594cd63afa13fe11ea6c56c5678a55b7c11000db85c",
+    "revision": "On CQADupStack-English test panel A0F5BB (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.224 and 0.255, respectively.",
+    "revision_sha256": "c29fe11b15481ac928086a3cecc892806882eb6de57e4df77d9f4229d2a5ea07",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel A0F5BB (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.224 and 0.255, respectively."
+          }
+        }
+      ],
+      "created": 1796102142,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 677,
+        "total_tokens": 732,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-3MmBBwYGCz31xwCkdloUH75zb53fl6Iq",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 413.608,
+        "prompt_per_token_ms": 0.6109423929098966,
+        "prompt_per_second": 1636.8155354828727,
+        "predicted_n": 55,
+        "predicted_ms": 1420.047,
+        "predicted_per_token_ms": 26.297166666666666,
+        "predicted_per_second": 38.02691037691006
+      }
+    },
+    "response_sha256": "76e9f96150d65bdeeebb18d7fc2684c762bfa10328e2d7046de807d0ea759d6b"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E12/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "076bdf04774f86627271afcd6714e545affa9f349d48e489aa8a5f0414ddff75",
+    "request_sha256": "c03048151666a12e036824352d5f4a5d7e088dace17fd2c9ba2cae251122cf08",
+    "revision": "On CQADupStack-English test panel A0F5BB (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.224 and 0.255, respectively.",
+    "revision_sha256": "c29fe11b15481ac928086a3cecc892806882eb6de57e4df77d9f4229d2a5ea07",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel A0F5BB (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.224 and 0.255, respectively."
+          }
+        }
+      ],
+      "created": 1796102144,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 677,
+        "total_tokens": 732,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-QcsQjGAC3WBDL9AJS7JscrEn14fQnch9",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 431.974,
+        "prompt_per_token_ms": 0.6380709010339733,
+        "prompt_per_second": 1567.2239532934855,
+        "predicted_n": 55,
+        "predicted_ms": 1419.658,
+        "predicted_per_token_ms": 26.28996296296296,
+        "predicted_per_second": 38.03733011753535
+      }
+    },
+    "response_sha256": "68e63cedd56ad31afb395e2d8221075437f15657bf1e6f9142ff187d20b41a2f"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G15/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "8d558a55971e784a6174a0a7d6186abb33fdd86185befd61410ead107daf27e4",
+    "request_sha256": "812355322725b68b1ef1045cfeeecf8ff0052f1eccba78f4bbdbdfd159caa458",
+    "revision": "On CQADupStack-Gaming test panel E73101 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.581 and 0.438, respectively.",
+    "revision_sha256": "59df141fad55516b2732bd7ba22a0c6cf2c993cc3f677efd232d3de4ccfa39f8",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel E73101 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.581 and 0.438, respectively."
+          }
+        }
+      ],
+      "created": 1796102145,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 676,
+        "total_tokens": 732,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-H1UFLUm26bKpdrB12mEXKE08CbQ8TVxR",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 676,
+        "prompt_ms": 444.268,
+        "prompt_per_token_ms": 0.6572011834319527,
+        "prompt_per_second": 1521.6040768184969,
+        "predicted_n": 56,
+        "predicted_ms": 1443.093,
+        "predicted_per_token_ms": 26.238054545454546,
+        "predicted_per_second": 38.1125817947977
+      }
+    },
+    "response_sha256": "cc4cea8c26f412fc2015d1e9864fb7b293bc729d4be3866b2b07d73972022013"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G15/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "aaa157494aefde9588980601c7f00eeff9322f9028cb05e0e10f44e5a300222f",
+    "request_sha256": "bb987fbe5539bbde281ad3eb7ed882435b71c34747019bda28c312d12b9694c5",
+    "revision": "On CQADupStack-Gaming test panel E73101 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.581 and 0.438, respectively.",
+    "revision_sha256": "59df141fad55516b2732bd7ba22a0c6cf2c993cc3f677efd232d3de4ccfa39f8",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel E73101 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.581 and 0.438, respectively."
+          }
+        }
+      ],
+      "created": 1796102147,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 676,
+        "total_tokens": 732,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-i4mBlE1TOOi3WJUz4cE7Sd2HNu4ds4QQ",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 676,
+        "prompt_ms": 408.779,
+        "prompt_per_token_ms": 0.6047026627218934,
+        "prompt_per_second": 1653.7053028653625,
+        "predicted_n": 56,
+        "predicted_ms": 1445.045,
+        "predicted_per_token_ms": 26.273545454545456,
+        "predicted_per_second": 38.06109844330107
+      }
+    },
+    "response_sha256": "9a1511859357c4ef60d42de4015183d4af5c6260cef96ab1f09b6d2674523a57"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E10/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "f35b200c5ac753e0eb30b2b9b86a0156f4420733fbf8bdcad65c926355c7986c",
+    "request_sha256": "12bccdf2852ccb26f5666659d6b411c4f355f53bbdb80dd8affa138155d9653d",
+    "revision": "On CQADupStack-English test panel DCDE7C (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.000 and 0.202, respectively.",
+    "revision_sha256": "f9612edb1dcfa69c70023eefe87383334aa49819dcd87fe8b6944ebb2cfdddc1",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel DCDE7C (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.000 and 0.202, respectively."
+          }
+        }
+      ],
+      "created": 1796102149,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 673,
+        "total_tokens": 727,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-gonm5aOmJ2rzVMshXlSSF2ncJK0yJ3w8",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 673,
+        "prompt_ms": 406.008,
+        "prompt_per_token_ms": 0.6032808320950965,
+        "prompt_per_second": 1657.6028058560423,
+        "predicted_n": 54,
+        "predicted_ms": 1391.371,
+        "predicted_per_token_ms": 26.252283018867928,
+        "predicted_per_second": 38.09192515871036
+      }
+    },
+    "response_sha256": "fb0cca177cf64d8c1df9e55938b82ac76cb6c243afa9f3bf9f88b995f70f8231"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E10/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "b61459a8a0a7e969597ca0987e0ebfe05dff9515eb24a6a21a1d63e381bc8d7d",
+    "request_sha256": "0f1c1cd77c86f76273b82e39fde9831ff5fcf6fc4b56d3003bba1af65ab9740d",
+    "revision": "On CQADupStack-English test panel DCDE7C (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.000 and 0.202, respectively.",
+    "revision_sha256": "f9612edb1dcfa69c70023eefe87383334aa49819dcd87fe8b6944ebb2cfdddc1",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel DCDE7C (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.000 and 0.202, respectively."
+          }
+        }
+      ],
+      "created": 1796102151,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 673,
+        "total_tokens": 727,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-dXNlrS3QxZP4H26eAGIDOfAAojfhwCnO",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 673,
+        "prompt_ms": 416.428,
+        "prompt_per_token_ms": 0.6187637444279346,
+        "prompt_per_second": 1616.125716810589,
+        "predicted_n": 54,
+        "predicted_ms": 1394.474,
+        "predicted_per_token_ms": 26.310830188679244,
+        "predicted_per_second": 38.00716255735138
+      }
+    },
+    "response_sha256": "fb3c4cfebbd97fc6e6d94b08c46d7007dcb878a0a01a3549e16b0b0baf846c5a"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E05/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "5bf10870b62276b02af072a376437b3335c3a99ef3be0511def7d6cadd57928c",
+    "request_sha256": "7e58da3b80b841e5a9f999b8d9b96ce6c161099b73d52c0416c0d0e99dbb69ba",
+    "revision": "On CQADupStack-English test panel C317F8 (3 queries), BM25 and BM25 + RM3 achieved 0.481 and 0.444 nDCG@10, respectively.",
+    "revision_sha256": "01ee056899cb370ef31893ef13afaa0053b9bf3058ef425022e1f02e453f0aad",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel C317F8 (3 queries), BM25 and BM25 + RM3 achieved 0.481 and 0.444 nDCG@10, respectively."
+          }
+        }
+      ],
+      "created": 1796102153,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 680,
+        "total_tokens": 734,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-G7A7s4fZJqtkSV1PARwqVvy4bnxwttFL",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 680,
+        "prompt_ms": 412.749,
+        "prompt_per_token_ms": 0.6069838235294118,
+        "prompt_per_second": 1647.490363392764,
+        "predicted_n": 54,
+        "predicted_ms": 1396.653,
+        "predicted_per_token_ms": 26.351943396226414,
+        "predicted_per_second": 37.947865360973694
+      }
+    },
+    "response_sha256": "16f575da2de2a6610cb5bcd112cbca7dfd9cd11f440e62663e3f2244fe043720"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E05/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "795f0042ffa40c30c5afe5bf7ef53c1205d937bba59b31fe754e13cfd54c5d59",
+    "request_sha256": "7cf9e6a018ef493051b5374688abca3c62e76f644b3699667fcdc1401c0166da",
+    "revision": "On CQADupStack-English test panel C317F8 (3 queries), BM25 and BM25 + RM3 achieved 0.481 and 0.444 nDCG@10, respectively.",
+    "revision_sha256": "01ee056899cb370ef31893ef13afaa0053b9bf3058ef425022e1f02e453f0aad",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel C317F8 (3 queries), BM25 and BM25 + RM3 achieved 0.481 and 0.444 nDCG@10, respectively."
+          }
+        }
+      ],
+      "created": 1796102155,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 680,
+        "total_tokens": 734,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-76OX4InPbvFFqoL47HObZrN71hUU1amg",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 680,
+        "prompt_ms": 426.594,
+        "prompt_per_token_ms": 0.6273441176470588,
+        "prompt_per_second": 1594.0214817836163,
+        "predicted_n": 54,
+        "predicted_ms": 1391.956,
+        "predicted_per_token_ms": 26.26332075471698,
+        "predicted_per_second": 38.07591619275322
+      }
+    },
+    "response_sha256": "7b027cd311c4ff8c1f8c745295eea2709a824dd11c934df49f3097c4df4641e6"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G13/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "a5905831cfbd514a2e33fc54f53d5983f9781e7861de7dde47773af7230ab18f",
+    "request_sha256": "891d580b461edf0ee4c09e2875528f837e739829a1f9fa8cd6361f8ba6531eb1",
+    "revision": "On CQADupStack-Gaming test panel DFCF55 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.748 and 0.877, respectively.",
+    "revision_sha256": "b6622c1e9f2c89dd0315f13f431e54c39d4ab60fa77927ac059414b7f8cbc6f0",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel DFCF55 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.748 and 0.877, respectively."
+          }
+        }
+      ],
+      "created": 1796102156,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 674,
+        "total_tokens": 729,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-qxzkNnobGaMr6AnDBr9pWmlfTCEGZOIl",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 674,
+        "prompt_ms": 412.509,
+        "prompt_per_token_ms": 0.6120311572700297,
+        "prompt_per_second": 1633.903745130409,
+        "predicted_n": 55,
+        "predicted_ms": 1417.822,
+        "predicted_per_token_ms": 26.25596296296296,
+        "predicted_per_second": 38.08658632747976
+      }
+    },
+    "response_sha256": "9d77c8fbdc660db9e6d3076ed3ff5595a7ec339944dc6011ff0c4b0160e403fe"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G13/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "7c8295e6ab1be70d30590a647e78b500faebde44cf98e2834034eda2f83ed4ce",
+    "request_sha256": "0b373d12bc431c25cb3fcc0e3a05de1fb93624d46e95e5cf19902eae9b1c2646",
+    "revision": "On CQADupStack-Gaming test panel DFCF55 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.748 and 0.877, respectively.",
+    "revision_sha256": "b6622c1e9f2c89dd0315f13f431e54c39d4ab60fa77927ac059414b7f8cbc6f0",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel DFCF55 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.748 and 0.877, respectively."
+          }
+        }
+      ],
+      "created": 1796102158,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 674,
+        "total_tokens": 729,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-jZ7M0jFtOZ8ZL3EV52BmjMxl9DPTERsy",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 674,
+        "prompt_ms": 408.4,
+        "prompt_per_token_ms": 0.6059347181008902,
+        "prompt_per_second": 1650.3428011753183,
+        "predicted_n": 55,
+        "predicted_ms": 1419.586,
+        "predicted_per_token_ms": 26.28862962962963,
+        "predicted_per_second": 38.039259333354934
+      }
+    },
+    "response_sha256": "ff9ce9bb930ec235d47f51c30384a527c45dc4ac18173f4a78476f749880f8ba"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G10/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "edc5ed18e7a59a02a6b8b9e2de994cf508c8a961f723fe08d1fbbe93e7b493b2",
+    "request_sha256": "b4f2012d0574ebe4613926fd4ce109463d7ac6037ae1044c596d111b27871e12",
+    "revision": "On CQADupStack-Gaming test panel B24884 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.852 and 0.858, respectively.",
+    "revision_sha256": "2e2a5086844bf86e3f9ea8e9895a243ab73939e539eed879519f44aea357dae0",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel B24884 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.852 and 0.858, respectively."
+          }
+        }
+      ],
+      "created": 1796102160,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 678,
+        "total_tokens": 734,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-fotzT7G9pEoxtgFFxw89bWkk3NIe8aU5",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 678,
+        "prompt_ms": 415.556,
+        "prompt_per_token_ms": 0.6129144542772861,
+        "prompt_per_second": 1631.5490571667838,
+        "predicted_n": 56,
+        "predicted_ms": 1448.328,
+        "predicted_per_token_ms": 26.333236363636363,
+        "predicted_per_second": 37.974823382548706
+      }
+    },
+    "response_sha256": "3651ce9e0899d15f197a412ed849629eeb4a452b6ea0edafcddf139b90d31cec"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G10/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "a61c510a532ff979d38fa920f9b2fbb5d9345106ea8682cbb9ea8324be65bfa1",
+    "request_sha256": "1afc03ba3edd57c44e86f68e6e5f70dab4ebf8288a348edbeaa88fce0e2fdb4f",
+    "revision": "On CQADupStack-Gaming test panel B24884 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.852 and 0.858, respectively.",
+    "revision_sha256": "2e2a5086844bf86e3f9ea8e9895a243ab73939e539eed879519f44aea357dae0",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel B24884 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.852 and 0.858, respectively."
+          }
+        }
+      ],
+      "created": 1796102162,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 678,
+        "total_tokens": 734,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-aZ4KjrRL7peauS9lx6gPdBSI2MLvwVSg",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 678,
+        "prompt_ms": 410.931,
+        "prompt_per_token_ms": 0.6060929203539823,
+        "prompt_per_second": 1649.912029026771,
+        "predicted_n": 56,
+        "predicted_ms": 1445.95,
+        "predicted_per_token_ms": 26.29,
+        "predicted_per_second": 38.03727653100038
+      }
+    },
+    "response_sha256": "075b8dbbf071b47fa2bc1cf34279d77467b9f5e21e2ee83b74c20b9de67ba7b4"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G03/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "fc4cb4e6721cebb3ee708d9e9763d3c59fa7306ccf533188c18acc9286a2cc82",
+    "request_sha256": "3f2068704abd35b48d0a708a1c77fcc3953dc9b027f90b42a19429531a04de65",
+    "revision": "On CQADupStack-Gaming test panel AE9379 (3 queries), BM25 achieved 0.588 nDCG@10, while BM25 + RM3 recorded 0.600 nDCG@10.",
+    "revision_sha256": "922f32d15cf4470b589b92e2a5e9cc1a713ae4bbbd604591e8b60602a4772f06",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel AE9379 (3 queries), BM25 achieved 0.588 nDCG@10, while BM25 + RM3 recorded 0.600 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102164,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 674,
+        "total_tokens": 732,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ETu4fnu2JwidjadRnLurH203ujFlqOV9",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 674,
+        "prompt_ms": 428.895,
+        "prompt_per_token_ms": 0.6363427299703264,
+        "prompt_per_second": 1571.480199116334,
+        "predicted_n": 58,
+        "predicted_ms": 1503.064,
+        "predicted_per_token_ms": 26.369543859649124,
+        "predicted_per_second": 37.92253689796309
+      }
+    },
+    "response_sha256": "7748b0e5f0c02d3d0e5b158ba8ca713ec5b7fff25738161c05255ff50a6f56ba"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G03/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "f9d39dab18da8408e793999fa529416504ead15e7a57ebdace1068232edfb8de",
+    "request_sha256": "38d951ca844b4bcbea03657be3798d8efecf582aa1d4d4977cb8031e80ffdaec",
+    "revision": "On CQADupStack-Gaming test panel AE9379 (3 queries), BM25 and BM25 + RM3 achieved 0.588 and 0.600 nDCG@10, respectively.",
+    "revision_sha256": "43675633e4854bb4bc173bfcad7547602b9b5125b1fdda34f2397cb4b211e00b",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel AE9379 (3 queries), BM25 and BM25 + RM3 achieved 0.588 and 0.600 nDCG@10, respectively."
+          }
+        }
+      ],
+      "created": 1796102166,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 674,
+        "total_tokens": 727,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-tt7EwAqSQEZXw4kEb96Aj38JVkVC1dv8",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 674,
+        "prompt_ms": 416.699,
+        "prompt_per_token_ms": 0.6182477744807122,
+        "prompt_per_second": 1617.474483980043,
+        "predicted_n": 53,
+        "predicted_ms": 1368.591,
+        "predicted_per_token_ms": 26.31905769230769,
+        "predicted_per_second": 37.99528127833663
+      }
+    },
+    "response_sha256": "36f21ce5d824833c8c3e5de8e63fa5f618c0593c5d7ed86b00cd02d6a078b3b9"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E02/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "a3a21573dabb57a5315640c25be98eee2dddd27eb1adddc2c39656f0bb5ff2f8",
+    "request_sha256": "55ac1395ad361598e42be6a48ce3e0a9015ceab543ac59e56eca8c9804586664",
+    "revision": "On CQADupStack-English test panel B7D5A5 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.333 and 0.377, respectively.",
+    "revision_sha256": "59a9b519ce1a848a6d42afc3c98e1fb95077561428317ee32f0258f84acf080d",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel B7D5A5 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.333 and 0.377, respectively."
+          }
+        }
+      ],
+      "created": 1796102168,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 682,
+        "total_tokens": 738,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-cPR4KM083NdRT2t3J1zyhuf08Xytyx5C",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 682,
+        "prompt_ms": 460.304,
+        "prompt_per_token_ms": 0.674932551319648,
+        "prompt_per_second": 1481.6295317876882,
+        "predicted_n": 56,
+        "predicted_ms": 1446.075,
+        "predicted_per_token_ms": 26.292272727272728,
+        "predicted_per_second": 38.033988555227076
+      }
+    },
+    "response_sha256": "f27bca37b3a8a9f0d991b738631f436f7a391ff2f8ce3b544d3fd86c3fd12a76"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E02/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "67adeb45b988207a9f455bd74233dc0226601ad477cfb8903dca588b5145f3ed",
+    "request_sha256": "43172536f3337b9666627cb36b6ea5b19f4413634c7e1102b0428c4afb640730",
+    "revision": "On CQADupStack-English test panel B7D5A5 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.333 and 0.377, respectively.",
+    "revision_sha256": "59a9b519ce1a848a6d42afc3c98e1fb95077561428317ee32f0258f84acf080d",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel B7D5A5 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.333 and 0.377, respectively."
+          }
+        }
+      ],
+      "created": 1796102170,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 682,
+        "total_tokens": 738,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-HR3n6lJ5wmSC1GBjRO812Z4lSuaBG6hz",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 682,
+        "prompt_ms": 415.849,
+        "prompt_per_token_ms": 0.6097492668621701,
+        "prompt_per_second": 1640.0183720533175,
+        "predicted_n": 56,
+        "predicted_ms": 1452.823,
+        "predicted_per_token_ms": 26.414963636363638,
+        "predicted_per_second": 37.857330177179186
+      }
+    },
+    "response_sha256": "58d063c8dec29470584f2612116e630c86be159110c726d1294caeb855088c84"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E14/absent",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "b7a798bde31a7fe2eb7f035b88d68840fb387510888775d124622d9bbef3c47c",
+    "request_sha256": "b9835009117f9a4a78a1ff57487769d5e907ca0727376c21b2c4df29b8870077",
+    "revision": "On CQADupStack-English test panel E32A85 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.204 and 0.333, respectively.",
+    "revision_sha256": "754fe46a1b19ceff6c7c38053758df3793bc0cfaba05d4776fd6e4c000737375",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel E32A85 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.204 and 0.333, respectively."
+          }
+        }
+      ],
+      "created": 1796102172,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 682,
+        "total_tokens": 738,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ZmSEGPWJGIB3BGMppkWgJucpsaWzaJuV",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 682,
+        "prompt_ms": 420.298,
+        "prompt_per_token_ms": 0.6162727272727273,
+        "prompt_per_second": 1622.6582091753946,
+        "predicted_n": 56,
+        "predicted_ms": 1446.16,
+        "predicted_per_token_ms": 26.29381818181818,
+        "predicted_per_second": 38.03175305636997
+      }
+    },
+    "response_sha256": "8331c9a2d8e5bbc2dba1af21374df37d348601d08274fd356b2ad2723a5e64f4"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E14/present",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "server_alias": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "541ea62ce9f92e614e3f3bf5bbb0767ed28d73a64666d3bff0db98434b3e30fc",
+    "request_sha256": "d36e72e15b0272dcffbebe15c58471af03d5cbdc51fb49adc7ba1f7a3ef1a70d",
+    "revision": "On CQADupStack-English test panel E32A85 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.204 and 0.333, respectively.",
+    "revision_sha256": "754fe46a1b19ceff6c7c38053758df3793bc0cfaba05d4776fd6e4c000737375",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel E32A85 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.204 and 0.333, respectively."
+          }
+        }
+      ],
+      "created": 1796102173,
+      "model": "qwen2.5-7b-b4e9c22df9474136beee1048c42368c5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 682,
+        "total_tokens": 738,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-jM7IlxFPic7I1WspEU20s629DMgNCB4V",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 682,
+        "prompt_ms": 433.673,
+        "prompt_per_token_ms": 0.6358841642228739,
+        "prompt_per_second": 1572.6134668286936,
+        "predicted_n": 56,
+        "predicted_ms": 1446.34,
+        "predicted_per_token_ms": 26.297090909090908,
+        "predicted_per_second": 38.027019926158445
+      }
+    },
+    "response_sha256": "06af750c620253079ab764f5c47c281b322f9a72f8ef37a28eb30008ade59140"
+  }
+]

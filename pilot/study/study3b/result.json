@@ -1,0 +1,155 @@
+{
+  "label": "prospective_numeric_token_retention",
+  "blocks": 30,
+  "passages": 240,
+  "opportunities_per_arm": 240,
+  "present": 136,
+  "absent": 46,
+  "difference_pp": 37.5,
+  "ci95_pp": [
+    27.61756102272063,
+    47.38243897727937
+  ],
+  "p_two_sided": 1.4727782739985844e-08,
+  "df": 29,
+  "by_family": {
+    "qwen2.5-7b": {
+      "present": 32,
+      "absent": 0
+    },
+    "llama3.1-8b": {
+      "present": 28,
+      "absent": 0
+    },
+    "mistral-7b": {
+      "present": 43,
+      "absent": 30
+    },
+    "phi4-mini": {
+      "present": 33,
+      "absent": 16
+    }
+  },
+  "by_block": {
+    "T02": {
+      "present": 4,
+      "absent": 2
+    },
+    "T03": {
+      "present": 0,
+      "absent": 0
+    },
+    "T04": {
+      "present": 0,
+      "absent": 0
+    },
+    "T05": {
+      "present": 8,
+      "absent": 2
+    },
+    "T06": {
+      "present": 8,
+      "absent": 2
+    },
+    "T07": {
+      "present": 1,
+      "absent": 0
+    },
+    "T08": {
+      "present": 6,
+      "absent": 2
+    },
+    "T09": {
+      "present": 8,
+      "absent": 2
+    },
+    "T10": {
+      "present": 4,
+      "absent": 1
+    },
+    "T11": {
+      "present": 8,
+      "absent": 4
+    },
+    "T12": {
+      "present": 2,
+      "absent": 0
+    },
+    "T13": {
+      "present": 2,
+      "absent": 0
+    },
+    "T14": {
+      "present": 6,
+      "absent": 2
+    },
+    "T15": {
+      "present": 6,
+      "absent": 1
+    },
+    "T16": {
+      "present": 6,
+      "absent": 1
+    },
+    "T17": {
+      "present": 4,
+      "absent": 2
+    },
+    "T18": {
+      "present": 7,
+      "absent": 2
+    },
+    "T19": {
+      "present": 6,
+      "absent": 2
+    },
+    "T20": {
+      "present": 2,
+      "absent": 2
+    },
+    "T21": {
+      "present": 7,
+      "absent": 1
+    },
+    "T22": {
+      "present": 2,
+      "absent": 0
+    },
+    "T23": {
+      "present": 4,
+      "absent": 2
+    },
+    "T24": {
+      "present": 6,
+      "absent": 3
+    },
+    "T25": {
+      "present": 4,
+      "absent": 4
+    },
+    "T26": {
+      "present": 2,
+      "absent": 0
+    },
+    "T27": {
+      "present": 4,
+      "absent": 0
+    },
+    "T28": {
+      "present": 8,
+      "absent": 4
+    },
+    "T29": {
+      "present": 4,
+      "absent": 1
+    },
+    "T30": {
+      "present": 7,
+      "absent": 2
+    },
+    "T31": {
+      "present": 0,
+      "absent": 2
+    }
+  }
+}

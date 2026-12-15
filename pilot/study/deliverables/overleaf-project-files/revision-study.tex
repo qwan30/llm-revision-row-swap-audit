@@ -14,17 +14,19 @@
 \usepackage[numbers,sort&compress]{natbib}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{}
 \usepackage[hidelinks]{hyperref}
+\providecommand{\LegacyReleaseLocation}{}
+\providecommand{\LegacyPdfAuthor}{Anonymous}
+\providecommand{\LegacyAuthorBlock}{Anonymous}
+\InputIfFileExists{../../legacy-author.local.tex}{}{}
 \hypersetup{
   pdftitle={When Similar Results Get Swapped: A Controlled Multi-Model Audit of AI Manuscript Revision and Integrity Verification},
-  pdfauthor={Tran Thanh Quan}
+  pdfauthor={\LegacyPdfAuthor}
 }
 \urlstyle{same}
 \setlength{\emergencystretch}{2em}
 
 \title{When Similar Results Get Swapped:\\[3pt]\large A Controlled Multi-Model Audit of AI Manuscript Revision and Integrity Verification}
-\author{Tran Thanh Quan\\
-{\small FPT University, Ho Chi Minh City, Vietnam}\\
-{\small \texttt{tranthanhquan09@gmail.com} \quad|\quad \url{https://github.com/qwan30}}}
+\author{\LegacyAuthorBlock}
 \date{November 2026}
 
 \begin{document}
@@ -192,7 +194,7 @@ Several methodological and scope limitations bound the generality of our conclus
 \end{enumerate}
 
 \section*{Data, Code, and Reproducibility Availability}
-The companion reproducibility archive (\texttt{reproducibility.zip}, released via \url{https://github.com/qwan30}) packages all 17 Python modules (including five unit test suites with 66 passing tests: \nolinkurl{test_contracts.py} [5], \nolinkurl{test_ir_baselines.py} [4], \nolinkurl{test_grade.py} [38], \nolinkurl{test_verifier.py} [12], and \nolinkurl{test_analyze_stats.py} [7]), along with \texttt{protocol\_v2.md}, \texttt{REPRODUCE.md}, \texttt{decisions.tsv}, the SHA-256 lock (\texttt{heldout-v2-lock.json}, matching 24/24 hashes bit-for-bit directly inside the archive with zero redaction), six-dataset BEIR retrieval outputs, the 96-block manifest, all 4,608 raw LLM revisions and 2,880 cross-family blind adjudications, the archived 80-passage \texttt{V4} incremental rejection audit (\nolinkurl{evidence/sealed_heldout-v4-incremental-80-audit.csv}), pure-JSON verifier weights, generated tables, figures, and LaTeX sources. Running \texttt{python} \texttt{analyze\_v2.py} \texttt{-{}-out} \texttt{tables\_v2\_replay} reproduces all 28 output files in \texttt{tables\_v2/} byte-for-byte without GPU hardware and without mutating canonical files; full inference reproduction requires downloading the four public GGUF checkpoints pinned by SHA-256 in Appendix Table~\ref{tab:models}.
+The companion reproducibility archive (\texttt{reproducibility.zip}\LegacyReleaseLocation) packages all 17 Python modules (including five unit test suites with 66 passing tests: \nolinkurl{test_contracts.py} [5], \nolinkurl{test_ir_baselines.py} [4], \nolinkurl{test_grade.py} [38], \nolinkurl{test_verifier.py} [12], and \nolinkurl{test_analyze_stats.py} [7]), along with \texttt{protocol\_v2.md}, \texttt{REPRODUCE.md}, \texttt{decisions.tsv}, the SHA-256 lock (\texttt{heldout-v2-lock.json}, matching 24/24 hashes bit-for-bit directly inside the archive with zero redaction), six-dataset BEIR retrieval outputs, the 96-block manifest, all 4,608 raw LLM revisions and 2,880 cross-family blind adjudications, the archived 80-passage \texttt{V4} incremental rejection audit (\nolinkurl{evidence/sealed_heldout-v4-incremental-80-audit.csv}), pure-JSON verifier weights, generated tables, figures, and LaTeX sources. Running \texttt{python} \texttt{analyze\_v2.py} \texttt{-{}-out} \texttt{tables\_v2\_replay} reproduces all 28 output files in \texttt{tables\_v2/} byte-for-byte without GPU hardware and without mutating canonical files; full inference reproduction requires downloading the four public GGUF checkpoints pinned by SHA-256 in Appendix Table~\ref{tab:models}.
 
 \section*{Ethics and Generative AI Disclosure}
 All six BEIR corpora (SciFact: CC BY 4.0 / ODC-By 1.0; ArguAna: CC BY 4.0; SCIDOCS: GPL-3.0; NFCorpus, FiQA, and Quora: public academic/non-commercial IR benchmarks distributed via BEIR~\cite{thakur2021}) and all four open-weights LLM checkpoints (Apache-2.0 for Qwen2.5-7B and Mistral-7B; MIT for Phi-4-Mini; Llama 3.1 Community License for Llama-3.1-8B) contain no personal, private, or clinical patient data. Regarding dual-use and over-reliance risks, while deterministic full-scope passage gates substantially reduce silent numerical swaps, automated verifiers should augment rather than replace human scholarly verification because upstream manifest corruption and fail-open linguistic edge cases still require author review. Generative AI coding and writing assistants helped implement the retrieval harness, verification scripts, and manuscript prose under direct human supervision; zero experimental data or artifacts were transmitted to external third-party commercial APIs, and every retrieval metric, unit test, SHA-256 lock, GPU revision, blind adjudication, and statistical calculation was executed locally on deterministic hardware and verified programmatically. Full scientific responsibility remains with the human authors.

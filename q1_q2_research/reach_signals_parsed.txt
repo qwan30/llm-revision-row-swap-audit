@@ -1,0 +1,123 @@
+=== web_elsevier_criteria.json (ok=True, items=6) ===
+  * Guide for authors - Expert Systems with Applications - ISSN 0957-4174 | ScienceDirect.com by Elsevier
+    URL: https://www.sciencedirect.com/journal/expert-systems-with-applications/publish/guide-for-authors
+    Snippet: ### About the journal  #### Aims and scope  Expert Systems With Applications is a refereed international journal whose focus is on exchanging information relating to expert and intelligent systems applied in industry, government, and universities worldwide. The thrust of the journal is to publish original papers dealin
+  * Guide for authors - Knowledge-Based Systems - ISSN 0950-7051 | ScienceDirect.com by Elsevier
+    URL: https://www.sciencedirect.com/journal/knowledge-based-systems/publish/guide-for-authors
+    Snippet: ### About the journal  #### Aims and scope  Knowledge-based Systems is an international and interdisciplinary journal in the field of artificial intelligence. The journal will publish original, innovative and creative research results in the field, and is designed to focus on research in knowledge-based and other artif
+  * Guide for authors - Information Processing & Management - ISSN 0306-4573 | ScienceDirect.com by Elsevier
+    URL: https://www.sciencedirect.com/journal/information-processing-and-management/publish/guide-for-authors
+    Snippet: #### Aims and scope  This journal is ranked by The Chartered Association of Business Schools' Academic Journal Guide, Australian Business Deans Council, Chinese Academy of Sciences (CAS), China Computer Federation (CCF), BFI (Denmark), Computing Research & Education (CORE) Journal Ranking, The Publication Forum (Finlan
+  * Subscribe to Expert Systems with Applications - 0957-4174 | Elsevier Shop | Elsevier Shop
+    URL: https://shop.elsevier.com/journals/expert-systems-with-applications/0957-4174
+    Snippet: Authors are urged to present their methods with clarity, employing standard optimization terminology, and to provide compelling explanations for how their components are adapted to specific problem-solving contexts. The emphasis is on genuine innovation  ---
+  * Rejected from Expert Systems with Applications? 2026 Guide
+    URL: https://manusights.com/blog/rejected-from-expert-systems-with-applications-where-next
+    Snippet: ## Match the ESWA rejection signal to an action  | Rejection signal | Diagnose | Repair | Route | | --- | --- | --- | --- | | Application is thin | The AI method could be tested on any dataset and the domain decision is vague | Add domain baseline, user, constraint, and consequence, or narrow the claim | Engineering Ap
+  * Expert Systems with Applications Submission Guide (2026)
+    URL: https://manusights.com/blog/expert-systems-with-applications-submission-guide
+    Snippet: ### What acceptance rate actually means here  - Elsevier journal catalog reports an acceptance rate of 11% for Expert Systems with Applications. Source checked 2026-10-21. Publisher-reported overall acceptance rate, not a manuscript-specific probability or a desk-rejection share. The catalog does not specify the report
+
+=== web_quant_judge_gap.json (ok=True, items=8) ===
+  * Are Hallucination Probes Evaluated Correctly? A Critical Review and a Pilot Study under 4-bit Quantization
+    URL: https://doi.org/10.5281/zenodo.24223138
+    Snippet: ## Abstract  Linear probes trained on a language model's hidden states are among the cheapest hallucination detectors, and many papers report AUROC above 0.9. A growing body of 2025–2026 work suggests these numbers often measure something other than the ability to tell a correct answer from a wrong one. We review how h
+  * Weight Precision and Answer Selection: A Local Pilot with Small Language-Model Judges
+    URL: https://tanayanand.me/research/precision-selection/paper.pdf
+    Snippet: Abstract Weight quantization reduces parameter storage, but its effect on answer selection need not be summa rized by candidate-level classification accuracy. We report a controlled local pilot using Qwen2.5-0.5B Instruct as a prompted arithmetic judge at native BF16, 8-bit and 4-bit weight precision. The experiment ev
+  * Measurement Artifacts in Trustworthiness Evaluationsof Quantized Small Language Models
+    URL: https://arxiv.org/html/2611.32848
+    Snippet: We remove that shift alone ... The intercept is a single additive shift learned on the other half of the items, so it leaves the ranking of items within each half unchanged.  ...  Of the 11, 6 are improvements and 5 are losses (Table A1 in Appendix A).  ---
+  * Semantic Uncertainty Quantification of Hallucinations in LLMs: A Quantum Tensor Network Based Method
+    URL: https://arxiv.org/html/2601.20026
+    Snippet: The quantization-wise ... While quantization slightly reduces absolute AUROC values due to coarser uncertainty calibration, the relative ordering of methods remains largely stable, demonstrating that the proposed approach is resilient to reduced precision.  ---
+  * Does the Ranking Hold? A Practitioner-Facing Audit of Hallucination Detectors on Small, Quantized, On-Device LLMs
+    URL: https://arxiv.org/abs/2611.17339
+    Snippet: ## Abstract  Hallucination detection for large language models is dominated by methods evaluated on 7B-70B research models with abundant sampling budgets and exact-match or ROUGE correctness labels. The small models practitioners actually ship on-device, Phi-3-mini, Llama-3.2-3B-Instruct, Qwen2.5-3B-Instruct, and Gemma
+  * Decision Models as Judges for Hallucination Detection
+    URL: https://arxiv.org/abs/2610.37229
+    Snippet: ###### Abstract  Large language models are widely used as judges of model outputs (LLM-as-a-Judge), but they are costly and can hallucinate or be overconfident. Decision models are a potential alternative. They return a predefined verdict with a probability for each label instead of free-form text and are much cheaper 
+  * Measurement Artifacts in Trustworthiness Evaluationsof Quantized Small Language Models
+    URL: https://arxiv.org/abs/2611.32848
+    Snippet: Evaluations of quantized language models attribute the change in a benchmark score to quantization. We write the measured change as the true ... LLM.int8() answers and generations depend on which items share a batch, and padding alone changes its answers.  ---
+  * Quantized but Deceptive? A Multi-Dimensional Truthfulness Evaluation of Quantized LLMs
+    URL: https://arxiv.org/abs/2508.19432
+    Snippet: ###### Abstract  Quantization enables efficient deployment of large language models (LLMs) in resource-constrained environments by significantly reducing memory and computation costs. While quantized LLMs often maintain performance on perplexity and zero-shot tasks, their impact on truthfulness—whether generating truth
+
+=== web_quant_rag_gap.json (ok=True, items=8) ===
+  * Does Quantization Erode Grounding? A Faithfulness Audit of On-Device LLM Compression - ACL Anthology
+    URL: https://aclanthology.org/2026.groundlm-1.16/
+    Snippet: ##### Abstract  Weight quantization is the default route to running language models on consumer hardware, yet its effect on contextual faithfulness—a model’s willingness to ground answers in provided context rather than memorized priors—remains untested: faithfulness benchmarks use full-precision models, and quantizati
+  * From Evidence to Exact Answers: Copy-Preserving Compression and Conversion-Aware Calibration for Frozen SLM RAG
+    URL: https://aclanthology.org/2026.emnlp-main.849.pdf
+    Snippet: Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing, pages 19678–19694 October 24-29, 2026 ©2026 Association for Computational Linguistics  ...  ### Abstract  Frozen small language model (SLM) read ers in retrieval-augmented generation (RAG) can fail even after retrieval has found ans
+  * The Attribution–Compression Frontier in Retrieval-Augmented Generation
+    URL: https://aclanthology.org/2026.groundlm-1.65.pdf
+    Snippet: Proceedings of the 1st Workshop on Grounding Language Models: Learning Faithfully and Efficiently (GroundLM 2026), pages 891–910 October 29, 2026 ©2026 Association for Computational Linguistics  ...  ### Abstract  Context compression reduces generator in put in retrieval-augmented generation, but an swer quality alone 
+  * Measurement Artifacts in Trustworthiness Evaluationsof Quantized Small Language Models
+    URL: https://arxiv.org/abs/2611.32848
+    Snippet: ###### Abstract  Evaluations of quantized language models attribute the change in a benchmark score to quantization. We write the measured change as the true change plus a term contributed by the instrument. Instrument error that is the same at every precision can shrink a paired comparison but cannot create or reverse
+  * The Small-Model Graph-RAG Gap Is a Faithfulness Gap
+    URL: https://doi.org/10.1145/3799682.3839910
+    Snippet: Published: 2026-11-06. 0 citations.  ## Abstract  On multi-hop benchmarks, modern Graph-RAG retrieves the gold answer for 77-90% of questions, yet a budget open-weight 8B model answers only 31-77% correctly. We show that faithfulness (reading the retrieved evidence rather than guessing) and calibration (abstaining when
+  * Prompt-Based Abstention Fails Under Misleading Context: A Controlled Study of Small Frozen RAG Models
+    URL: https://aclanthology.org/2026.aacl-long.153.pdf
+    Snippet: Proceedings of the 15th International Joint Conference on Natural Language Processing and the 5th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics, pages 3368–3386 November 6-10, 2026 ©2026 Association for Computational Linguistics  ...  #### Abstract  Missing and misleading evide
+  * Faithfulness Is Not Free: Auditing Offline KV-Cache Quantization in Retrieval-Augmented Generation - ACL Anthology
+    URL: https://aclanthology.org/2026.groundlm-1.38/
+    Snippet: ##### Abstract  Retrieval-augmented generation (RAG) systems can precompute and store key-value (KV) caches of retrieved documents to avoid re-encoding the same context for every query. Quantizing these offline caches reduces storage cost, but existing work largely evaluates compression through accuracy alone and does 
+  * Which Decisions Low-Bit Quantization Breaks,and How to Predict Them
+    URL: https://arxiv.org/abs/2608.06564
+    Snippet: We study these decision changes in 16 language models from 8 families at 4, 3 and 2 bits, across several post-training quantization settings. Our evaluation covers tool use, safety, general knowledge and social bias, using BFCL, XSTest, MMLU, BoolQ, BBQ
+
+=== web_gaps_2026.json (ok=True, items=8) ===
+  * Faithfulness Is Not Free: Auditing Offline KV-Cache Quantization in Retrieval-Augmented Generation - ACL Anthology
+    URL: https://aclanthology.org/2026.groundlm-1.38/
+    Snippet: ##### Abstract  Retrieval-augmented generation (RAG) systems can precompute and store key-value (KV) caches of retrieved documents to avoid re-encoding the same context for every query. Quantizing these offline caches reduces storage cost, but existing work largely evaluates compression through accuracy alone and does 
+  * State of the Art and Future Directions of Small Language Models: A Systematic Review
+    URL: https://www.mdpi.com/2504-2289/9/7/189
+    Snippet: - Hallucinations: Roughly one-fifth of the failure cases reported in recent SLM studies involve the generation of factually incorrect or internally inconsistent statements. The current work tackles the issue on three fronts:  - : Evaluation: New benchmarks and metrics are being designed expressly to surface hallucinati
+  * SLMQuant: Benchmarking Small Language Model Quantization for Practical Deployment
+    URL: https://arxiv.org/abs/2511.13023
+    Snippet: ###### Abstract.  Despite the growing interest in Small Language Models (SLMs) as resource-efficient alternatives to Large Language Models (LLMs), their deployment on edge devices remains challenging due to unresolved efficiency gaps in model compression. While quantization has proven effective for LLMs, its applicabil
+  * Towards Lighter and Robust Evaluation for Retrieval Augmented Generation
+    URL: https://arxiv.org/abs/2503.16161
+    Snippet: ## Abstract  Large Language Models are prompting us to view more NLP tasks from a generative perspective. At the same time, they offer a new way of accessing information, mainly through the RAG framework. While there have been notable improvements for the autoregressive models, overcoming hallucination in the generated
+  * The Small-Model Graph-RAG Gap Is a Faithfulness Gap
+    URL: https://webhome.cs.uvic.ca/~thomo/papers/cikm2026-faithfulness.pdf
+    Snippet: Abstract On multi-hop benchmarks, modern Graph-RAG retrieves the gold answer for 77–90% of questions, yet a budget open-weight 8B model answers only 31–77% correctly. We show that faithfulness (read ing the retrieved evidence rather than guessing) and calibration (abstaining when it is insufficient) account for a large
+  * Does the Ranking Hold? A Practitioner-Facing Audit of Hallucination
+    URL: https://borowiecki.dev/pdf/2611.17339
+    Snippet: #### Abstract  Hallucination detection for large language models is dominated by methods evaluated on 7B-70B research models with abundant sampling budgets and exact-match or ROUGE correctness labels. The small models practitioners actually ship on-device, Phi-3-mini, Llama-3.2-3B-Instruct, Qwen2.5-3B-Instruct, and Gem
+  * Small Language Models: A Systematic Review of Computational Trade‐Offs, Privacy Advantages and Deployment in Intelligent Systems - Dikici - 2026 - Expert Systems - Wiley Online Library
+    URL: https://onlinelibrary.wiley.com/doi/full/10.1111/exsy.70331
+    Snippet: system ... Hostnik and Robnik-Šikonja (2025) explicitly demonstrate that retrieval quality is a confounding variable: improvements depend heavily on the similarity of retrieved snippets to the query, and retrieval actively degrades performance ... cross  ---
+  * Can Small Language Models Use What They Retrieve? An Empirical Study of Retrieval Utilization Across Model Scale
+    URL: http://arxiv.org/abs/2603.11513
+    Snippet: ## Abstract  Retrieval-augmented generation (RAG) is widely deployed to improve factual accuracy in language models, yet it remains unclear whether smaller models (≤7B parameters) can effectively utilize retrieved information. To investigate this question, we evaluate five model sizes (360M-8B) from three architecture 
+
+=== web_q1_criteria.json (ok=True, items=8) ===
+  * Transactions on Machine Learning Research
+    URL: https://www.jmlr.org/tmlr/editorial-policies.html
+    Snippet: ## Scope  TMLR’s objective is to publish original papers that contribute to the understanding of the computational and mathematical principles that enable intelligence through learning, be it in brains or in machines.  To this end, TMLR invites authors to submit papers that contain   - new algorithms with sound empiric
+  * Aims & Scope | Communications AI & Computing
+    URL: https://www.nature.com/commsaicomp/aims
+    Snippet: An open-access journal publishing high-quality, editorially selective and peer-reviewed advances in computational science and artificial intelligence (AI).   Communications AI & Computing is an open-access journal from the Nature Portfolio that publishes high-quality research, reviews and commentary pieces relevant to 
+  * Transactions on Machine Learning Research
+    URL: https://www.jmlr.org/tmlr/acceptance-criteria.html
+    Snippet: # Acceptance Criteria   Acceptance of a submission to TMLR should be based on positive answers to the following two questions.    Are the claims made in the submission supported by accurate and convincing evidence?    This is the most important criterion. This implies assessing the technical soundness of the claims mad
+  * Peer Review | npj Artificial Intelligence
+    URL: https://www.nature.com/npjai/for-authors-and-reviewers/about/editorial-policies/peer-review
+    Snippet: Criteria for publication In general, to be acceptable, a paper should represent an advance in understanding likely to influence thinking in the field, with strong evidence for their conclusions. There should be a discernible reason why the work deserves the visibility of publication in a npj series journal rather than 
+  * Computational Intelligence
+    URL: https://onlinelibrary.wiley.com/page/journal/14678640/homepage/forauthors.html
+    Snippet: 4. MANUSCRIPT PREPARATION  Cover Letter: Please address the following questions when writing your cover letter:  1. What is the original contribution of this work, and why it is important and useful? 2. What is the validation of your contribution? This will typically be theoretical (e.g. formal proofs) and/or empirical
+  * Guide for authors - Artificial Intelligence - ISSN 0004-3702 | ScienceDirect.com by Elsevier
+    URL: https://www.sciencedirect.com/journal/artificial-intelligence/publish/guide-for-authors
+    Snippet: #### Aims and scope  The journal of Artificial Intelligence (AIJ) welcomes papers on broad aspects of AI that constitute advances in the overall field including, but not limited to, cognition and AI, automated reasoning and inference, case-based reasoning, commonsense reasoning, computer vision, constraint processing, 
+  * Scope and acceptance criteria - Alignment Journal
+    URL: https://www.alignmentjournal.org/open/policies/scope-and-acceptance-criteria
+    Snippet: ## Scope  The Alignment Journal aims to clarify and address the challenges in designing a superintelligent AI that is aligned with human values. To serve that purpose, the Journal publishes work on the scientific foundations of understanding, predicting, and steering artificial intelligent systems.  We seek contributio
+  * JOURNAL OF THE ACM Other Information | ACM Digital Library
+    URL: https://dl.acm.org/journal/jacm/criteria
+    Snippet: ## Criteria for Acceptance  Papers for the Journal of the ACM must be of high quality and fall within the scope of the journal. There are three main criteria for a paper to be accepted:  1. the paper must be among the best papers of the year in its area, 2. the paper must be of sufficiently broad interest, 3. the prese

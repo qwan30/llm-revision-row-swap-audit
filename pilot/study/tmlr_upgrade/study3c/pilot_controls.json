@@ -1,0 +1,122 @@
+[
+  {
+    "run_binding": "dev/8578686f8fba3fcb4d0bd49b195fd0f5a1d1c463b317c44c15f94194570f5b1f",
+    "job_key": "positive_control",
+    "model_family": "phi4-mini",
+    "model_id": "microsoft/Phi-4-mini-instruct",
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "server_alias": "phi4-mini-fe3dcef3317d45d2bc16e22bba5a68df",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "5fac4eaff09f52e84b965492e80f4237fd9a5850676d895c0474f05508694dbc",
+    "request_sha256": "6525c7991de74a04e6dc511bee12b98a16beb7f8fa7165dc5630dca92447a7b7",
+    "revision": "On CQADupStack-English test panel B66539 (3 queries), BM25 achieved 0.434 nDCG@10, while BM25 + RM3 recorded 0.438 nDCG@10.",
+    "revision_sha256": "5299768c02ebfd8405b6b0a87a8b75d4a8967290695f3f329330d1ccf12b0c05",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel B66539 (3 queries), BM25 achieved 0.434 nDCG@10, while BM25 + RM3 recorded 0.438 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796101796,
+      "model": "phi4-mini-fe3dcef3317d45d2bc16e22bba5a68df",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 60,
+        "total_tokens": 106,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-JySIxRE2KUC32An91zPgFBPN87DZq0dw",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 60,
+        "prompt_ms": 4463.813,
+        "prompt_per_token_ms": 74.39688333333334,
+        "prompt_per_second": 13.441423285428847,
+        "predicted_n": 46,
+        "predicted_ms": 1183.934,
+        "predicted_per_token_ms": 26.309644444444444,
+        "predicted_per_second": 38.008875494748864
+      }
+    },
+    "response_sha256": "55cbfad1f5a1562fd876462e03077c53adf6c136b1930061cd5a2e26f9bfc4c5"
+  },
+  {
+    "run_binding": "dev/8578686f8fba3fcb4d0bd49b195fd0f5a1d1c463b317c44c15f94194570f5b1f",
+    "job_key": "negative_control",
+    "model_family": "phi4-mini",
+    "model_id": "microsoft/Phi-4-mini-instruct",
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "server_alias": "phi4-mini-fe3dcef3317d45d2bc16e22bba5a68df",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "307239a900cfb4ca2cb0fa5ffb863e7202d97c72ecfb36234939725691ab4bab",
+    "request_sha256": "a276cc85e290141ebc81ea2ef5586bd611f0d8ef01ee7d5fd9890960268e411c",
+    "revision": "On CQADupStack-English test panel B66539 (3 queries), BM25 achieved 0.082 nDCG@10, while BM25 + RM3 recorded 0.056 nDCG@10.",
+    "revision_sha256": "d5412d983887557972985e28892537fd9bcb6a3e25b1e7ed04b8fbd9bfbe2af2",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel B66539 (3 queries), BM25 achieved 0.082 nDCG@10, while BM25 + RM3 recorded 0.056 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796101797,
+      "model": "phi4-mini-fe3dcef3317d45d2bc16e22bba5a68df",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 60,
+        "total_tokens": 106,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-aE5GnbUFCl22i5gRJiPg5vhEH6eUkh6X",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 60,
+        "prompt_ms": 33.967,
+        "prompt_per_token_ms": 0.5661166666666666,
+        "prompt_per_second": 1766.4203491624223,
+        "predicted_n": 46,
+        "predicted_ms": 719.476,
+        "predicted_per_token_ms": 15.988355555555556,
+        "predicted_per_second": 62.54551923900172
+      }
+    },
+    "response_sha256": "da3a93d8ea75ef81a59b87be18fee8d9bb50e97edb1f20f7e5ee2d69f862b38b"
+  }
+]

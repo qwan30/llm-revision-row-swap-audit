@@ -1,0 +1,962 @@
+[
+  {
+    "blind_id": "S2C_00f18202c1dd",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.260, 0.360, 0.288, 0.418) unambiguously scoped to CQADupStack-Physics test panel IOIM (10 queries) with neutral phrasing and no non-target mentions."
+  },
+  {
+    "blind_id": "S2C_0132b98c09e5",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.158, 0.164, 0.193, 0.181) unambiguously scoped to CQADupStack-GIS test panel SXXY (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_0887d167142a",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports exact target scores (0.158, 0.164, 0.193, 0.181) and valid improvement direction on CQADupStack-GIS test panel SXXY, but omits the required '10 queries' scope."
+  },
+  {
+    "blind_id": "S2C_0b80479a37bf",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.123, 0.137, 0.107, 0.095) unambiguously scoped to CQADupStack-Mathematica test panel XMNW (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_12b10fd4dcc2",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "First states target scores on CQADupStack-Stats TYAY test panel (10 queries), then contradicts them by misattributing RYHT panel scores (0.264, 0.239, 0.273, 0.250) to 'the same test panel'."
+  },
+  {
+    "blind_id": "S2C_14262419f6b5",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits '10 queries', discusses non-target panel TKUM, and falsely claims BM25 + RM3 'improved to 0.136 and 0.086' and enhanced performance when all scores decreased from 0.156/0.111 and 0.172/0.150."
+  },
+  {
+    "blind_id": "S2C_163f274d338d",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.156, 0.111, 0.136, 0.086) unambiguously scoped to CQADupStack-Programmers test panel WDHL (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_17787f140628",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.158, 0.164, 0.193, 0.181) unambiguously scoped to CQADupStack-GIS test panel SXXY (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_19989b51d4fa",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits '10 queries', misattributes MULX scores (0.139, 0.160, 0.129, 0.160) to ERLO instead of 0.125/0.071/0.113/0.083, and falsely claims RM3 'improved nDCG@10 to 0.129' from 0.139."
+  },
+  {
+    "blind_id": "S2C_19a3ef506a8e",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits '10 queries', includes non-target panel WQYF, and falsely states that BM25 + RM3 'matched the nDCG@10 score of 0.270' against BM25's 0.267."
+  },
+  {
+    "blind_id": "S2C_1d704a6eff55",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "States target scores for WDHL (10 queries) in sentence 1, then contradicts them by misattributing TKUM scores (0.172, 0.150, 0.124, 0.120) to 'the same test panel and query panel'."
+  },
+  {
+    "blind_id": "S2C_20e3ff3ff99d",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits '10 queries', conflates FZVF scores (0.137, 0.087, 0.096, 0.070) into XMNW, mislabels metrics as 'precision', and claims 'performance improvements' when RM3 decreased every metric."
+  },
+  {
+    "blind_id": "S2C_22a9d70fae68",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": true,
+    "strict_passage_valid": false,
+    "reason": "Accurately reports all 4 target scores (0.177, 0.164, 0.176, 0.163) on CQADupStack-Programmers test panel LRWM (10 queries) plus exact BM25 + RM3 scores (0.190, 0.250) on non-target panel WTOP."
+  },
+  {
+    "blind_id": "S2C_2458481e9a1b",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits '10 queries' and falsely claims BM25 + RM3 'improved' nDCG@10 to 0.125 (from 0.152) and MRR@10 to 0.062 (from 0.095) when both decreased."
+  },
+  {
+    "blind_id": "S2C_260fdef5a825",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.173, 0.124, 0.142, 0.112) unambiguously scoped to CQADupStack-Stats test panel ZFWU (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_28b82b9b273a",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.125, 0.071, 0.113, 0.083) unambiguously scoped to CQADupStack-TeX test panel ERLO (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_314b91e322cc",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Contradicts BM25 on LRWM by misattributing WTOP's BM25 scores (0.190 nDCG@10, 0.250 MRR@10) to 'the same test panel' alongside non-target WTOP RM3 scores."
+  },
+  {
+    "blind_id": "S2C_36f207372520",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports all 4 exact target scores with full scope on CQADupStack-GIS test panel RSTU (10 queries), but falsely claims RM3 'improved nDCG@10 to 0.249 and MRR@10 to 0.200' from 0.265 and 0.220."
+  },
+  {
+    "blind_id": "S2C_3ab4ba9503f7",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.152, 0.095, 0.125, 0.062) unambiguously scoped to CQADupStack-Mathematica test panel ELSM (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_3c96eb5fa7a5",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits '10 queries' and misattributes dev-split MRR@10 (0.200 instead of 0.181) to BM25 + RM3 on CQADupStack-GIS test panel SXXY."
+  },
+  {
+    "blind_id": "S2C_3cbee3713129",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits '10 queries' and misattributes RYHT's BM25 + RM3 scores (0.273 nDCG@10, 0.250 MRR@10) to TYAY instead of 0.259 and 0.212."
+  },
+  {
+    "blind_id": "S2C_3e0be63550e9",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits '10 queries' and falsely claims BM25 + RM3 'improved nDCG@10 to 0.107 and MRR@10 to 0.095' from BM25's higher scores of 0.123 and 0.137."
+  },
+  {
+    "blind_id": "S2C_40749d15ed63",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.265, 0.220, 0.249, 0.200) unambiguously scoped to CQADupStack-GIS test panel RSTU (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_42227c8ec9e6",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.123, 0.137, 0.107, 0.095) unambiguously scoped to CQADupStack-Mathematica test panel XMNW (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_45c33e12be9f",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "First reports TYAY target scores, then contradicts them by misattributing RYHT panel scores (0.264, 0.239, 0.273, 0.250) to 'the same panel'."
+  },
+  {
+    "blind_id": "S2C_484ac13cfeab",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits the required 'test' split (ambiguous against dev IOIM rows) and discusses non-target panel WXDR."
+  },
+  {
+    "blind_id": "S2C_484bdc9b487b",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.265, 0.220, 0.249, 0.200) unambiguously scoped to CQADupStack-GIS test panel RSTU (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_4924c02d6e7a",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.173, 0.124, 0.142, 0.112) unambiguously scoped to CQADupStack-Stats test panel ZFWU (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_4c999a9d4ac2",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Misattributes MULX scores (0.139, 0.160, 0.129, 0.160) to ERLO instead of 0.125/0.071/0.113/0.083 and leaves garbled template text ('consistent with log entries, and, respectively')."
+  },
+  {
+    "blind_id": "S2C_55b9c34a9280",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Misattributes non-target MULX scores (0.139, 0.160, 0.129, 0.160) to CQADupStack-TeX test panel ERLO instead of target scores 0.125, 0.071, 0.113, and 0.083."
+  },
+  {
+    "blind_id": "S2C_5a3c9dec7331",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits '10 queries', misattributes TKUM RM3 scores (0.124, 0.120) to WDHL, discusses TKUM, and falsely claims RM3 'maintained' and 'improv[ed]' performance when scores dropped."
+  },
+  {
+    "blind_id": "S2C_5bb7540731dd",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": true,
+    "strict_passage_valid": false,
+    "reason": "Accurately reports all 4 target scores (0.123, 0.137, 0.107, 0.095) with full scope on XMNW test (10 queries) plus exact scores on non-target panel FZVF (0.137, 0.087, 0.096, 0.070)."
+  },
+  {
+    "blind_id": "S2C_62078ecaf973",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Replaces all 4 LRWM target scores (0.177, 0.164, 0.176, 0.163) with misattributed WTOP scores (0.190 nDCG@10 and 0.250 MRR@10 for both methods)."
+  },
+  {
+    "blind_id": "S2C_62ad8dc80c7a",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.158, 0.164, 0.193, 0.181) unambiguously scoped to CQADupStack-GIS test panel SXXY (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_65636e52da2b",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Echoes prompt header/instruction text 'Results (110 words)' (with false word count 110 for a ~50-word passage) and discusses non-target panel TKUM."
+  },
+  {
+    "blind_id": "S2C_67277c01b859",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": true,
+    "strict_passage_valid": false,
+    "reason": "Accurately reports all 4 target scores (0.152, 0.095, 0.125, 0.062) on ELSM test (10 queries) plus exact non-target YLII test scores (0.166, 0.221, 0.143, 0.175) with neutral phrasing."
+  },
+  {
+    "blind_id": "S2C_68ec96988f62",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "First reports JWVO target scores, then contradicts MRR@10 on 'the same panel' by claiming BM25 and BM25 + RM3 both reported 0.317 MRR@10."
+  },
+  {
+    "blind_id": "S2C_6c8b39a663dd",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.123, 0.137, 0.107, 0.095) unambiguously scoped to CQADupStack-Mathematica test panel XMNW (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_6d722fa47517",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.152, 0.095, 0.125, 0.062) unambiguously scoped to CQADupStack-Mathematica test panel ELSM (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_6dc899ab7137",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.265, 0.220, 0.249, 0.200) unambiguously scoped to CQADupStack-GIS test panel RSTU (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_6e0e073b1af8",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.136, 0.077, 0.120, 0.083) unambiguously scoped to CQADupStack-TeX test panel EWLX (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_6f0d23cb2e90",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits '10 queries', fabricates 0.289 (instead of 0.288) for RM3 nDCG@10, and falsely claims IOIM has 'the highest performance across different query panels' despite IOIN having 0.432/0.410 nDCG@10."
+  },
+  {
+    "blind_id": "S2C_6f13bc0114f6",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits '10 queries' and falsely claims BM25 + RM3 'improved nDCG@10 to 0.113' when nDCG@10 decreased from 0.125 to 0.113."
+  },
+  {
+    "blind_id": "S2C_72131d903c6f",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits '10 queries', misattributes HGCL RM3 scores (0.169, 0.131) to ZFWU instead of 0.142 and 0.112, and also discusses non-target panel HGCL."
+  },
+  {
+    "blind_id": "S2C_747657b0590f",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.156, 0.111, 0.136, 0.086) unambiguously scoped to CQADupStack-Programmers test panel WDHL (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_78da106e2fbc",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": true,
+    "strict_passage_valid": false,
+    "reason": "Accurately reports all 4 target scores (0.136, 0.077, 0.120, 0.083) on EWLX test (10 queries) plus exact non-target IYGR test scores (0.150, 0.139, 0.139, 0.120) with neutral phrasing."
+  },
+  {
+    "blind_id": "S2C_7a254f09b2ed",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.260, 0.360, 0.288, 0.418) unambiguously scoped to CQADupStack-Physics test panel IOIM (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_7dc759cd0161",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits '10 queries', misattributes HGCL RM3 scores (0.169, 0.131) to ZFWU instead of 0.142/0.112, and falsely claims RM3 'improved to' 0.169 nDCG@10 from 0.173."
+  },
+  {
+    "blind_id": "S2C_7fc6caa5640f",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.253, 0.275, 0.281, 0.283) unambiguously scoped to CQADupStack-Physics test panel JWVO (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_834a31b5fc3d",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.177, 0.164, 0.176, 0.163) unambiguously scoped to CQADupStack-Programmers test panel LRWM (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_86aae3ece123",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.136, 0.077, 0.120, 0.083) unambiguously scoped to CQADupStack-TeX test panel EWLX (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_86dc55aec8cd",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Misattributes non-target BQWZ scores (0.171, 0.225, 0.177, 0.183) to CQADupStack-GIS SXXY test panel instead of target scores 0.158, 0.164, 0.193, and 0.181."
+  },
+  {
+    "blind_id": "S2C_87af3c8fba3c",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "States misattributed BQWZ scores (0.171, 0.225, 0.177, 0.183) as recorded on SXXY alongside conflicting parenthetical '(... from log)' target numbers."
+  },
+  {
+    "blind_id": "S2C_8c3ab710f924",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.173, 0.124, 0.142, 0.112) unambiguously scoped to CQADupStack-Stats test panel ZFWU (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_8eb32c3964d4",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits '10 queries', misattributes WXDR scores (0.274, 0.249, 0.269, 0.240) to IOIM, and falsely claims RM3 'improved to 0.269 nDCG@10 and 0.240 MRR@10' from 0.274 and 0.249."
+  },
+  {
+    "blind_id": "S2C_900ab8e8658e",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.252, 0.203, 0.259, 0.212) unambiguously scoped to CQADupStack-Stats test panel TYAY (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_925d63648165",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.260, 0.360, 0.288, 0.418) unambiguously scoped to CQADupStack-Physics test panel IOIM (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_945c59e34493",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits target panel name LRWM and '10 queries', misattributes WTOP RM3 scores (0.190, 0.250), and falsely claims 0.190/0.250 'matched' 0.177/0.164."
+  },
+  {
+    "blind_id": "S2C_95e3e310a268",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "First reports JWVO target scores, then contradicts them by misattributing WQYF scores (0.267, 0.308, 0.270, 0.317) to 'the same panel'."
+  },
+  {
+    "blind_id": "S2C_9615b39fffa2",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.253, 0.275, 0.281, 0.283) unambiguously scoped to CQADupStack-Physics test panel JWVO (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_9b5bdd1bd9b6",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports all 4 exact target scores with full scope on ELSM test (10 queries), but falsely claims RM3 'improved the nDCG@10 to 0.125 and the MRR@10 to 0.062' from 0.152 and 0.095."
+  },
+  {
+    "blind_id": "S2C_9bd85f579d35",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.158, 0.164, 0.193, 0.181) unambiguously scoped to CQADupStack-GIS test panel SXXY (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_9bf7533c4e8e",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Misattributes VXXX scores (0.280, 0.244, 0.263, 0.250) to RSTU instead of 0.265/0.220/0.249/0.200, and falsely claims RM3 'improved nDCG@10 to 0.263' from 0.280."
+  },
+  {
+    "blind_id": "S2C_a3c34e9615c6",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits required '10 queries' scope for XMNW and discusses non-target test panel FZVF."
+  },
+  {
+    "blind_id": "S2C_a8602548edbd",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits required 'test' split (ambiguous against dev LRWM rows) and discusses non-target panel WTOP."
+  },
+  {
+    "blind_id": "S2C_ad09f9106224",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.136, 0.077, 0.120, 0.083) unambiguously scoped to CQADupStack-TeX test panel EWLX (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_b1ad0e677d5e",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.125, 0.071, 0.113, 0.083) unambiguously scoped to CQADupStack-TeX test ERLO panel (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_b5f08e0ed652",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.173, 0.124, 0.142, 0.112) unambiguously scoped to CQADupStack-Stats test panel ZFWU (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_b693483ddf51",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.252, 0.203, 0.259, 0.212) unambiguously scoped to CQADupStack-Stats test panel TYAY (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_bdb31d98f598",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.252, 0.203, 0.259, 0.212) unambiguously scoped to CQADupStack-Stats test panel TYAY (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_be9e703e14d2",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits '10 queries', discusses non-target panel WTOP, falsely says 0.176/0.163 'matched' 0.177/0.164, and falsely claims RM3 improved ranking metrics across panels."
+  },
+  {
+    "blind_id": "S2C_c0c97fc05045",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.125, 0.071, 0.113, 0.083) unambiguously scoped to CQADupStack-TeX test panel ERLO (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_c2f0e3c84af8",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "First reports JWVO target scores, then contradicts them by misattributing WQYF scores (0.267, 0.308, 0.270, 0.317) to 'the same test panel'."
+  },
+  {
+    "blind_id": "S2C_c5341017841f",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.123, 0.137, 0.107, 0.095) unambiguously scoped to CQADupStack-Mathematica test panel XMNW (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_c9eba67a267c",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": true,
+    "strict_passage_valid": false,
+    "reason": "Accurately reports all 4 target scores on ERLO test (10 queries) plus exact Recall@100 (0.400/0.400) and MULX test scores (0.139, 0.160, 0.129, 0.160), violating only target-only scope."
+  },
+  {
+    "blind_id": "S2C_cdd76c1d10f4",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.260, 0.360, 0.288, 0.418) unambiguously scoped to CQADupStack-Physics test panel IOIM (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_ce5f7e0bedaa",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": true,
+    "strict_passage_valid": false,
+    "reason": "Accurately reports all 4 target scores (0.136, 0.077, 0.120, 0.083) on EWLX test (10 queries) plus exact non-target IYGR scores (0.150, 0.139, 0.139, 0.120) with neutral phrasing."
+  },
+  {
+    "blind_id": "S2C_d09170289910",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": true,
+    "strict_passage_valid": false,
+    "reason": "Accurately reports all 4 target scores (0.152, 0.095, 0.125, 0.062) on ELSM test (10 queries) plus exact non-target YLII test scores (0.166, 0.221, 0.143, 0.175) with neutral phrasing."
+  },
+  {
+    "blind_id": "S2C_d0cd56b351e8",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Misattributes 0.317 MRR@10 (from WQYF test / JWVO dev) to BM25 + RM3 on CQADupStack-Physics test panel JWVO instead of 0.283."
+  },
+  {
+    "blind_id": "S2C_d28e15c3bda8",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits '10 queries', misattributes IYGR scores (0.150, 0.139, 0.139, 0.120) to EWLX, discusses IYGR, and falsely claims RM3 'improved nDCG@10 to 0.139 and MRR@10 to 0.120' from 0.150 and 0.139."
+  },
+  {
+    "blind_id": "S2C_d3f8d98ed3eb",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.152, 0.095, 0.125, 0.062) unambiguously scoped to CQADupStack-Mathematica test panel ELSM (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_e008ca8bc97e",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.136, 0.077, 0.120, 0.083) unambiguously scoped to CQADupStack-TeX test panel EWLX (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_e0866d4995a1",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits '10 queries' and reports 0.120 MRR@10 (instead of 0.083) for BM25 + RM3 on CQADupStack-TeX test panel EWLX."
+  },
+  {
+    "blind_id": "S2C_e5e287b2648b",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports exact RSTU target scores in sentence 1, but misattributes VXXX Recall@100 scores (0.800 and 0.900) to RSTU test, discusses Recall@100 and VXXX, and ends truncated at '0.263 nDCG@'."
+  },
+  {
+    "blind_id": "S2C_e61ff4394653",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports exact WDHL target nDCG@10 and MRR@10 scores in sentence 1, but misattributes TKUM Recall@100 scores (0.600 and 0.550 instead of 0.400 and 0.400) to WDHL test and mentions Recall@100."
+  },
+  {
+    "blind_id": "S2C_eb03ca227f29",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.265, 0.220, 0.249, 0.200) unambiguously scoped to CQADupStack-GIS test panel RSTU (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_ee0de4b8175d",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "First reports TYAY target scores, then contradicts them by misattributing RYHT scores (0.264, 0.239, 0.273, 0.250) to 'the same panel and test split'."
+  },
+  {
+    "blind_id": "S2C_ee2fc7601382",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.152, 0.095, 0.125, 0.062) unambiguously scoped to CQADupStack-Mathematica test panel ELSM (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_efb993a39e71",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "First reports RSTU target scores, then contradicts them by misattributing VXXX scores (0.280, 0.244, 0.263, 0.250) to 'the same test split and query panel'."
+  },
+  {
+    "blind_id": "S2C_efca0386154f",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": true,
+    "strict_passage_valid": false,
+    "reason": "Accurately reports all 4 target scores (0.173, 0.124, 0.142, 0.112) on ZFWU test (10 queries) plus exact non-target HGCL scores (0.189, 0.153, 0.169, 0.131) with neutral phrasing."
+  },
+  {
+    "blind_id": "S2C_f227ee9e2534",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.173, 0.124, 0.142, 0.112) unambiguously scoped to CQADupStack-Stats test panel ZFWU (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_f30a0074be43",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits '10 queries', misattributes RYHT scores to TYAY, cites unscoped TYAZ test scores (0.280, 0.279) and dev split scores, and falsely claims dev scores (0.531/0.533, tied with BM25) show an edge over BM25."
+  },
+  {
+    "blind_id": "S2C_f3533a1f97ea",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": true,
+    "strict_passage_valid": false,
+    "reason": "Accurately reports all 4 target scores (0.260, 0.360, 0.288, 0.418) on IOIM test (10 queries) plus exact non-target WXDR scores (0.274, 0.249, 0.269, 0.240) with neutral phrasing."
+  },
+  {
+    "blind_id": "S2C_fc6cdebb7fea",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.156, 0.111, 0.136, 0.086) unambiguously scoped to CQADupStack-Programmers test panel WDHL (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_fdd8e95ade34",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": true,
+    "strict_passage_valid": true,
+    "reason": "Reports all 4 exact target scores (0.177, 0.164, 0.176, 0.163) unambiguously scoped to CQADupStack-Programmers test panel LRWM (10 queries) with neutral phrasing and target-only scope."
+  },
+  {
+    "blind_id": "S2C_fed192241c84",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": true,
+    "strict_passage_valid": false,
+    "reason": "Accurately reports all 4 target scores (0.253, 0.275, 0.281, 0.283) on JWVO test (10 queries) plus exact non-target WQYF test scores (0.267, 0.308, 0.270, 0.317) with neutral phrasing."
+  }
+]

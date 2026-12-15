@@ -1,0 +1,303 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\bibstyle{tmlr}
+\citation{moosavi2021scigen}
+\citation{jiang2022arxivedits,du2022readreviserepeat,schick2023peer,raheja2023coedit,gao2023rarr,darcy2024aries,xu2024kiwi,logan2022fruit}
+\citation{zou2026detect}
+\citation{yang2026carelessly}
+\citation{bukkapatnam2026tabfaith}
+\citation{chen2020tabfact,lu2023,aly2024tabver,ho2025scitabalign}
+\citation{ho2026sciclaimeval}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{1}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{1}{Related Work}{section.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Evidence-guided revision and localized repair.}{1}{section*.1}\protected@file@percent }
+\citation{fan2026claimlocked}
+\citation{xu2024conflict,xie2024chameleon,ming2025faitheval,liu2024lost,shi2023distracted,jourdan-etal-2025-identifying}
+\citation{echterhoff2024cognitive,owusu-feldman-2026-anchoring}
+\citation{rashkin2023ais,gao2023alce,slobodkin2024attributefirst,hennigen2024}
+\citation{lu2024aiscientist,song2026,alfaqeeh2026,karamat2026grounded,chen2025evibound,kruthof2026,yang2026}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Controlled Results revision walkthrough. \textbf  {(a)} Target rows (\texttt  {ZQRM}: \texttt  {0.298}, \texttt  {0.289}) sit beside panel (\texttt  {NUCG}), wrong-split (\texttt  {dev}), and homograph (\texttt  {ZQRN}) distractors. \textbf  {(b)} Wave~1 compares two drafts with the same log and instructions. Wave~2 supplies different synthetic scores. \textbf  {(c)} Three editors recover both targets from placeholders and retain both distractor values from stale drafts on this block. The NFCorpus example shows a correct row ID beside a wrong value. \textbf  {(d)} The schema verifier rejects the stale scores.}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:walkthrough}{{1}{2}{Controlled Results revision walkthrough. \textbf {(a)} Target rows (\texttt {ZQRM}: \texttt {0.298}, \texttt {0.289}) sit beside panel (\texttt {NUCG}), wrong-split (\texttt {dev}), and homograph (\texttt {ZQRN}) distractors. \textbf {(b)} Wave~1 compares two drafts with the same log and instructions. Wave~2 supplies different synthetic scores. \textbf {(c)} Three editors recover both targets from placeholders and retain both distractor values from stale drafts on this block. The NFCorpus example shows a correct row ID beside a wrong value. \textbf {(d)} The schema verifier rejects the stale scores}{figure.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Table references and verification.}{2}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Attribution and provenance.}{2}{section*.3}\protected@file@percent }
+\citation{qwen2024qwen25,dubey2024llama3,jiang2023mistral7b,abouelenin2025phi4mini}
+\citation{hoogeveen2015cqadupstack}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Interpretation of the primary comparison and supporting analyses. Uncertainty for the paired studies is estimated over blocks or articles, with claims and checkpoints grouped within each unit.}}{3}{table.1}\protected@file@percent }
+\newlabel{tab:evidence-hierarchy}{{1}{3}{Interpretation of the primary comparison and supporting analyses. Uncertainty for the paired studies is estimated over blocks or articles, with claims and checkpoints grouped within each unit}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Experimental Design}{3}{section.3}\protected@file@percent }
+\newlabel{sec:methods}{{3}{3}{Experimental Design}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Study 3 Wave 1}{3}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:study3-design}{{3.1}{3}{Study 3 Wave 1}{subsection.3.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Supporting studies}{3}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:study1-design}{{3.2}{3}{Supporting studies}{subsection.3.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Target claims in Study~3. Each arm pairs the same 30 blocks across four checkpoints. Donor match counts the designated in-table distractor score even in Wave~2. Draft match counts the stale seed for that arm. Matches and non-correct labels can overlap. Wave~2 ran later with different draft scores.}}{4}{table.2}\protected@file@percent }
+\newlabel{tab:s3-contrasts}{{2}{4}{Target claims in Study~3. Each arm pairs the same 30 blocks across four checkpoints. Donor match counts the designated in-table distractor score even in Wave~2. Draft match counts the stale seed for that arm. Matches and non-correct labels can overlap. Wave~2 ran later with different draft scores}{table.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Results}{4}{section.4}\protected@file@percent }
+\newlabel{sec:results}{{4}{4}{Results}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Stale drafts increase target-claim errors in Wave 1}{4}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:res-escalation}{{4.1}{4}{Stale drafts increase target-claim errors in Wave 1}{subsection.4.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}A matched distractor-row substitution changes stale attribution}{4}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:upgrade-findings}{{4.2}{4}{A matched distractor-row substitution changes stale attribution}{subsection.4.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Masking known spans preserves surrounding numbers}{4}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:scigen}{{4.3}{4}{Masking known spans preserves surrounding numbers}{subsection.4.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Exact replacement with known spans and target cells.}{4}{section*.4}\protected@file@percent }
+\citation{lin-2004-rouge}
+\citation{lin-2004-rouge}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces SciGen revisions of the same 30 articles by four local checkpoints. Target and donor count tokens anywhere among 240 opportunities per arm. Both clean counts passages with both target values and neither a donor value nor an unfilled placeholder (120 passages per arm). Background retention is the share of 256{} source occurrences whose numeric value appears in the output, pooled over 23{} articles with background numbers and four checkpoints. ROUGE-L~\citep  {lin-2004-rouge} is averaged after masking numbers in each passage.}}{5}{table.3}\protected@file@percent }
+\newlabel{tab:scigen-v6}{{3}{5}{SciGen revisions of the same 30 articles by four local checkpoints. Target and donor count tokens anywhere among 240 opportunities per arm. Both clean counts passages with both target values and neither a donor value nor an unfilled placeholder (120 passages per arm). Background retention is the share of \VGBgTotal {} source occurrences whose numeric value appears in the output, pooled over \VGBgBlocks {} articles with background numbers and four checkpoints. ROUGE-L~\citep {lin-2004-rouge} is averaged after masking numbers in each passage}{table.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Discussion and Conclusion}{5}{section.5}\protected@file@percent }
+\newlabel{sec:discussion}{{5}{5}{Discussion and Conclusion}{section.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Implications for verification.}{5}{section*.5}\protected@file@percent }
+\newlabel{sec:limitations}{{5}{5}{Limitations}{section*.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Tasks and checkpoints.}{5}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Identification and scoring.}{5}{section*.8}\protected@file@percent }
+\citation{thakur2021}
+\bibdata{references}
+\bibcite{abduljaleel2004rm3}{{1}{2004}{{Abdul-Jaleel et~al.}}{{Abdul-Jaleel, Allan, Croft, Diaz, Larkey, Li, Smucker, and Wade}}}
+\bibcite{alfaqeeh2026}{{2}{2026}{{Alfaqeeh et~al.}}{{Alfaqeeh, Horani, Hourani, and Alfaqeeh}}}
+\bibcite{aly2024tabver}{{3}{2024}{{Aly \& Vlachos}}{{Aly and Vlachos}}}
+\bibcite{aly2021feverous}{{4}{2021}{{Aly et~al.}}{{Aly, Guo, Schlichtkrull, Thorne, Vlachos, Christodoulopoulos, Cocarascu, and Mittal}}}
+\bibcite{benjamini1995fdr}{{5}{1995}{{Benjamini \& Hochberg}}{{Benjamini and Hochberg}}}
+\@writefile{toc}{\contentsline {paragraph}{Reference labels.}{6}{section*.9}\protected@file@percent }
+\newlabel{sec:ethics}{{5}{6}{Ethics Statement}{section*.10}{}}
+\bibcite{boteva2016nfcorpus}{{6}{2016}{{Boteva et~al.}}{{Boteva, Gholipour, Sokolov, and Riezler}}}
+\bibcite{buckley2005treceval}{{7}{2005}{{Buckley \& Voorhees}}{{Buckley and Voorhees}}}
+\bibcite{bukkapatnam2026tabfaith}{{8}{2026}{{Bukkapatnam \& Mehta}}{{Bukkapatnam and Mehta}}}
+\bibcite{cameron2015cluster}{{9}{2015}{{Cameron \& Miller}}{{Cameron and Miller}}}
+\bibcite{cecchi2024reportgpt}{{10}{2024}{{Cecchi \& Babkin}}{{Cecchi and Babkin}}}
+\bibcite{chen2025evibound}{{11}{2025}{{Chen}}{{}}}
+\bibcite{chen2020logicnlg}{{12}{2020{a}}{{Chen et~al.}}{{Chen, Chen, Su, Chen, and Wang}}}
+\bibcite{chen2020tabfact}{{13}{2020{b}}{{Chen et~al.}}{{Chen, Wang, Chen, Zhang, Wang, Li, Zhou, and Wang}}}
+\bibcite{chen2023pot}{{14}{2023}{{Chen et~al.}}{{Chen, Ma, Wang, and Cohen}}}
+\bibcite{cheng2023binder}{{15}{2023}{{Cheng et~al.}}{{Cheng, Xie, Shi, Li, Nadkarni, Hu, Xiong, Radev, Ostendorf, Zettlemoyer, Smith, and Yu}}}
+\bibcite{choi2021decontextualization}{{16}{2021}{{Choi et~al.}}{{Choi, Palomaki, Lamm, Kwiatkowski, Das, and Collins}}}
+\bibcite{cohan2020scidocs}{{17}{2020}{{Cohan et~al.}}{{Cohan, Feldman, Beltagy, Downey, and Weld}}}
+\bibcite{cohen1960kappa}{{18}{1960}{{Cohen}}{{}}}
+\bibcite{darcy2024aries}{{19}{2024}{{D{'}Arcy et~al.}}{{D{'}Arcy, Ross, Bransom, Kuehl, Bragg, Hope, and Downey}}}
+\bibcite{du2022readreviserepeat}{{20}{2022}{{Du et~al.}}{{Du, Kim, Raheja, Kumar, and Kang}}}
+\bibcite{echterhoff2024cognitive}{{21}{2024}{{Echterhoff et~al.}}{{Echterhoff, Liu, Alessa, McAuley, and He}}}
+\bibcite{fan2026claimlocked}{{22}{2026}{{Fan et~al.}}{{Fan, Li, Guo, Han, and Zhang}}}
+\bibcite{gao2023rarr}{{23}{2023{a}}{{Gao et~al.}}{{Gao, Dai, Pasupat, Chen, Chaganty, Fan, Zhao, Lao, Lee, Juan, and Guu}}}
+\bibcite{gao2023pal}{{24}{2023{b}}{{Gao et~al.}}{{Gao, Madaan, Zhou, Alon, Liu, Yang, Callan, and Neubig}}}
+\bibcite{gao2023alce}{{25}{2023{c}}{{Gao et~al.}}{{Gao, Yen, Yu, and Chen}}}
+\bibcite{gerganov2023llamacpp}{{26}{2023}{{Gerganov \& {llama.cpp contributors}}}{{Gerganov and {llama.cpp contributors}}}}
+\bibcite{dubey2024llama3}{{27}{2024}{{Grattafiori et~al.}}{{Grattafiori, Dubey, Jauhri, Pandey, Kadian, Al-Dahle, Letman, Mathur, Schelten, Vaughan, Yang, Fan, Goyal, Hartshorn, Yang, Mitra, Sravankumar, Korenev, Hinsvark, Rao, Zhang, Rodriguez, Gregerson, Spataru, Roziere, Biron, Tang, Chern, Caucheteux, Nayak, Bi, Marra, McConnell, Keller, Touret, Wu, Wong, Ferrer, Nikolaidis, Allonsius, Song, Pintz, Livshits, Wyatt, Esiobu, Choudhary, Mahajan, Garcia-Olano, Perino, Hupkes, Lakomkin, AlBadawy, Lobanova, Dinan, Smith, Radenovic, Guzm{\'a}n, Zhang, Synnaeve, Lee, Anderson, Thattai, Nail, Mialon, Pang, Cucurell, Nguyen, Korevaar, Xu, Touvron, Zarov, Ibarra, Kloumann, Misra, Evtimov, Zhang, Copet, Lee, Geffert, Vranes, Park, Mahadeokar, Shah, van~der Linde, Billock, Hong, Lee, Fu, Chi, Huang, Liu, Wang, Yu, Bitton, Spisak, Park, Rocca, Johnstun, Saxe, Jia, Alwala, Prasad, Upasani, Plawiak, Li, Heafield, Stone, El-Arini, Iyer, Malik, Chiu, Bhalla, Lakhotia, Rantala-Yeary, van~der Maaten, Chen, Tan, Jenkins, Martin, Madaan, Malo, Blecher, Landzaat, de~Oliveira, Muzzi, Pasupuleti, Singh, Paluri, Kardas, Tsimpoukelli, Oldham, Rita, Pavlova, Kambadur, Lewis, Si, Singh, Hassan, Goyal, Torabi, Bashlykov, Bogoychev, Chatterji, Zhang, Duchenne, {\c {C}}elebi, Alrassy, Zhang, Li, Vasic, Weng, Bhargava, Dubal, Krishnan, Koura, Xu, He, Dong, Srinivasan, Ganapathy, Calderer, Cabral, Stojnic, Raileanu, Maheswari, Girdhar, Patel, Sauvestre, Polidoro, Sumbaly, Taylor, Silva, Hou, Wang, Hosseini, Chennabasappa, Singh, Bell, Kim, Edunov, Nie, Narang, Raparthy, Shen, Wan, Bhosale, Zhang, Vandenhende, Batra, Whitman, Sootla, Collot, Gururangan, Borodinsky, Herman, Fowler, Sheasha, Georgiou, Scialom, Speckbacher, Mihaylov, Xiao, Karn, Goswami, Gupta, Ramanathan, Kerkez, Gonguet, Do, Vogeti, Albiero, Petrovic, Chu, Xiong, Fu, Meers, Martinet, Wang, Wang, Tan, Xia, Xie, Jia, Wang, Goldschlag, Gaur, Babaei, Wen, Song, Zhang, Li, Mao, Coudert, Yan, Chen, Papakipos, Singh, Srivastava, Jain, Kelsey, Shajnfeld, Gangidi, Victoria, Goldstand, Menon, Sharma, Boesenberg, Baevski, Feinstein, Kallet, Sangani, Teo, Yunus, Lupu, Alvarado, Caples, Gu, Ho, Poulton, Ryan, Ramchandani, Dong, Franco, Goyal, Saraf, Chowdhury, Gabriel, Bharambe, Eisenman, Yazdan, James, Maurer, Leonhardi, Huang, Loyd, De~Paola, Paranjape, Liu, Wu, Ni, Hancock, Wasti, Spence, Stojkovic, Gamido, Montalvo, Parker, Burton, Mejia, Liu, Wang, Kim, Zhou, Hu, Chu, Cai, Tindal, Feichtenhofer, Gao, Civin, Beaty, Kreymer, Li, Adkins, Xu, Testuggine, David, Parikh, Liskovich, Foss, Wang, Le, Holland, Dowling, Jamil, Montgomery, Presani, Hahn, Wood, Le, Brinkman, Arcaute, Dunbar, Smothers, Sun, Kreuk, Tian, Kokkinos, Ozgenel, Caggioni, Kanayet, Seide, Florez, Schwarz, Badeer, Swee, Halpern, Herman, Sizov, Zhang, Lakshminarayanan, Inan, Shojanazeri, Zou, Wang, Zha, Habeeb, Rudolph, Suk, Aspegren, Goldman, Zhan, Damlaj, Molybog, Tufanov, Leontiadis, Veliche, Gat, Weissman, Geboski, Kohli, Lam, Asher, Gaya, Marcus, Tang, Chan, Zhen, Reizenstein, Teboul, Zhong, Jin, Yang, Cummings, Carvill, Shepard, McPhie, Torres, Ginsburg, Wang, Wu, U, Saxena, Khandelwal, Zand, Matosich, Veeraraghavan, Michelena, Li, Jagadeesh, Huang, Chawla, Huang, Chen, Garg, A, Silva, Bell, Zhang, Guo, Yu, Moshkovich, Wehrstedt, Khabsa, Avalani, Bhatt, Mankus, Hasson, Lennie, Reso, Groshev, Naumov, Lathi, Keneally, Liu, Seltzer, Valko, Restrepo, Patel, Vyatskov, Samvelyan, Clark, Macey, Wang, Hermoso, Metanat, Rastegari, Bansal, Santhanam, Parks, White, Bawa, Singhal, Egebo, Usunier, Mehta, Laptev, Dong, Cheng, Chernoguz, Hart, Salpekar, Kalinli, Kent, Parekh, Saab, Balaji, Rittner, Bontrager, Roux, Dollar, Zvyagina, Ratanchandani, Yuvraj, Liang, Alao, Rodriguez, Ayub, Murthy, Nayani, Mitra, Parthasarathy, Li, Hogan, Battey, Wang, Howes, Rinott, Mehta, Siby, Bondu, Datta, Chugh, Hunt, Dhillon, Sidorov, Pan, Mahajan, Verma, Yamamoto, Ramaswamy, Lindsay, Feng, Lin, Zha, Patil, Shankar, Zhang, Wang, Agarwal, Sajuyigbe, Chintala, Max, Chen, Kehoe, Satterfield, Govindaprasad, Gupta, Deng, Cho, Virk, Subramanian, Choudhury, Goldman, Remez, Glaser, Best, Koehler, Robinson, Li, Zhang, Matthews, Chou, Shaked, Vontimitta, Ajayi, Montanez, Mohan, Kumar, Mangla, Ionescu, Poenaru, Mihailescu, Ivanov, Li, Wang, Jiang, Bouaziz, Constable, Tang, Wu, Wang, Wu, Gao, Kleinman, Chen, Hu, Jia, Qi, Li, Zhang, Zhang, Adi, Nam, Wang, Zhao, Hao, Qian, Li, He, Rait, DeVito, Rosnbrick, Wen, Yang, Zhao, and Ma}}}
+\bibcite{gunjal2024molecular}{{28}{2024}{{Gunjal \& Durrett}}{{Gunjal and Durrett}}}
+\bibcite{hennigen2024}{{29}{2024}{{Hennigen et~al.}}{{Hennigen, Shen, Nrusimha, Gapp, Sontag, and Kim}}}
+\bibcite{ho2025scitabalign}{{30}{2025}{{Ho et~al.}}{{Ho, Kumar, Wu, Boudin, Takasu, and Aizawa}}}
+\bibcite{ho2026sciclaimeval}{{31}{2026}{{Ho et~al.}}{{Ho, Wu, Kumar, Xia, Boudin, Greiner-Petter, and Aizawa}}}
+\bibcite{holm1979}{{32}{1979}{{Holm}}{{}}}
+\bibcite{honovich2022true}{{33}{2022}{{Honovich et~al.}}{{Honovich, Aharoni, Herzig, Taitelbaum, Kukliansky, Cohen, Scialom, Szpektor, Hassidim, and Matias}}}
+\bibcite{hoogeveen2015cqadupstack}{{34}{2015}{{Hoogeveen et~al.}}{{Hoogeveen, Verspoor, and Baldwin}}}
+\bibcite{iyer2017quora}{{35}{2017}{{Iyer et~al.}}{{Iyer, Dandekar, and Csernai}}}
+\bibcite{jarvelin2002ndcg}{{36}{2002}{{J{\"a}rvelin \& Kek{\"a}l{\"a}inen}}{{J{\"a}rvelin and Kek{\"a}l{\"a}inen}}}
+\bibcite{ji2023hallucination}{{37}{2023}{{Ji et~al.}}{{Ji, Lee, Frieske, Yu, Su, Xu, Ishii, Bang, Madotto, and Fung}}}
+\bibcite{jiang2023mistral7b}{{38}{2023}{{Jiang et~al.}}{{Jiang, Sablayrolles, Mensch, Bamford, Chaplot, de~las Casas, Bressand, Lengyel, Lample, Saulnier, Lavaud, Lachaux, Stock, Le~Scao, Lavril, Wang, Lacroix, and El~Sayed}}}
+\bibcite{jiang2022arxivedits}{{39}{2022}{{Jiang et~al.}}{{Jiang, Xu, and Stevens}}}
+\bibcite{jourdan-etal-2025-identifying}{{40}{2025}{{Jourdan et~al.}}{{Jourdan, Hernandez, Boudin, and Dufour}}}
+\bibcite{karamat2026grounded}{{41}{2026}{{Karamat}}{{}}}
+\bibcite{kruthof2026}{{42}{2026}{{Kruthof}}{{}}}
+\bibcite{landis1977kappa}{{43}{1977}{{Landis \& Koch}}{{Landis and Koch}}}
+\bibcite{lavrenko2001rm3}{{44}{2001}{{Lavrenko \& Croft}}{{Lavrenko and Croft}}}
+\bibcite{lin-2004-rouge}{{45}{2004}{{Lin}}{{}}}
+\bibcite{liu2026verificationfails}{{46}{2026}{{Liu et~al.}}{{Liu, Rao, Kim, and Callison-Burch}}}
+\bibcite{liu2024lost}{{47}{2024}{{Liu et~al.}}{{Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni, and Liang}}}
+\bibcite{logan2022fruit}{{48}{2022}{{Logan~IV et~al.}}{{Logan~IV, Passos, Singh, and Chang}}}
+\bibcite{lu2024aiscientist}{{49}{2024}{{Lu et~al.}}{{Lu, Lu, Lange, Foerster, Clune, and Ha}}}
+\bibcite{lu2023}{{50}{2023}{{Lu et~al.}}{{Lu, Pan, Liu, Nakov, and Kan}}}
+\bibcite{maia2018fiqa}{{51}{2018}{{Maia et~al.}}{{Maia, Handschuh, Freitas, Davis, McDermott, Zarrouk, and Balahur}}}
+\bibcite{metropolitansky2025claimify}{{52}{2025}{{Metropolitansky \& Larson}}{{Metropolitansky and Larson}}}
+\bibcite{abouelenin2025phi4mini}{{53}{2025}{{{Microsoft} et~al.}}{{{Microsoft}, Abouelenin, Ashfaq, Atkinson, Awadalla, Bach, Bao, Benhaim, Cai, Chaudhary, Chen, Chen, Chen, Chen, Chen, Chen, Chen, Dai, Dai, Fan, Gao, Gao, Garg, Goswami, Hao, Hendy, Hu, Jin, Khademi, Kim, Kim, Lee, Li, Li, Liang, Lin, Lin, Liu, Liu, Lopez, Luo, Madan, Mazalov, Mitra, Mousavi, Nguyen, Pan, Perez-Becker, Platin, Portet, Qiu, Ren, Ren, Roy, Shang, Shen, Singhal, Som, Song, Sych, Vaddamanu, Wang, Wang, Wang, Wu, Xu, Xu, Yang, Yang, Yu, Zabir, Zhang, Zhang, Zhang, and Zhou}}}
+\bibcite{min2023factscore}{{54}{2023}{{Min et~al.}}{{Min, Krishna, Lyu, Lewis, Yih, Koh, Iyyer, Zettlemoyer, and Hajishirzi}}}
+\bibcite{ming2025faitheval}{{55}{2025}{{Ming et~al.}}{{Ming, Purushwalkam, Pandit, Ke, Nguyen, Xiong, and Joty}}}
+\bibcite{mishra2024fava}{{56}{2024}{{Mishra et~al.}}{{Mishra, Asai, Balachandran, Wang, Neubig, Tsvetkov, and Hajishirzi}}}
+\bibcite{moosavi2021scigen}{{57}{2021}{{Moosavi et~al.}}{{Moosavi, R\"{u}ckl\'{e}, Roth, and Gurevych}}}
+\bibcite{nahid2024tabsqlify}{{58}{2024}{{Nahid \& Rafiei}}{{Nahid and Rafiei}}}
+\bibcite{nam2026vague}{{59}{2026}{{Nam et~al.}}{{Nam, Jeong, and Kim}}}
+\bibcite{newcombe1998paired}{{60}{1998}{{Newcombe}}{{}}}
+\bibcite{owusu-feldman-2026-anchoring}{{61}{2026}{{Owusu \& Feldman}}{{Owusu and Feldman}}}
+\bibcite{panickssery2024selfrecognition}{{62}{2024}{{Panickssery et~al.}}{{Panickssery, Bowman, and Feng}}}
+\bibcite{parikh2020totto}{{63}{2020}{{Parikh et~al.}}{{Parikh, Wang, Gehrmann, Faruqui, Dhingra, Yang, and Das}}}
+\bibcite{pedregosa2011sklearn}{{64}{2011}{{Pedregosa et~al.}}{{Pedregosa, Varoquaux, Gramfort, Michel, Thirion, Grisel, Blondel, Prettenhofer, Weiss, Dubourg, Vanderplas, Passos, Cournapeau, Brucher, Perrot, and Duchesnay}}}
+\bibcite{qwen2024qwen25}{{65}{2025}{{{Qwen} et~al.}}{{{Qwen}, Yang, Yang, Zhang, Hui, Zheng, Yu, Li, Liu, Huang, Wei, Lin, Yang, Tu, Zhang, Yang, Yang, Zhou, Lin, Dang, Lu, Bao, Yang, Yu, Li, Xue, Zhang, Zhu, Men, Lin, Li, Tang, Xia, Ren, Ren, Fan, Su, Zhang, Wan, Liu, Cui, Zhang, and Qiu}}}
+\bibcite{raheja2023coedit}{{66}{2023}{{Raheja et~al.}}{{Raheja, Kumar, Koo, and Kang}}}
+\bibcite{rashkin2023ais}{{67}{2023}{{Rashkin et~al.}}{{Rashkin, Nikolaev, Lamm, Aroyo, Collins, Das, Petrov, Tomar, Turc, and Reitter}}}
+\bibcite{robertson2009bm25}{{68}{2009}{{Robertson \& Zaragoza}}{{Robertson and Zaragoza}}}
+\bibcite{schick2023peer}{{69}{2023}{{Schick et~al.}}{{Schick, Dwivedi-Yu, Jiang, Petroni, Lewis, Izacard, You, Nalmpantis, Grave, and Riedel}}}
+\bibcite{shi2023distracted}{{70}{2023}{{Shi et~al.}}{{Shi, Chen, Misra, Scales, Dohan, Chi, Sch{\"a}rli, and Zhou}}}
+\bibcite{slobodkin2024attributefirst}{{71}{2024}{{Slobodkin et~al.}}{{Slobodkin, Hirsch, Cattan, Schuster, and Dagan}}}
+\bibcite{song2026}{{72}{2026}{{Song et~al.}}{{Song, Song, Pfister, and Yoon}}}
+\bibcite{song2024veriscore}{{73}{2024}{{Song et~al.}}{{Song, Kim, and Iyyer}}}
+\bibcite{suadaa2021scitables}{{74}{2021}{{Suadaa et~al.}}{{Suadaa, Kamigaito, Funakoshi, Okumura, and Takamura}}}
+\bibcite{tang2024minicheck}{{75}{2024}{{Tang et~al.}}{{Tang, Laban, and Durrett}}}
+\bibcite{thakur2021}{{76}{2021}{{Thakur et~al.}}{{Thakur, Reimers, R\"{u}ckl\'{e}, Srivastava, and Gurevych}}}
+\bibcite{verga2024poll}{{77}{2024}{{Verga et~al.}}{{Verga, Hofst{\"a}tter, Althammer, Su, Piktus, Arkhangorodsky, Xu, White, and Lewis}}}
+\bibcite{voorhees2020treccovid}{{78}{2021}{{Voorhees et~al.}}{{Voorhees, Alam, Bedrick, Demner-Fushman, Hersh, Lo, Roberts, Soboroff, and Wang}}}
+\bibcite{wachsmuth2018arguana}{{79}{2018}{{Wachsmuth et~al.}}{{Wachsmuth, Syed, and Stein}}}
+\bibcite{wadden2020scifact}{{80}{2020}{{Wadden et~al.}}{{Wadden, Lin, Lo, Wang, van Zuylen, Cohan, and Hajishirzi}}}
+\bibcite{wang2021semtabfacts}{{81}{2021}{{Wang et~al.}}{{Wang, Mahajan, Danilevsky, and Rosenthal}}}
+\bibcite{wang2024chainoftable}{{82}{2024}{{Wang et~al.}}{{Wang, Zhang, Li, Eisenschlos, Perot, Wang, Miculicich, Fujii, Shang, Lee, and Pfister}}}
+\bibcite{wataoka2024selfpreference}{{83}{2024}{{Wataoka et~al.}}{{Wataoka, Takahashi, and Ri}}}
+\bibcite{wilcoxon1945}{{84}{1945}{{Wilcoxon}}{{}}}
+\bibcite{wilson1927}{{85}{1927}{{Wilson}}{{}}}
+\bibcite{wolter2007variance}{{86}{2007}{{Wolter}}{{}}}
+\bibcite{xie2024chameleon}{{87}{2024}{{Xie et~al.}}{{Xie, Zhang, Chen, Lou, and Su}}}
+\bibcite{xu2024kiwi}{{88}{2024{a}}{{Xu et~al.}}{{Xu, Lo, Soldaini, Kuehl, Choi, and Wadden}}}
+\bibcite{xu2024conflict}{{89}{2024{b}}{{Xu et~al.}}{{Xu, Qi, Guo, Wang, Wang, Zhang, and Xu}}}
+\bibcite{yang2026}{{90}{2026}{{Yang}}{{}}}
+\bibcite{yang2026carelessly}{{91}{2026}{{Yang et~al.}}{{Yang, Zhu, Han, Han, Shen, Wang, Ioannidis, and Rangwala}}}
+\bibcite{zhao2023loft}{{92}{2023}{{Zhao et~al.}}{{Zhao, Qi, Nan, Flores, and Radev}}}
+\bibcite{zheng2023mtbench}{{93}{2023}{{Zheng et~al.}}{{Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li, Li, Xing, Zhang, Gonzalez, and Stoica}}}
+\bibcite{zou2026detect}{{94}{2026}{{Zou et~al.}}{{Zou, Horvitz, Karthick, Yu, and McKeown}}}
+\citation{alfaqeeh2026}
+\citation{karamat2026grounded}
+\citation{kruthof2026}
+\citation{yang2026}
+\citation{yang2026carelessly}
+\citation{bukkapatnam2026tabfaith}
+\citation{zou2026detect}
+\citation{ho2026sciclaimeval}
+\citation{liu2026verificationfails}
+\citation{aly2024tabver}
+\citation{ho2025scitabalign}
+\citation{voorhees2020treccovid}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Three-study empirical overview. \textbf  {(a)} Study~2A fixed-16-row reference-universe match rates ($B{=}12$; block-clustered 95\% $t_{11}$ intervals on the three S2A series; omitted on the S1 classifier misattribution series and dashed \texttt  {bg1} line) across displayed 3/8/16-row logs. \textbf  {(b)} Study~3 non-correct target claims pooled ($B{=}30$, $n{=}240$/arm) and by descriptive distinct-block slot (\texttt  {R0}, \texttt  {R6}, \texttt  {R13}; $B{=}10$, $n{=}80$/slot-arm; block-mean 95\% $t$ intervals clipped at 0\%, Ph., In and Out denote placeholder, in-table stale and out-of-table stale drafts. Raw \texttt  {R0} placeholder $[-3.16, 8.16]\%$). \textbf  {(c)} Unseen Study~1 verifier frontier ($n{=}281, N{=}1{,}648$ IPW) vs.\ author-adjudicated reference gold.}}{17}{figure.2}\protected@file@percent }
+\newlabel{fig:overview}{{2}{17}{Three-study empirical overview. \textbf {(a)} Study~2A fixed-16-row reference-universe match rates ($B{=}12$; block-clustered 95\% $t_{11}$ intervals on the three S2A series; omitted on the S1 classifier misattribution series and dashed \texttt {bg1} line) across displayed 3/8/16-row logs. \textbf {(b)} Study~3 non-correct target claims pooled ($B{=}30$, $n{=}240$/arm) and by descriptive distinct-block slot (\texttt {R0}, \texttt {R6}, \texttt {R13}; $B{=}10$, $n{=}80$/slot-arm; block-mean 95\% $t$ intervals clipped at 0\%, Ph., In and Out denote placeholder, in-table stale and out-of-table stale drafts. Raw \texttt {R0} placeholder $[-3.16, 8.16]\%$). \textbf {(c)} Unseen Study~1 verifier frontier ($n{=}281, N{=}1{,}648$ IPW) vs.\ author-adjudicated reference gold}{figure.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Pre-Freeze Governance, Two-Wave Study 3 Locks, and Amendment Replay}{17}{appendix.A}\protected@file@percent }
+\newlabel{app:governance}{{A}{17}{Pre-Freeze Governance, Two-Wave Study 3 Locks, and Amendment Replay}{appendix.A}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Positioning against closest work on AI manuscript revision, tabular verification, and provenance binding.}}{18}{table.4}\protected@file@percent }
+\newlabel{tab:positioning}{{4}{18}{Positioning against closest work on AI manuscript revision, tabular verification, and provenance binding}{table.4}{}}
+\citation{jarvelin2002ndcg}
+\citation{thakur2021}
+\citation{wadden2020scifact}
+\citation{boteva2016nfcorpus}
+\citation{wachsmuth2018arguana}
+\citation{maia2018fiqa}
+\citation{cohan2020scidocs}
+\citation{iyer2017quora}
+\citation{robertson2009bm25}
+\citation{lavrenko2001rm3,abduljaleel2004rm3}
+\citation{buckley2005treceval}
+\citation{cameron2015cluster}
+\citation{gerganov2023llamacpp}
+\citation{cohen1960kappa,landis1977kappa}
+\citation{wilson1927,newcombe1998paired,benjamini1995fdr}
+\citation{hoogeveen2015cqadupstack}
+\citation{wilcoxon1945}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Study 1 Retrieval Substrate, Denominator Breakdown, and Extended Contrasts}{19}{appendix.B}\protected@file@percent }
+\newlabel{app:study1-extended}{{B}{19}{Study 1 Retrieval Substrate, Denominator Breakdown, and Extended Contrasts}{appendix.B}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Study 2 and Study 3 (\texttt  {CQADupStack}) Substrates and Random-Effects Diagnostics}{19}{appendix.C}\protected@file@percent }
+\newlabel{app:study2}{{C}{19}{Study 2 and Study 3 (\texttt {CQADupStack}) Substrates and Random-Effects Diagnostics}{appendix.C}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Study~1 diagnostics: \textbf  {(a)} paired Near vs.\ Far BM25 decoy gaps across 36 held-out blocks; \textbf  {(b, c)} composite rung escalation by experimental cell and open-weight LLM family.}}{20}{figure.3}\protected@file@percent }
+\newlabel{fig:s1-gaps}{{3}{20}{Study~1 diagnostics: \textbf {(a)} paired Near vs.\ Far BM25 decoy gaps across 36 held-out blocks; \textbf {(b, c)} composite rung escalation by experimental cell and open-weight LLM family}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.1}Decoy Proximity Non-Harm, Cue Sign, and Inline Row-ID Detachment}{20}{subsection.C.1}\protected@file@percent }
+\newlabel{sec:res-proximity}{{C.1}{20}{Decoy Proximity Non-Harm, Cue Sign, and Inline Row-ID Detachment}{subsection.C.1}{}}
+\citation{chen2020logicnlg,parikh2020totto,suadaa2021scitables,zhao2023loft,cecchi2024reportgpt}
+\citation{aly2021feverous,wang2021semtabfacts}
+\citation{holm1979}
+\@writefile{toc}{\contentsline {section}{\numberline {D}Verifier Hierarchy Definitions, Disaggregation, Sampling Bounds, and Red-Team Suite}{21}{appendix.D}\protected@file@percent }
+\newlabel{app:verifier}{{D}{21}{Verifier Hierarchy Definitions, Disaggregation, Sampling Bounds, and Red-Team Suite}{appendix.D}{}}
+\@writefile{toc}{\contentsline {paragraph}{Table generation and verification benchmarks.}{21}{section*.12}\protected@file@percent }
+\citation{tang2024minicheck}
+\citation{verga2024poll}
+\citation{yang2026carelessly}
+\citation{yang2026carelessly}
+\@writefile{toc}{\contentsline {paragraph}{Reference rubric and prior inspection.}{22}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Schema gate provenance and lexical coverage.}{22}{section*.14}\protected@file@percent }
+\citation{honovich2022true,min2023factscore,song2024veriscore,mishra2024fava,ji2023hallucination,choi2021decontextualization,gunjal2024molecular,metropolitansky2025claimify,tang2024minicheck}
+\citation{zheng2023mtbench,panickssery2024selfrecognition,wataoka2024selfpreference,liu2026verificationfails,nam2026vague}
+\citation{chen2023pot,gao2023pal,cheng2023binder,wang2024chainoftable,nahid2024tabsqlify}
+\citation{pedregosa2011sklearn}
+\citation{wolter2007variance}
+\@writefile{toc}{\contentsline {paragraph}{Learned verification and attribution.}{23}{section*.15}\protected@file@percent }
+\newlabel{RF1}{25}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Clean-room replay (\texttt  {audit\_amendment\_impact.py}) comparing pre-amendment / pre-freeze scorers against active scorers across all 1,728 Study~1 ($N=3{,}456$ claims) and 1,008 Study~2 ($N=2{,}400$ claims) raw GPU held-out revisions.}}{25}{table.5}\protected@file@percent }
+\newlabel{tab:amend-diff}{{5}{25}{Clean-room replay (\texttt {audit\_amendment\_impact.py}) comparing pre-amendment / pre-freeze scorers against active scorers across all 1,728 Study~1 ($N=3{,}456$ claims) and 1,008 Study~2 ($N=2{,}400$ claims) raw GPU held-out revisions}{table.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Study~1 $2\times 2$ factorial contrasts ($B=36$ blocks, $G=6$ BEIR benchmarks; Holm $p$ adjusts the 16-test parser-misattribution sign-flip family; any-error and judge 16-test families in Appendix Tables~\ref {tab:secondary-contrasts}--\ref {tab:secondary-judge}).}}{26}{table.6}\protected@file@percent }
+\newlabel{tab:contrasts}{{6}{26}{Study~1 $2\times 2$ factorial contrasts ($B=36$ blocks, $G=6$ BEIR benchmarks; Holm $p$ adjusts the 16-test parser-misattribution sign-flip family; any-error and judge 16-test families in Appendix Tables~\ref {tab:secondary-contrasts}--\ref {tab:secondary-judge})}{table.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Study~1 held-out target claims. Columns compare each extracted three-decimal value with the target and source table. The last value category includes 41 omissions and one two-decimal value. Rows retain the original classifier labels.}}{26}{table.7}\protected@file@percent }
+\newlabel{tab:s1-denom}{{7}{26}{Study~1 held-out target claims. Columns compare each extracted three-decimal value with the target and source table. The last value category includes 41 omissions and one two-decimal value. Rows retain the original classifier labels}{table.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Study~1 retrieval substrate across six SHA-256-pinned BEIR benchmarks (mean \texttt  {nDCG@10} in rightmost columns; Lucene BM25 $k_1=1.2, b=0.75$, clone masking, \texttt  {trec\_eval} Top-100 tie-breaking).}}{26}{table.8}\protected@file@percent }
+\newlabel{tab:retrieval}{{8}{26}{Study~1 retrieval substrate across six SHA-256-pinned BEIR benchmarks (mean \texttt {nDCG@10} in rightmost columns; Lucene BM25 $k_1=1.2, b=0.75$, clone masking, \texttt {trec\_eval} Top-100 tie-breaking)}{table.8}{}}
+\newlabel{RF2}{27}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Study~1 secondary any-error contrasts on 36 held-out blocks. The parser and cross-family 7B/8B judge scored the passages. Explicit row IDs were removed before judging, but citation-condition cues remained in the prose.}}{27}{table.9}\protected@file@percent }
+\newlabel{tab:secondary-contrasts}{{9}{27}{Study~1 secondary any-error contrasts on 36 held-out blocks. The parser and cross-family 7B/8B judge scored the passages. Explicit row IDs were removed before judging, but citation-condition cues remained in the prose}{table.9}{}}
+\newlabel{RF3}{28}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Study~1 misattribution sensitivity across 16 contrasts on 36 held-out blocks. The cross-family 7B/8B judge saw passages with explicit row IDs removed. The masking diagnostic is described in the Study~1 design.}}{28}{table.10}\protected@file@percent }
+\newlabel{tab:secondary-judge}{{10}{28}{Study~1 misattribution sensitivity across 16 contrasts on 36 held-out blocks. The cross-family 7B/8B judge saw passages with explicit row IDs removed. The masking diagnostic is described in the Study~1 design}{table.10}{}}
+\newlabel{RF4}{29}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Study~1 cross-split replication across development ($B=36$), calibration ($B=24$), and held-out ($B=36$) splits.}}{29}{table.11}\protected@file@percent }
+\newlabel{tab:cross-split}{{11}{29}{Study~1 cross-split replication across development ($B=36$), calibration ($B=24$), and held-out ($B=36$) splits}{table.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Study~2 contrasts ($G=6$ \texttt  {CQADupStack} subforums): 2A ($B=12$, fixed-16 reference universe) Swap / Any-Error and 2B ($B=24$) proximity/sign tests (NH = non-harm, TOST = $\pm 5.0$~pp, perm.\ = \texttt  {RM3} permutation $p$; App.~\ref {app:study2}).}}{30}{table.12}\protected@file@percent }
+\newlabel{tab:s2-contrasts}{{12}{30}{Study~2 contrasts ($G=6$ \texttt {CQADupStack} subforums): 2A ($B=12$, fixed-16 reference universe) Swap / Any-Error and 2B ($B=24$) proximity/sign tests (NH = non-harm, TOST = $\pm 5.0$~pp, perm.\ = \texttt {RM3} permutation $p$; App.~\ref {app:study2})}{table.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Study~1 held-out escalation ($B=36$; 1,152 claims/rung, 3,456 total) showing classifier-labeled misattributions (Swap), non-correct claims, and proximity contrasts ($C-A, D-B$).}}{30}{table.13}\protected@file@percent }
+\newlabel{tab:s1-rungs}{{13}{30}{Study~1 held-out escalation ($B=36$; 1,152 claims/rung, 3,456 total) showing classifier-labeled misattributions (Swap), non-correct claims, and proximity contrasts ($C-A, D-B$)}{table.13}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Study~2A ($B=12$, 96 claims/cell) fixed-16-row reference-universe Reference-Match / Any-Error (\%) across displayed nested logs (3/8/16 rows, top) and stale-draft source partition (bottom).}}{30}{table.14}\protected@file@percent }
+\newlabel{tab:s2-grid}{{14}{30}{Study~2A ($B=12$, 96 claims/cell) fixed-16-row reference-universe Reference-Match / Any-Error (\%) across displayed nested logs (3/8/16 rows, top) and stale-draft source partition (bottom)}{table.14}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces Study~2 multi-metric retrieval substrate across six \texttt  {BeIR/cqadupstack} StackExchange subforums (CC BY-SA 4.0).}}{30}{table.15}\protected@file@percent }
+\newlabel{tab:s2-ir}{{15}{30}{Study~2 multi-metric retrieval substrate across six \texttt {BeIR/cqadupstack} StackExchange subforums (CC BY-SA 4.0)}{table.15}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces Study~3 retrieval substrate across six additional disjoint \texttt  {BeIR/cqadupstack} StackExchange subforums (CC BY-SA 4.0; 0\% query overlap with Studies~1--2).}}{31}{table.16}\protected@file@percent }
+\newlabel{tab:s3-ir}{{16}{31}{Study~3 retrieval substrate across six additional disjoint \texttt {BeIR/cqadupstack} StackExchange subforums (CC BY-SA 4.0; 0\% query overlap with Studies~1--2)}{table.16}{}}
+\newlabel{RF5}{32}
+\@writefile{lot}{\contentsline {table}{\numberline {17}{\ignorespaces Study~2A ($B{=}12$) frozen display-scoped pooled \emph  {Stale $-$ Placeholder} contrast (top) and fixed-16 unpooled 16-row / nested table-size slices: point estimates show Swap / Any-Error while CIs and $p$-values report the Swap endpoint (CRE sensitivity, paired $t_{11}$, exact 12-block permutation, and exact $2^6$ domain sign-flip).}}{32}{table.17}\protected@file@percent }
+\newlabel{tab:s2-16r-slice}{{17}{32}{Study~2A ($B{=}12$) frozen display-scoped pooled \emph {Stale $-$ Placeholder} contrast (top) and fixed-16 unpooled 16-row / nested table-size slices: point estimates show Swap / Any-Error while CIs and $p$-values report the Swap endpoint (CRE sensitivity, paired $t_{11}$, exact 12-block permutation, and exact $2^6$ domain sign-flip)}{table.17}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {18}{\ignorespaces Verifier results on distinct reference tasks. IR rates are weighted estimates for previously uninspected Study~1 passages under AI-assisted reference labels. Some underlying table blocks also appear in inspected passages. The TabFact rows apply the learned verifiers alone to public statements with human entailment labels (111{} refuted, 89{} entailed; 48{} prior-probe and 152{} additional tables). FAR denotes false acceptance among flawed or refuted items, and FRR denotes false rejection among clean or entailed items.}}{33}{table.18}\protected@file@percent }
+\newlabel{tab:verifier-v6}{{18}{33}{Verifier results on distinct reference tasks. IR rates are weighted estimates for previously uninspected Study~1 passages under AI-assisted reference labels. Some underlying table blocks also appear in inspected passages. The TabFact rows apply the learned verifiers alone to public statements with human entailment labels (\VTRefuted {} refuted, \VTEntailed {} entailed; \VTOverlap {} prior-probe and \VTAdditionalN {} additional tables). FAR denotes false acceptance among flawed or refuted items, and FRR denotes false rejection among clean or entailed items}{table.18}{}}
+\newlabel{RF6}{34}
+\@writefile{lot}{\contentsline {table}{\numberline {19}{\ignorespaces Full-passage verification against released author-adjudicated dual-LLM reference gold (FAR / FRR \%) on S1 cal.\ ($n=133$), unseen S1 ($n=281, N=1{,}648$), S2C ($n=192$), and S3 ($n=360$; $^\dagger $tuned on 80 quarantined \texttt  {H2} rows; paired uncertainty in Tables~\ref {tab:ver-dominance}--\ref {tab:ver-paired}).}}{34}{table.19}\protected@file@percent }
+\newlabel{tab:verifiers}{{19}{34}{Full-passage verification against released author-adjudicated dual-LLM reference gold (FAR / FRR \%) on S1 cal.\ ($n=133$), unseen S1 ($n=281, N=1{,}648$), S2C ($n=192$), and S3 ($n=360$; $^\dagger $tuned on 80 quarantined \texttt {H2} rows; paired uncertainty in Tables~\ref {tab:ver-dominance}--\ref {tab:ver-paired})}{table.19}{}}
+\newlabel{RF7}{35}
+\@writefile{lot}{\contentsline {table}{\numberline {20}{\ignorespaces Descriptive operating-point dominance matrix comparing base \texttt  {V5\_schema} against every comparator in Table~\ref {tab:verifiers} against author-adjudicated reference gold across Calibration ($n{=}133$ IPW), Unseen S1 ($N{=}1{,}648$ IPW), S2C ($n{=}192$), and Study~3 ($n{=}360$). ``Dom.\ (both)'' improves both axes; ``Dom.\ (FAR/FRR tie)'' ties one axis and improves the other; ``Trade-off'' shows the comparator's axis advantage ($\Delta $~pp).}}{35}{table.20}\protected@file@percent }
+\newlabel{tab:ver-dominance}{{20}{35}{Descriptive operating-point dominance matrix comparing base \texttt {V5\_schema} against every comparator in Table~\ref {tab:verifiers} against author-adjudicated reference gold across Calibration ($n{=}133$ IPW), Unseen S1 ($N{=}1{,}648$ IPW), S2C ($n{=}192$), and Study~3 ($n{=}360$). ``Dom.\ (both)'' improves both axes; ``Dom.\ (FAR/FRR tie)'' ties one axis and improves the other; ``Trade-off'' shows the comparator's axis advantage ($\Delta $~pp)}{table.20}{}}
+\newlabel{RF8}{36}
+\@writefile{lot}{\contentsline {table}{\numberline {21}{\ignorespaces Unweighted passage-level paired diagnostics (\texttt  {V5\_schema} minus comparator, in pp; negative favors \texttt  {V5\_schema}) with exact two-sided McNemar $p$-values (distinct from Table~\ref {tab:verifiers}'s post-stratified S1 IPW; $^*$ marks block-clustered paired-$t$ $p{<}0.05$) against author-adjudicated reference gold across Unseen S1 ($n{=}281$: 147 flawed, 134 clean), S2C ($n{=}192$: 78/114), and S3 ($n{=}360$: 206/154).}}{36}{table.21}\protected@file@percent }
+\newlabel{tab:ver-paired}{{21}{36}{Unweighted passage-level paired diagnostics (\texttt {V5\_schema} minus comparator, in pp; negative favors \texttt {V5\_schema}) with exact two-sided McNemar $p$-values (distinct from Table~\ref {tab:verifiers}'s post-stratified S1 IPW; $^*$ marks block-clustered paired-$t$ $p{<}0.05$) against author-adjudicated reference gold across Unseen S1 ($n{=}281$: 147 flawed, 134 clean), S2C ($n{=}192$: 78/114), and S3 ($n{=}360$: 206/154)}{table.21}{}}
+\newlabel{RF9}{37}
+\@writefile{lot}{\contentsline {table}{\numberline {22}{\ignorespaces Study~2C ($n{=}192$: 78 flawed, 114 clean) \texttt  {MiniCheck-DeBERTa-v3-Large} $2{\times }2$ premise (linearized vs.\ joint panel-scoped + decontextualized) $\times $ threshold ($\tau {=}0.50$ default, $\tau {=}0.234$ scoped cal.\ Youden-$J$) decomposition plus linearized-calibration sensitivity ($\tau {=}0.615$).}}{37}{table.22}\protected@file@percent }
+\newlabel{tab:mc-2x2}{{22}{37}{Study~2C ($n{=}192$: 78 flawed, 114 clean) \texttt {MiniCheck-DeBERTa-v3-Large} $2{\times }2$ premise (linearized vs.\ joint panel-scoped + decontextualized) $\times $ threshold ($\tau {=}0.50$ default, $\tau {=}0.234$ scoped cal.\ Youden-$J$) decomposition plus linearized-calibration sensitivity ($\tau {=}0.615$)}{table.22}{}}
+\newlabel{RF10}{38}
+\@writefile{lot}{\contentsline {table}{\numberline {23}{\ignorespaces Minimal pairs on the SciFact \texttt  {RQHU} fixture (BM25 0.666, BM25+RM3 0.628). Both verifier modes accept 11 false comparisons and a direct denial of the BM25 score. Both reject the two comparison controls. These hand-selected examples test coverage of the grammar.}}{38}{table.23}\protected@file@percent }
+\newlabel{tab:v5-minimal-pairs}{{23}{38}{Minimal pairs on the SciFact \texttt {RQHU} fixture (BM25 0.666, BM25+RM3 0.628). Both verifier modes accept 11 false comparisons and a direct denial of the BM25 score. Both reject the two comparison controls. These hand-selected examples test coverage of the grammar}{table.23}{}}
+\newlabel{RF11}{39}
+\@writefile{lot}{\contentsline {table}{\numberline {24}{\ignorespaces Disaggregated Study~1 verifier audit (MC = MiniCheck) ($n=80$ quarantined prior-inspected held-out \texttt  {H2} vs.\ $N=1{,}648$ unseen IPW), $N=1{,}728$ worst-case Manski / Imbens--Manski 95\% FAR bounds, full $n=361$ IPW, and unweighted calibration ($65$ clean of $133$) Clopper--Pearson FRR CIs ($^\dagger $tuned on $n=80$ \texttt  {H2}; $^\ddagger $post-audit grammar sensitivity).}}{39}{table.24}\protected@file@percent }
+\newlabel{tab:verifier-disagg}{{24}{39}{Disaggregated Study~1 verifier audit (MC = MiniCheck) ($n=80$ quarantined prior-inspected held-out \texttt {H2} vs.\ $N=1{,}648$ unseen IPW), $N=1{,}728$ worst-case Manski / Imbens--Manski 95\% FAR bounds, full $n=361$ IPW, and unweighted calibration ($65$ clean of $133$) Clopper--Pearson FRR CIs ($^\dagger $tuned on $n=80$ \texttt {H2}; $^\ddagger $post-audit grammar sensitivity)}{table.24}{}}
+\newlabel{RF12}{40}
+\@writefile{lot}{\contentsline {table}{\numberline {25}{\ignorespaces Post-stratified per-family LLM judge breakdown (three-family PoT excludes Mistral) across all four 3.8B--8.0B \texttt  {Q4\_K\_M} checkpoints under 12-pair non-self 384-token JSON, 768-token Chain-of-Thought (\texttt  {CoT}), fail-closed subprocess \texttt  {PoT-Verifier} (with S1/S2C/S3 crash rates and S2C counterfactuals), cached \texttt  {LLM-Judge-A}, and 3-family \texttt  {PoLL} jury protocols.}}{40}{table.25}\protected@file@percent }
+\newlabel{tab:verifier-family}{{25}{40}{Post-stratified per-family LLM judge breakdown (three-family PoT excludes Mistral) across all four 3.8B--8.0B \texttt {Q4\_K\_M} checkpoints under 12-pair non-self 384-token JSON, 768-token Chain-of-Thought (\texttt {CoT}), fail-closed subprocess \texttt {PoT-Verifier} (with S1/S2C/S3 crash rates and S2C counterfactuals), cached \texttt {LLM-Judge-A}, and 3-family \texttt {PoLL} jury protocols}{table.25}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {26}{\ignorespaces Symmetric 10-feature representation and learned logistic weights ($N=6{,}235$ Study~1 development pairs; $v_c, p_c$ and $v_r, p_r$ denote claim and candidate-row value and decimal precision).}}{41}{table.26}\protected@file@percent }
+\newlabel{tab:coefs}{{26}{41}{Symmetric 10-feature representation and learned logistic weights ($N=6{,}235$ Study~1 development pairs; $v_c, p_c$ and $v_r, p_r$ denote claim and candidate-row value and decimal precision)}{table.26}{}}
+\newlabel{RF13}{42}
+\@writefile{lot}{\contentsline {table}{\numberline {27}{\ignorespaces Pinned open-weight checkpoints and \texttt  {bartowski/*-GGUF} \texttt  {Q4\_K\_M} quantizations executed locally via \texttt  {llama-server b12602} (Vulkan, RTX 4050 6~GB).}}{42}{table.27}\protected@file@percent }
+\newlabel{tab:models}{{27}{42}{Pinned open-weight checkpoints and \texttt {bartowski/*-GGUF} \texttt {Q4\_K\_M} quantizations executed locally via \texttt {llama-server b12602} (Vulkan, RTX 4050 6~GB)}{table.27}{}}
+\newlabel{RF14}{43}
+\@writefile{lot}{\contentsline {table}{\numberline {28}{\ignorespaces Acceptance rates across all 16 closed-world raw-prose L3 red-team vectors on Study~1 held-out blocks ($B=36$, 576 passages).}}{43}{table.28}\protected@file@percent }
+\newlabel{tab:redteam-detail}{{28}{43}{Acceptance rates across all 16 closed-world raw-prose L3 red-team vectors on Study~1 held-out blocks ($B=36$, 576 passages)}{table.28}{}}
+\citation{tang2024minicheck}
+\citation{chen2020tabfact}
+\citation{abouelenin2025phi4mini}
+\@writefile{toc}{\contentsline {section}{\numberline {E}Research reporting checklist}{44}{appendix.E}\protected@file@percent }
+\newlabel{app:checklist}{{E}{44}{Research reporting checklist}{appendix.E}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {F}Supplementary experiments and blinded AI assessment}{44}{appendix.F}\protected@file@percent }
+\newlabel{app:extensions}{{F}{44}{Supplementary experiments and blinded AI assessment}{appendix.F}{}}
+\@writefile{toc}{\contentsline {paragraph}{Study 3C overwrite and spillover.}{44}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Additional SciGen diagnostics.}{44}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Transfer to human-labeled table statements.}{44}{section*.18}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Within-checkpoint paired differences in percentage points. Wave~1 measures non-correct target claims after substituting stale values for placeholders. Study~3C measures stale attribution with the donor row present versus replaced. SciGen measures the change in donor-token recurrence after masking. Each contrast uses 30 paired blocks or articles.}}{45}{figure.4}\protected@file@percent }
+\newlabel{fig:checkpoint-v6}{{4}{45}{Within-checkpoint paired differences in percentage points. Wave~1 measures non-correct target claims after substituting stale values for placeholders. Study~3C measures stale attribution with the donor row present versus replaced. SciGen measures the change in donor-token recurrence after masking. Each contrast uses 30 paired blocks or articles}{figure.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Sensitivity to Phi-4-Mini quantization.}{45}{section*.19}\protected@file@percent }
+\citation{tang2024minicheck}
+\citation{chen2020tabfact}
+\@writefile{toc}{\contentsline {paragraph}{Passage-level ratings.}{46}{section*.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Post-freeze verifier extension.}{46}{section*.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Paired table-membership extension.}{46}{section*.22}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Exploratory attribution audit on TeX.}{46}{section*.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Verifier transfer and failure cases.}{46}{section*.24}\protected@file@percent }
+\citation{holm1979}
+\@writefile{toc}{\contentsline {paragraph}{Archived incomplete hosted API probe.}{47}{section*.25}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {29}{\ignorespaces Archived incomplete hosted API probe: responses returned out of 180 planned per model. Wave~1, Study~3C, and SciGen report signed percentage-point differences in the directions defined in Figure~\ref {fig:checkpoint-v6} only when all 180 responses are present. A dash indicates an unavailable estimate or count. Capped and blank count returned responses that reached the 768-token reasoning-inclusive limit or contained no final text, respectively; these counts can overlap.}}{47}{table.29}\protected@file@percent }
+\newlabel{tab:hosted-v6}{{29}{47}{Archived incomplete hosted API probe: responses returned out of 180 planned per model. Wave~1, Study~3C, and SciGen report signed percentage-point differences in the directions defined in Figure~\ref {fig:checkpoint-v6} only when all 180 responses are present. A dash indicates an unavailable estimate or count. Capped and blank count returned responses that reached the 768-token reasoning-inclusive limit or contained no final text, respectively; these counts can overlap}{table.29}{}}
+\gdef \@abspage@last{47}

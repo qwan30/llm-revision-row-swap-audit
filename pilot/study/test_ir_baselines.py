@@ -11,6 +11,7 @@ from contracts import validate_split_disjointness, validate_target_panel_disjoin
 from difficulty_ladder import PANEL_SIZE, verify_cases_manifest
 from ir_baselines import (
     DATA,
+    DATASETS,
     StaticCorpusIndex,
     build_desc_rank,
     compute_dataset,
@@ -49,6 +50,10 @@ class IRBaselinesAndLadderTest(unittest.TestCase):
         for m in ("BM25", "BM25 + RM3", "BM25 + TF-IDF"):
             self.assertAlmostEqual(sc_a[m], sc_b[m], places=10)
 
+    @unittest.skipUnless(
+        (DATASETS / "scifact/corpus.parquet").is_file(),
+        "Raw BEIR SciFact corpus absent in offline archive",
+    )
     def test_scifact_batch_size_invariance_and_zero_fiqa_false_self_matches(self):
         sc_5, _, _ = compute_dataset("SciFact", query_limit_override=5, include_dev=False)
         sc_25, _, _ = compute_dataset("SciFact", query_limit_override=25, include_dev=False)

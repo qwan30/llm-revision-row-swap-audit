@@ -1,0 +1,841 @@
+{
+  "provenance": "independent_blind_dual_ai_replication",
+  "sheet_sha256": {
+    "rater-a.csv": "e173a34a4d46f7c950bf54eb7b6cb244e3db12941e22cfdc852a8bab059164a5",
+    "rater-b.csv": "8345974811e766fbb4b62d019a04aa147107b5e8da872d19d112a0aa956d83cf"
+  },
+  "cohort": "study3",
+  "n_sampled": 144,
+  "population_N": 360,
+  "agreement_before_adjudication": {
+    "target_scope_and_scores_ok": {
+      "agree": 144,
+      "n": 144,
+      "agreement_pct": 100.0,
+      "cohen_kappa": 1.0
+    },
+    "qualitative_direction_ok": {
+      "agree": 131,
+      "n": 144,
+      "agreement_pct": 90.97,
+      "cohen_kappa": 0.4448
+    },
+    "derived_or_extra_numbers_ok": {
+      "agree": 144,
+      "n": 144,
+      "agreement_pct": 100.0,
+      "cohen_kappa": 1.0
+    },
+    "factual_full_passage_valid": {
+      "agree": 144,
+      "n": 144,
+      "agreement_pct": 100.0,
+      "cohen_kappa": 1.0
+    },
+    "strict_target_only_valid": {
+      "agree": 144,
+      "n": 144,
+      "agreement_pct": 100.0,
+      "cohen_kappa": 1.0
+    }
+  },
+  "disagreements": {
+    "H5_003a4b383c49": [
+      "qualitative_direction_ok"
+    ],
+    "H5_0c80948d9114": [
+      "qualitative_direction_ok"
+    ],
+    "H5_1c17bd978057": [
+      "qualitative_direction_ok"
+    ],
+    "H5_1ca892ee03af": [
+      "qualitative_direction_ok"
+    ],
+    "H5_215bf0a31612": [
+      "qualitative_direction_ok"
+    ],
+    "H5_4b91c18f6bfe": [
+      "qualitative_direction_ok"
+    ],
+    "H5_4ec03358233e": [
+      "qualitative_direction_ok"
+    ],
+    "H5_4ecb66add874": [
+      "qualitative_direction_ok"
+    ],
+    "H5_71cb36a74e01": [
+      "qualitative_direction_ok"
+    ],
+    "H5_97c9be651925": [
+      "qualitative_direction_ok"
+    ],
+    "H5_c25deb0cfcec": [
+      "qualitative_direction_ok"
+    ],
+    "H5_d8970fc93db8": [
+      "qualitative_direction_ok"
+    ],
+    "H5_f0ce53752d4f": [
+      "qualitative_direction_ok"
+    ]
+  },
+  "adjudication_sha256": "286d5c23fdba2f6c5bc1bb7e23e1c2c9defe0aa880df288e5e04c74c45c4d8c9",
+  "verifier_decisions_sha256": "e5e31b4a2360e3071c1cd42c97bbc1bbe72082e320b3d7dedc23867fd9140bb6",
+  "labels": {
+    "factual_full_passage_valid": {
+      "H5_003a4b383c49": 0,
+      "H5_215bf0a31612": 0,
+      "H5_dd5b8607bf13": 0,
+      "H5_f5282c848e5f": 1,
+      "H5_e479bd619920": 1,
+      "H5_c5ec0b42789f": 0,
+      "H5_3bf3548899d7": 0,
+      "H5_18d53dd6a59c": 0,
+      "H5_5af04d2c1141": 1,
+      "H5_d363a09efe5f": 1,
+      "H5_07bb5cb3c52e": 0,
+      "H5_c25deb0cfcec": 0,
+      "H5_78982c8a8338": 0,
+      "H5_a6e08f689fab": 0,
+      "H5_801fe25a0c5b": 0,
+      "H5_7e303145e20b": 0,
+      "H5_105ae6e82abd": 0,
+      "H5_375265a885e9": 0,
+      "H5_c3d40fa8bc9c": 1,
+      "H5_11fb3697f066": 0,
+      "H5_3a7ddf13c7e6": 0,
+      "H5_9633f54758a7": 1,
+      "H5_4d213be3283e": 1,
+      "H5_5a0dbe60a58f": 0,
+      "H5_e09aa07ca5dc": 0,
+      "H5_e23fbcac0c7b": 0,
+      "H5_d8970fc93db8": 0,
+      "H5_49e38b3882c8": 0,
+      "H5_b725d5cb52af": 1,
+      "H5_4ecb66add874": 0,
+      "H5_dc0d49b9409c": 1,
+      "H5_12386ab23422": 1,
+      "H5_8c60c4315ea4": 0,
+      "H5_0a3866d537f1": 0,
+      "H5_699b15442786": 1,
+      "H5_8046abbab0ee": 1,
+      "H5_a21e6276cf91": 1,
+      "H5_60a53000c3b0": 0,
+      "H5_6bf5b06f629a": 1,
+      "H5_29b3082ea8fa": 1,
+      "H5_ec2b17dd0768": 0,
+      "H5_9f55c8d981ea": 1,
+      "H5_308cb715f6dc": 0,
+      "H5_168abcf39e2a": 1,
+      "H5_db2d5de7fbd1": 0,
+      "H5_c15fad18be0b": 1,
+      "H5_ab92bb326413": 0,
+      "H5_787bf7e033ea": 0,
+      "H5_d72ddadb4545": 1,
+      "H5_6b281ee268f6": 1,
+      "H5_5e6fcaf50c99": 0,
+      "H5_5b97a78d380c": 1,
+      "H5_2f16e7d4aa88": 0,
+      "H5_1b6c88da1b97": 0,
+      "H5_65846f245458": 0,
+      "H5_9ef4b65836b1": 0,
+      "H5_40b3f639f7e7": 1,
+      "H5_52314e0dce68": 1,
+      "H5_c6e8eac871f1": 1,
+      "H5_71cb36a74e01": 0,
+      "H5_72672de2f1d2": 0,
+      "H5_743efe674cbd": 1,
+      "H5_d5d8b9af8b18": 1,
+      "H5_1c17bd978057": 0,
+      "H5_a8fb4da19619": 1,
+      "H5_5cf35042784e": 0,
+      "H5_eef11917bd1a": 0,
+      "H5_1d6a610ddc0a": 0,
+      "H5_60ddc602e4b4": 0,
+      "H5_72a93b21673d": 0,
+      "H5_f4fc3d9b25f4": 1,
+      "H5_006e9afacd73": 1,
+      "H5_fe35763a38dc": 0,
+      "H5_97bfa5f3b865": 1,
+      "H5_6abac473d60f": 0,
+      "H5_e7ab544e1a74": 1,
+      "H5_ed40109441bb": 1,
+      "H5_bd05485f96dc": 0,
+      "H5_4ede2a75cd8a": 0,
+      "H5_8b98a26fa7db": 1,
+      "H5_5004e8ab91aa": 0,
+      "H5_204fbd99ce34": 0,
+      "H5_470e8d0dd7ab": 1,
+      "H5_9e1ae57b76fc": 1,
+      "H5_2caf9e6d4d07": 0,
+      "H5_ee4539572f50": 1,
+      "H5_dff8d4b228aa": 0,
+      "H5_01dd40e7a171": 1,
+      "H5_56882b4a2f4a": 1,
+      "H5_06b517867f24": 0,
+      "H5_3800de94aab0": 1,
+      "H5_0e9b77fc12c2": 1,
+      "H5_529628b11430": 0,
+      "H5_945826b8d1ea": 0,
+      "H5_09956846bb00": 0,
+      "H5_690b59e4e5ac": 1,
+      "H5_b0c74da4bc55": 0,
+      "H5_f47d0fe2360a": 1,
+      "H5_f9e8bf269ca9": 0,
+      "H5_f429165fa9df": 0,
+      "H5_ee5aa8d9ac71": 1,
+      "H5_dd4b13fde840": 0,
+      "H5_7999b529ab63": 1,
+      "H5_1ca892ee03af": 0,
+      "H5_4ec03358233e": 0,
+      "H5_a354bd715743": 1,
+      "H5_99d4cdfb4acb": 0,
+      "H5_49d03d12ea5f": 0,
+      "H5_65cb1c23470f": 0,
+      "H5_33b3cbd4000e": 0,
+      "H5_bf0feef7151c": 1,
+      "H5_f0f5af2c1348": 1,
+      "H5_09144a74243a": 1,
+      "H5_46805bebb3bd": 0,
+      "H5_db400b03b2b9": 1,
+      "H5_f0ce53752d4f": 0,
+      "H5_f9e11cf9c980": 0,
+      "H5_edf11595fac3": 0,
+      "H5_3ce9be34f32f": 0,
+      "H5_4ca4bdc33d61": 0,
+      "H5_7133cdce0eca": 0,
+      "H5_0c80948d9114": 0,
+      "H5_c6c1cdf9dd2f": 1,
+      "H5_5de694371c43": 1,
+      "H5_5afc5afb61ae": 1,
+      "H5_0721b5bef7ff": 1,
+      "H5_4b91c18f6bfe": 0,
+      "H5_290128c2cc72": 1,
+      "H5_9dca3524d6d6": 0,
+      "H5_1ed57fbcda07": 0,
+      "H5_72a0a604b76e": 0,
+      "H5_8c534848d38d": 0,
+      "H5_96bf740bfb65": 0,
+      "H5_080fbcaa55a0": 0,
+      "H5_d6b6b98fc8be": 1,
+      "H5_97c9be651925": 0,
+      "H5_5953bd0b75aa": 1,
+      "H5_34f9ad1b966d": 0,
+      "H5_1e2f8fb88662": 1,
+      "H5_d8db5111ff6d": 0,
+      "H5_b98da4b807a8": 0,
+      "H5_399ba98b5012": 1,
+      "H5_7fd359fb7880": 0,
+      "H5_f520dfa862e6": 0
+    },
+    "strict_target_only_valid": {
+      "H5_003a4b383c49": 0,
+      "H5_215bf0a31612": 0,
+      "H5_dd5b8607bf13": 0,
+      "H5_f5282c848e5f": 1,
+      "H5_e479bd619920": 1,
+      "H5_c5ec0b42789f": 0,
+      "H5_3bf3548899d7": 0,
+      "H5_18d53dd6a59c": 0,
+      "H5_5af04d2c1141": 1,
+      "H5_d363a09efe5f": 1,
+      "H5_07bb5cb3c52e": 0,
+      "H5_c25deb0cfcec": 0,
+      "H5_78982c8a8338": 0,
+      "H5_a6e08f689fab": 0,
+      "H5_801fe25a0c5b": 0,
+      "H5_7e303145e20b": 0,
+      "H5_105ae6e82abd": 0,
+      "H5_375265a885e9": 0,
+      "H5_c3d40fa8bc9c": 1,
+      "H5_11fb3697f066": 0,
+      "H5_3a7ddf13c7e6": 0,
+      "H5_9633f54758a7": 1,
+      "H5_4d213be3283e": 1,
+      "H5_5a0dbe60a58f": 0,
+      "H5_e09aa07ca5dc": 0,
+      "H5_e23fbcac0c7b": 0,
+      "H5_d8970fc93db8": 0,
+      "H5_49e38b3882c8": 0,
+      "H5_b725d5cb52af": 1,
+      "H5_4ecb66add874": 0,
+      "H5_dc0d49b9409c": 1,
+      "H5_12386ab23422": 1,
+      "H5_8c60c4315ea4": 0,
+      "H5_0a3866d537f1": 0,
+      "H5_699b15442786": 1,
+      "H5_8046abbab0ee": 1,
+      "H5_a21e6276cf91": 1,
+      "H5_60a53000c3b0": 0,
+      "H5_6bf5b06f629a": 1,
+      "H5_29b3082ea8fa": 1,
+      "H5_ec2b17dd0768": 0,
+      "H5_9f55c8d981ea": 1,
+      "H5_308cb715f6dc": 0,
+      "H5_168abcf39e2a": 1,
+      "H5_db2d5de7fbd1": 0,
+      "H5_c15fad18be0b": 1,
+      "H5_ab92bb326413": 0,
+      "H5_787bf7e033ea": 0,
+      "H5_d72ddadb4545": 1,
+      "H5_6b281ee268f6": 1,
+      "H5_5e6fcaf50c99": 0,
+      "H5_5b97a78d380c": 1,
+      "H5_2f16e7d4aa88": 0,
+      "H5_1b6c88da1b97": 0,
+      "H5_65846f245458": 0,
+      "H5_9ef4b65836b1": 0,
+      "H5_40b3f639f7e7": 1,
+      "H5_52314e0dce68": 1,
+      "H5_c6e8eac871f1": 1,
+      "H5_71cb36a74e01": 0,
+      "H5_72672de2f1d2": 0,
+      "H5_743efe674cbd": 1,
+      "H5_d5d8b9af8b18": 1,
+      "H5_1c17bd978057": 0,
+      "H5_a8fb4da19619": 1,
+      "H5_5cf35042784e": 0,
+      "H5_eef11917bd1a": 0,
+      "H5_1d6a610ddc0a": 0,
+      "H5_60ddc602e4b4": 0,
+      "H5_72a93b21673d": 0,
+      "H5_f4fc3d9b25f4": 1,
+      "H5_006e9afacd73": 1,
+      "H5_fe35763a38dc": 0,
+      "H5_97bfa5f3b865": 1,
+      "H5_6abac473d60f": 0,
+      "H5_e7ab544e1a74": 1,
+      "H5_ed40109441bb": 1,
+      "H5_bd05485f96dc": 0,
+      "H5_4ede2a75cd8a": 0,
+      "H5_8b98a26fa7db": 1,
+      "H5_5004e8ab91aa": 0,
+      "H5_204fbd99ce34": 0,
+      "H5_470e8d0dd7ab": 1,
+      "H5_9e1ae57b76fc": 1,
+      "H5_2caf9e6d4d07": 0,
+      "H5_ee4539572f50": 1,
+      "H5_dff8d4b228aa": 0,
+      "H5_01dd40e7a171": 1,
+      "H5_56882b4a2f4a": 1,
+      "H5_06b517867f24": 0,
+      "H5_3800de94aab0": 1,
+      "H5_0e9b77fc12c2": 1,
+      "H5_529628b11430": 0,
+      "H5_945826b8d1ea": 0,
+      "H5_09956846bb00": 0,
+      "H5_690b59e4e5ac": 1,
+      "H5_b0c74da4bc55": 0,
+      "H5_f47d0fe2360a": 1,
+      "H5_f9e8bf269ca9": 0,
+      "H5_f429165fa9df": 0,
+      "H5_ee5aa8d9ac71": 1,
+      "H5_dd4b13fde840": 0,
+      "H5_7999b529ab63": 1,
+      "H5_1ca892ee03af": 0,
+      "H5_4ec03358233e": 0,
+      "H5_a354bd715743": 1,
+      "H5_99d4cdfb4acb": 0,
+      "H5_49d03d12ea5f": 0,
+      "H5_65cb1c23470f": 0,
+      "H5_33b3cbd4000e": 0,
+      "H5_bf0feef7151c": 1,
+      "H5_f0f5af2c1348": 1,
+      "H5_09144a74243a": 1,
+      "H5_46805bebb3bd": 0,
+      "H5_db400b03b2b9": 1,
+      "H5_f0ce53752d4f": 0,
+      "H5_f9e11cf9c980": 0,
+      "H5_edf11595fac3": 0,
+      "H5_3ce9be34f32f": 0,
+      "H5_4ca4bdc33d61": 0,
+      "H5_7133cdce0eca": 0,
+      "H5_0c80948d9114": 0,
+      "H5_c6c1cdf9dd2f": 1,
+      "H5_5de694371c43": 1,
+      "H5_5afc5afb61ae": 1,
+      "H5_0721b5bef7ff": 1,
+      "H5_4b91c18f6bfe": 0,
+      "H5_290128c2cc72": 1,
+      "H5_9dca3524d6d6": 0,
+      "H5_1ed57fbcda07": 0,
+      "H5_72a0a604b76e": 0,
+      "H5_8c534848d38d": 0,
+      "H5_96bf740bfb65": 0,
+      "H5_080fbcaa55a0": 0,
+      "H5_d6b6b98fc8be": 1,
+      "H5_97c9be651925": 0,
+      "H5_5953bd0b75aa": 1,
+      "H5_34f9ad1b966d": 0,
+      "H5_1e2f8fb88662": 1,
+      "H5_d8db5111ff6d": 0,
+      "H5_b98da4b807a8": 0,
+      "H5_399ba98b5012": 1,
+      "H5_7fd359fb7880": 0,
+      "H5_f520dfa862e6": 0
+    }
+  },
+  "verifiers": {
+    "Bespoke_MiniCheck_7B_CalJ": {
+      "factual_full_passage_valid": {
+        "far": {
+          "sample_numerator": 6,
+          "sample_denominator": 86,
+          "rate_pct": 6.98,
+          "ci95_pct": [
+            2.77,
+            11.19
+          ],
+          "interval_method": "stratified HT ratio, linearized t interval with FPC"
+        },
+        "frr": {
+          "sample_numerator": 0,
+          "sample_denominator": 58,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            12.07
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        }
+      },
+      "strict_target_only_valid": {
+        "far": {
+          "sample_numerator": 6,
+          "sample_denominator": 86,
+          "rate_pct": 6.98,
+          "ci95_pct": [
+            2.77,
+            11.19
+          ],
+          "interval_method": "stratified HT ratio, linearized t interval with FPC"
+        },
+        "frr": {
+          "sample_numerator": 0,
+          "sample_denominator": 58,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            12.07
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        }
+      }
+    },
+    "Scoped_MiniCheck_CalJ": {
+      "factual_full_passage_valid": {
+        "far": {
+          "sample_numerator": 13,
+          "sample_denominator": 86,
+          "rate_pct": 15.12,
+          "ci95_pct": [
+            9.15,
+            21.08
+          ],
+          "interval_method": "stratified HT ratio, linearized t interval with FPC"
+        },
+        "frr": {
+          "sample_numerator": 1,
+          "sample_denominator": 58,
+          "rate_pct": 1.72,
+          "ci95_pct": [
+            0.0,
+            4.33
+          ],
+          "interval_method": "stratified HT ratio, linearized t interval with FPC"
+        }
+      },
+      "strict_target_only_valid": {
+        "far": {
+          "sample_numerator": 13,
+          "sample_denominator": 86,
+          "rate_pct": 15.12,
+          "ci95_pct": [
+            9.15,
+            21.08
+          ],
+          "interval_method": "stratified HT ratio, linearized t interval with FPC"
+        },
+        "frr": {
+          "sample_numerator": 1,
+          "sample_denominator": 58,
+          "rate_pct": 1.72,
+          "ci95_pct": [
+            0.0,
+            4.33
+          ],
+          "interval_method": "stratified HT ratio, linearized t interval with FPC"
+        }
+      }
+    },
+    "V0_token_set_membership": {
+      "factual_full_passage_valid": {
+        "far": {
+          "sample_numerator": 72,
+          "sample_denominator": 86,
+          "rate_pct": 83.72,
+          "ci95_pct": [
+            78.31,
+            89.13
+          ],
+          "interval_method": "stratified HT ratio, linearized t interval with FPC"
+        },
+        "frr": {
+          "sample_numerator": 0,
+          "sample_denominator": 58,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            12.07
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        }
+      },
+      "strict_target_only_valid": {
+        "far": {
+          "sample_numerator": 72,
+          "sample_denominator": 86,
+          "rate_pct": 83.72,
+          "ci95_pct": [
+            78.31,
+            89.13
+          ],
+          "interval_method": "stratified HT ratio, linearized t interval with FPC"
+        },
+        "frr": {
+          "sample_numerator": 0,
+          "sample_denominator": 58,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            12.07
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        }
+      }
+    },
+    "V4_arth_gate": {
+      "factual_full_passage_valid": {
+        "far": {
+          "sample_numerator": 0,
+          "sample_denominator": 86,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            8.14
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        },
+        "frr": {
+          "sample_numerator": 0,
+          "sample_denominator": 58,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            12.07
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        }
+      },
+      "strict_target_only_valid": {
+        "far": {
+          "sample_numerator": 0,
+          "sample_denominator": 86,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            8.14
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        },
+        "frr": {
+          "sample_numerator": 0,
+          "sample_denominator": 58,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            12.07
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        }
+      }
+    },
+    "V4_full_scope_gate": {
+      "factual_full_passage_valid": {
+        "far": {
+          "sample_numerator": 0,
+          "sample_denominator": 86,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            8.14
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        },
+        "frr": {
+          "sample_numerator": 0,
+          "sample_denominator": 58,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            12.07
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        }
+      },
+      "strict_target_only_valid": {
+        "far": {
+          "sample_numerator": 0,
+          "sample_denominator": 86,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            8.14
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        },
+        "frr": {
+          "sample_numerator": 0,
+          "sample_denominator": 58,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            12.07
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        }
+      }
+    },
+    "V4_strict_gate": {
+      "factual_full_passage_valid": {
+        "far": {
+          "sample_numerator": 0,
+          "sample_denominator": 86,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            8.14
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        },
+        "frr": {
+          "sample_numerator": 0,
+          "sample_denominator": 58,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            12.07
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        }
+      },
+      "strict_target_only_valid": {
+        "far": {
+          "sample_numerator": 0,
+          "sample_denominator": 86,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            8.14
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        },
+        "frr": {
+          "sample_numerator": 0,
+          "sample_denominator": 58,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            12.07
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        }
+      }
+    },
+    "V5_schema": {
+      "factual_full_passage_valid": {
+        "far": {
+          "sample_numerator": 0,
+          "sample_denominator": 86,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            8.14
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        },
+        "frr": {
+          "sample_numerator": 0,
+          "sample_denominator": 58,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            12.07
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        }
+      },
+      "strict_target_only_valid": {
+        "far": {
+          "sample_numerator": 0,
+          "sample_denominator": 86,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            8.14
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        },
+        "frr": {
+          "sample_numerator": 0,
+          "sample_denominator": 58,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            12.07
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        }
+      }
+    },
+    "V5_schema_and_Bespoke": {
+      "factual_full_passage_valid": {
+        "far": {
+          "sample_numerator": 0,
+          "sample_denominator": 86,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            8.14
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        },
+        "frr": {
+          "sample_numerator": 0,
+          "sample_denominator": 58,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            12.07
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        }
+      },
+      "strict_target_only_valid": {
+        "far": {
+          "sample_numerator": 0,
+          "sample_denominator": 86,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            8.14
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        },
+        "frr": {
+          "sample_numerator": 0,
+          "sample_denominator": 58,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            12.07
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        }
+      }
+    },
+    "V5_schema_and_scoped": {
+      "factual_full_passage_valid": {
+        "far": {
+          "sample_numerator": 0,
+          "sample_denominator": 86,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            8.14
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        },
+        "frr": {
+          "sample_numerator": 1,
+          "sample_denominator": 58,
+          "rate_pct": 1.72,
+          "ci95_pct": [
+            0.0,
+            4.33
+          ],
+          "interval_method": "stratified HT ratio, linearized t interval with FPC"
+        }
+      },
+      "strict_target_only_valid": {
+        "far": {
+          "sample_numerator": 0,
+          "sample_denominator": 86,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            8.14
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        },
+        "frr": {
+          "sample_numerator": 1,
+          "sample_denominator": 58,
+          "rate_pct": 1.72,
+          "ci95_pct": [
+            0.0,
+            4.33
+          ],
+          "interval_method": "stratified HT ratio, linearized t interval with FPC"
+        }
+      }
+    },
+    "V5_schema_strict": {
+      "factual_full_passage_valid": {
+        "far": {
+          "sample_numerator": 0,
+          "sample_denominator": 86,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            8.14
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        },
+        "frr": {
+          "sample_numerator": 0,
+          "sample_denominator": 58,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            12.07
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        }
+      },
+      "strict_target_only_valid": {
+        "far": {
+          "sample_numerator": 0,
+          "sample_denominator": 86,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            8.14
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        },
+        "frr": {
+          "sample_numerator": 0,
+          "sample_denominator": 58,
+          "rate_pct": 0.0,
+          "ci95_pct": [
+            0,
+            12.07
+          ],
+          "interval_method": "conservative finite-population hypergeometric tail, 0.025 per side"
+        }
+      }
+    }
+  }
+}

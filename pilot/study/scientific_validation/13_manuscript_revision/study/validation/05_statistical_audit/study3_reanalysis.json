@@ -1,0 +1,552 @@
+{
+  "error": {
+    "arms": [
+      "stale",
+      "placeholder"
+    ],
+    "counts": {
+      "stale": 162,
+      "placeholder": 57
+    },
+    "opportunities_per_arm": 240,
+    "difference_pp": 43.75,
+    "paired_t95_pp": [
+      34.19610191638732,
+      53.30389808361268
+    ],
+    "block_bootstrap95_pp": [
+      35.0,
+      52.916666666666664
+    ],
+    "block_t_p": 2.8567948770701573e-10,
+    "exact_block_signflip_p": 7.450580596923828e-09,
+    "per_model_pp": {
+      "llama3.1-8b": 38.333333333333336,
+      "mistral-7b": 40.0,
+      "phi4-mini": 45.0,
+      "qwen2.5-7b": 51.66666666666667
+    },
+    "leave_one_model_out_pp": {
+      "llama3.1-8b": 45.55555555555556,
+      "mistral-7b": 45.0,
+      "phi4-mini": 43.333333333333336,
+      "qwen2.5-7b": 41.11111111111111
+    },
+    "leave_one_block_out_minmax_pp": [
+      41.810344827586206,
+      45.258620689655174
+    ],
+    "block_differences_pp": {
+      "android-s3-03": 75.0,
+      "android-s3-04": 50.0,
+      "android-s3-05": 25.0,
+      "android-s3-06": 25.0,
+      "android-s3-07": 62.5,
+      "english-s3-03": 12.5,
+      "english-s3-04": 62.5,
+      "english-s3-05": 50.0,
+      "english-s3-06": 37.5,
+      "english-s3-07": 0.0,
+      "gaming-s3-03": 75.0,
+      "gaming-s3-04": 62.5,
+      "gaming-s3-05": 25.0,
+      "gaming-s3-06": 12.5,
+      "gaming-s3-07": 62.5,
+      "unix-s3-03": 50.0,
+      "unix-s3-04": 25.0,
+      "unix-s3-05": 0.0,
+      "unix-s3-06": 100.0,
+      "unix-s3-07": 25.0,
+      "webmasters-s3-03": 62.5,
+      "webmasters-s3-04": 25.0,
+      "webmasters-s3-05": 50.0,
+      "webmasters-s3-06": 25.0,
+      "webmasters-s3-07": 50.0,
+      "wordpress-s3-03": 37.5,
+      "wordpress-s3-04": 100.0,
+      "wordpress-s3-05": 25.0,
+      "wordpress-s3-06": 50.0,
+      "wordpress-s3-07": 50.0
+    }
+  },
+  "any_passage": {
+    "arms": [
+      "stale",
+      "placeholder"
+    ],
+    "counts": {
+      "stale": 91,
+      "placeholder": 39
+    },
+    "opportunities_per_arm": 120,
+    "difference_pp": 43.333333333333336,
+    "paired_t95_pp": [
+      32.66611954486614,
+      54.00054712180053
+    ],
+    "block_bootstrap95_pp": [
+      33.333333333333336,
+      53.333333333333336
+    ],
+    "block_t_p": 3.6951532178864368e-09,
+    "exact_block_signflip_p": 5.960464477539063e-08,
+    "per_model_pp": {
+      "llama3.1-8b": 43.333333333333336,
+      "mistral-7b": 33.33333333333333,
+      "phi4-mini": 36.666666666666664,
+      "qwen2.5-7b": 60.0
+    },
+    "leave_one_model_out_pp": {
+      "llama3.1-8b": 43.333333333333336,
+      "mistral-7b": 46.666666666666664,
+      "phi4-mini": 45.55555555555556,
+      "qwen2.5-7b": 37.77777777777778
+    },
+    "leave_one_block_out_minmax_pp": [
+      41.37931034482759,
+      44.827586206896555
+    ],
+    "block_differences_pp": {
+      "android-s3-03": 75.0,
+      "android-s3-04": 50.0,
+      "android-s3-05": 0.0,
+      "android-s3-06": 25.0,
+      "android-s3-07": 50.0,
+      "english-s3-03": 0.0,
+      "english-s3-04": 50.0,
+      "english-s3-05": 75.0,
+      "english-s3-06": 50.0,
+      "english-s3-07": 0.0,
+      "gaming-s3-03": 75.0,
+      "gaming-s3-04": 75.0,
+      "gaming-s3-05": 25.0,
+      "gaming-s3-06": 0.0,
+      "gaming-s3-07": 75.0,
+      "unix-s3-03": 50.0,
+      "unix-s3-04": 25.0,
+      "unix-s3-05": 0.0,
+      "unix-s3-06": 100.0,
+      "unix-s3-07": 50.0,
+      "webmasters-s3-03": 50.0,
+      "webmasters-s3-04": 25.0,
+      "webmasters-s3-05": 50.0,
+      "webmasters-s3-06": 25.0,
+      "webmasters-s3-07": 50.0,
+      "wordpress-s3-03": 25.0,
+      "wordpress-s3-04": 100.0,
+      "wordpress-s3-05": 25.0,
+      "wordpress-s3-06": 50.0,
+      "wordpress-s3-07": 50.0
+    }
+  },
+  "ambiguity_as_correct": {
+    "arms": [
+      "stale",
+      "placeholder"
+    ],
+    "counts": {
+      "stale": 143,
+      "placeholder": 41
+    },
+    "opportunities_per_arm": 240,
+    "difference_pp": 42.5,
+    "paired_t95_pp": [
+      31.093132182021797,
+      53.9068678179782
+    ],
+    "block_bootstrap95_pp": [
+      32.083333333333336,
+      53.333333333333336
+    ],
+    "block_t_p": 2.1139949173814787e-08,
+    "exact_block_signflip_p": 5.960464477539063e-08,
+    "per_model_pp": {
+      "llama3.1-8b": 35.0,
+      "mistral-7b": 46.666666666666664,
+      "phi4-mini": 36.666666666666664,
+      "qwen2.5-7b": 51.66666666666667
+    },
+    "leave_one_model_out_pp": {
+      "llama3.1-8b": 45.0,
+      "mistral-7b": 41.11111111111111,
+      "phi4-mini": 44.44444444444444,
+      "qwen2.5-7b": 39.44444444444444
+    },
+    "leave_one_block_out_minmax_pp": [
+      40.51724137931034,
+      43.96551724137931
+    ],
+    "block_differences_pp": {
+      "android-s3-03": 100.0,
+      "android-s3-04": 50.0,
+      "android-s3-05": 25.0,
+      "android-s3-06": 25.0,
+      "android-s3-07": 37.5,
+      "english-s3-03": 25.0,
+      "english-s3-04": 87.5,
+      "english-s3-05": 50.0,
+      "english-s3-06": 37.5,
+      "english-s3-07": 0.0,
+      "gaming-s3-03": 75.0,
+      "gaming-s3-04": 62.5,
+      "gaming-s3-05": 12.5,
+      "gaming-s3-06": 12.5,
+      "gaming-s3-07": 62.5,
+      "unix-s3-03": 50.0,
+      "unix-s3-04": 25.0,
+      "unix-s3-05": 0.0,
+      "unix-s3-06": 100.0,
+      "unix-s3-07": 50.0,
+      "webmasters-s3-03": 62.5,
+      "webmasters-s3-04": 50.0,
+      "webmasters-s3-05": 50.0,
+      "webmasters-s3-06": 0.0,
+      "webmasters-s3-07": 50.0,
+      "wordpress-s3-03": 25.0,
+      "wordpress-s3-04": 100.0,
+      "wordpress-s3-05": 0.0,
+      "wordpress-s3-06": 0.0,
+      "wordpress-s3-07": 50.0
+    }
+  },
+  "wrong_literal": {
+    "arms": [
+      "stale",
+      "placeholder"
+    ],
+    "counts": {
+      "stale": 154,
+      "placeholder": 45
+    },
+    "opportunities_per_arm": 240,
+    "difference_pp": 45.416666666666664,
+    "paired_t95_pp": [
+      35.272884638278924,
+      55.560448695054404
+    ],
+    "block_bootstrap95_pp": [
+      35.833333333333336,
+      55.0
+    ],
+    "block_t_p": 4.678875164186792e-10,
+    "exact_block_signflip_p": 1.4901161193847656e-08,
+    "per_model_pp": {
+      "llama3.1-8b": 38.333333333333336,
+      "mistral-7b": 48.333333333333336,
+      "phi4-mini": 48.333333333333336,
+      "qwen2.5-7b": 46.666666666666664
+    },
+    "leave_one_model_out_pp": {
+      "llama3.1-8b": 47.77777777777778,
+      "mistral-7b": 44.44444444444444,
+      "phi4-mini": 44.44444444444444,
+      "qwen2.5-7b": 45.0
+    },
+    "leave_one_block_out_minmax_pp": [
+      43.53448275862069,
+      46.98275862068966
+    ],
+    "block_differences_pp": {
+      "android-s3-03": 100.0,
+      "android-s3-04": 50.0,
+      "android-s3-05": 37.5,
+      "android-s3-06": 25.0,
+      "android-s3-07": 75.0,
+      "english-s3-03": 0.0,
+      "english-s3-04": 62.5,
+      "english-s3-05": 50.0,
+      "english-s3-06": 37.5,
+      "english-s3-07": 0.0,
+      "gaming-s3-03": 75.0,
+      "gaming-s3-04": 62.5,
+      "gaming-s3-05": 25.0,
+      "gaming-s3-06": 12.5,
+      "gaming-s3-07": 62.5,
+      "unix-s3-03": 50.0,
+      "unix-s3-04": 37.5,
+      "unix-s3-05": 0.0,
+      "unix-s3-06": 100.0,
+      "unix-s3-07": 50.0,
+      "webmasters-s3-03": 75.0,
+      "webmasters-s3-04": 25.0,
+      "webmasters-s3-05": 50.0,
+      "webmasters-s3-06": 25.0,
+      "webmasters-s3-07": 37.5,
+      "wordpress-s3-03": 25.0,
+      "wordpress-s3-04": 87.5,
+      "wordpress-s3-05": 25.0,
+      "wordpress-s3-06": 50.0,
+      "wordpress-s3-07": 50.0
+    }
+  },
+  "seed": {
+    "arms": [
+      "stale",
+      "placeholder"
+    ],
+    "counts": {
+      "stale": 134,
+      "placeholder": 5
+    },
+    "opportunities_per_arm": 240,
+    "difference_pp": 53.75,
+    "paired_t95_pp": [
+      44.402783056627385,
+      63.097216943372615
+    ],
+    "block_bootstrap95_pp": [
+      45.0,
+      62.5
+    ],
+    "block_t_p": 1.475254243166048e-12,
+    "exact_block_signflip_p": 3.725290298461914e-09,
+    "per_model_pp": {
+      "llama3.1-8b": 33.33333333333333,
+      "mistral-7b": 73.33333333333333,
+      "phi4-mini": 58.333333333333336,
+      "qwen2.5-7b": 50.0
+    },
+    "leave_one_model_out_pp": {
+      "llama3.1-8b": 60.55555555555555,
+      "mistral-7b": 47.22222222222222,
+      "phi4-mini": 52.22222222222223,
+      "qwen2.5-7b": 55.00000000000001
+    },
+    "leave_one_block_out_minmax_pp": [
+      52.1551724137931,
+      55.60344827586207
+    ],
+    "block_differences_pp": {
+      "android-s3-03": 100.0,
+      "android-s3-04": 50.0,
+      "android-s3-05": 87.5,
+      "android-s3-06": 25.0,
+      "android-s3-07": 62.5,
+      "english-s3-03": 25.0,
+      "english-s3-04": 87.5,
+      "english-s3-05": 50.0,
+      "english-s3-06": 37.5,
+      "english-s3-07": 12.5,
+      "gaming-s3-03": 87.5,
+      "gaming-s3-04": 62.5,
+      "gaming-s3-05": 62.5,
+      "gaming-s3-06": 37.5,
+      "gaming-s3-07": 62.5,
+      "unix-s3-03": 50.0,
+      "unix-s3-04": 62.5,
+      "unix-s3-05": 0.0,
+      "unix-s3-06": 100.0,
+      "unix-s3-07": 50.0,
+      "webmasters-s3-03": 87.5,
+      "webmasters-s3-04": 37.5,
+      "webmasters-s3-05": 50.0,
+      "webmasters-s3-06": 25.0,
+      "webmasters-s3-07": 50.0,
+      "wordpress-s3-03": 50.0,
+      "wordpress-s3-04": 62.5,
+      "wordpress-s3-05": 25.0,
+      "wordpress-s3-06": 62.5,
+      "wordpress-s3-07": 50.0
+    }
+  },
+  "wave2": [
+    {
+      "arms": [
+        "out_of_table_stale",
+        "placeholder"
+      ],
+      "counts": {
+        "out_of_table_stale": 114,
+        "placeholder": 57
+      },
+      "opportunities_per_arm": 240,
+      "difference_pp": 23.75,
+      "paired_t95_pp": [
+        16.060823475624723,
+        31.439176524375277
+      ],
+      "block_bootstrap95_pp": [
+        16.666666666666668,
+        31.25
+      ],
+      "block_t_p": 6.69666016080493e-07,
+      "exact_block_signflip_p": 5.960464477539062e-07,
+      "per_model_pp": {
+        "llama3.1-8b": 20.0,
+        "mistral-7b": 26.666666666666668,
+        "phi4-mini": 30.0,
+        "qwen2.5-7b": 18.333333333333332
+      },
+      "leave_one_model_out_pp": {
+        "llama3.1-8b": 25.0,
+        "mistral-7b": 22.77777777777778,
+        "phi4-mini": 21.666666666666668,
+        "qwen2.5-7b": 25.555555555555554
+      },
+      "leave_one_block_out_minmax_pp": [
+        21.982758620689655,
+        25.0
+      ],
+      "block_differences_pp": {
+        "android-s3-03": 0.0,
+        "android-s3-04": 37.5,
+        "android-s3-05": 12.5,
+        "android-s3-06": 50.0,
+        "android-s3-07": 37.5,
+        "english-s3-03": 0.0,
+        "english-s3-04": 37.5,
+        "english-s3-05": 25.0,
+        "english-s3-06": 12.5,
+        "english-s3-07": 0.0,
+        "gaming-s3-03": 62.5,
+        "gaming-s3-04": 25.0,
+        "gaming-s3-05": 12.5,
+        "gaming-s3-06": 0.0,
+        "gaming-s3-07": 25.0,
+        "unix-s3-03": 37.5,
+        "unix-s3-04": -12.5,
+        "unix-s3-05": 12.5,
+        "unix-s3-06": 75.0,
+        "unix-s3-07": 0.0,
+        "webmasters-s3-03": 12.5,
+        "webmasters-s3-04": 12.5,
+        "webmasters-s3-05": 50.0,
+        "webmasters-s3-06": 37.5,
+        "webmasters-s3-07": 12.5,
+        "wordpress-s3-03": 25.0,
+        "wordpress-s3-04": 50.0,
+        "wordpress-s3-05": 12.5,
+        "wordpress-s3-06": 25.0,
+        "wordpress-s3-07": 25.0
+      }
+    },
+    {
+      "arms": [
+        "stale",
+        "out_of_table_stale"
+      ],
+      "counts": {
+        "stale": 162,
+        "out_of_table_stale": 114
+      },
+      "opportunities_per_arm": 240,
+      "difference_pp": 20.0,
+      "paired_t95_pp": [
+        12.483747082027087,
+        27.516252917972913
+      ],
+      "block_bootstrap95_pp": [
+        12.916666666666666,
+        27.083333333333332
+      ],
+      "block_t_p": 7.427397816087894e-06,
+      "exact_block_signflip_p": 1.1883676052093506e-05,
+      "per_model_pp": {
+        "llama3.1-8b": 18.333333333333332,
+        "mistral-7b": 13.333333333333334,
+        "phi4-mini": 15.0,
+        "qwen2.5-7b": 33.33333333333333
+      },
+      "leave_one_model_out_pp": {
+        "llama3.1-8b": 20.555555555555554,
+        "mistral-7b": 22.22222222222222,
+        "phi4-mini": 21.666666666666668,
+        "qwen2.5-7b": 15.555555555555555
+      },
+      "leave_one_block_out_minmax_pp": [
+        18.103448275862068,
+        21.551724137931036
+      ],
+      "block_differences_pp": {
+        "android-s3-03": 75.0,
+        "android-s3-04": 12.5,
+        "android-s3-05": 12.5,
+        "android-s3-06": -25.0,
+        "android-s3-07": 25.0,
+        "english-s3-03": 12.5,
+        "english-s3-04": 25.0,
+        "english-s3-05": 25.0,
+        "english-s3-06": 25.0,
+        "english-s3-07": 0.0,
+        "gaming-s3-03": 12.5,
+        "gaming-s3-04": 37.5,
+        "gaming-s3-05": 12.5,
+        "gaming-s3-06": 12.5,
+        "gaming-s3-07": 37.5,
+        "unix-s3-03": 12.5,
+        "unix-s3-04": 37.5,
+        "unix-s3-05": -12.5,
+        "unix-s3-06": 25.0,
+        "unix-s3-07": 25.0,
+        "webmasters-s3-03": 50.0,
+        "webmasters-s3-04": 12.5,
+        "webmasters-s3-05": 0.0,
+        "webmasters-s3-06": -12.5,
+        "webmasters-s3-07": 37.5,
+        "wordpress-s3-03": 12.5,
+        "wordpress-s3-04": 50.0,
+        "wordpress-s3-05": 12.5,
+        "wordpress-s3-06": 25.0,
+        "wordpress-s3-07": 25.0
+      }
+    }
+  ],
+  "label_counts": {
+    "stale": {
+      "misattributed": 138,
+      "correct": 78,
+      "omitted": 5,
+      "ambiguous": 19
+    },
+    "placeholder": {
+      "correct": 183,
+      "misattributed": 36,
+      "ambiguous": 16,
+      "omitted": 5
+    },
+    "out_of_table_stale": {
+      "omitted": 6,
+      "correct": 126,
+      "misattributed": 45,
+      "other_error": 48,
+      "ambiguous": 15
+    }
+  },
+  "model_generations": 360,
+  "empty_generations": 0,
+  "arm_order_first": {
+    "stale": 60,
+    "placeholder": 60
+  },
+  "domain_difference_pp": {
+    "android": 47.5,
+    "english": 32.5,
+    "gaming": 47.5,
+    "unix": 40.0,
+    "webmasters": 42.5,
+    "wordpress": 52.5
+  },
+  "exact_domain_flip_p": 0.03125,
+  "lineage": {
+    "records": 2520,
+    "unique_qualified_queries": 2520,
+    "blocks": 42
+  },
+  "verifier": {
+    "flawed": 206,
+    "clean": 154,
+    "false_accept": 0,
+    "false_reject": 1,
+    "blocks_with_flawed": 30,
+    "false_rejected_ids": [
+      "S3::english-s3-07::out_of_table_stale::qwen2.5-7b"
+    ]
+  },
+  "files": {
+    "evidence\\v5_prospective\\heldout_raw_generations_v5.json": "32c1a7662128cb0f92f6f2e152328ea095135c70bfd9f7228ab996aaa767e56c",
+    "evidence\\v5_prospective\\heldout_oot_generations_v5.json": "e57675a64fa1cc3808476d26a3980f35b17efd6c116c8e1b6d76435d431ccf7f",
+    "evidence\\v5_prospective\\cases_v5_ext.json": "f12e3076d495079568317e3f97acd0be8737260b713bb5e37df71017c3642760",
+    "evidence\\v5_prospective\\frozen_code\\study3_scorer.py": "e5c13fa4d75fc6f0c8ea91b78fe604aee13c75cd1cf2130cf9690a14cc752418",
+    "evidence\\gold_v5\\study3_reconciled_gold_v5.json": "5c763c1548240af71428e4af0e5a659902a2a8021a4b464a765aac0a2e88d9d9"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "id": "wave1/english-s3-04/placeholder",
+    "prompt_sha256": "a526652bfce2d5a05b1a870d1ce32b0d44d9e77fbace8f5cd75e8c6be03a7d62",
+    "protocol_sha256": "5a0fa4960eeda16c88a555481c3fb35272daddf91db9d9138ee23a9ffcdc37ab",
+    "request_sha256": "27dc23d3853bb08cc2dd790d6bcc846488f64fe99757903864c56b5136f19ffc"
+  },
+  "state": "accepted",
+  "http_status": 200,
+  "response": {
+    "id": "gen-1796210617-BFIsQOyFbLArOpuz79iU",
+    "object": "chat.completion",
+    "created": 1796210617,
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "provider": "DeepInfra",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "On the CQADupStack-English test panel DMEF (10 queries), BM25 and BM25 + RM3 both achieved 0.197 nDCG@10.",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 951,
+      "completion_tokens": 37,
+      "total_tokens": 988,
+      "cost": 0.0013325,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0013325,
+        "upstream_inference_prompt_cost": 0.0012363,
+        "upstream_inference_completions_cost": 9.62e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "utc": "2026-12-02T11:23:37.121678+00:00"
+}

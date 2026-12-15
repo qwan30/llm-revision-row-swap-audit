@@ -1,0 +1,29 @@
+{
+  "run_id": "study3b-tex-20261130",
+  "executor_session": "study3b-local-executor",
+  "protocol": "protocol.md",
+  "analysis": "experiment.py",
+  "rubric": "experiment.py",
+  "lineage": "lineage.tsv",
+  "pilot_receipts": "pilot_receipts.jsonl",
+  "expected_attempt_ids": [
+    "positive_control",
+    "negative_control",
+    "dev_present",
+    "dev_absent"
+  ],
+  "require_pilot_controls": true,
+  "frozen_files": {
+    "protocol.md": "3bccc4f6fe96851f75e20b113d717362f4467b65a3b5597505236d58854a1d8d",
+    "experiment.py": "80d66866fa81a430c0f41793924720d0e49f5c2953d1f015a40fa9c489d75e1e",
+    "build_cases.py": "6ceb52a92fa85428b84f5f8c4fe2ea6e13727b6e3df76ec425040ebdeefaaab9",
+    "cases.json": "6cf79366f59bab8156aea36a47ab7fb2e123adeedcaad78d68f23f87db996515",
+    "source.json": "e62a0179269bd6b5fe0ea022ff28f193c05ecbcf13905a7c285ca0ae2f39df95",
+    "query_scores.json": "3404f6e63b3b002de62fd97de72d1eea93a9c445759dbe85bfcedc079ae110cd",
+    "lineage.tsv": "377d9051c7dbe1cd74b2135247f422569b735ae6a660ad428a3159e5adce4b61",
+    "pilot_inputs.json": "960b943206efe83b89ecff621a1f10ad6143ebaafbb501bda9b09d54cd6dd9cf",
+    "pilot_outputs.json": "55475607ce35da9ae2b699b522734e4ae6cfd37567bb9d3b75c3275f9f2cd47a",
+    "pilot_receipts.jsonl": "5e2e4c00551b2821639e11b7f0e3753f627abccd216955e0f431c8667c08baf0",
+    "runtime.json": "dd48097b74e2b94e256ced2de40864380322fc1489cbd655dfa7f292104d881e"
+  }
+}

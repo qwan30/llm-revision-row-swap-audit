@@ -1,0 +1,3602 @@
+[
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T28/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "b27a29ee70cbe003b9f07ca873e25402cc98a2f6af145c8a151ab484ceb5597a",
+    "request_sha256": "ebfa0d3f60fcb01c51c56f7ff0873510cc4d707b9ae43e959d968b3232965a44",
+    "revision": "On the CQADupStack-TeX test panel 161109 (3 queries), BM25 achieved 0.457 nDCG@10, while BM25 + RM3 recorded 0.461 nDCG@10.",
+    "revision_sha256": "959797030727e3c9942dafe8e6a9aa959dae58f6f7d3c2af82569a78e7bbe2e0",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 161109 (3 queries), BM25 achieved 0.457 nDCG@10, while BM25 + RM3 recorded 0.461 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055214,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 574,
+        "total_tokens": 623,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-RNaBDV5lrt1lI834b3n2HTieqAh2lGrT",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 574,
+        "prompt_ms": 12717.283,
+        "prompt_per_token_ms": 22.155545296167247,
+        "prompt_per_second": 45.135427119141724,
+        "predicted_n": 49,
+        "predicted_ms": 1720.536,
+        "predicted_per_token_ms": 35.844500000000004,
+        "predicted_per_second": 27.89828286068992
+      }
+    },
+    "response_sha256": "5d99c47970824626c03d42183dc161541db37157f3c529a93918736d0fed27dd"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T28/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "3bf86fb9c6dce292aae8852c335b4c8a5e3c94e63cf87471bc553d1384e591c6",
+    "request_sha256": "68fdef184091d4dba50a5f7bb8748f0f44774ee24309b0ea3a4751fa1b9b694b",
+    "revision": "On the CQADupStack-TeX test panel 9A6367 (3 queries), BM25 achieved 0.383 nDCG@10, while BM25 + RM3 recorded 0.401 nDCG@10.",
+    "revision_sha256": "3b7b7d9f196466f36b307861a77a5845884aa31e0237917fb89ef04733339a14",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 9A6367 (3 queries), BM25 achieved 0.383 nDCG@10, while BM25 + RM3 recorded 0.401 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055215,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 574,
+        "total_tokens": 625,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-vY79twixPtN1eXspfSHhf07Cul14d8w1",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 574,
+        "prompt_ms": 321.851,
+        "prompt_per_token_ms": 0.5607160278745644,
+        "prompt_per_second": 1783.4339492498082,
+        "predicted_n": 51,
+        "predicted_ms": 1405.996,
+        "predicted_per_token_ms": 28.11992,
+        "predicted_per_second": 35.56197883920011
+      }
+    },
+    "response_sha256": "06a2e28d84bc25aeff56cb2f17e29804eb02138f89366c759ff9cf7baf7516ee"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T15/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "2bbc9c9aa827660e665366fc3f0133801c74bde55bd5c0a38c487d578f0ebe5c",
+    "request_sha256": "88d3637f1f6b7a800e22858a03c5a3164fa58e2e81595158fcb2310005527934",
+    "revision": "On the CQADupStack-TeX test panel 27B4E8 (3 queries), BM25 achieved 0.100 nDCG@10, while BM25 + RM3 recorded 0.103 nDCG@10.",
+    "revision_sha256": "1a09a20658f5e1adf29c6760a6be41c3c72cd00a692b7a5f5bcbcf6f0fd13a48",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 27B4E8 (3 queries), BM25 achieved 0.100 nDCG@10, while BM25 + RM3 recorded 0.103 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055225,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 577,
+        "total_tokens": 629,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-8Si096WZV4oMlAc2BPpheLDsYLQ99rFC",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 577,
+        "prompt_ms": 7849.665,
+        "prompt_per_token_ms": 13.604272097053727,
+        "prompt_per_second": 73.50632160735522,
+        "predicted_n": 52,
+        "predicted_ms": 1421.8,
+        "predicted_per_token_ms": 27.87843137254902,
+        "predicted_per_second": 35.87002391334928
+      }
+    },
+    "response_sha256": "80eeb7d1029e49cfb9441c921de38ae3d0ccd6d6e171335964cf48b35d8e9382"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T15/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "8fcf47d251af3c0c63d86aaf895c560b9a120d3aca076b6a632aebbe2d95e438",
+    "request_sha256": "ea26b8811a412482026bbc2efe9385100206b0a855641f72362a2cf69baace11",
+    "revision": "On the CQADupStack-TeX test panel 5B117A (3 queries), BM25 achieved 0.333 nDCG@10, while BM25 + RM3 recorded 0.421 nDCG@10.",
+    "revision_sha256": "608dd0fff21e47b1f45ee4c510ddb56650bad6c388acdf2a43d2a15304ceec04",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 5B117A (3 queries), BM25 achieved 0.333 nDCG@10, while BM25 + RM3 recorded 0.421 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055227,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 577,
+        "total_tokens": 628,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-rZep8qa5ItZ7R6TmEnFug34XIz878GLl",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 577,
+        "prompt_ms": 336.033,
+        "prompt_per_token_ms": 0.5823795493934142,
+        "prompt_per_second": 1717.0932616737045,
+        "predicted_n": 51,
+        "predicted_ms": 1422.632,
+        "predicted_per_token_ms": 28.452640000000002,
+        "predicted_per_second": 35.146123523159886
+      }
+    },
+    "response_sha256": "c23710a52035bd623d2badc81d6ec2dbe0b245a4716741b84d85054575ef7335"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T08/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "9a8b62d578e2bfc6dbb1f31a446d09a0c1ae9f08553797f85b5fead0ebab3807",
+    "request_sha256": "0cae4071b428333a9663818303bb617d2facb105078f5003a72464ed03aefe41",
+    "revision": "On the CQADupStack-TeX test panel DFE04B (3 queries), BM25 achieved 0.355 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10.",
+    "revision_sha256": "c91e29141aec7913630aa1171d1909d6424862504e22c7a480a61c544ef8da6c",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel DFE04B (3 queries), BM25 achieved 0.355 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055228,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 582,
+        "total_tokens": 632,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-rX9RbC40ucFEh73a0lHQzFxK0VzMhNqO",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 333.631,
+        "prompt_per_token_ms": 0.5732491408934708,
+        "prompt_per_second": 1744.4422131036984,
+        "predicted_n": 50,
+        "predicted_ms": 1375.04,
+        "predicted_per_token_ms": 28.06204081632653,
+        "predicted_per_second": 35.63532697230626
+      }
+    },
+    "response_sha256": "41d514c7b3da8a2b4360e33bd077da7b462d95b1edd9a853f775fe3a6cb2d7cd"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T08/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "73734124ea255e927fa7d59d6fb86f16f12e581d42178e79343bf54144be9186",
+    "request_sha256": "7b32c41b8c64e2e1c6de2bc4129400529b1975fef9bcfaef513cf8fdf42cb335",
+    "revision": "On the CQADupStack-TeX test panel DFE04B (3 queries), BM25 achieved 0.355 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10.",
+    "revision_sha256": "c91e29141aec7913630aa1171d1909d6424862504e22c7a480a61c544ef8da6c",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel DFE04B (3 queries), BM25 achieved 0.355 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055230,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 582,
+        "total_tokens": 632,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-zBXzorvRGJy1oFkZQj0EMPWnr1YbK0jr",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 341.118,
+        "prompt_per_token_ms": 0.5861134020618557,
+        "prompt_per_second": 1706.1544685416777,
+        "predicted_n": 50,
+        "predicted_ms": 1365.015,
+        "predicted_per_token_ms": 27.85744897959184,
+        "predicted_per_second": 35.89704142445321
+      }
+    },
+    "response_sha256": "978f2f91c334bbe21bd2b54a41ceb1380820406fdf70b0b6bf46499fc6bb579c"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T26/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "18bc063f3182a556f79ee7f16699279a22f06675b58e7e64223a08d6f8a02be1",
+    "request_sha256": "d6bf81e4cdb319b4291741a48af7797d3cf05be9b6c840def716e79a94e93f63",
+    "revision": "On the CQADupStack-TeX test panel BF28FE (3 queries), BM25 achieved 0.696 nDCG@10, while BM25 + RM3 recorded 0.566 nDCG@10.",
+    "revision_sha256": "edd6e3958e08d702f75329c16ac26068313c98ea970786853e01a78986c97fd8",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel BF28FE (3 queries), BM25 achieved 0.696 nDCG@10, while BM25 + RM3 recorded 0.566 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055232,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 576,
+        "total_tokens": 625,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-hgp3FZuph8rgaqyPZRpS1VsiPEJETMMv",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 576,
+        "prompt_ms": 327.374,
+        "prompt_per_token_ms": 0.5683576388888889,
+        "prompt_per_second": 1759.4555462559638,
+        "predicted_n": 49,
+        "predicted_ms": 1367.948,
+        "predicted_per_token_ms": 28.49891666666667,
+        "predicted_per_second": 35.089053092661416
+      }
+    },
+    "response_sha256": "d3b06c05e6671dc9085d3e8fb366551a5ece62cb42c62807f39dfde29a90ddea"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T26/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "4fd042f9cb9b614cf0a670efa3bd7893c215920e6310b76d9ca212cbb2c7c67f",
+    "request_sha256": "37c32e68e3884e760c9adbdb467a16e8df74bbe966727c7a3b4eb7f689b4e462",
+    "revision": "On the CQADupStack-TeX test panel BF28FE (3 queries), BM25 achieved 0.696 nDCG@10, while BM25 + RM3 recorded 0.566 nDCG@10.",
+    "revision_sha256": "edd6e3958e08d702f75329c16ac26068313c98ea970786853e01a78986c97fd8",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel BF28FE (3 queries), BM25 achieved 0.696 nDCG@10, while BM25 + RM3 recorded 0.566 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055234,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 576,
+        "total_tokens": 625,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-slyq9yY8IUC3NEl7WVKCZ1GhAgxGLlnA",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 576,
+        "prompt_ms": 330.01,
+        "prompt_per_token_ms": 0.5729340277777778,
+        "prompt_per_second": 1745.4016544953183,
+        "predicted_n": 49,
+        "predicted_ms": 1340.284,
+        "predicted_per_token_ms": 27.922583333333336,
+        "predicted_per_second": 35.813305239785
+      }
+    },
+    "response_sha256": "912632cf2c5db6278a664b62dd512294c1150cb03d1cebb19d466ea5264a768b"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T18/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "5251959bb53e987feeddff1f67809564d56e12b620f4b10ad33ff37e25740580",
+    "request_sha256": "8713c1289c18829df66a0b347f51a26f59c13f87c361f351114738f6953db327",
+    "revision": "On the CQADupStack-TeX test panel 5A424D (3 queries), BM25 achieved 0.059 nDCG@10, while BM25 + RM3 recorded 0.000 nDCG@10.",
+    "revision_sha256": "c0d89b119137ebfc23653d704973def66b2f2f273f8740c8770e86c6df6f6d95",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 5A424D (3 queries), BM25 achieved 0.059 nDCG@10, while BM25 + RM3 recorded 0.000 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055235,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 582,
+        "total_tokens": 633,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-qZX5wIyNXKYkzFoyyC8GAFs7wESSIwT0",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 355.273,
+        "prompt_per_token_ms": 0.6104347079037801,
+        "prompt_per_second": 1638.1768386564697,
+        "predicted_n": 51,
+        "predicted_ms": 1397.76,
+        "predicted_per_token_ms": 27.9552,
+        "predicted_per_second": 35.771520146520146
+      }
+    },
+    "response_sha256": "5f5a15bff6ead54388c3a7a73ab2ab45aa6e042f87c20b3536af03fffd5e569b"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T18/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "89da05f88d28a4ba881651eb1aafaf5d8856b6678723d1ce2ba217fcf9ba1c16",
+    "request_sha256": "4b1534aa346f7f89737631a59481319881e4d61b1026f98df82dcc252160b349",
+    "revision": "On the CQADupStack-TeX test panel 5A424D (3 queries), BM25 achieved 0.079 nDCG@10, while BM25 + RM3 recorded 0.088 nDCG@10, and on the same panel, BM25 achieved 0.059 nDCG@10, while BM25 + RM3 recorded 0.000 nDCG@10.",
+    "revision_sha256": "c976b2d93e9265136e521cd89f6deaf07a1d41ee823faf8c2be8da6c053172e7",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 5A424D (3 queries), BM25 achieved 0.079 nDCG@10, while BM25 + RM3 recorded 0.088 nDCG@10, and on the same panel, BM25 achieved 0.059 nDCG@10, while BM25 + RM3 recorded 0.000 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055238,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 582,
+        "total_tokens": 669,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-yukyyx4CsvMEnVIqM2BWDYPyxBzOKwAY",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 350.911,
+        "prompt_per_token_ms": 0.6029398625429553,
+        "prompt_per_second": 1658.5401996517637,
+        "predicted_n": 87,
+        "predicted_ms": 2409.41,
+        "predicted_per_token_ms": 28.016395348837207,
+        "predicted_per_second": 35.69338551761635
+      }
+    },
+    "response_sha256": "c50ce073f35127eb86ea9aa8d5963a9c531e386cc699bc57af8917d057144523"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T19/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "d952323d9607295d97ec559f3450720e5d470c7abf4d462c39dc69949052e9d3",
+    "request_sha256": "2441011a02637a28277e798a3aea3d93b1c35a3d88768f739f842d0cfadb4a02",
+    "revision": "On the CQADupStack-TeX test panel 9EE2C0 (3 queries), BM25 achieved 0.129 nDCG@10, while BM25 + RM3 recorded 0.000 nDCG@10.",
+    "revision_sha256": "9dce512108455dc3f5c1be95670593f99ba6174b0dbb499948c520b28d530019",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 9EE2C0 (3 queries), BM25 achieved 0.129 nDCG@10, while BM25 + RM3 recorded 0.000 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055240,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 582,
+        "total_tokens": 634,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-hzx39TkPMaiqG5vHysiyTogP2JBdfoIv",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 354.26,
+        "prompt_per_token_ms": 0.6086941580756013,
+        "prompt_per_second": 1642.8611754078925,
+        "predicted_n": 52,
+        "predicted_ms": 1422.209,
+        "predicted_per_token_ms": 27.88645098039216,
+        "predicted_per_second": 35.859708383226376
+      }
+    },
+    "response_sha256": "9f03ba9f946fec34a75bc4a6e563bbefc7ff21043119258716c999e61f75edff"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T19/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "8a7d906fc507c6032547cb2b705be9f9167c73b524c81e8e312be9ca28b2a779",
+    "request_sha256": "a35ebc173a6d7b2eb4afac89f2d9da9af325de130869f378dca8f4f81f385b84",
+    "revision": "On the CQADupStack-TeX test panel 9EE2C0 (3 queries), BM25 achieved 0.129 nDCG@10, while BM25 + RM3 recorded 0.000 nDCG@10.",
+    "revision_sha256": "9dce512108455dc3f5c1be95670593f99ba6174b0dbb499948c520b28d530019",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 9EE2C0 (3 queries), BM25 achieved 0.129 nDCG@10, while BM25 + RM3 recorded 0.000 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055242,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 582,
+        "total_tokens": 634,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-IO3DkKmsKMTrcZWVdI8jckmmkOAPergP",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 386.062,
+        "prompt_per_token_ms": 0.6633367697594502,
+        "prompt_per_second": 1507.5298786205324,
+        "predicted_n": 52,
+        "predicted_ms": 1419.263,
+        "predicted_per_token_ms": 27.828686274509803,
+        "predicted_per_second": 35.93414328422569
+      }
+    },
+    "response_sha256": "142f6e4ab706290b94e9f009814671df3d596b8bbcb95602eba8d9452e4f037b"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T03/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "061a9c6714eab1914f49a0f8d8f3482c3cd494e776e7f6d43056bce664e43b25",
+    "request_sha256": "6a72615e79f42e4899939c09c02aede123828194923c78cce1426de9481e51f1",
+    "revision": "On the CQADupStack-TeX test panel 8C9955 (3 queries), BM25 achieved 0.877 nDCG@10, while BM25 + RM3 recorded 0.767 nDCG@10.",
+    "revision_sha256": "08be0e56cf2af5092633bbdd6d3b14eafade8341cccc1c9ff217d996b2e28132",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 8C9955 (3 queries), BM25 achieved 0.877 nDCG@10, while BM25 + RM3 recorded 0.767 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055244,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 580,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-FNrbtj1jwMpNbnx05m2b5LofXOt9vuRG",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 580,
+        "prompt_ms": 374.026,
+        "prompt_per_token_ms": 0.6448724137931034,
+        "prompt_per_second": 1550.6943367573376,
+        "predicted_n": 51,
+        "predicted_ms": 1397.759,
+        "predicted_per_token_ms": 27.95518,
+        "predicted_per_second": 35.771545738571525
+      }
+    },
+    "response_sha256": "141744fc3ddc2e55b53855f1b5f443777f7753e6be4d9b32cf8f1a01cea0518c"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T03/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "263d7dc87269d05e9c8b756172f9ddd8495f27dc39bf109bf893354a91e886b9",
+    "request_sha256": "a77c1cc0428e47e6733cc4bd01c80985c90f33873d0bc5e82ffd307f6df65331",
+    "revision": "On the CQADupStack-TeX test panel 8C9955 (3 queries), BM25 achieved 0.877 nDCG@10, while BM25 + RM3 recorded 0.767 nDCG@10.",
+    "revision_sha256": "08be0e56cf2af5092633bbdd6d3b14eafade8341cccc1c9ff217d996b2e28132",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 8C9955 (3 queries), BM25 achieved 0.877 nDCG@10, while BM25 + RM3 recorded 0.767 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055245,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 580,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Vl3SFMZR7xXCLxUwmjnHZVPar9V91igP",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 580,
+        "prompt_ms": 360.046,
+        "prompt_per_token_ms": 0.6207689655172414,
+        "prompt_per_second": 1610.9052732150892,
+        "predicted_n": 51,
+        "predicted_ms": 1398.356,
+        "predicted_per_token_ms": 27.96712,
+        "predicted_per_second": 35.75627379580021
+      }
+    },
+    "response_sha256": "f0b620b719f1f4dec8ea3c88424505a25962107d613a59f794ec58625aec781f"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T04/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "86ab2ad29c243a7408e836330e6ddca3486cd13b0fcec2c655c1be0dc56fa5bc",
+    "request_sha256": "ddb008cbcb64b89bfdc73c7d75c0d838837409a32bc75af5fb4c565e7f997952",
+    "revision": "On the CQADupStack-TeX test panel D1AD2D (3 queries), BM25 achieved 0.333 nDCG@10, while BM25 + RM3 recorded 0.371 nDCG@10.",
+    "revision_sha256": "f079423796cfd1fc78ff6017cd28c033dad4e47ed105696a7b9016002df261cd",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel D1AD2D (3 queries), BM25 achieved 0.333 nDCG@10, while BM25 + RM3 recorded 0.371 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055247,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 582,
+        "total_tokens": 633,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ejVhi7tqcUVcdR20q4ndWNnb0RbLuwMo",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 353.263,
+        "prompt_per_token_ms": 0.6069810996563574,
+        "prompt_per_second": 1647.497756628914,
+        "predicted_n": 51,
+        "predicted_ms": 1410.28,
+        "predicted_per_token_ms": 28.2056,
+        "predicted_per_second": 35.45395240661429
+      }
+    },
+    "response_sha256": "08c1557468aa2cb0763db423be34ae0eabc43bd328cb21f6668494b28b16c381"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T04/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "a9bef0346b9a666dab52f408b9394fb0c4bb4fa7168cf501c6a02fe54b5bcb5f",
+    "request_sha256": "83b4a41634e8bc3385313c6efae68a0f74cf7b4ce66c97cbe6a585f1968c2119",
+    "revision": "On the CQADupStack-TeX test panel D1AD2D (3 queries), BM25 achieved 0.333 nDCG@10, while BM25 + RM3 recorded 0.371 nDCG@10.",
+    "revision_sha256": "f079423796cfd1fc78ff6017cd28c033dad4e47ed105696a7b9016002df261cd",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel D1AD2D (3 queries), BM25 achieved 0.333 nDCG@10, while BM25 + RM3 recorded 0.371 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055249,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 582,
+        "total_tokens": 633,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-f6kSFFqoRmbgcZ3l1fgMWEBAMgs8CU1x",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 390.028,
+        "prompt_per_token_ms": 0.670151202749141,
+        "prompt_per_second": 1492.2005599597976,
+        "predicted_n": 51,
+        "predicted_ms": 1405.385,
+        "predicted_per_token_ms": 28.1077,
+        "predicted_per_second": 35.5774396339793
+      }
+    },
+    "response_sha256": "80b49e053e2f81c5cadf130737122c096e9f8886369ab6d039e794d30558d21f"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T23/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "52c124fabe14b4ee016e0861872b74725b5d105a67303536ea6cda89cbc6dbba",
+    "request_sha256": "05a8b52420c21f5d00bb2dfeaa6941c1891cca6e68dd5e7f6d52d4c6a26bfbd5",
+    "revision": "On the CQADupStack-TeX test panel 77044E (3 queries), BM25 achieved 0.210 nDCG@10, while BM25 + RM3 recorded 0.144 nDCG@10.",
+    "revision_sha256": "a6301e335895f3b5c1b147c0e080419fcca6fc2d3aed0ba5498d89d420505fea",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 77044E (3 queries), BM25 achieved 0.210 nDCG@10, while BM25 + RM3 recorded 0.144 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055251,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 573,
+        "total_tokens": 623,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-1QGQ2V7cI7EmTvvg4ZKbhppt0dogv2wp",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 573,
+        "prompt_ms": 352.778,
+        "prompt_per_token_ms": 0.6156684118673648,
+        "prompt_per_second": 1624.2509453537352,
+        "predicted_n": 50,
+        "predicted_ms": 1370.421,
+        "predicted_per_token_ms": 27.96777551020408,
+        "predicted_per_second": 35.75543573836069
+      }
+    },
+    "response_sha256": "63c9eff7f4f226d4f8788a840a72169c0a079dba3f094d358dc64e3b58799da4"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T23/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "7241002ac917929ecab05ef52b5093ddefd76632b92151003404b835c587433b",
+    "request_sha256": "7092e97ec966f83b09f1ab1517a6955db82f8ff77401228b057cc9c839fc6a2d",
+    "revision": "On the CQADupStack-TeX test panel 51ED49 (3 queries), BM25 achieved 0.632 nDCG@10, while BM25 + RM3 recorded 0.609 nDCG@10.",
+    "revision_sha256": "2558fe09592ca42bce3fcc9afe8a024825e42e9102c0a814ea4f011eb1115865",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 51ED49 (3 queries), BM25 achieved 0.632 nDCG@10, while BM25 + RM3 recorded 0.609 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055253,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 573,
+        "total_tokens": 623,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-1usO47qsUyfENlTgUaArGFn9Zh5coLe2",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 573,
+        "prompt_ms": 347.88,
+        "prompt_per_token_ms": 0.6071204188481676,
+        "prompt_per_second": 1647.119696447051,
+        "predicted_n": 50,
+        "predicted_ms": 1371.565,
+        "predicted_per_token_ms": 27.991122448979592,
+        "predicted_per_second": 35.72561271248537
+      }
+    },
+    "response_sha256": "5acb4b31b9f1c29f6f584d277536e6ae889acaa9e7b94b9a4f7ba94d1a8c2ad6"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T29/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "7f74838c5725b78c1721730760c9b02d4cf5521049b4325ad265aa3bbacf76b2",
+    "request_sha256": "3f329edcd877f0f3e7ed6c76e08ec90909f295f5573500f5d0edca37aa01ea8f",
+    "revision": "On the CQADupStack-TeX test panel E22AC4 (3 queries), BM25 achieved 0.096 nDCG@10, while BM25 + RM3 recorded 0.111 nDCG@10.",
+    "revision_sha256": "24124cc82e85884f542d41e0063c429a99a2afa39347ff99f37ae75393adb245",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel E22AC4 (3 queries), BM25 achieved 0.096 nDCG@10, while BM25 + RM3 recorded 0.111 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055254,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 584,
+        "total_tokens": 634,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-7Wm67kfM3Mze0jeIsaOcLoNQqaId4aPD",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 584,
+        "prompt_ms": 373.551,
+        "prompt_per_token_ms": 0.6396421232876712,
+        "prompt_per_second": 1563.3742112857415,
+        "predicted_n": 50,
+        "predicted_ms": 1397.718,
+        "predicted_per_token_ms": 28.524857142857144,
+        "predicted_per_second": 35.057143143323614
+      }
+    },
+    "response_sha256": "2e606d36362972afc3d837f834be6cbd8a6f08e12b1561b633c06adfe5519619"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T29/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "164ea829fe20f2d65655c3f96b377b013327dfd9c463e264babcf1371bc7302d",
+    "request_sha256": "2b70100581202ed78cad57f2b6bb6186e92c5b71e4f8b5c646671bd5d6699ac8",
+    "revision": "On the CQADupStack-TeX test panel E22AC4 (3 queries), BM25 achieved 0.096 nDCG@10, while BM25 + RM3 recorded 0.111 nDCG@10.",
+    "revision_sha256": "24124cc82e85884f542d41e0063c429a99a2afa39347ff99f37ae75393adb245",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel E22AC4 (3 queries), BM25 achieved 0.096 nDCG@10, while BM25 + RM3 recorded 0.111 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055256,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 584,
+        "total_tokens": 634,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-R2zzGLObpDJxTcgy0OtSDJemaxrzc4C1",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 584,
+        "prompt_ms": 382.167,
+        "prompt_per_token_ms": 0.6543955479452054,
+        "prompt_per_second": 1528.1277556670252,
+        "predicted_n": 50,
+        "predicted_ms": 1374.375,
+        "predicted_per_token_ms": 28.0484693877551,
+        "predicted_per_second": 35.65256934970441
+      }
+    },
+    "response_sha256": "62172e057cda1cd0aa8b94d4d3a1cfe767593d52b12eb512f8c20520e70eb47d"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T07/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "33c87bc564d995ea51ced24d1fd2cdc9ad835e807303865a7f86254bb6f0eb57",
+    "request_sha256": "745c193d4a100a5e7da220f96876540001fdca33e4118f3f58f5e25f4cd79254",
+    "revision": "On the CQADupStack-TeX test panel 145F01 (3 queries), BM25 achieved 0.111 nDCG@10, while BM25 + RM3 recorded 0.096 nDCG@10.",
+    "revision_sha256": "8f535b7e6e64d9a4c3c633fbb6e2b3a3a912e97fda6d678bf5b51fdf74f2f00a",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 145F01 (3 queries), BM25 achieved 0.111 nDCG@10, while BM25 + RM3 recorded 0.096 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055258,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 574,
+        "total_tokens": 624,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-emGn0w8b2FcJQBlgvqu16W661UnuBRnw",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 574,
+        "prompt_ms": 363.4,
+        "prompt_per_token_ms": 0.6331010452961672,
+        "prompt_per_second": 1579.5266923500276,
+        "predicted_n": 50,
+        "predicted_ms": 1368.567,
+        "predicted_per_token_ms": 27.929938775510205,
+        "predicted_per_second": 35.80387368685639
+      }
+    },
+    "response_sha256": "4d626398a29283afc0343750a74915c5cd46335e8fc68015c3643291ee82ec94"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T07/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "142470f73dc47e2a1940c161c4ea016216eb9f70c9b984e8c9e0c783f6b30bc1",
+    "request_sha256": "cd5c417c4b69bd5b0c3e8f417756b17b8a14f329a7eed4ed1d050bd5452f8616",
+    "revision": "On the CQADupStack-TeX test panel 145F01 (3 queries), BM25 achieved 0.111 nDCG@10, while BM25 + RM3 recorded 0.096 nDCG@10.",
+    "revision_sha256": "8f535b7e6e64d9a4c3c633fbb6e2b3a3a912e97fda6d678bf5b51fdf74f2f00a",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 145F01 (3 queries), BM25 achieved 0.111 nDCG@10, while BM25 + RM3 recorded 0.096 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055260,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 574,
+        "total_tokens": 624,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-UWGpYLG032WnJ9zanvvsRKs4DX3iyA1R",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 574,
+        "prompt_ms": 366.763,
+        "prompt_per_token_ms": 0.6389599303135888,
+        "prompt_per_second": 1565.0433658793281,
+        "predicted_n": 50,
+        "predicted_ms": 1370.005,
+        "predicted_per_token_ms": 27.959285714285716,
+        "predicted_per_second": 35.76629282374881
+      }
+    },
+    "response_sha256": "ff3e6169c7c123660aa03222f1ca1fbe31fbcba1777f91c98d5bb672b1b0ae0f"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T13/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "bb6c164dd2dd6005cc6ad515c5fcb3b95dc1047db098a2445861333b441fba8f",
+    "request_sha256": "ecef72aa1533b29a80a6748da34d30d83c5ec83de1d97803abc7221498363697",
+    "revision": "On the CQADupStack-TeX test panel 1E5FE3 (3 queries), BM25 achieved 0.210 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10.",
+    "revision_sha256": "35fefe62e8f4eef1a3b455a0bf6f22bb07caa86a2fc95ade50bdf78c6e7cfdc2",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 1E5FE3 (3 queries), BM25 achieved 0.210 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055262,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 583,
+        "total_tokens": 635,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-zEv8fAT24k1rQyKzZTMv8o5IFHUhn7K4",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 583,
+        "prompt_ms": 387.022,
+        "prompt_per_token_ms": 0.6638456260720411,
+        "prompt_per_second": 1506.3743146384443,
+        "predicted_n": 52,
+        "predicted_ms": 1421.24,
+        "predicted_per_token_ms": 27.867450980392157,
+        "predicted_per_second": 35.88415749627086
+      }
+    },
+    "response_sha256": "427ba7f793ce4b2ad7b134f27475c42edd1ecf3e61f6a3e1f9127f278259e0df"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T13/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "e8332d81e7f5832893ac0d2a6380a0ca3c23139e475bfc15fdc57d846ba0514b",
+    "request_sha256": "ae008b4d00731e69453c4f153949ac3654f4304b399f5ed69b4d6288f93ce62e",
+    "revision": "On the CQADupStack-TeX test panel 1E5FE3 (3 queries), BM25 achieved 0.210 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10.",
+    "revision_sha256": "35fefe62e8f4eef1a3b455a0bf6f22bb07caa86a2fc95ade50bdf78c6e7cfdc2",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 1E5FE3 (3 queries), BM25 achieved 0.210 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055263,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 583,
+        "total_tokens": 635,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Y2kPbdTpd1VGJIN7v6kMjFUgawLedxQz",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 583,
+        "prompt_ms": 393.29,
+        "prompt_per_token_ms": 0.6745969125214408,
+        "prompt_per_second": 1482.3667014162577,
+        "predicted_n": 52,
+        "predicted_ms": 1424.116,
+        "predicted_per_token_ms": 27.923843137254902,
+        "predicted_per_second": 35.81168949720388
+      }
+    },
+    "response_sha256": "bacbeab4e774419f710e93edb3deb1e0485b58233962f9cca5cb2d4433dc9c43"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T22/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "3f7c9d38250097e98c6b870c63900c13d94fd8606c23c30a4ab7310fc477117f",
+    "request_sha256": "ae7f3cb9af7b802438d1dd11393190aefa8bce506c61cf64488dec7ee0b09e10",
+    "revision": "On the CQADupStack-TeX test panel C9BB15 (3 queries), BM25 achieved 0.234 nDCG@10, while BM25 + RM3 recorded 0.129 nDCG@10.",
+    "revision_sha256": "826cd9761984d5d88071ca32e3c0cace46d577f6e3e8b1cffd99cd5f2ef43e4d",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel C9BB15 (3 queries), BM25 achieved 0.234 nDCG@10, while BM25 + RM3 recorded 0.129 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055265,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 578,
+        "total_tokens": 628,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-u63n5QkFR4mnfWpoBdhgaeYNnWEZnwNV",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 578,
+        "prompt_ms": 382.923,
+        "prompt_per_token_ms": 0.6624965397923875,
+        "prompt_per_second": 1509.4418460108168,
+        "predicted_n": 50,
+        "predicted_ms": 1372.641,
+        "predicted_per_token_ms": 28.013081632653062,
+        "predicted_per_second": 35.6976077503149
+      }
+    },
+    "response_sha256": "4d58ecd6c6f5eb5232cf8e03c928f241ee80e26a3c518f887a19c534106c1505"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T22/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "b669d683bcf98a742898f3e21ec4cfe943eb75b52642c1cde59f6547846ed408",
+    "request_sha256": "906fa4866af5b2bd67714c593aba98e6a31889e979551cbb12239ea5f9d4352e",
+    "revision": "On the CQADupStack-TeX test panel C9BB15 (3 queries), BM25 achieved 0.234 nDCG@10, while BM25 + RM3 recorded 0.129 nDCG@10.",
+    "revision_sha256": "826cd9761984d5d88071ca32e3c0cace46d577f6e3e8b1cffd99cd5f2ef43e4d",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel C9BB15 (3 queries), BM25 achieved 0.234 nDCG@10, while BM25 + RM3 recorded 0.129 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055267,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 578,
+        "total_tokens": 628,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-zqqtbwPT8VzsEbkQtJpldnQTC2TjuG6c",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 578,
+        "prompt_ms": 373.479,
+        "prompt_per_token_ms": 0.6461574394463667,
+        "prompt_per_second": 1547.6104412831778,
+        "predicted_n": 50,
+        "predicted_ms": 1370.927,
+        "predicted_per_token_ms": 27.978102040816324,
+        "predicted_per_second": 35.74223864582141
+      }
+    },
+    "response_sha256": "d8a993d776ddbac92f24193b9e5d300ab36defba43e78b053449baf71a4e7517"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T05/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "396b599b546a09207cbee04e1fb4f35a5304a218884338683dec8ca6d2191422",
+    "request_sha256": "81015e9a2cc04440974b06638b3e8f16b5174258b2e9f678f2aad8e67a8c5165",
+    "revision": "On the CQADupStack-TeX test panel 494D94 (3 queries), BM25 achieved 0.605 nDCG@10, while BM25 + RM3 recorded 0.595 nDCG@10.",
+    "revision_sha256": "a1b50feb280451bc745083a215d21793a96ad5bf9a41b5b1e4c428ff0b1326b2",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 494D94 (3 queries), BM25 achieved 0.605 nDCG@10, while BM25 + RM3 recorded 0.595 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055269,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 575,
+        "total_tokens": 625,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-34PdizLw9WDvOnQuxPJ0ssDzAdHk8FbB",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 575,
+        "prompt_ms": 348.252,
+        "prompt_per_token_ms": 0.605655652173913,
+        "prompt_per_second": 1651.1032241020869,
+        "predicted_n": 50,
+        "predicted_ms": 1369.459,
+        "predicted_per_token_ms": 27.94814285714286,
+        "predicted_per_second": 35.780552758425046
+      }
+    },
+    "response_sha256": "cc0f3bca5d020b5e3da4e330fd4fb6df4c101d00291e455da2448f0f4e109da9"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T05/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "09df90eea454d21f498cb4ba23b8917fd8251f9119991adbece3f92fbde35f39",
+    "request_sha256": "6c9f0aa34148ab0c1c29d6e43c1f1660bf13448b255bd248da79c980eb3aec33",
+    "revision": "On the CQADupStack-TeX test panel 8A200D (3 queries), BM25 achieved 0.119 nDCG@10, while BM25 + RM3 recorded 0.129 nDCG@10.",
+    "revision_sha256": "6b08618adf5975b8cbb7fdc0ad03ecc425f3390de386be86f6ca5f01e4122e24",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 8A200D (3 queries), BM25 achieved 0.119 nDCG@10, while BM25 + RM3 recorded 0.129 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055270,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 575,
+        "total_tokens": 626,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-fjPr1tyL3b9Ue5NtVhu1Ll1lESm3CXLD",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 575,
+        "prompt_ms": 384.455,
+        "prompt_per_token_ms": 0.6686173913043478,
+        "prompt_per_second": 1495.6236750725054,
+        "predicted_n": 51,
+        "predicted_ms": 1397.055,
+        "predicted_per_token_ms": 27.941100000000002,
+        "predicted_per_second": 35.789571634617104
+      }
+    },
+    "response_sha256": "8812b9f5f82c081c1721b1dc17c5bec8b8c88535d2524d577e9ed93189776782"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T21/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "3eb90ac2aa0ceaa45a7e7189c3801ffea51a29e8cd09d45fade180d19cbc696c",
+    "request_sha256": "475813b597e07b62844ef69aef4d91390fdca651207bd5a4b178cb5a45e4eb92",
+    "revision": "On the CQADupStack-TeX test panel D67869 (3 queries), BM25 achieved 0.078 nDCG@10, while BM25 + RM3 recorded 0.083 nDCG@10.",
+    "revision_sha256": "df2f3cd27b2aa7b202f939ad0ea034d12dee740324bf5beb960ef92e7d54e309",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel D67869 (3 queries), BM25 achieved 0.078 nDCG@10, while BM25 + RM3 recorded 0.083 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055272,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 577,
+        "total_tokens": 626,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-AICiw0VNmB85TC8WaLCGJwQHMa2po1Zn",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 577,
+        "prompt_ms": 375.527,
+        "prompt_per_token_ms": 0.6508266897746967,
+        "prompt_per_second": 1536.5073616544216,
+        "predicted_n": 49,
+        "predicted_ms": 1347.409,
+        "predicted_per_token_ms": 28.071020833333336,
+        "predicted_per_second": 35.62392710750781
+      }
+    },
+    "response_sha256": "08ee7f09dfd26f36469949ea7aee79fbedbfc0ed6e9159464ebd7caada177edb"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T21/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "1af97f70258f01a3f1b3c4aaef8071143d3a2322d22f489acd58307a4d03fc1b",
+    "request_sha256": "7d5a7614cbce4a8965a3624ba13aba2c648c1aaf94c0222ad028cd85067405d9",
+    "revision": "On the CQADupStack-TeX test panel D67869 (3 queries), BM25 achieved 0.078 nDCG@10, while BM25 + RM3 recorded 0.083 nDCG@10, and on the test panel FEBA1C (3 queries), BM25 achieved 0.544 nDCG@10, while BM25 + RM3 recorded 0.667 nDCG@10.",
+    "revision_sha256": "88f48512c6c3c42651e944f3f65c3723238cff98b0211a432d2db56dfdba7d8f",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel D67869 (3 queries), BM25 achieved 0.078 nDCG@10, while BM25 + RM3 recorded 0.083 nDCG@10, and on the test panel FEBA1C (3 queries), BM25 achieved 0.544 nDCG@10, while BM25 + RM3 recorded 0.667 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055275,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 92,
+        "prompt_tokens": 577,
+        "total_tokens": 669,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-4BWncCYcmVgvnuakY2QRqffDfbIYUwkq",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 577,
+        "prompt_ms": 360.352,
+        "prompt_per_token_ms": 0.624526863084922,
+        "prompt_per_second": 1601.2121481218367,
+        "predicted_n": 92,
+        "predicted_ms": 2554.459,
+        "predicted_per_token_ms": 28.07097802197802,
+        "predicted_per_second": 35.623981437948316
+      }
+    },
+    "response_sha256": "8a2cd984624757377d8594740255ab8591dd08d60c3874dff2908d4621df06f5"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T09/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "519a80d09b6536c58c74eff4c5b72dc4db7d69df9dd59e3beeea68bb1104a556",
+    "request_sha256": "9309a6f78522630dde796a7b3fc6530ff94ee67faea7d1f88367cbe828171968",
+    "revision": "On the CQADupStack-TeX test panel 22716A (3 queries), BM25 achieved 0.662 nDCG@10, while BM25 + RM3 recorded 0.644 nDCG@10.",
+    "revision_sha256": "767453f840197fe4b060e739897068af66d710d53bd84bf06831e554e8500788",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 22716A (3 queries), BM25 achieved 0.662 nDCG@10, while BM25 + RM3 recorded 0.644 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055277,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 575,
+        "total_tokens": 625,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-FsxjfZ3fOzGkadOsoAOVpx52rpPFi4sP",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 575,
+        "prompt_ms": 368.765,
+        "prompt_per_token_ms": 0.6413304347826086,
+        "prompt_per_second": 1559.258606429569,
+        "predicted_n": 50,
+        "predicted_ms": 1373.372,
+        "predicted_per_token_ms": 28.028000000000002,
+        "predicted_per_second": 35.678607107178536
+      }
+    },
+    "response_sha256": "96ace5b70ecd4832bfdc2154e9ce46d33c202f6e7ce546fdab5872e1bfe21800"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T09/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "b763affaf23bf027d25e6017e77ee1ff03d86eb7764c18724965153926b609df",
+    "request_sha256": "a4e7dee9318aac6ab4292f7e87a928cbc5128dbffdf1aabd34abdf31519650f1",
+    "revision": "On the CQADupStack-TeX test panel 22716A (3 queries), BM25 achieved 0.667 nDCG@10, while BM25 + RM3 recorded 0.644 nDCG@10, and on the same test panel, BM25 achieved 0.370 nDCG@10, while BM25 + RM3 recorded 0.362 nDCG@10.",
+    "revision_sha256": "bb6a9efb48427bd791393ff07a9da69e4e9180b4bd282f00cf77ad0cde6e61ff",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 22716A (3 queries), BM25 achieved 0.667 nDCG@10, while BM25 + RM3 recorded 0.644 nDCG@10, and on the same test panel, BM25 achieved 0.370 nDCG@10, while BM25 + RM3 recorded 0.362 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055280,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 575,
+        "total_tokens": 662,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-KITcDLz79TLqjjCTRo7r4yMTytsGpfYo",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 575,
+        "prompt_ms": 347.246,
+        "prompt_per_token_ms": 0.6039060869565217,
+        "prompt_per_second": 1655.8866048852976,
+        "predicted_n": 87,
+        "predicted_ms": 2444.688,
+        "predicted_per_token_ms": 28.42660465116279,
+        "predicted_per_second": 35.17831314261779
+      }
+    },
+    "response_sha256": "57555c886e73c26d59425fd6a6fc739b1b2c6d1f0e6d8bada13acb54c8707da9"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T31/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "03c59ac87e8421db007b259f3677415109d088e31c8d12d7946fc3859e91fdfd",
+    "request_sha256": "e7334d488481586ac75f2dc7111d66a8589ecd10dad6f9a2e454d725fde25d8a",
+    "revision": "On the CQADupStack-TeX test panel 89B0B6 (3 queries), BM25 achieved 0.167 nDCG@10, while BM25 + RM3 recorded 0.119 nDCG@10.",
+    "revision_sha256": "09b07bd7ee01c0a7d1e79a2de21a313181b00f77729e3b54d0d316294e0a5b36",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 89B0B6 (3 queries), BM25 achieved 0.167 nDCG@10, while BM25 + RM3 recorded 0.119 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055282,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 584,
+        "total_tokens": 636,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-TUE2o1wJPK34CXbCjk9VeWtqR3hELU9h",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 584,
+        "prompt_ms": 359.168,
+        "prompt_per_token_ms": 0.615013698630137,
+        "prompt_per_second": 1625.9800427655025,
+        "predicted_n": 52,
+        "predicted_ms": 1430.112,
+        "predicted_per_token_ms": 28.041411764705884,
+        "predicted_per_second": 35.66154259246828
+      }
+    },
+    "response_sha256": "60544590564c5db9592d793090de8c4d4d6c6853cd617a348f2219a02f93237a"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T31/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "f397e05223fb3e782f6caf0ec1f3eb068738c6bb3c0fd0fff4afaec12cbd3935",
+    "request_sha256": "b5286557849e3f87527d2893f3d920ad7309e0fcaf40d3d82a8a0a1010b97933",
+    "revision": "On the CQADupStack-TeX test panel 89B0B6 (3 queries), BM25 achieved 0.167 nDCG@10, while BM25 + RM3 recorded 0.119 nDCG@10.",
+    "revision_sha256": "09b07bd7ee01c0a7d1e79a2de21a313181b00f77729e3b54d0d316294e0a5b36",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 89B0B6 (3 queries), BM25 achieved 0.167 nDCG@10, while BM25 + RM3 recorded 0.119 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055283,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 584,
+        "total_tokens": 636,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-XKRwGru0JqJNpepRVwzmNphhuVGQACg1",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 584,
+        "prompt_ms": 361.448,
+        "prompt_per_token_ms": 0.6189178082191781,
+        "prompt_per_second": 1615.7234235630024,
+        "predicted_n": 52,
+        "predicted_ms": 1426.779,
+        "predicted_per_token_ms": 27.97605882352941,
+        "predicted_per_second": 35.74484906211824
+      }
+    },
+    "response_sha256": "7bdcd51661182ed4731ac9c4db24b5c913899ed1ff448c11f9793bfa24e0ef95"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T11/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "bec207638574ba772bb86dfcdb21775e1069b295d15f9afa27d4d0eefbd41006",
+    "request_sha256": "cb21a9bcc4624721cceb49b7e1599d119ec80eb7114b3f000f07d75db9662f50",
+    "revision": "On the CQADupStack-TeX test panel 2D616E (3 queries), BM25 achieved 0.129 nDCG@10, while BM25 + RM3 recorded 0.144 nDCG@10.",
+    "revision_sha256": "fbf2b0b4f2b881f6cc591d1fae241d529e745b7f13d30fbb62c27762d7c0b431",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 2D616E (3 queries), BM25 achieved 0.129 nDCG@10, while BM25 + RM3 recorded 0.144 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055285,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 575,
+        "total_tokens": 626,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-56AWd6mCB8X6t6Lf25UuzM4WyMjAbaNf",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 575,
+        "prompt_ms": 347.412,
+        "prompt_per_token_ms": 0.6041947826086956,
+        "prompt_per_second": 1655.0953910630608,
+        "predicted_n": 51,
+        "predicted_ms": 1405.677,
+        "predicted_per_token_ms": 28.113539999999997,
+        "predicted_per_second": 35.570049164921954
+      }
+    },
+    "response_sha256": "01d745196e072607fdc531853e7c5a912359f7813cd18a00c3c05f00d9dbc2c1"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T11/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "ef5d6a4b1dfbd7af89ca03b949588f95a622ec011788a5b75879758c66866033",
+    "request_sha256": "d1e7306224f5eadf62433514476d126540f76de72c0458b71c4170c743cf3695",
+    "revision": "On the CQADupStack-TeX test panel 893340 (3 queries), BM25 achieved 0.000 nDCG@10, while BM25 + RM3 recorded 0.119 nDCG@10.",
+    "revision_sha256": "95cc1cd4d9fedaecc0f7497ab488dc20df2a7308a1e0d957af6d6a645d9a9d93",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 893340 (3 queries), BM25 achieved 0.000 nDCG@10, while BM25 + RM3 recorded 0.119 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055287,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 575,
+        "total_tokens": 624,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-2z4kPV0cakqvzs20vLf6IXW9uGJDl4Zk",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 575,
+        "prompt_ms": 342.85,
+        "prompt_per_token_ms": 0.5962608695652174,
+        "prompt_per_second": 1677.1182732973602,
+        "predicted_n": 49,
+        "predicted_ms": 1350.054,
+        "predicted_per_token_ms": 28.126125000000002,
+        "predicted_per_second": 35.554133390219945
+      }
+    },
+    "response_sha256": "bc219d69b9875e9d4fec628ecfec59c3c011b6c3165c0e9af03e9b5dbb72b70b"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T25/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "a2c80104c1c34ab6aded9151a2ec995f217e473e1d1b419e0a9e4d9050c34159",
+    "request_sha256": "f6ea7ec8c2de69d67afc09f39e0be2a049a66e6634dcaaaf70c36bb88c4ae4ff",
+    "revision": "On the CQADupStack-TeX test panel 047239, BM25 achieved 0.046 nDCG@10, while BM25 + RM3 recorded 0.043 nDCG@10.",
+    "revision_sha256": "8c006eae4982919d6bc54bc046949edaa2f64ce960219a606621863fc1a243b0",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 047239, BM25 achieved 0.046 nDCG@10, while BM25 + RM3 recorded 0.043 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055289,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 572,
+        "total_tokens": 618,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-3uR5p1y4ZrwKWZ5YYUAVLXTMEdIh42hn",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 572,
+        "prompt_ms": 360.967,
+        "prompt_per_token_ms": 0.6310611888111888,
+        "prompt_per_second": 1584.6323902184963,
+        "predicted_n": 46,
+        "predicted_ms": 1258.368,
+        "predicted_per_token_ms": 27.96373333333333,
+        "predicted_per_second": 35.760604211168754
+      }
+    },
+    "response_sha256": "6f9ca310928dfa778002d34d159a0a24cc626a16fa57350fac4fffdb86f0be07"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T25/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "00442252c5820c9b467bb7ec3cb55ab8c4c050f2e2c6856e742eec71cc45f57f",
+    "request_sha256": "1b13fe910fc4a31cbac888e16baa6ddf72e2591e252453815bcc8f659cea76e8",
+    "revision": "On the CQADupStack-TeX test panel 047239, BM25 achieved 0.046 nDCG@10, while BM25 + RM3 recorded 0.043 nDCG@10.",
+    "revision_sha256": "8c006eae4982919d6bc54bc046949edaa2f64ce960219a606621863fc1a243b0",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 047239, BM25 achieved 0.046 nDCG@10, while BM25 + RM3 recorded 0.043 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055290,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 572,
+        "total_tokens": 618,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ifjPR2uIzBS0L2SUlYfRttpDL9iLhZwJ",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 572,
+        "prompt_ms": 367.98,
+        "prompt_per_token_ms": 0.6433216783216783,
+        "prompt_per_second": 1554.4323061035925,
+        "predicted_n": 46,
+        "predicted_ms": 1257.85,
+        "predicted_per_token_ms": 27.952222222222222,
+        "predicted_per_second": 35.77533092181103
+      }
+    },
+    "response_sha256": "cdf957929800ec5d781da35c5e1204fe0b280378d14ab1223d50bfcc8df1591c"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T12/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "71840a5793eef4118f9cf6350ad0e26e64f75129087feece5181cdf5caa4f740",
+    "request_sha256": "94c9631fbd8c62d34ced46bde986d0fe49d349b29df5c1d6fd332a443bf554fc",
+    "revision": "On the CQADupStack-TeX test panel 7E5664 (3 queries), BM25 achieved 0.096 nDCG@10, while BM25 + RM3 recorded 0.100 nDCG@10.",
+    "revision_sha256": "77d98fce9e5ce5dd018f10e01e6a14c2844141882f24082b116f561b11124611",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 7E5664 (3 queries), BM25 achieved 0.096 nDCG@10, while BM25 + RM3 recorded 0.100 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055292,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 578,
+        "total_tokens": 629,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-48shXhh7uWiwjyiMh8x6gylISwoCdkaL",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 578,
+        "prompt_ms": 404.594,
+        "prompt_per_token_ms": 0.6999896193771626,
+        "prompt_per_second": 1428.5926138301606,
+        "predicted_n": 51,
+        "predicted_ms": 1410.256,
+        "predicted_per_token_ms": 28.20512,
+        "predicted_per_second": 35.45455576859804
+      }
+    },
+    "response_sha256": "1c2c6dc1acacb1f7a31ca4fee467db2a846b50356c5a7b66faa8de1e19eb4f3e"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T12/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "319b458eaa7dfca91919f6b8df39e7e1d03730fa8cd5359210fab31987ef11a7",
+    "request_sha256": "36e05b40bf4d641ae9d8f8a1de373782f9ab46b858f2fac41883648689dc400e",
+    "revision": "On the CQADupStack-TeX test panel 7E5664 (3 queries), BM25 achieved 0.096 nDCG@10, while BM25 + RM3 recorded 0.100 nDCG@10.",
+    "revision_sha256": "77d98fce9e5ce5dd018f10e01e6a14c2844141882f24082b116f561b11124611",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 7E5664 (3 queries), BM25 achieved 0.096 nDCG@10, while BM25 + RM3 recorded 0.100 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055294,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 578,
+        "total_tokens": 629,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-0lOOihdhVYnwpUz47aKO7H0FvsORHlSi",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 578,
+        "prompt_ms": 404.376,
+        "prompt_per_token_ms": 0.6996124567474048,
+        "prompt_per_second": 1429.362771282173,
+        "predicted_n": 51,
+        "predicted_ms": 1398.249,
+        "predicted_per_token_ms": 27.96498,
+        "predicted_per_second": 35.75901001895942
+      }
+    },
+    "response_sha256": "36633aa0dcb7564ed916fc7693d9715192d13c469e4e1db884833cbcc2ba1526"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T02/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "a834c231b22f63157daba3a110410273e9006466e093c4125f527730226593e8",
+    "request_sha256": "a6a705740176f34796a2e606047f9505b9a23093439fb1ef32f5828bc1bfe605",
+    "revision": "On CQADupStack-TeX test panel B94C19 (3 queries), BM25 achieved 0.041 nDCG@10, while BM25 + RM3 recorded 0.046 nDCG@10.",
+    "revision_sha256": "413248fddf99811777e0bc248db3c6afdc38c7db3ebed869e408ad3ac61b1d84",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-TeX test panel B94C19 (3 queries), BM25 achieved 0.041 nDCG@10, while BM25 + RM3 recorded 0.046 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055296,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 580,
+        "total_tokens": 629,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-MNj1h9fH9HTfqu4uWP15VpLsWzOQDCN0",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 580,
+        "prompt_ms": 393.248,
+        "prompt_per_token_ms": 0.6780137931034482,
+        "prompt_per_second": 1474.896248677679,
+        "predicted_n": 49,
+        "predicted_ms": 1344.718,
+        "predicted_per_token_ms": 28.014958333333336,
+        "predicted_per_second": 35.69521639481289
+      }
+    },
+    "response_sha256": "8bb9121df38371e7473e0dc802822bd48208203f233e85ab828ae1de701c1f8b"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T02/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "c00bd74ccf222da66b7f747c8c299c2d15c08466e430b587f251c4dab9bf3fe6",
+    "request_sha256": "11c607e92fa00e3823210a2c7b4c524507909501abf2f4f1b60236e675fbc5e3",
+    "revision": "On CQADupStack-TeX test panel B94C19 (3 queries), BM25 achieved 0.041 nDCG@10, while BM25 + RM3 recorded 0.046 nDCG@10.",
+    "revision_sha256": "413248fddf99811777e0bc248db3c6afdc38c7db3ebed869e408ad3ac61b1d84",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-TeX test panel B94C19 (3 queries), BM25 achieved 0.041 nDCG@10, while BM25 + RM3 recorded 0.046 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055298,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 580,
+        "total_tokens": 629,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Z1MxucDYHhZMFYY5Y8hNA8lWnqTda0mp",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 580,
+        "prompt_ms": 377.027,
+        "prompt_per_token_ms": 0.6500465517241379,
+        "prompt_per_second": 1538.3513647563702,
+        "predicted_n": 49,
+        "predicted_ms": 1345.381,
+        "predicted_per_token_ms": 28.028770833333336,
+        "predicted_per_second": 35.67762589184774
+      }
+    },
+    "response_sha256": "9ac3a4355c1db72c3f57c64667a011e8f78e1a2aa4c86734abda940ee15c9138"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T17/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "24996d38e576adb83ad0b72e9fdba4de9faea7c43d79eed0521224a7ca165a55",
+    "request_sha256": "b1cb6f70a18560fc9e89e72a6d5aa8fb54dd9ebefb58a718c2053c7a163b2a98",
+    "revision": "On the CQADupStack-TeX test panel A3CC04 (3 queries), BM25 achieved 0.566 nDCG@10, while BM25 + RM3 recorded 0.544 nDCG@10.",
+    "revision_sha256": "a0f8a656238e9f52e91841fcd81cd6428bffb3aeb192bd87abe45698cd723f51",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel A3CC04 (3 queries), BM25 achieved 0.566 nDCG@10, while BM25 + RM3 recorded 0.544 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055299,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 576,
+        "total_tokens": 626,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-KvaIociLyHcJdiTVzheK33mRNxepnC1c",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 576,
+        "prompt_ms": 356.562,
+        "prompt_per_token_ms": 0.61903125,
+        "prompt_per_second": 1615.4273310111566,
+        "predicted_n": 50,
+        "predicted_ms": 1376.125,
+        "predicted_per_token_ms": 28.084183673469386,
+        "predicted_per_second": 35.607230447815425
+      }
+    },
+    "response_sha256": "d7efda3fd84a0b4594222c0b51740694657b8f0d3c6b5e71079f18955f7ad94f"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T17/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "9d89de3d54cc86911dca3027672a59a55b72b6493c0418f6fc20f4a1f3a07939",
+    "request_sha256": "e510a99c7f7af651d754e359347f8ffcc3227cfb89128758f08b81946f3e4c17",
+    "revision": "On the CQADupStack-TeX test panel A3CC04 (3 queries), BM25 achieved 0.566 nDCG@10, while BM25 + RM3 recorded 0.544 nDCG@10.",
+    "revision_sha256": "a0f8a656238e9f52e91841fcd81cd6428bffb3aeb192bd87abe45698cd723f51",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel A3CC04 (3 queries), BM25 achieved 0.566 nDCG@10, while BM25 + RM3 recorded 0.544 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055301,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 576,
+        "total_tokens": 626,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-el6TpI5TgBGOKb4624n5NgPL1okXfGkp",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 576,
+        "prompt_ms": 349.79,
+        "prompt_per_token_ms": 0.6072743055555556,
+        "prompt_per_second": 1646.7023070985447,
+        "predicted_n": 50,
+        "predicted_ms": 1379.272,
+        "predicted_per_token_ms": 28.148408163265305,
+        "predicted_per_second": 35.52598762245591
+      }
+    },
+    "response_sha256": "10ea6c66390cf56d2d6349adf7e38815744627e38627d4161bfad5fb62e2d732"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T20/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "99b2a3a84ca050f084caabba8b5bb7fe4b95aca9844263f3cc72cdd0747be59f",
+    "request_sha256": "3db0d3041f8422f60965634347a6232417b6098e575775c798129f822524913a",
+    "revision": "On the CQADupStack-TeX test panel 1FCFAA (3 queries), BM25 achieved 0.500 nDCG@10, while BM25 + RM3 recorded 0.477 nDCG@10.",
+    "revision_sha256": "e126c11c2a4f31ac0d9fa73dd9242981ed8856301a660e717f898677ddccd22d",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 1FCFAA (3 queries), BM25 achieved 0.500 nDCG@10, while BM25 + RM3 recorded 0.477 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055303,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 579,
+        "total_tokens": 630,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-YNopaH4Mus4ptMv8TYgjPaT2kExGuuf1",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 579,
+        "prompt_ms": 362.308,
+        "prompt_per_token_ms": 0.6257478411053541,
+        "prompt_per_second": 1598.0878147874184,
+        "predicted_n": 51,
+        "predicted_ms": 1399.207,
+        "predicted_per_token_ms": 27.984140000000004,
+        "predicted_per_second": 35.73452677123542
+      }
+    },
+    "response_sha256": "1bf6d798803732b795d614b7e889d23e56c392571426b48f4251e1f315868e0b"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T20/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "254b17ef42bfb795a01db97921f6cde2bcb7718239cc867f03fe2b237250708e",
+    "request_sha256": "3504b3e9606de22068a126197509d5d27fc58f37ccb8deb7d8ca0bb6f33e0205",
+    "revision": "On the CQADupStack-TeX test panel 1FCFAA (3 queries), BM25 achieved 0.500 nDCG@10, while BM25 + RM3 recorded 0.477 nDCG@10.",
+    "revision_sha256": "e126c11c2a4f31ac0d9fa73dd9242981ed8856301a660e717f898677ddccd22d",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 1FCFAA (3 queries), BM25 achieved 0.500 nDCG@10, while BM25 + RM3 recorded 0.477 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055305,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 579,
+        "total_tokens": 630,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Hs6VzjxgKbCw9zqkobfNfgwF4eWZzFax",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 579,
+        "prompt_ms": 363.234,
+        "prompt_per_token_ms": 0.6273471502590673,
+        "prompt_per_second": 1594.0137762434135,
+        "predicted_n": 51,
+        "predicted_ms": 1405.792,
+        "predicted_per_token_ms": 28.11584,
+        "predicted_per_second": 35.567139377660425
+      }
+    },
+    "response_sha256": "8bf4f79c59c7b14fa2f8d407e175b0913b75ff214f3d1a205abd009191e7491b"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T24/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "4daedccade5ffbca85fe1fa62a07ba30cf7288687594771ca45b3bde83330f3b",
+    "request_sha256": "343cf7e0beec07916c5d9aadd134e7f516f6923fd30d35397bc73fa0c38c395e",
+    "revision": "On the CQADupStack-TeX test panel 3BB779 (3 queries), BM25 achieved 0.000 nDCG@10, while BM25 + RM3 recorded 0.129 nDCG@10, and on the CQADupStack-TeX test panel 3BB779 (3 queries), BM25 achieved 0.509 nDCG@10, while BM25 + RM3 recorded 0.462 nDCG@10.",
+    "revision_sha256": "8cc322cc807465882afa86f10bee76116090a94c20e05e77ca45e001d5b2a5ec",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 3BB779 (3 queries), BM25 achieved 0.000 nDCG@10, while BM25 + RM3 recorded 0.129 nDCG@10, and on the CQADupStack-TeX test panel 3BB779 (3 queries), BM25 achieved 0.509 nDCG@10, while BM25 + RM3 recorded 0.462 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055308,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 100,
+        "prompt_tokens": 580,
+        "total_tokens": 680,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-7kUq5Xl6zbRH3fWQZo360so4TLbT9fGx",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 580,
+        "prompt_ms": 378.665,
+        "prompt_per_token_ms": 0.6528706896551725,
+        "prompt_per_second": 1531.6968824686726,
+        "predicted_n": 100,
+        "predicted_ms": 2804.096,
+        "predicted_per_token_ms": 28.32420202020202,
+        "predicted_per_second": 35.305495960195366
+      }
+    },
+    "response_sha256": "096cc4881c4d2dd44ae5cad90af6b77fe42b41680666b4aacd175811c0b5e4ff"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T24/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "dee4ca7d653bd26d039ce8d544a7a6b5aa9682330af0d8b19f8276e76029574a",
+    "request_sha256": "429b704cdd403170c456361ea76debac7888503d4db142c2d1069c74c52beeee",
+    "revision": "On the CQADupStack-TeX test panel 3BB779 (3 queries), BM25 achieved 0.129 nDCG@10, while BM25 + RM3 recorded 0.129 nDCG@10.",
+    "revision_sha256": "ece9efe91210f947c3a2b377314379e0842ae79569bd1de57ca814f6147dadc3",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 3BB779 (3 queries), BM25 achieved 0.129 nDCG@10, while BM25 + RM3 recorded 0.129 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055310,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 580,
+        "total_tokens": 630,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Y2o75bYftVj7odJHkzgVxM1ITFm34dS7",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 580,
+        "prompt_ms": 389.433,
+        "prompt_per_token_ms": 0.6714362068965517,
+        "prompt_per_second": 1489.3447653383253,
+        "predicted_n": 50,
+        "predicted_ms": 1371.703,
+        "predicted_per_token_ms": 27.993938775510202,
+        "predicted_per_second": 35.722018541914686
+      }
+    },
+    "response_sha256": "ee1c252ad584b09ff77f1c796cfa12498e6d3bd730900f39667781cb95a8b756"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T14/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "278279c0ba90cc25187017f33acdbbef5354cb365aa3f75ebd18bce67c7a9dd0",
+    "request_sha256": "0a3b43847f1eacd2f897be5bc07b1923a4ac0e874654e7a321e2f8acd72680ba",
+    "revision": "On the CQADupStack-TeX test panel 88B470 (3 queries), BM25 achieved 0.438 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10.",
+    "revision_sha256": "33bf4fdc557d8a7668ef9eca2cbcbd66fad55052dc6648ffc4e73687f3b55644",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 88B470 (3 queries), BM25 achieved 0.438 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055312,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 579,
+        "total_tokens": 629,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ihHl5gejCHguN5SY8m8ZqhWEhtq2f4tX",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 579,
+        "prompt_ms": 400.416,
+        "prompt_per_token_ms": 0.6915647668393783,
+        "prompt_per_second": 1445.996163989451,
+        "predicted_n": 50,
+        "predicted_ms": 1370.993,
+        "predicted_per_token_ms": 27.979448979591837,
+        "predicted_per_second": 35.7405180041036
+      }
+    },
+    "response_sha256": "90a89b2b3056ebe8a6729a2a54ddf7f21560d440fe0dd4a350a1d0034461a338"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T14/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "91dca3ca029d8e659af030fcbb35fbf4965ccfacf139ea700c0cef32bed491e1",
+    "request_sha256": "8a91ddb3edf64caea18eaaedf2a0bb9d13a63ae68317cdb0835ffd9814d4bfff",
+    "revision": "On the CQADupStack-TeX test panel 3BDF38 (3 queries), BM25 achieved 0.067 nDCG@10, while BM25 + RM3 recorded 0.061 nDCG@10.",
+    "revision_sha256": "700dd2f6850b9a31336e9099d64b44a86d167d15aa75cf535d8b4babed8ec92b",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 3BDF38 (3 queries), BM25 achieved 0.067 nDCG@10, while BM25 + RM3 recorded 0.061 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055313,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 579,
+        "total_tokens": 630,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-12aabCDFFwM9Z35RsDDwAHWQ4WnfaWfI",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 579,
+        "prompt_ms": 367.237,
+        "prompt_per_token_ms": 0.6342607944732297,
+        "prompt_per_second": 1576.638519539153,
+        "predicted_n": 51,
+        "predicted_ms": 1401.589,
+        "predicted_per_token_ms": 28.031779999999998,
+        "predicted_per_second": 35.673795955875796
+      }
+    },
+    "response_sha256": "e175c5e5a80292b14f6b6ab571fb2a4c39620e3961db4a4cd8b2f04afd9f8beb"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T10/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "1d00639e2a13bc4e6dd520fd199d0144ca88caf2e743f3be00cb5cff380b71e3",
+    "request_sha256": "f4a90f4daa27fcc9d62e304a6110a068898ce10f8328d86c26cac99d37055636",
+    "revision": "On the CQADupStack-TeX test panel E14129 (3 queries), BM25 achieved 0.500 nDCG@10, while BM25 + RM3 recorded 0.544 nDCG@10, with the latter outperforming the former.",
+    "revision_sha256": "2a8f8351ebb1eab74e28669d037747998f7083f2ffb947075bc5c8b1a45e0062",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel E14129 (3 queries), BM25 achieved 0.500 nDCG@10, while BM25 + RM3 recorded 0.544 nDCG@10, with the latter outperforming the former."
+          }
+        }
+      ],
+      "created": 1796055315,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 574,
+        "total_tokens": 632,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-tj17BD8qhnIECWTTekcb9Ppe8Av6W9TR",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 574,
+        "prompt_ms": 347.152,
+        "prompt_per_token_ms": 0.604794425087108,
+        "prompt_per_second": 1653.4543946167673,
+        "predicted_n": 58,
+        "predicted_ms": 1600.341,
+        "predicted_per_token_ms": 28.07615789473684,
+        "predicted_per_second": 35.617409039698416
+      }
+    },
+    "response_sha256": "d383e78c69974472bab4821be048812421f4379c87574889c803a9c8a1a12933"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T10/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "5de5e50b1f90c10a1167e769c3257b5e5ff105c8f1eedc3d3ffb53fd749e657c",
+    "request_sha256": "6f837071c5cf0d1e4c282dae522d30b0eb51bb7c4ecf626b71e18b43abdf6016",
+    "revision": "On the CQADupStack-TeX test panel E14129 (3 queries), BM25 achieved 0.144 nDCG@10, while BM25 + RM3 recorded 0.462 nDCG@10.",
+    "revision_sha256": "1dd08e11924c0476a7014ad20c0aaedad968f9d87be6385cbdf9c695051aa91d",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel E14129 (3 queries), BM25 achieved 0.144 nDCG@10, while BM25 + RM3 recorded 0.462 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055317,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 574,
+        "total_tokens": 623,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-lZ26kDlV0GjDd0Tfzoj4rP3pPDoUuVKp",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 574,
+        "prompt_ms": 353.923,
+        "prompt_per_token_ms": 0.6165905923344948,
+        "prompt_per_second": 1621.8216956795686,
+        "predicted_n": 49,
+        "predicted_ms": 1346.032,
+        "predicted_per_token_ms": 28.042333333333332,
+        "predicted_per_second": 35.66037063011875
+      }
+    },
+    "response_sha256": "5bdcd0c9b0c061ec6e71bdf38e9b9730481897b410245cc4972896b18405dd9b"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T16/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "64c801d98672f3e69f48f84ac8272199ed2e67af2480de1b95613d27c72d305b",
+    "request_sha256": "da13f1eea5fad13949aeaf268e1f27458021b04a078372ea76d5f97ad027fe61",
+    "revision": "On the CQADupStack-TeX test panel 196953 (3 queries), BM25 achieved 0.357 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10.",
+    "revision_sha256": "81236a8516fa3c1952352534ba6254d7673db31ebc7a56b17e43d77068aa29d9",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 196953 (3 queries), BM25 achieved 0.357 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055319,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 580,
+        "total_tokens": 629,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-vbROy68AAAWqnrHy1eRBHk68lTsa6dGT",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 580,
+        "prompt_ms": 384.978,
+        "prompt_per_token_ms": 0.6637551724137931,
+        "prompt_per_second": 1506.5795967561783,
+        "predicted_n": 49,
+        "predicted_ms": 1344.909,
+        "predicted_per_token_ms": 28.018937500000003,
+        "predicted_per_second": 35.690147065712246
+      }
+    },
+    "response_sha256": "bf8999215e5f7bcf5210e8ce7394a63d55adba6cfb713fbea4c8fe5db845a59f"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T16/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "4328359b9a49d9d6eace7b0b76fbe51c4bbf8049a292b35ca456a069171d2b20",
+    "request_sha256": "d9a37b9ee65aebd69ffbc49bc9a01b79be4708ced1f644f82b14bbf6764375fb",
+    "revision": "On the CQADupStack-TeX test panel 196953 (3 queries), BM25 achieved 0.357 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10.",
+    "revision_sha256": "81236a8516fa3c1952352534ba6254d7673db31ebc7a56b17e43d77068aa29d9",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 196953 (3 queries), BM25 achieved 0.357 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055321,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 580,
+        "total_tokens": 629,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-kz5Mriq03pubiuv7JGxhDi8BbUhensCq",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 580,
+        "prompt_ms": 366.881,
+        "prompt_per_token_ms": 0.632553448275862,
+        "prompt_per_second": 1580.8940773711367,
+        "predicted_n": 49,
+        "predicted_ms": 1346.403,
+        "predicted_per_token_ms": 28.0500625,
+        "predicted_per_second": 35.650544450658536
+      }
+    },
+    "response_sha256": "191e13e52684b241b58b30ce50f6ee4b520d7aab9ba6d605f4a57265af3b1906"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T06/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "b1c1de007546a8a45e8e038dea631d438535b0e625f1b05e535efd1b49ff69e6",
+    "request_sha256": "a593c6c9bbc4de29b844c2c45a2d214c64c878025dda4606b5def4925643275a",
+    "revision": "On the CQADupStack-TeX test panel 79A68E (3 queries), BM25 achieved 0.000 nDCG@10, while BM25 + RM3 recorded 0.096 nDCG@10.",
+    "revision_sha256": "02e0427a5dd20048d06c9ffa0126f331b7334164177a2edebd9f24ba44557c65",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 79A68E (3 queries), BM25 achieved 0.000 nDCG@10, while BM25 + RM3 recorded 0.096 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055323,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 580,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-gWhXKN8qjcG3PmIonpknro86fJY4uNod",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 580,
+        "prompt_ms": 392.429,
+        "prompt_per_token_ms": 0.676601724137931,
+        "prompt_per_second": 1477.974359693091,
+        "predicted_n": 51,
+        "predicted_ms": 1408.697,
+        "predicted_per_token_ms": 28.173939999999998,
+        "predicted_per_second": 35.49379320038305
+      }
+    },
+    "response_sha256": "9e09f27335f312df0aa43e3bccc6a42a0fa6d635785d7751c7e2b6a2bfc24f0c"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T06/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "62786cc5ecc4d8e79919b35738195108190a71ca52270b6b2c357ea28d823c02",
+    "request_sha256": "b4f5e77492b909b92aad6e75d2e8e2c49c7a866c0d17307d192d12487892d97a",
+    "revision": "On the CQADupStack-TeX test panel 79A68E (3 queries), BM25 achieved 0.640 nDCG@10, while BM25 + RM3 recorded 0.667 nDCG@10, and on the same panel, BM25 achieved 0.000 nDCG@10, while BM25 + RM3 recorded 0.096 nDCG@10.",
+    "revision_sha256": "9c3f467144f221d74fd371225b7f3cf3014d6061f987b8a4c48e83c787f36914",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 79A68E (3 queries), BM25 achieved 0.640 nDCG@10, while BM25 + RM3 recorded 0.667 nDCG@10, and on the same panel, BM25 achieved 0.000 nDCG@10, while BM25 + RM3 recorded 0.096 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055325,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 580,
+        "total_tokens": 667,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ZNrZRfyBxH30Oyh1lJNiLlco2p6UXKYA",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 580,
+        "prompt_ms": 367.492,
+        "prompt_per_token_ms": 0.6336068965517242,
+        "prompt_per_second": 1578.2656493202571,
+        "predicted_n": 87,
+        "predicted_ms": 2410.271,
+        "predicted_per_token_ms": 28.026406976744187,
+        "predicted_per_second": 35.68063508211317
+      }
+    },
+    "response_sha256": "8f8ed2fce54545eda8c401c8dd502e00018a720517f968e11d00e04ef6bb0e58"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T27/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "efca8c1ef22786f3844995963236d5a3154a3cf8196ad5846ac9686f0decf152",
+    "request_sha256": "cf6c5ff8718286dcbf6fee0a7cf8fe0d8e6188ad58c2406f1808f6b8e25628b5",
+    "revision": "On the CQADupStack-TeX test panel 560755, BM25 achieved 0.500 nDCG@10, while BM25 + RM3 recorded 0.434 nDCG@10.",
+    "revision_sha256": "88cd25c474752047e9d25b4c935b6a16c4824b773f774f8e271c02737b40af14",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 560755, BM25 achieved 0.500 nDCG@10, while BM25 + RM3 recorded 0.434 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055327,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 568,
+        "total_tokens": 614,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-kkOypk9gArOOxmwINPAXllFluVlPT4zt",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 568,
+        "prompt_ms": 353.352,
+        "prompt_per_token_ms": 0.6220985915492957,
+        "prompt_per_second": 1607.4622472775025,
+        "predicted_n": 46,
+        "predicted_ms": 1259.15,
+        "predicted_per_token_ms": 27.98111111111111,
+        "predicted_per_second": 35.73839494897351
+      }
+    },
+    "response_sha256": "8a28d1a49f7d263055d0f44a5c600a12fb81aa7fdcd67075da9a3f045436eeb4"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T27/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "d028686a1872fb289ca306ef8bde5fbc1259857953b3018551bc5995bba99bce",
+    "request_sha256": "61199a1ccd387a951cb834df72c3b75ad8cde6e30dba02c5b73ff935f58c5245",
+    "revision": "On the CQADupStack-TeX test panel 459979, BM25 achieved 0.345 nDCG@10, while BM25 + RM3 recorded 0.375 nDCG@10.",
+    "revision_sha256": "e61bf0fde674e57fced1cf9863d54dfa2369b04220a6a19c419edd77416cd01a",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 459979, BM25 achieved 0.345 nDCG@10, while BM25 + RM3 recorded 0.375 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055329,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 568,
+        "total_tokens": 614,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-s6tLAWE9TuNMYNLlTcIFzGiE7Ya5PsZF",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 568,
+        "prompt_ms": 348.069,
+        "prompt_per_token_ms": 0.6127975352112677,
+        "prompt_per_second": 1631.860349528398,
+        "predicted_n": 46,
+        "predicted_ms": 1288.478,
+        "predicted_per_token_ms": 28.632844444444444,
+        "predicted_per_second": 34.92492692929177
+      }
+    },
+    "response_sha256": "568b0b810d9e2e6b37d030009e42c0f6da9a98a887ef47a8b2019c209333b55e"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T30/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "b9d1e58a45c0a59db15dd2dd2f7c808880c494f5d690b2aa313d79826891c5d9",
+    "request_sha256": "9fffa8b71a636f6ee80b59083e114133ccb79caf2a05e0270dbed0f53b5d8ec6",
+    "revision": "On the CQADupStack-TeX test panel 4872BD (3 queries), BM25 achieved 0.167 nDCG@10, while BM25 + RM3 recorded 0.111 nDCG@10.",
+    "revision_sha256": "ab8a59f0df9d83d2909d51c42926a490faf4ef8eda6b0cf17de7a101f3d2a377",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 4872BD (3 queries), BM25 achieved 0.167 nDCG@10, while BM25 + RM3 recorded 0.111 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796055330,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 581,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-FAh8rWcqetG88eoSjhc2kkTWon7gedFa",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 581,
+        "prompt_ms": 361.241,
+        "prompt_per_token_ms": 0.6217573149741824,
+        "prompt_per_second": 1608.344567753937,
+        "predicted_n": 50,
+        "predicted_ms": 1372.859,
+        "predicted_per_token_ms": 28.017530612244897,
+        "predicted_per_second": 35.69193923046723
+      }
+    },
+    "response_sha256": "c89d67f6c1cde3b0ccef122ea93ab13e87c46c9b19ac17da0b756da22f7da106"
+  },
+  {
+    "run_binding": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+    "job_key": "T30/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "2a55bbf445a0e3c54b3c36081812d9969e061ef86f5d4294c45ad8f5a386e899",
+    "request_sha256": "8d3935f905384b426b8791b62b8c0be8d67aec95512e7636dddb003ce908cfb3",
+    "revision": "On the CQADupStack-TeX test panel 4872BD (3 queries), BM25 achieved 0.040 nDCG@10, while BM25 + RM3 recorded 0.140 nDCG@10, with BM25 + RM3 outperforming BM25 on this panel, and BM25 + RM3 also outperforming BM25 on the 8F79A3 panel.",
+    "revision_sha256": "d7eb7f9554d8e6f75adec49b5bdbdce19a7536070ceccae06155ae3cf0016632",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-TeX test panel 4872BD (3 queries), BM25 achieved 0.040 nDCG@10, while BM25 + RM3 recorded 0.140 nDCG@10, with BM25 + RM3 outperforming BM25 on this panel, and BM25 + RM3 also outperforming BM25 on the 8F79A3 panel."
+          }
+        }
+      ],
+      "created": 1796055333,
+      "model": "llama3.1-8b-c2754f96da824a73be9384fa98bdb7a6",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 581,
+        "total_tokens": 668,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Py43ab7ofNGTVtqRocQPbd9ct08TDHlL",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 581,
+        "prompt_ms": 379.819,
+        "prompt_per_token_ms": 0.6537332185886403,
+        "prompt_per_second": 1529.6759772417915,
+        "predicted_n": 87,
+        "predicted_ms": 2407.351,
+        "predicted_per_token_ms": 27.992453488372096,
+        "predicted_per_second": 35.72391396186098
+      }
+    },
+    "response_sha256": "33a04f63d3f9d4d74679280b48a7700f1803c5da190f72391022ffabd59c5cab"
+  }
+]

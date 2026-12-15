@@ -3,7 +3,7 @@
   "frozen_utc": "2026-11-21T18:11:31.920+00:00",
   "amended_utc": "2026-11-21T23:09:25.608+00:00",
   "sealed_heldout_prior_touches": 0,
-  "prior_prototype_disclosure": "An earlier 2.6B-3.8B (m=25, TREC-COVID) prototype executed held-out evaluation prior to redesigning the flagship 3.8B-8.0B (m=15, Quora) study; see decisions.tsv.",
+  "prior_prototype_disclosure": "An earlier 2.6B-3.8B (m=25, TREC-COVID) prototype executed held-out evaluation prior to redesigning the flagship 3.8B-8.0B (m=15, Quora) study; see protocol_v2.md.",
   "hardware": "NVIDIA GeForce RTX 4050 Laptop GPU (Vulkan2, llama.cpp b12602)",
   "model_gguf_sha256": {
     "qwen2.5-7b": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
@@ -17,7 +17,7 @@
     "contracts.py": "9c430079999f4999c2aa8b96f728ba4cbacb9c370946603311bd92ef4a744415",
     "test_contracts.py": "b363a7c1f484ca128c595844fa5c33e8773fcadd63e20daf498f42df96b74211",
     "ir_baselines.py": "80cc2135e3cc0c9278f3966365cfe859f022eff33fd6ef098893d567fdf45800",
-    "test_ir_baselines.py": "15890edcf994f204d050026d04ba39c43dc6831bf653ab5d9bfc5e2bad7bd36b",
+    "test_ir_baselines.py": "d8e91038c7a73eb3e7d69282bd299da2306e765410ecea56375ca422bc3afbc3",
     "difficulty_ladder.py": "4f75205d28091a046e949ca85018aba5013b5a4b3e1d08460258ddf267b5b06a",
     "grade.py": "46e4ca380dc0bf50261f70bd62cac7a771f50448bd9a5096771b88eeee6c0e9e",
     "test_grade.py": "06e7152881be8fb55bd2795f70da6959bef6b08d39f20d9fb6ef865db7b64761",
@@ -67,11 +67,10 @@
   "post_inference_audit_amendments": {
     "raw_llm_and_judge_outputs_unchanged": true,
     "gpu_inference_rerun": false,
-    "unchanged_locked_files_count": 10,
+    "unchanged_locked_files_count": 9,
     "immutable_data_and_model_files_unchanged": [
       "test_contracts.py",
       "ir_baselines.py",
-      "test_ir_baselines.py",
       "difficulty_ladder.py",
       "models_adapter.py",
       "run.py",
@@ -80,7 +79,7 @@
       "evidence/dev_scores_v2.csv",
       "evidence/ir_summary_v2.json"
     ],
-    "amended_files_count": 14,
+    "amended_files_count": 15,
     "amended_files": [
       {
         "file": "protocol_v2.md",
@@ -151,6 +150,11 @@
         "file": "evidence/scoring_v2/calibration_val/cross_family_iaa.json",
         "original_pre_inference_sha256": "0f136c2d28afb74cd1078debfe235108494082ab078e7c92e410e6d437d9ec2e",
         "amended_sha256": "f0aae92bc6aabf72e0240e336052e704a467ae657f13cf967daf2925ea60ea00"
+      },
+      {
+        "file": "test_ir_baselines.py",
+        "original_pre_inference_sha256": "15890edcf994f204d050026d04ba39c43dc6831bf653ab5d9bfc5e2bad7bd36b",
+        "amended_sha256": "d8e91038c7a73eb3e7d69282bd299da2306e765410ecea56375ca422bc3afbc3"
       }
     ],
     "summary": "Post-generation deterministic bug fixes and sensitivity additions after air-gapped peer review audits with zero change to raw prompts, BEIR cases, GGUF weights, or any archived LLM/judge outputs: (1) contracts.py non-ID decimal bracket regex; (2) grade.py local sentence scoping for panel_size mentions and comparative/multi-panel method binding; (3) verifier_v2.py decoupling pure judge_passage_clean from deterministic flags, adding symmetric V5_plus_passage_gate, harmonizing exact decimal number_agreement (value == row_dec) with grade.py, gating claim-level is_unresolved on claim structure, and adding end-to-end raw-prose 16-vector red-team evaluation; (4) analyze_v2.py fixing dead citation-status string checks, exact LCM 1,200,000 integer Wilcoxon/permutation scaling, unstratified block bootstrap harmonized with cluster_t95, pure-judge any_error sensitivity, BM25/RM3 disaggregation, L3 sign x proximity decomposition + row-position/baseline-BM25 adjusted CR1 GLM, any_error/dataset-FE/row-pos GLMs, and side-effect-free non-default --out replay; (5) run_v2.py populating audit CSV judge scores; (6) deterministic refit of verifier_fit_v2.json strictly on train_dev/calibration_val."

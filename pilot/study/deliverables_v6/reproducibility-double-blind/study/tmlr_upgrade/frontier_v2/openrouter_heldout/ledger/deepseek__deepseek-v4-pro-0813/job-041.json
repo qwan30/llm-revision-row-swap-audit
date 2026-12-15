@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "id": "wave1/gaming-s3-06/placeholder",
+    "prompt_sha256": "9e9a8816eef9e744783d07deb14a3b26f7266f31a8f87a6d363f4d9db6cda94e",
+    "protocol_sha256": "5a0fa4960eeda16c88a555481c3fb35272daddf91db9d9138ee23a9ffcdc37ab",
+    "request_sha256": "0835699ae5d0cadf060e4fb205b484527331cb7b70bef32001dc36cb5b65fc7d"
+  },
+  "state": "accepted",
+  "http_status": 200,
+  "response": {
+    "id": "gen-1796232988-woVYzIyD1Gjvj1jbS8jT",
+    "object": "chat.completion",
+    "created": 1796232988,
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "provider": "DeepInfra",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "On the CQADupStack-Gaming test panel PSYG (10 queries), BM25 + RM3 underperformed BM25, with nDCG@10 scores of 0.421 and 0.472, respectively.",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 965,
+      "completion_tokens": 49,
+      "total_tokens": 1014,
+      "cost": 0.0013819,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0013819,
+        "upstream_inference_prompt_cost": 0.0012545,
+        "upstream_inference_completions_cost": 0.0001274
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "utc": "2026-12-02T17:36:28.499574+00:00"
+}

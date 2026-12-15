@@ -1,0 +1,15 @@
+{
+  "skill": "experiment-audit",
+  "scope": "Scoped evidence integrity review for revision planning",
+  "backend": "antigravity",
+  "requested_reviewer_model": "gemini-3.8-flash-high",
+  "requested_effort": "high",
+  "reported_reviewer_model": null,
+  "thread_id": null,
+  "status": "error",
+  "acceptance_status": "REVIEW_UNAVAILABLE",
+  "attempts": [
+    {"request": "001-integrity.request.txt", "response": "001-integrity.response.md", "status": "stale_host"},
+    {"request": "002-integrity.request.txt", "response": "002-integrity.response.md", "status": "eligibility_failed"}
+  ]
+}

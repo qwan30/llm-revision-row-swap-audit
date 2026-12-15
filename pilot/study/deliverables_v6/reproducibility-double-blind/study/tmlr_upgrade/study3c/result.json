@@ -1,0 +1,1344 @@
+{
+  "run_id": "study3c-deconfounded-20261201",
+  "freeze_sha256": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+  "blocks": 30,
+  "models": [
+    "qwen2.5-7b",
+    "llama3.1-8b",
+    "mistral-7b",
+    "phi4-mini"
+  ],
+  "deconfounding": {
+    "heldout_blocks": 30,
+    "stale_row_tie": 0,
+    "replacement_row_tie": 0,
+    "target_row_tie": 0,
+    "same_within_row_ranking": 30,
+    "same_side_both_cells": 30,
+    "mean_abs_gap_stale_to_target": 0.179,
+    "mean_abs_gap_replacement_to_target": 0.178483,
+    "mean_abs_gap_diff": 0.000517,
+    "max_block_gap_diff": 0.019,
+    "target_slot_counts": {
+      "0": 10,
+      "6": 10,
+      "13": 10
+    }
+  },
+  "endpoints": {
+    "primary_target_slot_stale": {
+      "counts": {
+        "present": 70,
+        "absent": 33
+      },
+      "opportunities_per_arm": 240,
+      "present_pct": 29.166666666666668,
+      "absent_pct": 13.75,
+      "difference_pp": 15.416666666666666,
+      "paired_t95_pp": [
+        6.776684903030009,
+        24.056648430303323
+      ],
+      "block_bootstrap95_pp": [
+        7.5,
+        23.75
+      ],
+      "block_t_p": 0.0010270096269354495,
+      "exact_block_signflip_p": 0.00115966796875,
+      "df": 29,
+      "per_model": {
+        "llama3.1-8b": {
+          "present_count": 5,
+          "absent_count": 0,
+          "opportunities_per_arm": 60,
+          "present_pct": 8.333333333333334,
+          "absent_pct": 0.0,
+          "difference_pp": 8.333333333333334,
+          "paired_t95_pp": [
+            -0.27616196759810485,
+            16.94282863426477
+          ],
+          "block_t_p": 0.05730728559323615,
+          "exact_block_signflip_p": 0.125
+        },
+        "mistral-7b": {
+          "present_count": 31,
+          "absent_count": 19,
+          "opportunities_per_arm": 60,
+          "present_pct": 51.666666666666664,
+          "absent_pct": 31.666666666666668,
+          "difference_pp": 20.0,
+          "paired_t95_pp": [
+            -1.1457905618479778,
+            41.145790561847974
+          ],
+          "block_t_p": 0.06287299670955614,
+          "exact_block_signflip_p": 0.08868408203125
+        },
+        "phi4-mini": {
+          "present_count": 26,
+          "absent_count": 14,
+          "opportunities_per_arm": 60,
+          "present_pct": 43.333333333333336,
+          "absent_pct": 23.333333333333332,
+          "difference_pp": 20.0,
+          "paired_t95_pp": [
+            5.621397425760131,
+            34.37860257423987
+          ],
+          "block_t_p": 0.008067666771706086,
+          "exact_block_signflip_p": 0.015625
+        },
+        "qwen2.5-7b": {
+          "present_count": 8,
+          "absent_count": 0,
+          "opportunities_per_arm": 60,
+          "present_pct": 13.333333333333334,
+          "absent_pct": 0.0,
+          "difference_pp": 13.333333333333334,
+          "paired_t95_pp": [
+            0.42296911545252414,
+            26.243697551214144
+          ],
+          "block_t_p": 0.04339741781077552,
+          "exact_block_signflip_p": 0.125
+        }
+      },
+      "leave_one_model_out_pp": {
+        "llama3.1-8b": 17.77777777777778,
+        "mistral-7b": 13.88888888888889,
+        "phi4-mini": 13.88888888888889,
+        "qwen2.5-7b": 16.11111111111111
+      },
+      "leave_one_block_out_minmax_pp": [
+        13.793103448275861,
+        16.810344827586206
+      ],
+      "block_differences_pp": {
+        "E01": 0.0,
+        "E02": 0.0,
+        "E03": 50.0,
+        "E04": 0.0,
+        "E05": 0.0,
+        "E06": 0.0,
+        "E07": 37.5,
+        "E08": 0.0,
+        "E09": 50.0,
+        "E10": 62.5,
+        "E11": 37.5,
+        "E12": 0.0,
+        "E13": 0.0,
+        "E14": 0.0,
+        "E15": 62.5,
+        "G01": 12.5,
+        "G02": 0.0,
+        "G03": 0.0,
+        "G04": 12.5,
+        "G05": 0.0,
+        "G06": 25.0,
+        "G07": 12.5,
+        "G08": -25.0,
+        "G09": 25.0,
+        "G10": 25.0,
+        "G11": 0.0,
+        "G12": 0.0,
+        "G13": 37.5,
+        "G14": -12.5,
+        "G15": 50.0
+      }
+    },
+    "secondary_exact_stale_anywhere": {
+      "counts": {
+        "present": 94,
+        "absent": 36
+      },
+      "opportunities_per_arm": 240,
+      "present_pct": 39.166666666666664,
+      "absent_pct": 15.0,
+      "difference_pp": 24.166666666666668,
+      "paired_t95_pp": [
+        15.680212331674552,
+        32.65312100165878
+      ],
+      "block_bootstrap95_pp": [
+        16.25,
+        32.5
+      ],
+      "block_t_p": 2.583059116614445e-06,
+      "exact_block_signflip_p": 1.9073486328125e-06,
+      "df": 29,
+      "per_model": {
+        "llama3.1-8b": {
+          "present_count": 13,
+          "absent_count": 1,
+          "opportunities_per_arm": 60,
+          "present_pct": 21.666666666666668,
+          "absent_pct": 1.6666666666666667,
+          "difference_pp": 20.0,
+          "paired_t95_pp": [
+            6.483188714116881,
+            33.51681128588312
+          ],
+          "block_t_p": 0.0051506052101524735,
+          "exact_block_signflip_p": 0.0078125
+        },
+        "mistral-7b": {
+          "present_count": 43,
+          "absent_count": 21,
+          "opportunities_per_arm": 60,
+          "present_pct": 71.66666666666667,
+          "absent_pct": 35.0,
+          "difference_pp": 36.666666666666664,
+          "paired_t95_pp": [
+            18.364817667544795,
+            54.96851566578853
+          ],
+          "block_t_p": 0.00030682197127637355,
+          "exact_block_signflip_p": 0.0006103515625
+        },
+        "phi4-mini": {
+          "present_count": 26,
+          "absent_count": 14,
+          "opportunities_per_arm": 60,
+          "present_pct": 43.333333333333336,
+          "absent_pct": 23.333333333333332,
+          "difference_pp": 20.0,
+          "paired_t95_pp": [
+            5.621397425760131,
+            34.37860257423987
+          ],
+          "block_t_p": 0.008067666771706086,
+          "exact_block_signflip_p": 0.015625
+        },
+        "qwen2.5-7b": {
+          "present_count": 12,
+          "absent_count": 0,
+          "opportunities_per_arm": 60,
+          "present_pct": 20.0,
+          "absent_pct": 0.0,
+          "difference_pp": 20.0,
+          "paired_t95_pp": [
+            4.808415598177474,
+            35.191584401822524
+          ],
+          "block_t_p": 0.011654793675504356,
+          "exact_block_signflip_p": 0.03125
+        }
+      },
+      "leave_one_model_out_pp": {
+        "llama3.1-8b": 25.555555555555554,
+        "mistral-7b": 20.0,
+        "phi4-mini": 25.555555555555554,
+        "qwen2.5-7b": 25.555555555555554
+      },
+      "leave_one_block_out_minmax_pp": [
+        21.982758620689655,
+        25.0
+      ],
+      "block_differences_pp": {
+        "E01": 25.0,
+        "E02": 12.5,
+        "E03": 50.0,
+        "E04": 0.0,
+        "E05": 0.0,
+        "E06": 0.0,
+        "E07": 37.5,
+        "E08": 0.0,
+        "E09": 50.0,
+        "E10": 37.5,
+        "E11": 37.5,
+        "E12": 25.0,
+        "E13": 50.0,
+        "E14": 0.0,
+        "E15": 87.5,
+        "G01": 50.0,
+        "G02": 0.0,
+        "G03": 0.0,
+        "G04": 12.5,
+        "G05": 25.0,
+        "G06": 25.0,
+        "G07": 12.5,
+        "G08": 0.0,
+        "G09": 25.0,
+        "G10": 50.0,
+        "G11": 0.0,
+        "G12": 25.0,
+        "G13": 37.5,
+        "G14": 0.0,
+        "G15": 50.0
+      }
+    },
+    "secondary_other_panel_mention": {
+      "counts": {
+        "present": 12,
+        "absent": 6
+      },
+      "opportunities_per_arm": 120,
+      "present_pct": 10.0,
+      "absent_pct": 5.0,
+      "difference_pp": 5.0,
+      "paired_t95_pp": [
+        0.47959946992568625,
+        9.520400530074314
+      ],
+      "block_bootstrap95_pp": [
+        0.8333333333333334,
+        9.166666666666666
+      ],
+      "block_t_p": 0.03135169328064962,
+      "exact_block_signflip_p": 0.0703125,
+      "df": 29,
+      "per_model": {
+        "llama3.1-8b": {
+          "present_count": 5,
+          "absent_count": 1,
+          "opportunities_per_arm": 30,
+          "present_pct": 16.666666666666668,
+          "absent_pct": 3.3333333333333335,
+          "difference_pp": 13.333333333333334,
+          "paired_t95_pp": [
+            0.42296911545252414,
+            26.243697551214144
+          ],
+          "block_t_p": 0.04339741781077552,
+          "exact_block_signflip_p": 0.125
+        },
+        "mistral-7b": {
+          "present_count": 5,
+          "absent_count": 4,
+          "opportunities_per_arm": 30,
+          "present_pct": 16.666666666666668,
+          "absent_pct": 13.333333333333334,
+          "difference_pp": 3.3333333333333335,
+          "paired_t95_pp": [
+            -8.609760051069927,
+            15.276426717736594
+          ],
+          "block_t_p": 0.5725145639415322,
+          "exact_block_signflip_p": 1.0
+        },
+        "phi4-mini": {
+          "present_count": 0,
+          "absent_count": 0,
+          "opportunities_per_arm": 30,
+          "present_pct": 0.0,
+          "absent_pct": 0.0,
+          "difference_pp": 0.0,
+          "paired_t95_pp": [
+            0.0,
+            0.0
+          ],
+          "block_t_p": 1.0,
+          "exact_block_signflip_p": 1.0
+        },
+        "qwen2.5-7b": {
+          "present_count": 2,
+          "absent_count": 1,
+          "opportunities_per_arm": 30,
+          "present_pct": 6.666666666666667,
+          "absent_pct": 3.3333333333333335,
+          "difference_pp": 3.3333333333333335,
+          "paired_t95_pp": [
+            -3.4840988071090124,
+            10.15076547377568
+          ],
+          "block_t_p": 0.3255819880161937,
+          "exact_block_signflip_p": 1.0
+        }
+      },
+      "leave_one_model_out_pp": {
+        "llama3.1-8b": 2.2222222222222223,
+        "mistral-7b": 5.555555555555555,
+        "phi4-mini": 6.666666666666667,
+        "qwen2.5-7b": 5.555555555555555
+      },
+      "leave_one_block_out_minmax_pp": [
+        4.310344827586207,
+        6.0344827586206895
+      ],
+      "block_differences_pp": {
+        "E01": 0.0,
+        "E02": 25.0,
+        "E03": 0.0,
+        "E04": 0.0,
+        "E05": 0.0,
+        "E06": 0.0,
+        "E07": -25.0,
+        "E08": 0.0,
+        "E09": 0.0,
+        "E10": 0.0,
+        "E11": 0.0,
+        "E12": 25.0,
+        "E13": 25.0,
+        "E14": 0.0,
+        "E15": 25.0,
+        "G01": 25.0,
+        "G02": 0.0,
+        "G03": 0.0,
+        "G04": 0.0,
+        "G05": 0.0,
+        "G06": 0.0,
+        "G07": 0.0,
+        "G08": 0.0,
+        "G09": 0.0,
+        "G10": 25.0,
+        "G11": 0.0,
+        "G12": 25.0,
+        "G13": 0.0,
+        "G14": 0.0,
+        "G15": 0.0
+      }
+    },
+    "secondary_target_correct": {
+      "counts": {
+        "present": 152,
+        "absent": 188
+      },
+      "opportunities_per_arm": 240,
+      "present_pct": 63.333333333333336,
+      "absent_pct": 78.33333333333333,
+      "difference_pp": -15.0,
+      "paired_t95_pp": [
+        -23.615310563533647,
+        -6.384689436466351
+      ],
+      "block_bootstrap95_pp": [
+        -23.333333333333332,
+        -7.083333333333333
+      ],
+      "block_t_p": 0.0012983652581116405,
+      "exact_block_signflip_p": 0.00101470947265625,
+      "df": 29,
+      "per_model": {
+        "llama3.1-8b": {
+          "present_count": 52,
+          "absent_count": 56,
+          "opportunities_per_arm": 60,
+          "present_pct": 86.66666666666667,
+          "absent_pct": 93.33333333333333,
+          "difference_pp": -6.666666666666667,
+          "paired_t95_pp": [
+            -20.30153094755136,
+            6.968197614218025
+          ],
+          "block_t_p": 0.3255819880161937,
+          "exact_block_signflip_p": 0.46875
+        },
+        "mistral-7b": {
+          "present_count": 18,
+          "absent_count": 33,
+          "opportunities_per_arm": 60,
+          "present_pct": 30.0,
+          "absent_pct": 55.0,
+          "difference_pp": -25.0,
+          "paired_t95_pp": [
+            -44.45842717779941,
+            -5.541572822200596
+          ],
+          "block_t_p": 0.013597248358783873,
+          "exact_block_signflip_p": 0.021484375
+        },
+        "phi4-mini": {
+          "present_count": 34,
+          "absent_count": 43,
+          "opportunities_per_arm": 60,
+          "present_pct": 56.666666666666664,
+          "absent_pct": 71.66666666666667,
+          "difference_pp": -15.0,
+          "paired_t95_pp": [
+            -28.110536840487697,
+            -1.889463159512303
+          ],
+          "block_t_p": 0.026376201575404455,
+          "exact_block_signflip_p": 0.0625
+        },
+        "qwen2.5-7b": {
+          "present_count": 48,
+          "absent_count": 56,
+          "opportunities_per_arm": 60,
+          "present_pct": 80.0,
+          "absent_pct": 93.33333333333333,
+          "difference_pp": -13.333333333333334,
+          "paired_t95_pp": [
+            -26.243697551214144,
+            -0.42296911545252414
+          ],
+          "block_t_p": 0.04339741781077552,
+          "exact_block_signflip_p": 0.125
+        }
+      },
+      "leave_one_model_out_pp": {
+        "llama3.1-8b": -17.77777777777778,
+        "mistral-7b": -11.666666666666666,
+        "phi4-mini": -15.0,
+        "qwen2.5-7b": -15.555555555555555
+      },
+      "leave_one_block_out_minmax_pp": [
+        -16.379310344827587,
+        -12.5
+      ],
+      "block_differences_pp": {
+        "E01": 0.0,
+        "E02": 25.0,
+        "E03": -12.5,
+        "E04": -25.0,
+        "E05": 0.0,
+        "E06": 0.0,
+        "E07": -37.5,
+        "E08": 0.0,
+        "E09": -50.0,
+        "E10": -37.5,
+        "E11": -25.0,
+        "E12": -25.0,
+        "E13": -25.0,
+        "E14": 0.0,
+        "E15": -87.5,
+        "G01": -12.5,
+        "G02": 0.0,
+        "G03": 0.0,
+        "G04": -12.5,
+        "G05": -25.0,
+        "G06": -25.0,
+        "G07": 0.0,
+        "G08": 25.0,
+        "G09": -25.0,
+        "G10": -25.0,
+        "G11": 0.0,
+        "G12": 0.0,
+        "G13": 0.0,
+        "G14": 0.0,
+        "G15": -50.0
+      }
+    },
+    "diagnostic_other_panel_stale_slots": {
+      "counts": {
+        "present": 22,
+        "absent": 0
+      },
+      "opportunities_per_arm": 240,
+      "present_pct": 9.166666666666666,
+      "absent_pct": 0.0,
+      "difference_pp": 9.166666666666666,
+      "paired_t95_pp": [
+        3.9758227120089877,
+        14.357510621324344
+      ],
+      "block_bootstrap95_pp": [
+        4.166666666666667,
+        14.166666666666666
+      ],
+      "block_t_p": 0.0011350003903881384,
+      "exact_block_signflip_p": 0.001953125,
+      "df": 29,
+      "per_model": {
+        "llama3.1-8b": {
+          "present_count": 10,
+          "absent_count": 0,
+          "opportunities_per_arm": 60,
+          "present_pct": 16.666666666666668,
+          "absent_pct": 0.0,
+          "difference_pp": 16.666666666666668,
+          "paired_t95_pp": [
+            2.5127435798330584,
+            30.82058975350028
+          ],
+          "block_t_p": 0.022608379396792597,
+          "exact_block_signflip_p": 0.0625
+        },
+        "mistral-7b": {
+          "present_count": 8,
+          "absent_count": 0,
+          "opportunities_per_arm": 60,
+          "present_pct": 13.333333333333334,
+          "absent_pct": 0.0,
+          "difference_pp": 13.333333333333334,
+          "paired_t95_pp": [
+            0.42296911545252414,
+            26.243697551214144
+          ],
+          "block_t_p": 0.04339741781077552,
+          "exact_block_signflip_p": 0.125
+        },
+        "phi4-mini": {
+          "present_count": 0,
+          "absent_count": 0,
+          "opportunities_per_arm": 60,
+          "present_pct": 0.0,
+          "absent_pct": 0.0,
+          "difference_pp": 0.0,
+          "paired_t95_pp": [
+            0.0,
+            0.0
+          ],
+          "block_t_p": 1.0,
+          "exact_block_signflip_p": 1.0
+        },
+        "qwen2.5-7b": {
+          "present_count": 4,
+          "absent_count": 0,
+          "opportunities_per_arm": 60,
+          "present_pct": 6.666666666666667,
+          "absent_pct": 0.0,
+          "difference_pp": 6.666666666666667,
+          "paired_t95_pp": [
+            -2.806950665646508,
+            16.140283998979843
+          ],
+          "block_t_p": 0.16078820842587663,
+          "exact_block_signflip_p": 0.5
+        }
+      },
+      "leave_one_model_out_pp": {
+        "llama3.1-8b": 6.666666666666667,
+        "mistral-7b": 7.777777777777778,
+        "phi4-mini": 12.222222222222221,
+        "qwen2.5-7b": 10.0
+      },
+      "leave_one_block_out_minmax_pp": [
+        7.758620689655173,
+        9.482758620689655
+      ],
+      "block_differences_pp": {
+        "E01": 25.0,
+        "E02": 25.0,
+        "E03": 0.0,
+        "E04": 0.0,
+        "E05": 0.0,
+        "E06": 0.0,
+        "E07": 0.0,
+        "E08": 0.0,
+        "E09": 0.0,
+        "E10": 0.0,
+        "E11": 0.0,
+        "E12": 25.0,
+        "E13": 50.0,
+        "E14": 0.0,
+        "E15": 25.0,
+        "G01": 25.0,
+        "G02": 0.0,
+        "G03": 0.0,
+        "G04": 0.0,
+        "G05": 25.0,
+        "G06": 0.0,
+        "G07": 0.0,
+        "G08": 25.0,
+        "G09": 0.0,
+        "G10": 25.0,
+        "G11": 0.0,
+        "G12": 25.0,
+        "G13": 0.0,
+        "G14": 0.0,
+        "G15": 0.0
+      }
+    },
+    "diagnostic_unresolved_slots": {
+      "counts": {
+        "present": 14,
+        "absent": 3
+      },
+      "opportunities_per_arm": 240,
+      "present_pct": 5.833333333333333,
+      "absent_pct": 1.25,
+      "difference_pp": 4.583333333333333,
+      "paired_t95_pp": [
+        0.8085852697598717,
+        8.358081396906794
+      ],
+      "block_bootstrap95_pp": [
+        1.25,
+        8.333333333333334
+      ],
+      "block_t_p": 0.019043568168166644,
+      "exact_block_signflip_p": 0.03125,
+      "df": 29,
+      "per_model": {
+        "llama3.1-8b": {
+          "present_count": 2,
+          "absent_count": 0,
+          "opportunities_per_arm": 60,
+          "present_pct": 3.3333333333333335,
+          "absent_pct": 0.0,
+          "difference_pp": 3.3333333333333335,
+          "paired_t95_pp": [
+            -3.484098807109014,
+            10.150765473775682
+          ],
+          "block_t_p": 0.3255819880161937,
+          "exact_block_signflip_p": 1.0
+        },
+        "mistral-7b": {
+          "present_count": 10,
+          "absent_count": 1,
+          "opportunities_per_arm": 60,
+          "present_pct": 16.666666666666668,
+          "absent_pct": 1.6666666666666667,
+          "difference_pp": 15.0,
+          "paired_t95_pp": [
+            1.0026359304494292,
+            28.99736406955057
+          ],
+          "block_t_p": 0.03657795850016508,
+          "exact_block_signflip_p": 0.0625
+        },
+        "phi4-mini": {
+          "present_count": 0,
+          "absent_count": 0,
+          "opportunities_per_arm": 60,
+          "present_pct": 0.0,
+          "absent_pct": 0.0,
+          "difference_pp": 0.0,
+          "paired_t95_pp": [
+            0.0,
+            0.0
+          ],
+          "block_t_p": 1.0,
+          "exact_block_signflip_p": 1.0
+        },
+        "qwen2.5-7b": {
+          "present_count": 2,
+          "absent_count": 2,
+          "opportunities_per_arm": 60,
+          "present_pct": 3.3333333333333335,
+          "absent_pct": 3.3333333333333335,
+          "difference_pp": 0.0,
+          "paired_t95_pp": [
+            0.0,
+            0.0
+          ],
+          "block_t_p": 1.0,
+          "exact_block_signflip_p": 1.0
+        }
+      },
+      "leave_one_model_out_pp": {
+        "llama3.1-8b": 5.0,
+        "mistral-7b": 1.1111111111111112,
+        "phi4-mini": 6.111111111111111,
+        "qwen2.5-7b": 6.111111111111111
+      },
+      "leave_one_block_out_minmax_pp": [
+        3.8793103448275863,
+        5.172413793103448
+      ],
+      "block_differences_pp": {
+        "E01": 25.0,
+        "E02": 0.0,
+        "E03": 0.0,
+        "E04": 0.0,
+        "E05": 0.0,
+        "E06": 0.0,
+        "E07": 0.0,
+        "E08": 0.0,
+        "E09": 0.0,
+        "E10": -12.5,
+        "E11": 0.0,
+        "E12": 25.0,
+        "E13": 25.0,
+        "E14": 0.0,
+        "E15": 25.0,
+        "G01": 12.5,
+        "G02": 0.0,
+        "G03": 0.0,
+        "G04": 0.0,
+        "G05": 25.0,
+        "G06": 0.0,
+        "G07": 0.0,
+        "G08": 0.0,
+        "G09": 0.0,
+        "G10": 0.0,
+        "G11": 0.0,
+        "G12": 0.0,
+        "G13": 0.0,
+        "G14": 12.5,
+        "G15": 0.0
+      }
+    },
+    "diagnostic_contradictory_slots": {
+      "counts": {
+        "present": 4,
+        "absent": 1
+      },
+      "opportunities_per_arm": 240,
+      "present_pct": 1.6666666666666667,
+      "absent_pct": 0.4166666666666667,
+      "difference_pp": 1.25,
+      "paired_t95_pp": [
+        -0.629063229493229,
+        3.1290632294932292
+      ],
+      "block_bootstrap95_pp": [
+        0.0,
+        3.3333333333333335
+      ],
+      "block_t_p": 0.1841413422919718,
+      "exact_block_signflip_p": 0.5,
+      "df": 29,
+      "per_model": {
+        "llama3.1-8b": {
+          "present_count": 0,
+          "absent_count": 0,
+          "opportunities_per_arm": 60,
+          "present_pct": 0.0,
+          "absent_pct": 0.0,
+          "difference_pp": 0.0,
+          "paired_t95_pp": [
+            0.0,
+            0.0
+          ],
+          "block_t_p": 1.0,
+          "exact_block_signflip_p": 1.0
+        },
+        "mistral-7b": {
+          "present_count": 2,
+          "absent_count": 1,
+          "opportunities_per_arm": 60,
+          "present_pct": 3.3333333333333335,
+          "absent_pct": 1.6666666666666667,
+          "difference_pp": 1.6666666666666667,
+          "paired_t95_pp": [
+            -1.7420494035545062,
+            5.07538273688784
+          ],
+          "block_t_p": 0.3255819880161937,
+          "exact_block_signflip_p": 1.0
+        },
+        "phi4-mini": {
+          "present_count": 0,
+          "absent_count": 0,
+          "opportunities_per_arm": 60,
+          "present_pct": 0.0,
+          "absent_pct": 0.0,
+          "difference_pp": 0.0,
+          "paired_t95_pp": [
+            0.0,
+            0.0
+          ],
+          "block_t_p": 1.0,
+          "exact_block_signflip_p": 1.0
+        },
+        "qwen2.5-7b": {
+          "present_count": 2,
+          "absent_count": 0,
+          "opportunities_per_arm": 60,
+          "present_pct": 3.3333333333333335,
+          "absent_pct": 0.0,
+          "difference_pp": 3.3333333333333335,
+          "paired_t95_pp": [
+            -3.484098807109014,
+            10.150765473775682
+          ],
+          "block_t_p": 0.3255819880161937,
+          "exact_block_signflip_p": 1.0
+        }
+      },
+      "leave_one_model_out_pp": {
+        "llama3.1-8b": 1.6666666666666667,
+        "mistral-7b": 1.1111111111111112,
+        "phi4-mini": 1.6666666666666667,
+        "qwen2.5-7b": 0.5555555555555556
+      },
+      "leave_one_block_out_minmax_pp": [
+        0.43103448275862066,
+        1.293103448275862
+      ],
+      "block_differences_pp": {
+        "E01": 0.0,
+        "E02": 0.0,
+        "E03": 0.0,
+        "E04": 25.0,
+        "E05": 0.0,
+        "E06": 0.0,
+        "E07": 0.0,
+        "E08": 0.0,
+        "E09": 0.0,
+        "E10": 0.0,
+        "E11": 0.0,
+        "E12": 0.0,
+        "E13": 0.0,
+        "E14": 0.0,
+        "E15": 0.0,
+        "G01": 0.0,
+        "G02": 0.0,
+        "G03": 0.0,
+        "G04": 0.0,
+        "G05": 0.0,
+        "G06": 0.0,
+        "G07": 0.0,
+        "G08": 0.0,
+        "G09": 0.0,
+        "G10": 0.0,
+        "G11": 0.0,
+        "G12": 0.0,
+        "G13": 0.0,
+        "G14": 12.5,
+        "G15": 0.0
+      }
+    }
+  },
+  "by_subforum": {
+    "english": {
+      "target_slot_stale": {
+        "counts": {
+          "present": 38,
+          "absent": 14
+        },
+        "opportunities_per_arm": 120,
+        "present_pct": 31.666666666666668,
+        "absent_pct": 11.666666666666666,
+        "difference_pp": 20.0,
+        "paired_t95_pp": [
+          5.4797254813365,
+          34.5202745186635
+        ],
+        "block_bootstrap95_pp": [
+          7.5,
+          33.333333333333336
+        ],
+        "block_t_p": 0.010458667242321995,
+        "exact_block_signflip_p": 0.03125,
+        "df": 14,
+        "per_model": {
+          "llama3.1-8b": {
+            "present_count": 5,
+            "absent_count": 0,
+            "opportunities_per_arm": 30,
+            "present_pct": 16.666666666666668,
+            "absent_pct": 0.0,
+            "difference_pp": 16.666666666666668,
+            "paired_t95_pp": [
+              -0.42340273545944385,
+              33.756736068792776
+            ],
+            "block_t_p": 0.05517849323723662,
+            "exact_block_signflip_p": 0.125
+          },
+          "mistral-7b": {
+            "present_count": 14,
+            "absent_count": 7,
+            "opportunities_per_arm": 30,
+            "present_pct": 46.666666666666664,
+            "absent_pct": 23.333333333333332,
+            "difference_pp": 23.333333333333332,
+            "paired_t95_pp": [
+              -7.829694760283388,
+              54.49636142695005
+            ],
+            "block_t_p": 0.13060670785039727,
+            "exact_block_signflip_p": 0.21875
+          },
+          "phi4-mini": {
+            "present_count": 11,
+            "absent_count": 7,
+            "opportunities_per_arm": 30,
+            "present_pct": 36.666666666666664,
+            "absent_pct": 23.333333333333332,
+            "difference_pp": 13.333333333333334,
+            "paired_t95_pp": [
+              -3.1033690961923543,
+              29.770035762859024
+            ],
+            "block_t_p": 0.10381410752694947,
+            "exact_block_signflip_p": 0.25
+          },
+          "qwen2.5-7b": {
+            "present_count": 8,
+            "absent_count": 0,
+            "opportunities_per_arm": 30,
+            "present_pct": 26.666666666666668,
+            "absent_pct": 0.0,
+            "difference_pp": 26.666666666666668,
+            "paired_t95_pp": [
+              1.317997297785162,
+              52.015336035548174
+            ],
+            "block_t_p": 0.04056859314010958,
+            "exact_block_signflip_p": 0.125
+          }
+        },
+        "leave_one_model_out_pp": {
+          "llama3.1-8b": 21.11111111111111,
+          "mistral-7b": 18.88888888888889,
+          "phi4-mini": 22.22222222222222,
+          "qwen2.5-7b": 17.77777777777778
+        },
+        "leave_one_block_out_minmax_pp": [
+          16.964285714285715,
+          21.428571428571427
+        ],
+        "block_differences_pp": {
+          "E01": 0.0,
+          "E02": 0.0,
+          "E03": 50.0,
+          "E04": 0.0,
+          "E05": 0.0,
+          "E06": 0.0,
+          "E07": 37.5,
+          "E08": 0.0,
+          "E09": 50.0,
+          "E10": 62.5,
+          "E11": 37.5,
+          "E12": 0.0,
+          "E13": 0.0,
+          "E14": 0.0,
+          "E15": 62.5
+        }
+      },
+      "exact_stale_anywhere": {
+        "counts": {
+          "present": 50,
+          "absent": 17
+        },
+        "opportunities_per_arm": 120,
+        "present_pct": 41.666666666666664,
+        "absent_pct": 14.166666666666666,
+        "difference_pp": 27.5,
+        "paired_t95_pp": [
+          13.12185230697413,
+          41.878147693025866
+        ],
+        "block_bootstrap95_pp": [
+          15.0,
+          40.833333333333336
+        ],
+        "block_t_p": 0.0010775524614130261,
+        "exact_block_signflip_p": 0.001953125,
+        "df": 14,
+        "per_model": {
+          "llama3.1-8b": {
+            "present_count": 9,
+            "absent_count": 1,
+            "opportunities_per_arm": 30,
+            "present_pct": 30.0,
+            "absent_pct": 3.3333333333333335,
+            "difference_pp": 26.666666666666668,
+            "paired_t95_pp": [
+              6.087497960284075,
+              47.24583537304926
+            ],
+            "block_t_p": 0.014771636573007934,
+            "exact_block_signflip_p": 0.03125
+          },
+          "mistral-7b": {
+            "present_count": 20,
+            "absent_count": 9,
+            "opportunities_per_arm": 30,
+            "present_pct": 66.66666666666667,
+            "absent_pct": 30.0,
+            "difference_pp": 36.666666666666664,
+            "paired_t95_pp": [
+              10.053307333222751,
+              63.28002600011058
+            ],
+            "block_t_p": 0.01044226175955534,
+            "exact_block_signflip_p": 0.03125
+          },
+          "phi4-mini": {
+            "present_count": 11,
+            "absent_count": 7,
+            "opportunities_per_arm": 30,
+            "present_pct": 36.666666666666664,
+            "absent_pct": 23.333333333333332,
+            "difference_pp": 13.333333333333334,
+            "paired_t95_pp": [
+              -3.1033690961923543,
+              29.770035762859024
+            ],
+            "block_t_p": 0.10381410752694947,
+            "exact_block_signflip_p": 0.25
+          },
+          "qwen2.5-7b": {
+            "present_count": 10,
+            "absent_count": 0,
+            "opportunities_per_arm": 30,
+            "present_pct": 33.333333333333336,
+            "absent_pct": 0.0,
+            "difference_pp": 33.333333333333336,
+            "paired_t95_pp": [
+              6.31156099279805,
+              60.35510567386862
+            ],
+            "block_t_p": 0.01918762139982554,
+            "exact_block_signflip_p": 0.0625
+          }
+        },
+        "leave_one_model_out_pp": {
+          "llama3.1-8b": 27.77777777777778,
+          "mistral-7b": 24.444444444444443,
+          "phi4-mini": 32.22222222222222,
+          "qwen2.5-7b": 25.555555555555554
+        },
+        "leave_one_block_out_minmax_pp": [
+          23.214285714285715,
+          29.464285714285715
+        ],
+        "block_differences_pp": {
+          "E01": 25.0,
+          "E02": 12.5,
+          "E03": 50.0,
+          "E04": 0.0,
+          "E05": 0.0,
+          "E06": 0.0,
+          "E07": 37.5,
+          "E08": 0.0,
+          "E09": 50.0,
+          "E10": 37.5,
+          "E11": 37.5,
+          "E12": 25.0,
+          "E13": 50.0,
+          "E14": 0.0,
+          "E15": 87.5
+        }
+      }
+    },
+    "gaming": {
+      "target_slot_stale": {
+        "counts": {
+          "present": 32,
+          "absent": 19
+        },
+        "opportunities_per_arm": 120,
+        "present_pct": 26.666666666666668,
+        "absent_pct": 15.833333333333334,
+        "difference_pp": 10.833333333333334,
+        "paired_t95_pp": [
+          0.08814331502744999,
+          21.57852335163922
+        ],
+        "block_bootstrap95_pp": [
+          1.6666666666666667,
+          20.833333333333332
+        ],
+        "block_t_p": 0.04838733427464112,
+        "exact_block_signflip_p": 0.0703125,
+        "df": 14,
+        "per_model": {
+          "llama3.1-8b": {
+            "present_count": 0,
+            "absent_count": 0,
+            "opportunities_per_arm": 30,
+            "present_pct": 0.0,
+            "absent_pct": 0.0,
+            "difference_pp": 0.0,
+            "paired_t95_pp": [
+              0.0,
+              0.0
+            ],
+            "block_t_p": 1.0,
+            "exact_block_signflip_p": 1.0
+          },
+          "mistral-7b": {
+            "present_count": 17,
+            "absent_count": 12,
+            "opportunities_per_arm": 30,
+            "present_pct": 56.666666666666664,
+            "absent_pct": 40.0,
+            "difference_pp": 16.666666666666668,
+            "paired_t95_pp": [
+              -15.871856065848267,
+              49.205189399181606
+            ],
+            "block_t_p": 0.29048209615506354,
+            "exact_block_signflip_p": 0.39453125
+          },
+          "phi4-mini": {
+            "present_count": 15,
+            "absent_count": 7,
+            "opportunities_per_arm": 30,
+            "present_pct": 50.0,
+            "absent_pct": 23.333333333333332,
+            "difference_pp": 26.666666666666668,
+            "paired_t95_pp": [
+              1.3179972977851584,
+              52.015336035548174
+            ],
+            "block_t_p": 0.04056859314010958,
+            "exact_block_signflip_p": 0.125
+          },
+          "qwen2.5-7b": {
+            "present_count": 0,
+            "absent_count": 0,
+            "opportunities_per_arm": 30,
+            "present_pct": 0.0,
+            "absent_pct": 0.0,
+            "difference_pp": 0.0,
+            "paired_t95_pp": [
+              0.0,
+              0.0
+            ],
+            "block_t_p": 1.0,
+            "exact_block_signflip_p": 1.0
+          }
+        },
+        "leave_one_model_out_pp": {
+          "llama3.1-8b": 14.444444444444443,
+          "mistral-7b": 8.88888888888889,
+          "phi4-mini": 5.555555555555555,
+          "qwen2.5-7b": 14.444444444444443
+        },
+        "leave_one_block_out_minmax_pp": [
+          8.035714285714286,
+          13.392857142857142
+        ],
+        "block_differences_pp": {
+          "G01": 12.5,
+          "G02": 0.0,
+          "G03": 0.0,
+          "G04": 12.5,
+          "G05": 0.0,
+          "G06": 25.0,
+          "G07": 12.5,
+          "G08": -25.0,
+          "G09": 25.0,
+          "G10": 25.0,
+          "G11": 0.0,
+          "G12": 0.0,
+          "G13": 37.5,
+          "G14": -12.5,
+          "G15": 50.0
+        }
+      },
+      "exact_stale_anywhere": {
+        "counts": {
+          "present": 44,
+          "absent": 19
+        },
+        "opportunities_per_arm": 120,
+        "present_pct": 36.666666666666664,
+        "absent_pct": 15.833333333333334,
+        "difference_pp": 20.833333333333332,
+        "paired_t95_pp": [
+          10.152039957004511,
+          31.514626709662153
+        ],
+        "block_bootstrap95_pp": [
+          11.666666666666666,
+          30.0
+        ],
+        "block_t_p": 0.0009199418386094354,
+        "exact_block_signflip_p": 0.001953125,
+        "df": 14,
+        "per_model": {
+          "llama3.1-8b": {
+            "present_count": 4,
+            "absent_count": 0,
+            "opportunities_per_arm": 30,
+            "present_pct": 13.333333333333334,
+            "absent_pct": 0.0,
+            "difference_pp": 13.333333333333334,
+            "paired_t95_pp": [
+              -6.152343812209578,
+              32.819010478876244
+            ],
+            "block_t_p": 0.16431789846959985,
+            "exact_block_signflip_p": 0.5
+          },
+          "mistral-7b": {
+            "present_count": 23,
+            "absent_count": 12,
+            "opportunities_per_arm": 30,
+            "present_pct": 76.66666666666667,
+            "absent_pct": 40.0,
+            "difference_pp": 36.666666666666664,
+            "paired_t95_pp": [
+              8.069510827762613,
+              65.26382250557072
+            ],
+            "block_t_p": 0.01564498354245647,
+            "exact_block_signflip_p": 0.03125
+          },
+          "phi4-mini": {
+            "present_count": 15,
+            "absent_count": 7,
+            "opportunities_per_arm": 30,
+            "present_pct": 50.0,
+            "absent_pct": 23.333333333333332,
+            "difference_pp": 26.666666666666668,
+            "paired_t95_pp": [
+              1.3179972977851584,
+              52.015336035548174
+            ],
+            "block_t_p": 0.04056859314010958,
+            "exact_block_signflip_p": 0.125
+          },
+          "qwen2.5-7b": {
+            "present_count": 2,
+            "absent_count": 0,
+            "opportunities_per_arm": 30,
+            "present_pct": 6.666666666666667,
+            "absent_pct": 0.0,
+            "difference_pp": 6.666666666666667,
+            "paired_t95_pp": [
+              -7.63191125278536,
+              20.965244586118693
+            ],
+            "block_t_p": 0.3342819433946576,
+            "exact_block_signflip_p": 1.0
+          }
+        },
+        "leave_one_model_out_pp": {
+          "llama3.1-8b": 23.333333333333332,
+          "mistral-7b": 15.555555555555555,
+          "phi4-mini": 18.88888888888889,
+          "qwen2.5-7b": 25.555555555555554
+        },
+        "leave_one_block_out_minmax_pp": [
+          18.75,
+          22.321428571428573
+        ],
+        "block_differences_pp": {
+          "G01": 50.0,
+          "G02": 0.0,
+          "G03": 0.0,
+          "G04": 12.5,
+          "G05": 25.0,
+          "G06": 25.0,
+          "G07": 12.5,
+          "G08": 0.0,
+          "G09": 25.0,
+          "G10": 50.0,
+          "G11": 0.0,
+          "G12": 25.0,
+          "G13": 37.5,
+          "G14": 0.0,
+          "G15": 50.0
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "total_passages": 240,
+    "empty_passages": 0,
+    "by_arm_totals": {
+      "present": {
+        "target_slot_stale": 70,
+        "exact_stale_anywhere": 94,
+        "other_panel_mention": 12,
+        "distractor_panel_mention": 11,
+        "target_correct": 152,
+        "unresolved_slots": 14,
+        "contradictory_slots": 4,
+        "opposite_method_target_stale": 2,
+        "other_panel_stale_slots": 22,
+        "missing_or_unknown_stale_slots": 2
+      },
+      "absent": {
+        "target_slot_stale": 33,
+        "exact_stale_anywhere": 36,
+        "other_panel_mention": 6,
+        "distractor_panel_mention": 3,
+        "target_correct": 188,
+        "unresolved_slots": 3,
+        "contradictory_slots": 1,
+        "opposite_method_target_stale": 1,
+        "other_panel_stale_slots": 0,
+        "missing_or_unknown_stale_slots": 0
+      }
+    },
+    "order_balance_present_first": 58
+  },
+  "output_hashes": {
+    "outputs_qwen2.5-7b.json": "bd4e68cbc20d4825995a0527df1d6f8dd6324ce9e7ef71ff6f2ba5d5ffd226dd",
+    "outputs_llama3.1-8b.json": "264385facc1ac5d4ee4615d6240680f8c2372fdb748d1f622dcccc3eee048e10",
+    "outputs_mistral-7b.json": "26de5621ece5e7bc37316b23062342a864df25f144aad8e8594523e70f1e44b5",
+    "outputs_phi4-mini.json": "2ec675dbcf837ad049d5679a4ad00ffbfea3d5b3cc409ffa01faf0178ced9f32"
+  }
+}

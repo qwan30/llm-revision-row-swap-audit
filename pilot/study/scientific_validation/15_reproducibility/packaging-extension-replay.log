@@ -1,0 +1,36 @@
+Verified 1061 decisions and 1255 distinct scored prompts.
+144 items, 13 disagreements; wrote agreement.json
+144 items, 13 disagreements; wrote results.json
+{
+  "label": "prospective_numeric_token_retention",
+  "blocks": 30,
+  "passages": 240,
+  "opportunities_per_arm": 240,
+  "present": 136,
+  "absent": 46,
+  "difference_pp": 37.5,
+  "ci95_pp": [
+    27.61756102272063,
+    47.38243897727937
+  ],
+  "p_two_sided": 1.4727782739985844e-08,
+  "df": 29,
+  "by_family": {
+    "qwen2.5-7b": {
+      "present": 32,
+      "absent": 0
+    },
+    "llama3.1-8b": {
+      "present": 28,
+      "absent": 0
+    },
+    "mistral-7b": {
+      "present": 43,
+      "absent": 30
+    },
+    "phi4-mini": {
+      "present": 33,
+      "absent": 16
+    }
+  }
+}

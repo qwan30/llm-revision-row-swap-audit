@@ -1,0 +1,5 @@
+# Uncertainty and comparison
+
+Editing is compared on the same prompt in each block. The 30 blocks, two distinct score opportunities per arm and four fixed editors give 240 opportunities per arm when pooling the latter. Block means, per-editor t intervals and degenerate zero-variance controls are shown in unified_evaluation_results.csv. There are no independent copies of the lookup baseline per checkpoint. Uniform copy and exact lookup both have zero present-minus-absent difference despite opposite absolute recurrence rates.
+
+TabFact has one observation per table, 48 classified, zero abstentions. Wilson intervals are descriptive approximations for comparable tables. No significance or leaderboard claim is made for differences against literature, the alternative threshold or between verifier methods. On the 360 natural IR passages the structural and conjunctive gates tie at zero observed false accepts against AI-derived labels. Additional false rejects are measurable, with no paired FAR gain on that cohort. See ../05_statistical_audit/verifier_uncertainty_analysis.md.

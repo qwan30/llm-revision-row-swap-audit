@@ -1,0 +1,7 @@
+# Internal meta-review
+
+Both sealed AI readers independently recommended Findings (3/5), with confidence 4/5. They examined the original anonymous PDF. The methods reviewer scored soundness 3.5 and the NLP reviewer 3. Their common concern was whether a genuine number in another panel can count as an editing failure. The archived-text check confirms that it can. For the present arm alone, 42 of 136 old-value mentions explicitly name another panel. The revised abstract states that endpoint and the appendix reports the narrower exploratory contrast.
+
+The two-cell intervention is informative but changes the score relation inside the row. A deterministic lookup suffices for the target slots. These findings make the paper relevant as an experimental diagnostic of unconstrained editing. They limit a recommendation based on a new general verifier. The two AI raters of the 144 passages belong to the same family and all directional disagreements occur on already-invalid passages. External human labels support only the separate TabFact probe.
+
+Independent raw-output replay, adversarial controls and external label transfer support a Findings-oriented submission if the author accepts these limits. Main would require a stronger claim to breadth or demonstrated practical relevance. This is the orchestrator's adjudication of named internal AI reports. The readers are not ACL reviewers; their scores have no acceptance calibration. See ../08_blind_reviews, ../09_deep_reviews, ../10_adversarial_review and ../14_fresh_review.

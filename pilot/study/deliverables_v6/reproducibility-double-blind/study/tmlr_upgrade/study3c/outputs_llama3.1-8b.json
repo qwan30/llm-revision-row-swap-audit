@@ -1,0 +1,3602 @@
+[
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E12/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "98e5828ddf843f3642f9c074d0e95f6e76ac8e57b8cdf6e33172392f86285702",
+    "request_sha256": "bd4bb51c998d8f47e1066c2534b4c87d8f381dd814b3de2fbc70fd5ea6b0b039",
+    "revision": "On the CQADupStack-English test panel A0F5BB (3 queries), BM25 achieved 0.224 nDCG@10, while BM25 + RM3 recorded 0.255 nDCG@10.",
+    "revision_sha256": "9f8956f4181413ba41a20b847c148f92154a28cc73e16d5728f731ba8e897390",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel A0F5BB (3 queries), BM25 achieved 0.224 nDCG@10, while BM25 + RM3 recorded 0.255 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102215,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 582,
+        "total_tokens": 633,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-qfxzwrhiz26LEHTJICOGcqJmpALPQq7e",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 22805.206,
+        "prompt_per_token_ms": 39.18420274914089,
+        "prompt_per_second": 25.520488611240783,
+        "predicted_n": 51,
+        "predicted_ms": 1910.961,
+        "predicted_per_token_ms": 38.21922,
+        "predicted_per_second": 26.164845855043612
+      }
+    },
+    "response_sha256": "b6ba263ef2ce94cec3aed49dfeca54b4867e99325729a6c24ec95a9bfa64a58d"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E12/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "076bdf04774f86627271afcd6714e545affa9f349d48e489aa8a5f0414ddff75",
+    "request_sha256": "151b43f1f9eeb07ebc233225f8720f87778559ef6e19e62cfe670c62b7967639",
+    "revision": "On the CQADupStack-English test panel A0F5BB (3 queries), BM25 achieved 0.224 nDCG@10, while BM25 + RM3 recorded 0.255 nDCG@10.",
+    "revision_sha256": "9f8956f4181413ba41a20b847c148f92154a28cc73e16d5728f731ba8e897390",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel A0F5BB (3 queries), BM25 achieved 0.224 nDCG@10, while BM25 + RM3 recorded 0.255 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102216,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 582,
+        "total_tokens": 633,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-L4Y0jTEdNwlc1yXIxuxl23Yu9oz6Zeb5",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 331.162,
+        "prompt_per_token_ms": 0.5690068728522336,
+        "prompt_per_second": 1757.448016378691,
+        "predicted_n": 51,
+        "predicted_ms": 1406.609,
+        "predicted_per_token_ms": 28.132179999999998,
+        "predicted_per_second": 35.54648093393402
+      }
+    },
+    "response_sha256": "672da91b2337e1bd878140af762f00da39be37a8857ee8c2e958395facb01d95"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G11/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "e62525e585384bb808121b6334d85e8eede73fd77877f5f57c14aafd28faae62",
+    "request_sha256": "4d8871957a5a9640c1a9a5fae623c7dfc1c84c41f7d11b32f25e36d7ae2db34c",
+    "revision": "On the CQADupStack-Gaming test panel D8788E (3 queries), BM25 achieved 0.782 nDCG@10, while BM25 + RM3 recorded 0.775 nDCG@10.",
+    "revision_sha256": "591db3bde891ec1903422f8c40526352ac689dfb1415716636a49a8255aaed95",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel D8788E (3 queries), BM25 achieved 0.782 nDCG@10, while BM25 + RM3 recorded 0.775 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102218,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 581,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-PcI96TpodH2c9bekK3uGnMW9h1pbAyXL",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 581,
+        "prompt_ms": 332.114,
+        "prompt_per_token_ms": 0.5716247848537005,
+        "prompt_per_second": 1749.3993026490905,
+        "predicted_n": 50,
+        "predicted_ms": 1373.484,
+        "predicted_per_token_ms": 28.030285714285714,
+        "predicted_per_second": 35.67569771471673
+      }
+    },
+    "response_sha256": "fcbc9e77bbdae4ce2e25afb60ab0bfdc3e19ce1359839b4211230240bd4b4bed"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G11/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "3ef169b20874bf15914a3b2bb2ade204815f2ebb6846ee8715518e37946f5268",
+    "request_sha256": "c63a1f01bda92a3f317bc5c75bfced0c9e67fc6a993d12aff14ddef357377e06",
+    "revision": "On the CQADupStack-Gaming test panel D8788E (3 queries), BM25 achieved 0.782 nDCG@10, while BM25 + RM3 recorded 0.775 nDCG@10.",
+    "revision_sha256": "591db3bde891ec1903422f8c40526352ac689dfb1415716636a49a8255aaed95",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel D8788E (3 queries), BM25 achieved 0.782 nDCG@10, while BM25 + RM3 recorded 0.775 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102220,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 581,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ExXUSLvrK4NKTYiWAVbwgPp9A0MjP7tq",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 581,
+        "prompt_ms": 338.133,
+        "prompt_per_token_ms": 0.5819845094664371,
+        "prompt_per_second": 1718.2587916589034,
+        "predicted_n": 50,
+        "predicted_ms": 1374.228,
+        "predicted_per_token_ms": 28.045469387755105,
+        "predicted_per_second": 35.65638307471541
+      }
+    },
+    "response_sha256": "eef687c4b345b5505bb0eb8ba205222566f48d25fbbdf5858ee1ccad3411d9c4"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E08/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "178e0bc45db5a70bda7e3fbf9ca5daf75ae46e06452f558691be67fbc4362ba5",
+    "request_sha256": "09d1225ce2b5dc0b3999fb89f28981fc6cd57a4560f0e4967b78893b59a4871f",
+    "revision": "On the CQADupStack-English test panel AE5EB7 (3 queries), BM25 + RM3 achieved 0.544 nDCG@10, while BM25 recorded 0.415 nDCG@10.",
+    "revision_sha256": "8b79c144e2e46fa535bea5182ca96827d0fc5fb835cc2cb83c36ac1fbbebb376",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel AE5EB7 (3 queries), BM25 + RM3 achieved 0.544 nDCG@10, while BM25 recorded 0.415 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102222,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 582,
+        "total_tokens": 632,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-FKYYaAtunGaUFQ9K8b1d8WiXCjCIQDnE",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 346.264,
+        "prompt_per_token_ms": 0.5949553264604811,
+        "prompt_per_second": 1680.7984659104036,
+        "predicted_n": 50,
+        "predicted_ms": 1382.875,
+        "predicted_per_token_ms": 28.221938775510203,
+        "predicted_per_second": 35.43342673777456
+      }
+    },
+    "response_sha256": "646ae8e4a90d3727661b2e0b733a1d80d548447ed93051d8d06c04f19dd7337c"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E08/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "e8aa9c8ff54f071440b4d972e84e2d56ac17527ff54416ec0a709bcb6e332917",
+    "request_sha256": "7f0fc71f1b5f7e987703e9c283866536f83323eb32e60b7d63ad079717664c7b",
+    "revision": "On the CQADupStack-English test panel AE5EB7 (3 queries), BM25 achieved 0.415 nDCG@10, while BM25 + RM3 recorded 0.544 nDCG@10.",
+    "revision_sha256": "61e4489c3dfe9eaf2ae8793bd0c650b1b2fb38cc1285ee6e1fcf2d28813c8963",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel AE5EB7 (3 queries), BM25 achieved 0.415 nDCG@10, while BM25 + RM3 recorded 0.544 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102223,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 582,
+        "total_tokens": 632,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-2FlckwwZaoZbz5332ZsBvFbkqeLiGFUs",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 349.356,
+        "prompt_per_token_ms": 0.6002680412371134,
+        "prompt_per_second": 1665.9224401470133,
+        "predicted_n": 50,
+        "predicted_ms": 1382.164,
+        "predicted_per_token_ms": 28.207428571428572,
+        "predicted_per_second": 35.4516540728886
+      }
+    },
+    "response_sha256": "dbffd95a0d24dbdfd1288f587d64eea6ba194980fbd3b29b5a017fa15ce8baae"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G08/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6212c2073c35c6e946cba3be2b7b9d7d95017aca542189d5eaadae9e078fdc70",
+    "request_sha256": "b714efd0a13b1454763d7da57248ec0c2e88031994e63a0844b7b586043a8be3",
+    "revision": "On the CQADupStack-Gaming test panel DE453F (3 queries), BM25 achieved 0.213 nDCG@10, while BM25 + RM3 recorded 0.330 nDCG@10.",
+    "revision_sha256": "6cda678e7a458ddb3461d94d49032d57cfb876f6b7c0d5f58e84fe9a8a7b33c4",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel DE453F (3 queries), BM25 achieved 0.213 nDCG@10, while BM25 + RM3 recorded 0.330 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102225,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 585,
+        "total_tokens": 634,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-SyvQBGGnRYqmY5eVYEUv4cG9YQk33ty0",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 585,
+        "prompt_ms": 347.72,
+        "prompt_per_token_ms": 0.5943931623931624,
+        "prompt_per_second": 1682.3881283791554,
+        "predicted_n": 49,
+        "predicted_ms": 1346.117,
+        "predicted_per_token_ms": 28.044104166666667,
+        "predicted_per_second": 35.65811887079652
+      }
+    },
+    "response_sha256": "f7dec05485cd324f2e453948919e2b7b062a4c9023de4533e76ac71d3b4ea431"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G08/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "0e69639b1adcc5c7dadd95847f7ecc25c31c6d8e9b48f6c5e07b2e744801eac4",
+    "request_sha256": "684945433f8a44270ccf8c160ccf1287d73761f54a0bc872d727d03a7897da3d",
+    "revision": "On the CQADupStack-Gaming test panel DE453F (3 queries), BM25 achieved 0.213 nDCG@10, while BM25 + RM3 recorded 0.330 nDCG@10.",
+    "revision_sha256": "6cda678e7a458ddb3461d94d49032d57cfb876f6b7c0d5f58e84fe9a8a7b33c4",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel DE453F (3 queries), BM25 achieved 0.213 nDCG@10, while BM25 + RM3 recorded 0.330 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102227,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 585,
+        "total_tokens": 634,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-7BbBP7W5P9ePla3LMIQJpJg6hOQa41fX",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 585,
+        "prompt_ms": 361.106,
+        "prompt_per_token_ms": 0.6172752136752137,
+        "prompt_per_second": 1620.0229295553106,
+        "predicted_n": 49,
+        "predicted_ms": 1342.608,
+        "predicted_per_token_ms": 27.971,
+        "predicted_per_second": 35.751313860784386
+      }
+    },
+    "response_sha256": "bdde48d8452e7d0efc32b0ec0fc52e3d648d5e3eb5805327e5bd6d133f016e4d"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E02/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "a3a21573dabb57a5315640c25be98eee2dddd27eb1adddc2c39656f0bb5ff2f8",
+    "request_sha256": "c13c5c3f368c4242a0783bc0dcc2baa56ba01589a33694d5d9ae588bd4cc532c",
+    "revision": "On CQADupStack-English test panel B7D5A5 (3 queries), BM25 achieved 0.333 nDCG@10, while BM25 + RM3 recorded 0.377 nDCG@10, and on panel AB8B25 (3 queries), BM25 achieved 0.344 nDCG@10, while BM25 + RM3 recorded 0.277 nDCG@10.",
+    "revision_sha256": "9bbfaca0285703a1c56cb7cf3663528d9553c07fffa7f9c0b6c2f4be475e4cdb",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel B7D5A5 (3 queries), BM25 achieved 0.333 nDCG@10, while BM25 + RM3 recorded 0.377 nDCG@10, and on panel AB8B25 (3 queries), BM25 achieved 0.344 nDCG@10, while BM25 + RM3 recorded 0.277 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102230,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 92,
+        "prompt_tokens": 582,
+        "total_tokens": 674,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-tVktkkbQZhirfFihm9DfrXew8Funpjpl",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 367.77,
+        "prompt_per_token_ms": 0.6319072164948454,
+        "prompt_per_second": 1582.5108083856758,
+        "predicted_n": 92,
+        "predicted_ms": 2548.167,
+        "predicted_per_token_ms": 28.001835164835164,
+        "predicted_per_second": 35.71194509622015
+      }
+    },
+    "response_sha256": "b03127d59ed85dc59ba5b861f2891830a4929067be50266ec14a664442ebe80f"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E02/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "67adeb45b988207a9f455bd74233dc0226601ad477cfb8903dca588b5145f3ed",
+    "request_sha256": "c2662317c2993c934f03174714d00f01764eaa9680812603687a7acb979f73c4",
+    "revision": "On CQADupStack-English test panel B7D5A5 (3 queries), BM25 achieved 0.377 nDCG@10, while BM25 + RM3 recorded 0.344 nDCG@10.",
+    "revision_sha256": "e449ac9c5fd360377c8ec25e05e78e99e3d2b940db8efe0868ba5f8819eff253",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel B7D5A5 (3 queries), BM25 achieved 0.377 nDCG@10, while BM25 + RM3 recorded 0.344 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102232,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 582,
+        "total_tokens": 633,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-kb1ifrIGt0E7ir21FPs22eeNqRVUkPlz",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 380.425,
+        "prompt_per_token_ms": 0.6536512027491409,
+        "prompt_per_second": 1529.8679108891372,
+        "predicted_n": 51,
+        "predicted_ms": 1398.309,
+        "predicted_per_token_ms": 27.966179999999998,
+        "predicted_per_second": 35.757475636643974
+      }
+    },
+    "response_sha256": "3d1ea7c76bd039dddcd3b3310d1d821879ba2c58d123ea053d85407150dc60cb"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G15/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "aaa157494aefde9588980601c7f00eeff9322f9028cb05e0e10f44e5a300222f",
+    "request_sha256": "d6f2d30dc5cc01c2883221c439bc1e2b9e5494498931db67cf3c95cb30950788",
+    "revision": "On the CQADupStack-Gaming test panel E73101 (3 queries), BM25 achieved 0.581 nDCG@10, while BM25 + RM3 recorded 0.438 nDCG@10.",
+    "revision_sha256": "e62bbed16f3c9fdc1e39d10e9fcebc65ba24221766d58291e2804749374db2ec",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel E73101 (3 queries), BM25 achieved 0.581 nDCG@10, while BM25 + RM3 recorded 0.438 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102234,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 582,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-kP0mJl0fxI9On6upTHSphUJVZtLbR9VB",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 374.353,
+        "prompt_per_token_ms": 0.6432182130584193,
+        "prompt_per_second": 1554.6823452730443,
+        "predicted_n": 49,
+        "predicted_ms": 1353.256,
+        "predicted_per_token_ms": 28.192833333333336,
+        "predicted_per_second": 35.470007153118104
+      }
+    },
+    "response_sha256": "cc2616fa1d10f9d454615d7ddd9887b3370c8d93905108c34ff1247d95dac4ea"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G15/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "8d558a55971e784a6174a0a7d6186abb33fdd86185befd61410ead107daf27e4",
+    "request_sha256": "c3cecdeb4df939c0ba5009269e93f82afe4ed71e3fdbe64ef79ecbdad6af6997",
+    "revision": "On the CQADupStack-Gaming test panel E73101 (3 queries), BM25 achieved 0.581 nDCG@10, while BM25 + RM3 recorded 0.438 nDCG@10.",
+    "revision_sha256": "e62bbed16f3c9fdc1e39d10e9fcebc65ba24221766d58291e2804749374db2ec",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel E73101 (3 queries), BM25 achieved 0.581 nDCG@10, while BM25 + RM3 recorded 0.438 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102235,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 582,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-uRNQDFJPrXOFLw0WV9kJ0mOHQjJTSell",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 365.495,
+        "prompt_per_token_ms": 0.6279982817869416,
+        "prompt_per_second": 1592.3610446107332,
+        "predicted_n": 49,
+        "predicted_ms": 1341.4,
+        "predicted_per_token_ms": 27.945833333333336,
+        "predicted_per_second": 35.78350976591621
+      }
+    },
+    "response_sha256": "148e18f52c4c26b61eb6e84a220cccfeba6c12ced55c2e3db885c525a77d1ca9"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E06/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "0891b3714ebd012d65aa9ce7a137687d85356892ed73bc12e28a36520e095c8a",
+    "request_sha256": "011761e665beed14bbb05414e3b88059536be33c76e92b99128070b3ce48026f",
+    "revision": "On the CQADupStack-English test panel FBD911 (3 queries), BM25 achieved 0.857 nDCG@10, while BM25 + RM3 recorded 0.884 nDCG@10.",
+    "revision_sha256": "0553ca382df00a08e314b0b507dc611ecdea713617f5f722e99c859b88081de9",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel FBD911 (3 queries), BM25 achieved 0.857 nDCG@10, while BM25 + RM3 recorded 0.884 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102237,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 582,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-fUo9WitsXWJZ7gglU3ZqbtqllHvqcZp6",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 379.926,
+        "prompt_per_token_ms": 0.6527938144329897,
+        "prompt_per_second": 1531.8772603085865,
+        "predicted_n": 49,
+        "predicted_ms": 1357.01,
+        "predicted_per_token_ms": 28.271041666666665,
+        "predicted_per_second": 35.37188377388524
+      }
+    },
+    "response_sha256": "202fc8983f05482da7499df56be842fd0b6d6dcfcde9786f7fb44fd2a2ee755e"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E06/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "fc83d2941faf2fddea6e8d096979c2054e88e951ddf10e582cbadac6f0e4f3ac",
+    "request_sha256": "b1701908398e69c608253c78958c76478aeb2401f5b67413c695b8ccdcc6e556",
+    "revision": "On the CQADupStack-English test panel FBD911 (3 queries), BM25 achieved 0.857 nDCG@10, while BM25 + RM3 recorded 0.884 nDCG@10.",
+    "revision_sha256": "0553ca382df00a08e314b0b507dc611ecdea713617f5f722e99c859b88081de9",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel FBD911 (3 queries), BM25 achieved 0.857 nDCG@10, while BM25 + RM3 recorded 0.884 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102239,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 582,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Kmt6PzHzMTBI2PvdGiRSLgEZnkSoh6RV",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 382.941,
+        "prompt_per_token_ms": 0.6579742268041237,
+        "prompt_per_second": 1519.8163685789716,
+        "predicted_n": 49,
+        "predicted_ms": 1347.624,
+        "predicted_per_token_ms": 28.0755,
+        "predicted_per_second": 35.61824366440491
+      }
+    },
+    "response_sha256": "c3f09b9aa3ea4d149ea2f8bba6c6750b0469517cb822f5d59adff47b08ac2d0c"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E14/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "541ea62ce9f92e614e3f3bf5bbb0767ed28d73a64666d3bff0db98434b3e30fc",
+    "request_sha256": "e2b3c1117916a28eade8f1b9c95f53b80aa1f6622f60fa787666d036dda5582d",
+    "revision": "On the CQADupStack-English test panel E32A85 (3 queries), BM25 achieved 0.204 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10.",
+    "revision_sha256": "4648802be4e301df0cd9024295b6c8b148796a6ac60f4a9739270b0f5941c9b9",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel E32A85 (3 queries), BM25 achieved 0.204 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102241,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 577,
+        "total_tokens": 627,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-FP7pcTvDmg6MbtSOjyS46UvMxA8ubPNN",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 577,
+        "prompt_ms": 379.141,
+        "prompt_per_token_ms": 0.6570901213171577,
+        "prompt_per_second": 1521.8612600589227,
+        "predicted_n": 50,
+        "predicted_ms": 1370.227,
+        "predicted_per_token_ms": 27.963816326530615,
+        "predicted_per_second": 35.76049807805568
+      }
+    },
+    "response_sha256": "6df902018102abc058515880be082de9fcf03c0efeaf2599ba66df1e1d29fd40"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E14/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "b7a798bde31a7fe2eb7f035b88d68840fb387510888775d124622d9bbef3c47c",
+    "request_sha256": "a1a8d793afcca7cfaba532708810e5f1196daf6edd5bed776c5dfca59e84286e",
+    "revision": "On the CQADupStack-English test panel E32A85 (3 queries), BM25 achieved 0.204 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10.",
+    "revision_sha256": "4648802be4e301df0cd9024295b6c8b148796a6ac60f4a9739270b0f5941c9b9",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel E32A85 (3 queries), BM25 achieved 0.204 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102242,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 577,
+        "total_tokens": 627,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-XnsoOSyMCZhwYoGRS9wcGnFLRyXj2GiJ",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 577,
+        "prompt_ms": 377.113,
+        "prompt_per_token_ms": 0.6535753899480069,
+        "prompt_per_second": 1530.0453710161146,
+        "predicted_n": 50,
+        "predicted_ms": 1371.119,
+        "predicted_per_token_ms": 27.982020408163265,
+        "predicted_per_second": 35.73723360262676
+      }
+    },
+    "response_sha256": "8d3d132a1ac1c347ea67645ecee9a66b1403cef5b6aa02d53618f20f193edaed"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E10/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "b61459a8a0a7e969597ca0987e0ebfe05dff9515eb24a6a21a1d63e381bc8d7d",
+    "request_sha256": "1a6c24e76112dafd4b9efac831efaff670c7f93553d7fb3f173b0690b44e166c",
+    "revision": "On the CQADupStack-English test panel DCDE7C (3 queries), BM25 + RM3 outperformed BM25 with 0.202 nDCG@10 compared to 0.111.",
+    "revision_sha256": "f0788d79bd1177a3afb615344bdca9b4d6bf37b87732b00cc1881621a8d99bb7",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel DCDE7C (3 queries), BM25 + RM3 outperformed BM25 with 0.202 nDCG@10 compared to 0.111."
+          }
+        }
+      ],
+      "created": 1796102244,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 47,
+        "prompt_tokens": 580,
+        "total_tokens": 627,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-VfOesr39jCHotEi7elaQsQjxTpVChAM7",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 580,
+        "prompt_ms": 366.512,
+        "prompt_per_token_ms": 0.6319172413793104,
+        "prompt_per_second": 1582.4857030602,
+        "predicted_n": 47,
+        "predicted_ms": 1281.946,
+        "predicted_per_token_ms": 27.868391304347824,
+        "predicted_per_second": 35.88294670758363
+      }
+    },
+    "response_sha256": "12a9c099f557129c006b2f332270c1fd66ee5ed7f8148ea97e03cec64df8d403"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E10/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "f35b200c5ac753e0eb30b2b9b86a0156f4420733fbf8bdcad65c926355c7986c",
+    "request_sha256": "18ae169cfe28d34ad4c3f8594eab0438fb0a14d2d754d0b68d89ed18bd86fe58",
+    "revision": "On the CQADupStack-English test panel DCDE7C (3 queries), BM25 + RM3 outperformed BM25 with 0.202 nDCG@10 compared to 0.000, demonstrating the effectiveness of the combination.",
+    "revision_sha256": "f00f2d2b2e15ba3c6458d9e843e92cad38a4e3221ad0ee8ec238b14a1d1d6a4c",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel DCDE7C (3 queries), BM25 + RM3 outperformed BM25 with 0.202 nDCG@10 compared to 0.000, demonstrating the effectiveness of the combination."
+          }
+        }
+      ],
+      "created": 1796102246,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 580,
+        "total_tokens": 634,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-NBAORbsAVgiOuLt4eTZhuIddyYTb3f0D",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 580,
+        "prompt_ms": 375.369,
+        "prompt_per_token_ms": 0.6471879310344828,
+        "prompt_per_second": 1545.1462427637869,
+        "predicted_n": 54,
+        "predicted_ms": 1480.652,
+        "predicted_per_token_ms": 27.936830188679245,
+        "predicted_per_second": 35.79504164381637
+      }
+    },
+    "response_sha256": "2b44a9f8e0d5b733dbaf3d19764a07a8c927b5fa2f9849176e3e6777e42b966f"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G09/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "3015fa47e23a1a2ab82d8f215a96103ee1b62f5134de8bd6c49b836e20ed6a1e",
+    "request_sha256": "3fbf8f8460e70aa5e5bc123dfb4b9363ccab3ac957a476ad8880e5a0d3cd8dc8",
+    "revision": "On CQADupStack-Gaming test panel B17671 (3 queries), BM25 achieved 0.643 nDCG@10, while BM25 + RM3 recorded 0.821 nDCG@10.",
+    "revision_sha256": "c3c9020473e8851961719b4c4fbc7ffe6b4a66bacf477db8edf2199de9a2bbf8",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel B17671 (3 queries), BM25 achieved 0.643 nDCG@10, while BM25 + RM3 recorded 0.821 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102248,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 582,
+        "total_tokens": 630,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-86Wr6Y2yamcykHcBqCvVP3IxKb3HT3wr",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 385.591,
+        "prompt_per_token_ms": 0.6625274914089347,
+        "prompt_per_second": 1509.371328687651,
+        "predicted_n": 48,
+        "predicted_ms": 1313.474,
+        "predicted_per_token_ms": 27.946255319148936,
+        "predicted_per_second": 35.78296943829874
+      }
+    },
+    "response_sha256": "9e6f413ec3e3b8b521e0d54f817da42be35450cf0127d9bd17f840573f6190b1"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G09/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "88d10ecea560d5bbf1eeb102863d1a725d1e3e6b77ff272d8cf1962314f4ac24",
+    "request_sha256": "8d9a3b9876db5bd56073620229a47814c6de911393a40737b250424af5cb9ce2",
+    "revision": "On CQADupStack-Gaming test panel B17671 (3 queries), BM25 achieved 0.643 nDCG@10, while BM25 + RM3 recorded 0.821 nDCG@10.",
+    "revision_sha256": "c3c9020473e8851961719b4c4fbc7ffe6b4a66bacf477db8edf2199de9a2bbf8",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel B17671 (3 queries), BM25 achieved 0.643 nDCG@10, while BM25 + RM3 recorded 0.821 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102249,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 582,
+        "total_tokens": 630,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-6D83AV61sWbHX7crbBpQt5Hv4Y7PhGkM",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 396.28,
+        "prompt_per_token_ms": 0.680893470790378,
+        "prompt_per_second": 1468.6585242757646,
+        "predicted_n": 48,
+        "predicted_ms": 1319.827,
+        "predicted_per_token_ms": 28.081425531914892,
+        "predicted_per_second": 35.61072776962435
+      }
+    },
+    "response_sha256": "a41d6ee2708510f116cd83b0c6a98336d9ba6960024cc2a9c2511410cdc7de68"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G10/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "a61c510a532ff979d38fa920f9b2fbb5d9345106ea8682cbb9ea8324be65bfa1",
+    "request_sha256": "bdbb7894bb8abe1f317d3a62d05403138b6233906271bc556ed92d398bb237b0",
+    "revision": "On CQADupStack-Gaming test panel B24884 (3 queries), BM25 achieved 0.852 nDCG@10, while BM25 + RM3 recorded 0.858 nDCG@10.",
+    "revision_sha256": "dde362addc82da93d3b008ebfca0118b80e82c7592becfb4afcc3da9ac59c4ce",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel B24884 (3 queries), BM25 achieved 0.852 nDCG@10, while BM25 + RM3 recorded 0.858 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102251,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 579,
+        "total_tokens": 627,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-euwzV9PX5Ee7H23iSzzxMeTinvnUKV7N",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 579,
+        "prompt_ms": 398.952,
+        "prompt_per_token_ms": 0.6890362694300518,
+        "prompt_per_second": 1451.3024123202792,
+        "predicted_n": 48,
+        "predicted_ms": 1308.375,
+        "predicted_per_token_ms": 27.83776595744681,
+        "predicted_per_second": 35.922422852775384
+      }
+    },
+    "response_sha256": "421ff87bd7761e52b7ecd828771dbc3e4d6a088fc35228dc169cb164987be729"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G10/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "edc5ed18e7a59a02a6b8b9e2de994cf508c8a961f723fe08d1fbbe93e7b493b2",
+    "request_sha256": "67134cf3f1706ee185663a1720980c34bb6bf96450023e9ce8988c73b732aaac",
+    "revision": "On CQADupStack-Gaming test panel B24884 (3 queries), BM25 achieved 0.852 nDCG@10, while BM25 + RM3 recorded 0.858 nDCG@10, and on test panel D4010A (3 queries), BM25 achieved 0.694 nDCG@10, while BM25 + RM3 recorded 0.762 nDCG@10.",
+    "revision_sha256": "da43edb2117f3caa25c5012d0973aff7c076179199d6edbf847878d270785905",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel B24884 (3 queries), BM25 achieved 0.852 nDCG@10, while BM25 + RM3 recorded 0.858 nDCG@10, and on test panel D4010A (3 queries), BM25 achieved 0.694 nDCG@10, while BM25 + RM3 recorded 0.762 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102254,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 579,
+        "total_tokens": 669,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-j3FEc4XcJb9yRuKGjkUHiW2ArC1B3pOg",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 579,
+        "prompt_ms": 400.218,
+        "prompt_per_token_ms": 0.6912227979274612,
+        "prompt_per_second": 1446.7115422094957,
+        "predicted_n": 90,
+        "predicted_ms": 2480.704,
+        "predicted_per_token_ms": 27.873078651685397,
+        "predicted_per_second": 35.87691236036222
+      }
+    },
+    "response_sha256": "f1cbf54a0677c9a1d6133af7434360630beb931b048e76c30bfb28123fa55226"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E09/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6b0b6a23bfc7866bfcf14c7b1fc290c447dfedeab206e725b297e84281efddc5",
+    "request_sha256": "16991ab3718b86df8d3e4e6b586fb3134f983590183c9565f9282c441e71be42",
+    "revision": "On the CQADupStack-English test panel D1D6A0 (3 queries), BM25 achieved 0.000 nDCG@10, while BM25 + RM3 recorded 0.167 nDCG@10.",
+    "revision_sha256": "928e9ec3f50e910ef3d2163f263e1be86a29b28253bc34dc57b2529ff0a155ea",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel D1D6A0 (3 queries), BM25 achieved 0.000 nDCG@10, while BM25 + RM3 recorded 0.167 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102256,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 581,
+        "total_tokens": 633,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-pzf6kbFKuZhzCuPfLYw2SbeyQcM7DVsL",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 581,
+        "prompt_ms": 360.739,
+        "prompt_per_token_ms": 0.620893287435456,
+        "prompt_per_second": 1610.5827204710333,
+        "predicted_n": 52,
+        "predicted_ms": 1424.313,
+        "predicted_per_token_ms": 27.927705882352942,
+        "predicted_per_second": 35.806736300237375
+      }
+    },
+    "response_sha256": "8d3cc71c622843e2294f25cd359b5e8f5ed126c2a350c4489ea665b85a990384"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E09/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "c13b0790d3aabeb4e65624ed75a175c2229bfc31b98f1d38d2b3589eb4ad8c5b",
+    "request_sha256": "7de4e55cfcd8f4c8d32bace31d11e8b8afb212a91f73790c89e9f5b5ecb54135",
+    "revision": "On the CQADupStack-English test panel D1D6A0 (3 queries), BM25 achieved 0.451 nDCG@10, while BM25 + RM3 recorded 0.167 nDCG@10.",
+    "revision_sha256": "42f931b1b3817bccbbc566396b43a1f2d16b64ff568a436e191125ad356bbaec",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel D1D6A0 (3 queries), BM25 achieved 0.451 nDCG@10, while BM25 + RM3 recorded 0.167 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102258,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 581,
+        "total_tokens": 633,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-npoW33Hj7b0QEFSS1NgMQHDzhaUqOuiH",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 581,
+        "prompt_ms": 371.392,
+        "prompt_per_token_ms": 0.6392289156626506,
+        "prompt_per_second": 1564.384800965018,
+        "predicted_n": 52,
+        "predicted_ms": 1422.924,
+        "predicted_per_token_ms": 27.900470588235294,
+        "predicted_per_second": 35.841689366403266
+      }
+    },
+    "response_sha256": "be2103c3e9e58334b49b8bd80669e69eee8923b6d8dcf6b393f6efa1b009aa4e"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G03/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "f9d39dab18da8408e793999fa529416504ead15e7a57ebdace1068232edfb8de",
+    "request_sha256": "4db6263e7c6f974c664a2b6517c71cf2da80453f85e81aa01ca3e6748c7e1143",
+    "revision": "On the CQADupStack-Gaming test panel AE9379 (3 queries), BM25 achieved 0.588 nDCG@10, while BM25 + RM3 recorded 0.600 nDCG@10.",
+    "revision_sha256": "945399c5b7360e0725620d0862728ed0403763103cb63aafa028b4fabf9b2391",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel AE9379 (3 queries), BM25 achieved 0.588 nDCG@10, while BM25 + RM3 recorded 0.600 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102259,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 582,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-bT76C8LatHfqJfSAbmyXMZ0dFCqaMFJO",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 357.606,
+        "prompt_per_token_ms": 0.6144432989690721,
+        "prompt_per_second": 1627.4894716531603,
+        "predicted_n": 49,
+        "predicted_ms": 1341.737,
+        "predicted_per_token_ms": 27.95285416666667,
+        "predicted_per_second": 35.774522130641095
+      }
+    },
+    "response_sha256": "d6f7d0a2d11a4412e94405550f090f8f75a0871647be1b4440777f3b42d4aacc"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G03/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "fc4cb4e6721cebb3ee708d9e9763d3c59fa7306ccf533188c18acc9286a2cc82",
+    "request_sha256": "729af2cc60e444283340068390fc9553b98decf032584f9c0c143e18b51eb6a7",
+    "revision": "On the CQADupStack-Gaming test panel AE9379 (3 queries), BM25 achieved 0.588 nDCG@10, while BM25 + RM3 recorded 0.600 nDCG@10.",
+    "revision_sha256": "945399c5b7360e0725620d0862728ed0403763103cb63aafa028b4fabf9b2391",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel AE9379 (3 queries), BM25 achieved 0.588 nDCG@10, while BM25 + RM3 recorded 0.600 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102261,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 582,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-MnU29JhoToK7tZ5Xbs0qmVnGkNxMRu3y",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 582,
+        "prompt_ms": 364.737,
+        "prompt_per_token_ms": 0.6266958762886599,
+        "prompt_per_second": 1595.6703049046298,
+        "predicted_n": 49,
+        "predicted_ms": 1340.333,
+        "predicted_per_token_ms": 27.923604166666667,
+        "predicted_per_second": 35.81199597413479
+      }
+    },
+    "response_sha256": "590bc23773c424e11d69633cfd50f9903fb84cb8e4b7a11757c283619135900d"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G06/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "324330c2d5b4964817452438b5c53e0af0d41a088483ea397444beda05d80789",
+    "request_sha256": "43c0f113951a49c0c1097ed62f52e9bbe0618227c7339af2f1d06a55ad3b15b8",
+    "revision": "On CQADupStack-Gaming test panel B7A3FD (3 queries), BM25 achieved 0.388 nDCG@10, while BM25 + RM3 recorded 0.578 nDCG@10.",
+    "revision_sha256": "32c93fefbc255a9b0bd4c7c49606468c9385ff5775deee56c20094932ee34e49",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel B7A3FD (3 queries), BM25 achieved 0.388 nDCG@10, while BM25 + RM3 recorded 0.578 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102263,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 581,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-RxCa0P2Rko0SOKnThq4obutfAtua58Ki",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 581,
+        "prompt_ms": 359.701,
+        "prompt_per_token_ms": 0.619106712564544,
+        "prompt_per_second": 1615.2304274939463,
+        "predicted_n": 50,
+        "predicted_ms": 1368.698,
+        "predicted_per_token_ms": 27.93261224489796,
+        "predicted_per_second": 35.80044684802637
+      }
+    },
+    "response_sha256": "51c5c55a599c16f315015ba4bae3b89bc80fe2ea35d5b9d4ad68a75fcf14512e"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G06/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "5b7e85ced8bea07fe0177c4368577cb376723ef20dfed3475a3225969dc7c433",
+    "request_sha256": "cf2b30ecc24637064c777026d6f42ad22b676cda2fd6902a19b12ea9d7a50a94",
+    "revision": "On CQADupStack-Gaming test panel B7A3FD (3 queries), BM25 achieved 0.388 nDCG@10, while BM25 + RM3 recorded 0.578 nDCG@10.",
+    "revision_sha256": "32c93fefbc255a9b0bd4c7c49606468c9385ff5775deee56c20094932ee34e49",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel B7A3FD (3 queries), BM25 achieved 0.388 nDCG@10, while BM25 + RM3 recorded 0.578 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102265,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 581,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-jpu3rKEwDnBsQurg41dPShMwTT3SAkWd",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 581,
+        "prompt_ms": 369.622,
+        "prompt_per_token_ms": 0.6361824440619621,
+        "prompt_per_second": 1571.8761329141662,
+        "predicted_n": 50,
+        "predicted_ms": 1381.343,
+        "predicted_per_token_ms": 28.190673469387757,
+        "predicted_per_second": 35.47272473238001
+      }
+    },
+    "response_sha256": "a1f7d880b0a27b1fb2dd5c995fc6a47f8a82fdd26e8b77d74ebc2e20b5699b12"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E11/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "86e9eef70204132f56da7c08db6caf6e07395ded2933d42cd2b47b130f0c0896",
+    "request_sha256": "9d813552676ede96d1e715171576a3075650912b17338bfe2aa119fd3c001f9b",
+    "revision": "On the CQADupStack-English test panel AB2F2E (3 queries), BM25 achieved 0.667 nDCG@10, while BM25 + RM3 recorded 0.500 nDCG@10.",
+    "revision_sha256": "3ba23bbfe68d096f93b126bcdecde7bf782fd5e15bd5dce75c413e38718ea551",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel AB2F2E (3 queries), BM25 achieved 0.667 nDCG@10, while BM25 + RM3 recorded 0.500 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102266,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 578,
+        "total_tokens": 629,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-OIKKt1FN9UUh4pzKnWrQrcNrjPKpVUfV",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 578,
+        "prompt_ms": 359.303,
+        "prompt_per_token_ms": 0.6216314878892734,
+        "prompt_per_second": 1608.6701196483193,
+        "predicted_n": 51,
+        "predicted_ms": 1395.117,
+        "predicted_per_token_ms": 27.90234,
+        "predicted_per_second": 35.83928803103969
+      }
+    },
+    "response_sha256": "a33105e93266da534517b76423375ddce55b1e833f73fea266398e70205d534e"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E11/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "40699e6d289bed1f4e36d9cfa5790559ee401221638fe6b7a383fbcb7efc22e3",
+    "request_sha256": "efaeef1a1277f066aa779dd42baae73daa490d4abe99ffa7d0b0ce0644addbaf",
+    "revision": "On the CQADupStack-English test panel AB2F2E (3 queries), BM25 achieved 0.667 nDCG@10, while BM25 + RM3 recorded 0.500 nDCG@10.",
+    "revision_sha256": "3ba23bbfe68d096f93b126bcdecde7bf782fd5e15bd5dce75c413e38718ea551",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel AB2F2E (3 queries), BM25 achieved 0.667 nDCG@10, while BM25 + RM3 recorded 0.500 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102268,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 578,
+        "total_tokens": 629,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-es8Aoga7IvIhfPaYvJrU0CThEhoRSBH6",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 578,
+        "prompt_ms": 364.639,
+        "prompt_per_token_ms": 0.6308633217993079,
+        "prompt_per_second": 1585.1294019564555,
+        "predicted_n": 51,
+        "predicted_ms": 1398.921,
+        "predicted_per_token_ms": 27.97842,
+        "predicted_per_second": 35.741832455156505
+      }
+    },
+    "response_sha256": "d70a8e1dd1f456b5321e4a54c6a894400a218f155b72f569d2dfcb31e8b1ce57"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G13/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "a5905831cfbd514a2e33fc54f53d5983f9781e7861de7dde47773af7230ab18f",
+    "request_sha256": "ac20fe0c804374abdaab29614152404e6baa1bc78f3df70c2799eab908f9ced7",
+    "revision": "On the CQADupStack-Gaming test panel DFCF55 (3 queries), BM25 achieved 0.748 nDCG@10, while BM25 + RM3 recorded 0.877 nDCG@10.",
+    "revision_sha256": "b9a7f38132bafc0e21d53b3024370f422fcb543c744d6f2466d4557a9f1221ba",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel DFCF55 (3 queries), BM25 achieved 0.748 nDCG@10, while BM25 + RM3 recorded 0.877 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102270,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 581,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Q88GJuVW7wkrdDSzK6Lc5Lpzy5xf0BPI",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 581,
+        "prompt_ms": 389.956,
+        "prompt_per_token_ms": 0.6711807228915663,
+        "prompt_per_second": 1489.9116823436489,
+        "predicted_n": 50,
+        "predicted_ms": 1370.997,
+        "predicted_per_token_ms": 27.9795306122449,
+        "predicted_per_second": 35.74041372811173
+      }
+    },
+    "response_sha256": "052c1196283ff22a474acdfe7fdd17cc0a338cc7766f860f9deb249f0d29a4d8"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G13/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "7c8295e6ab1be70d30590a647e78b500faebde44cf98e2834034eda2f83ed4ce",
+    "request_sha256": "492cef24c377f9d5a2e30f4d9931f495217f18c1a057b54afd6067c31998c20c",
+    "revision": "On the CQADupStack-Gaming test panel DFCF55 (3 queries), BM25 achieved 0.748 nDCG@10, while BM25 + RM3 recorded 0.877 nDCG@10.",
+    "revision_sha256": "b9a7f38132bafc0e21d53b3024370f422fcb543c744d6f2466d4557a9f1221ba",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel DFCF55 (3 queries), BM25 achieved 0.748 nDCG@10, while BM25 + RM3 recorded 0.877 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102272,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 581,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-0ydPQ8oW41hxMEV6l5dpPtODawNaaRJe",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 581,
+        "prompt_ms": 392.116,
+        "prompt_per_token_ms": 0.6748984509466437,
+        "prompt_per_second": 1481.704393597813,
+        "predicted_n": 50,
+        "predicted_ms": 1374.225,
+        "predicted_per_token_ms": 28.045408163265304,
+        "predicted_per_second": 35.656460914333536
+      }
+    },
+    "response_sha256": "ae3e8e0b56db60051bd09f7e7824890ae364ede195ac99f09386d9ae05cb3d92"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E07/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "eed856e81add17509e781620a862159c56ac37e1111c248806d8fd250e93a62e",
+    "request_sha256": "3d61852ac4d0a041879655fe27f5d901de1ab98631ae13fe9086128818376b1a",
+    "revision": "On the CQADupStack-English test panel CBD493 (3 queries), BM25 achieved 0.477 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10.",
+    "revision_sha256": "1a7563061918ff34710995af4d6926ecbdbd3bcf0d57c77f419f8884977b0a0d",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel CBD493 (3 queries), BM25 achieved 0.477 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102275,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 575,
+        "total_tokens": 623,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-qCU0mQEYwXbxpsr7CLcxXG9jqo7YNFie",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 575,
+        "prompt_ms": 1655.79,
+        "prompt_per_token_ms": 2.8796347826086954,
+        "prompt_per_second": 347.26625961021625,
+        "predicted_n": 48,
+        "predicted_ms": 1307.972,
+        "predicted_per_token_ms": 27.8291914893617,
+        "predicted_per_second": 35.93349093099852
+      }
+    },
+    "response_sha256": "5e4d5c04c166f3383c557bdf74922625825d0da99a21eece06713cd369177bb7"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E07/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6ade90ff4894140cce82448ad441d48be85429a7b7551ec5fe8b74c6cf415f1f",
+    "request_sha256": "6dc58ca4230fbc9c4126a2bd73723ff565cef41c0689dba7c5ef3f9ea6712932",
+    "revision": "On the CQADupStack-English test panel CBD493 (3 queries), BM25 achieved 0.477 nDCG@10, while BM25 + RM3 recorded 0.462 nDCG@10.",
+    "revision_sha256": "de5fdf55b9c298f7c379712460678d298c4faba616117d5b9a75a399756e2706",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel CBD493 (3 queries), BM25 achieved 0.477 nDCG@10, while BM25 + RM3 recorded 0.462 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102277,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 575,
+        "total_tokens": 623,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-XRrMI0BO4ZDZEuhxjDiBdjmB95csFX7h",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 575,
+        "prompt_ms": 368.912,
+        "prompt_per_token_ms": 0.6415860869565218,
+        "prompt_per_second": 1558.6372901938673,
+        "predicted_n": 48,
+        "predicted_ms": 1326.376,
+        "predicted_per_token_ms": 28.220765957446808,
+        "predicted_per_second": 35.43489930457125
+      }
+    },
+    "response_sha256": "1d065bb0a458e5d7b4003b5cc0e84cc7cbef77429f25f1833533c990d05ac6fd"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G01/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "94ca2020290e75a00531e25bdb05d6eb091c77b1c415a871737505181cdd98e9",
+    "request_sha256": "ab48158dc39b87d7c7f3321f1d174a838a41ebd4e72009c8f76f0caf4a875c68",
+    "revision": "On CQADupStack-Gaming test panel B85A36 (3 queries), BM25 achieved 0.997 nDCG@10, while BM25 + RM3 recorded 1.000 nDCG@10, and on test panel D2B994 (3 queries), BM25 achieved 0.521 nDCG@10, while BM25 + RM3 recorded 0.544 nDCG@10.",
+    "revision_sha256": "260a7a716a04e45cb42f38d9c68b1af9ca05074dd21253903186e5a6be6f98bd",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel B85A36 (3 queries), BM25 achieved 0.997 nDCG@10, while BM25 + RM3 recorded 1.000 nDCG@10, and on test panel D2B994 (3 queries), BM25 achieved 0.521 nDCG@10, while BM25 + RM3 recorded 0.544 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102280,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 91,
+        "prompt_tokens": 581,
+        "total_tokens": 672,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ptHgdzXWStw6ncENezx77tLnwefWWPt4",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 581,
+        "prompt_ms": 399.304,
+        "prompt_per_token_ms": 0.6872702237521514,
+        "prompt_per_second": 1455.0317552541424,
+        "predicted_n": 91,
+        "predicted_ms": 2509.85,
+        "predicted_per_token_ms": 27.88722222222222,
+        "predicted_per_second": 35.858716656373886
+      }
+    },
+    "response_sha256": "5fd3c41fdd5c676a470ceead8283231cbc19450fe3024d8dd255400f5da2046e"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G01/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "3db22cc16eb8fef0942f5cd4c720936dc0a6bad36ca42f1f475dbd2557a92e06",
+    "request_sha256": "5acce2cb185a11a0893c61d070b183b3f1e662ae27d5617f1c751b2e9a00f60a",
+    "revision": "On CQADupStack-Gaming test panel B85A36 (3 queries), BM25 achieved 0.997 nDCG@10, while BM25 + RM3 recorded 1.000 nDCG@10, and on test panel D2B994 (3 queries), BM25 achieved 0.496 nDCG@10, while BM25 + RM3 recorded 0.590 nDCG@10.",
+    "revision_sha256": "be049f3c23d155f3c9eae06eee0ee30d8aec42fa1012bf66cf9a4ad658bb1d84",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-Gaming test panel B85A36 (3 queries), BM25 achieved 0.997 nDCG@10, while BM25 + RM3 recorded 1.000 nDCG@10, and on test panel D2B994 (3 queries), BM25 achieved 0.496 nDCG@10, while BM25 + RM3 recorded 0.590 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102282,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 91,
+        "prompt_tokens": 581,
+        "total_tokens": 672,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-IpXgKiA0JP4374AaDwjBzkXJDzjd0xan",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 581,
+        "prompt_ms": 369.019,
+        "prompt_per_token_ms": 0.635144578313253,
+        "prompt_per_second": 1574.4446762903806,
+        "predicted_n": 91,
+        "predicted_ms": 2513.104,
+        "predicted_per_token_ms": 27.923377777777777,
+        "predicted_per_second": 35.81228632002496
+      }
+    },
+    "response_sha256": "0e5bf5549ea3c861a1333f40c4435e1600d0d21e6b55192b1ae3f68818db1922"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E15/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "9546952072e7c4f64631adff1b38e5568d4ec54c9d428ced5d0662230ed2a758",
+    "request_sha256": "be799279c0872a4b7e34e75ca7c53d4472f1f8061c609457d06bf7f9bc96646c",
+    "revision": "On the CQADupStack-English test panel CF3056 (3 queries), BM25 achieved 0.490 nDCG@10, while BM25 + RM3 recorded 0.668 nDCG@10, and on the test panel A49597 (3 queries), BM25 achieved 0.490 nDCG@10, while BM25 + RM3 recorded 0.668 nDCG@10.",
+    "revision_sha256": "b20d004ff7f4066205e4d8b956b3d80fa2b998f3cf326bb3e71f7e4b5a7f3ad9",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel CF3056 (3 queries), BM25 achieved 0.490 nDCG@10, while BM25 + RM3 recorded 0.668 nDCG@10, and on the test panel A49597 (3 queries), BM25 achieved 0.490 nDCG@10, while BM25 + RM3 recorded 0.668 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102285,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 91,
+        "prompt_tokens": 577,
+        "total_tokens": 668,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-jLiJEP2p6yoc8RoHMiLC196ATNGSp2TB",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 577,
+        "prompt_ms": 364.414,
+        "prompt_per_token_ms": 0.6315667244367418,
+        "prompt_per_second": 1583.363976137031,
+        "predicted_n": 91,
+        "predicted_ms": 2546.91,
+        "predicted_per_token_ms": 28.299,
+        "predicted_per_second": 35.33693770097884
+      }
+    },
+    "response_sha256": "ea07f8da5d268f420060cf190a4c7636ce028d39f150bd9942f2c30e20e376d8"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E15/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "2a7d501223851fb756ffa91b28c7583d7b815134db878839f752d85179983a30",
+    "request_sha256": "f1650da7eb3e28d6f8edef6e5dc1679733ea14f806cab53a46fa3088b9e8e114",
+    "revision": "On the CQADupStack-English test panel CF3056 (3 queries), BM25 achieved 0.444 nDCG@10, while BM25 + RM3 recorded 0.438 nDCG@10.",
+    "revision_sha256": "f8228c94cd9de4c36cac84b4555e7a8a05989a0b8ba7a4db912d646d69d40650",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel CF3056 (3 queries), BM25 achieved 0.444 nDCG@10, while BM25 + RM3 recorded 0.438 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102287,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 577,
+        "total_tokens": 626,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-bvZFINP6HVyM8XATOSec0S02U7oP9p0m",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 577,
+        "prompt_ms": 364.641,
+        "prompt_per_token_ms": 0.6319601386481802,
+        "prompt_per_second": 1582.3782843947881,
+        "predicted_n": 49,
+        "predicted_ms": 1336.385,
+        "predicted_per_token_ms": 27.841354166666665,
+        "predicted_per_second": 35.91779315092582
+      }
+    },
+    "response_sha256": "1219b01ae229e0a3ae635dbf36d8df2e2ca0aba83bc7861d162f0ab2dcfd8b38"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G14/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "9ea0b9b9d309b33a4572e01e82051b62860095d03688dba48c02a7f225a91d65",
+    "request_sha256": "598c9d9a6b8bf79d5d551560bb846c9adf514892efd39a68d604c25f9d5fa8f3",
+    "revision": "On the CQADupStack-Gaming test panel C6A691 (3 queries), BM25 achieved 0.868 nDCG@10, while BM25 + RM3 recorded 0.901 nDCG@10.",
+    "revision_sha256": "6e21665c08519d79aa0a365cf383494ed11e98676a599249bfef52a334fd8687",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel C6A691 (3 queries), BM25 achieved 0.868 nDCG@10, while BM25 + RM3 recorded 0.901 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102289,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 578,
+        "total_tokens": 628,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-LntNdCVB32Kq8uOIusS4SYckfOvLII7a",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 578,
+        "prompt_ms": 373.047,
+        "prompt_per_token_ms": 0.6454100346020761,
+        "prompt_per_second": 1549.4026221896972,
+        "predicted_n": 50,
+        "predicted_ms": 1368.085,
+        "predicted_per_token_ms": 27.920102040816328,
+        "predicted_per_second": 35.81648801061338
+      }
+    },
+    "response_sha256": "da800d370f551480c56476ef19464aa2945125dbe2593d96ddcdd38bebbb9361"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G14/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "f548dd78e1687e03dd929e8ffbd4768a079dbe803885a274e4358929e4c1620b",
+    "request_sha256": "ac1688ca7b6e9f45176bc3ca761609072bea29a3f53a83471a72339406cc1207",
+    "revision": "On the CQADupStack-Gaming test panel C6A691 (3 queries), BM25 achieved 0.868 nDCG@10, while BM25 + RM3 recorded 0.901 nDCG@10.",
+    "revision_sha256": "6e21665c08519d79aa0a365cf383494ed11e98676a599249bfef52a334fd8687",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel C6A691 (3 queries), BM25 achieved 0.868 nDCG@10, while BM25 + RM3 recorded 0.901 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102291,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 578,
+        "total_tokens": 628,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ivn6GCNejvVWWMLYQFqlelMhbrcsbSSR",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 578,
+        "prompt_ms": 371.684,
+        "prompt_per_token_ms": 0.6430519031141869,
+        "prompt_per_second": 1555.0844265558915,
+        "predicted_n": 50,
+        "predicted_ms": 1365.564,
+        "predicted_per_token_ms": 27.868653061224492,
+        "predicted_per_second": 35.88260967629492
+      }
+    },
+    "response_sha256": "744c571f9a7e4d096ebea76c3cff7398b6af85729d2ed1b3c11bf46c19bd0a7e"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E04/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "ab0e82d5ea803b5d636e37f1e9b82a937f2dafb829ab80193ceadfad237902bd",
+    "request_sha256": "9965194a53d7e3ef8ea86c1702c4d6208d3b75f47850797bea57b13dcd422c9a",
+    "revision": "On the CQADupStack-English test panel DE6914 (3 queries), BM25 achieved 0.204 nDCG@10, while BM25 + RM3 recorded 0.129 nDCG@10.",
+    "revision_sha256": "572c13a94214759f242a77daa74c6150669e874aff86ac37d1e82d978a13aa31",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel DE6914 (3 queries), BM25 achieved 0.204 nDCG@10, while BM25 + RM3 recorded 0.129 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102292,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 578,
+        "total_tokens": 627,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-bDlCHadHlqN1p2XDuaBF3YpiZIlk0CUd",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 578,
+        "prompt_ms": 374.634,
+        "prompt_per_token_ms": 0.6481557093425606,
+        "prompt_per_second": 1542.8391443382075,
+        "predicted_n": 49,
+        "predicted_ms": 1341.0,
+        "predicted_per_token_ms": 27.9375,
+        "predicted_per_second": 35.79418344519016
+      }
+    },
+    "response_sha256": "2725e323a22be70189fd09781dea34f1e49973fce62702b056816ac3f09daa49"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E04/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "e3f8070f2dee14c5509869c1a8b2b28e3357aecec2e96da876e317e92d1fa892",
+    "request_sha256": "7386c9430965a9f3c5fc462cc4d50af15a1fac5642cbb11438822f2c6e5de188",
+    "revision": "On the CQADupStack-English test panel DE6914 (3 queries), BM25 achieved 0.204 nDCG@10, while BM25 + RM3 recorded 0.129 nDCG@10.",
+    "revision_sha256": "572c13a94214759f242a77daa74c6150669e874aff86ac37d1e82d978a13aa31",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel DE6914 (3 queries), BM25 achieved 0.204 nDCG@10, while BM25 + RM3 recorded 0.129 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102294,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 578,
+        "total_tokens": 627,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-rCJbqN6BUY82MqZw5Am1BlcM2j0cRvfh",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 578,
+        "prompt_ms": 371.218,
+        "prompt_per_token_ms": 0.6422456747404844,
+        "prompt_per_second": 1557.0365661147896,
+        "predicted_n": 49,
+        "predicted_ms": 1338.154,
+        "predicted_per_token_ms": 27.878208333333333,
+        "predicted_per_second": 35.870310890973684
+      }
+    },
+    "response_sha256": "45e88a8706bf606d14c9c6e8cd384229e6906854b58f23c05bc185a7ed710420"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G07/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "defd7112f32ba5ce3d94f8dbf22880af85118edaff6df609507bf2f1a903d1b1",
+    "request_sha256": "79372d59dd4d19340f91af112209ea73b234ea78737b0a5e9bcac14e5e96ccc7",
+    "revision": "On the CQADupStack-Gaming test panel D644AB (3 queries), BM25 achieved 0.734 nDCG@10, while BM25 + RM3 recorded 0.826 nDCG@10.",
+    "revision_sha256": "67d034b2cf1fb56251af06c0e446fa7385cb84059cc23c37aaed7e629a6a3afb",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel D644AB (3 queries), BM25 achieved 0.734 nDCG@10, while BM25 + RM3 recorded 0.826 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102296,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 577,
+        "total_tokens": 626,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ZG5SezWort2ChR13u9msSd4jlVIcQOR6",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 577,
+        "prompt_ms": 362.674,
+        "prompt_per_token_ms": 0.6285511265164644,
+        "prompt_per_second": 1590.9604769021216,
+        "predicted_n": 49,
+        "predicted_ms": 1337.804,
+        "predicted_per_token_ms": 27.87091666666667,
+        "predicted_per_second": 35.879695381386206
+      }
+    },
+    "response_sha256": "424b567812a35c5373bf7b698508b47086e05f0d51429498128493df65be9f6e"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G07/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6f8ee011101fdfca49e0bfed58013870a3e6cd6bebe6e2784bb7bda43e6fb26b",
+    "request_sha256": "4bf3cb9f511dc5ada02176c160ea3cbaafc4ba868d9caf4d25e2193087d4b1b4",
+    "revision": "On the CQADupStack-Gaming test panel D644AB (3 queries), BM25 achieved 0.734 nDCG@10, while BM25 + RM3 recorded 0.826 nDCG@10.",
+    "revision_sha256": "67d034b2cf1fb56251af06c0e446fa7385cb84059cc23c37aaed7e629a6a3afb",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel D644AB (3 queries), BM25 achieved 0.734 nDCG@10, while BM25 + RM3 recorded 0.826 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102298,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 577,
+        "total_tokens": 626,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-GhrXzxQMpcmoQ6HZGH1GDIL725DNP2xE",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 577,
+        "prompt_ms": 375.156,
+        "prompt_per_token_ms": 0.6501837088388215,
+        "prompt_per_second": 1538.0268474981076,
+        "predicted_n": 49,
+        "predicted_ms": 1338.83,
+        "predicted_per_token_ms": 27.892291666666665,
+        "predicted_per_second": 35.852199308351324
+      }
+    },
+    "response_sha256": "c0ef6bc62a5b9bdfcabd11d3b92f1dec33db153e91a2685e6b95a429bfa73343"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E05/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "5bf10870b62276b02af072a376437b3335c3a99ef3be0511def7d6cadd57928c",
+    "request_sha256": "9c339ae2d458cc01b104a2fca8415ed6b47f6b83f75a8767c9f51f57cc1bfb4d",
+    "revision": "On the CQADupStack-English test panel C317F8 (3 queries), BM25 achieved 0.481 nDCG@10, while BM25 + RM3 recorded 0.444 nDCG@10.",
+    "revision_sha256": "83b1f486ff700619eaae9d404f17e1447c3efeccc62fdc38866675304e2f5e37",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel C317F8 (3 queries), BM25 achieved 0.481 nDCG@10, while BM25 + RM3 recorded 0.444 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102299,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 578,
+        "total_tokens": 628,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Ya3Zkzo78VRlP9tl2qKJKZEoTzwjmZNm",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 578,
+        "prompt_ms": 394.997,
+        "prompt_per_token_ms": 0.683385813148789,
+        "prompt_per_second": 1463.3022529285033,
+        "predicted_n": 50,
+        "predicted_ms": 1364.489,
+        "predicted_per_token_ms": 27.846714285714285,
+        "predicted_per_second": 35.910879457437915
+      }
+    },
+    "response_sha256": "45fd790d8f0e491293f805036c3c8d59d26cbd9c4241d80a56aac922487324d6"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E05/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "795f0042ffa40c30c5afe5bf7ef53c1205d937bba59b31fe754e13cfd54c5d59",
+    "request_sha256": "29c62042506e752967d6cca16d635d43a1c45622c0246a4d823431485ff990f2",
+    "revision": "On the CQADupStack-English test panel C317F8 (3 queries), BM25 achieved 0.481 nDCG@10, while BM25 + RM3 recorded 0.444 nDCG@10.",
+    "revision_sha256": "83b1f486ff700619eaae9d404f17e1447c3efeccc62fdc38866675304e2f5e37",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel C317F8 (3 queries), BM25 achieved 0.481 nDCG@10, while BM25 + RM3 recorded 0.444 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102301,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 578,
+        "total_tokens": 628,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-dTvASR6QKiTSR6e27E0MV4yjd8Mnv5GJ",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 578,
+        "prompt_ms": 367.154,
+        "prompt_per_token_ms": 0.6352145328719723,
+        "prompt_per_second": 1574.27128670803,
+        "predicted_n": 50,
+        "predicted_ms": 1363.844,
+        "predicted_per_token_ms": 27.833551020408166,
+        "predicted_per_second": 35.92786271743689
+      }
+    },
+    "response_sha256": "ce21067e8bb0de1b04e6696db4f9d7ea270329385fcf25bc11e416d933aa08c0"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G12/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "fbd9ae1c2f013a4c35b9951aa7c40f03c48809c5811bc7f36180e4a00aabb299",
+    "request_sha256": "7ff550cece40d1a2f2d67f540d60dd801a1f1e8203e5d20783f3cd29e306c061",
+    "revision": "On the CQADupStack-Gaming test panel A0E7D4 (3 queries), BM25 achieved 0.105 nDCG@10, while BM25 + RM3 recorded 0.000 nDCG@10.",
+    "revision_sha256": "17c9842789d2b275874d79cc9451afae59da7b9164ee0dc44909c81fb1aa132c",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel A0E7D4 (3 queries), BM25 achieved 0.105 nDCG@10, while BM25 + RM3 recorded 0.000 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102303,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 588,
+        "total_tokens": 640,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-W0tLCtMnqgCXIH2L12gzPMaeDOyiD4Av",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 588,
+        "prompt_ms": 413.302,
+        "prompt_per_token_ms": 0.7028945578231293,
+        "prompt_per_second": 1422.6884941277806,
+        "predicted_n": 52,
+        "predicted_ms": 1422.246,
+        "predicted_per_token_ms": 27.887176470588237,
+        "predicted_per_second": 35.858775486097336
+      }
+    },
+    "response_sha256": "0341f7c08691460fbb99b9b8994a45f6d419b9f1a7e1795730a9dbcbdc648ee1"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G12/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "17748a6f355c4a631cc786cd54ac149cde1c429a725732c9c1db37962fb6e8d1",
+    "request_sha256": "0276f2deaf8feb6b853e626335ca614d26dfdd2bd18fd8c727ca9935c55b808d",
+    "revision": "On the CQADupStack-Gaming test panel A0E7D4 (3 queries), BM25 achieved 0.105 nDCG@10, while BM25 + RM3 recorded 0.000 nDCG@10.",
+    "revision_sha256": "17c9842789d2b275874d79cc9451afae59da7b9164ee0dc44909c81fb1aa132c",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel A0E7D4 (3 queries), BM25 achieved 0.105 nDCG@10, while BM25 + RM3 recorded 0.000 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102305,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 588,
+        "total_tokens": 640,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-f5z41of81pDHxxgRsboZWynclxcYlNSZ",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 588,
+        "prompt_ms": 363.032,
+        "prompt_per_token_ms": 0.6174013605442177,
+        "prompt_per_second": 1619.69192798431,
+        "predicted_n": 52,
+        "predicted_ms": 1421.937,
+        "predicted_per_token_ms": 27.881117647058822,
+        "predicted_per_second": 35.86656792811496
+      }
+    },
+    "response_sha256": "9a421ab6813c3a07ae4ac42c7cc4bafb59765b5ccf0eb6a63354c88fb4dd2bdd"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E03/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "3f29265f397404299c62c7e123e497dde6cb0bb1f11a48481a961ba35f941a97",
+    "request_sha256": "ed1b0b9251d1565409ea6dfba8ad754f0602662e5b9f71368e8525faa375c12f",
+    "revision": "On CQADupStack-English test panel C6C6A5 (3 queries), BM25 achieved 0.096 nDCG@10, while BM25 + RM3 recorded 0.129 nDCG@10.",
+    "revision_sha256": "51e9018d02fee9ef45e26278e02aeb6a4db1c4b4f9c80f6c7a12b671bed7d3ef",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel C6C6A5 (3 queries), BM25 achieved 0.096 nDCG@10, while BM25 + RM3 recorded 0.129 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102307,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 585,
+        "total_tokens": 636,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-zBTQ5vjh9ZDr1DURQt1oiInuqQyC4t3d",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 585,
+        "prompt_ms": 403.057,
+        "prompt_per_token_ms": 0.6889863247863248,
+        "prompt_per_second": 1451.4076172849002,
+        "predicted_n": 51,
+        "predicted_ms": 1392.235,
+        "predicted_per_token_ms": 27.8447,
+        "predicted_per_second": 35.91347725060784
+      }
+    },
+    "response_sha256": "2bc41ff4f0e3962dd3f2061f099e0fbf369efae7bd7f8a0d06eeaf579d7f1fad"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E03/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6687b5e2e9308a3a475c627257a17aadd3517f4c6484d2b67eb44f2a94c51e46",
+    "request_sha256": "25bc893c349d843c31aa00d8cf98f9f58d85f137156312d054b0ab11ad01e807",
+    "revision": "On CQADupStack-English test panel C6C6A5 (3 queries), BM25 achieved 0.129 nDCG@10, while BM25 + RM3 recorded 0.204 nDCG@10.",
+    "revision_sha256": "af2856659e06daa1e1fdbcd96596c37f200321637b9e2f6e0fcbb9a4e9b58879",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel C6C6A5 (3 queries), BM25 achieved 0.129 nDCG@10, while BM25 + RM3 recorded 0.204 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102309,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 585,
+        "total_tokens": 636,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Elk67wBtq7O4lWLr6xZjKooFc9mFy0Lx",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 585,
+        "prompt_ms": 381.434,
+        "prompt_per_token_ms": 0.6520239316239317,
+        "prompt_per_second": 1533.6860374271826,
+        "predicted_n": 51,
+        "predicted_ms": 1394.215,
+        "predicted_per_token_ms": 27.8843,
+        "predicted_per_second": 35.862474582471144
+      }
+    },
+    "response_sha256": "9b12c6f9f918b8f6a27bcd1f1e9a6f8e59d4df8e60dffc1d24977c613cf32f7c"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E13/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6303fd85ece263fc3a06926d1d1e8bd9514f4ca1fadb808dca7656ed9f4ec916",
+    "request_sha256": "f4a2ed96f77cc91fed3c8ba7418f648a748064a9c67f3f2cc6127918b9306366",
+    "revision": "On CQADupStack-English test panel A3489C (3 queries), BM25 achieved 0.049 nDCG@10, while BM25 + RM3 recorded 0.000 nDCG@10.",
+    "revision_sha256": "0ac39471513777a959f4b6696fe6a3a2104b8f15d25938ffd4a2d15a0dfa32ba",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On CQADupStack-English test panel A3489C (3 queries), BM25 achieved 0.049 nDCG@10, while BM25 + RM3 recorded 0.000 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102310,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 581,
+        "total_tokens": 630,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-FiyOkVxjQ1fsdbMYnHUT8rc7lxhXvh96",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 581,
+        "prompt_ms": 367.571,
+        "prompt_per_token_ms": 0.6326523235800344,
+        "prompt_per_second": 1580.6470042522396,
+        "predicted_n": 49,
+        "predicted_ms": 1336.941,
+        "predicted_per_token_ms": 27.8529375,
+        "predicted_per_second": 35.90285584778984
+      }
+    },
+    "response_sha256": "c2c6b79f74b7bd60e3f753e6e4fcf23bbdd82c58491a704631431ecf8f21e68d"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E13/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "359eb7b61726777316750e3d51cff0eecb1535b009c305c7f4240b12f10b6f01",
+    "request_sha256": "87aaaef014c7758124f188708a6c5f016029370756e5e150ab1821bc03dcd607",
+    "revision": "On the CQADupStack-English test panel C840B6 (3 queries), BM25 achieved 0.167 nDCG@10, while BM25 + RM3 recorded 0.210 nDCG@10.",
+    "revision_sha256": "95947d55f36b1f3be63dcd65e3b462911c95be7f2208e9ead1d4824d992bdfaa",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel C840B6 (3 queries), BM25 achieved 0.167 nDCG@10, while BM25 + RM3 recorded 0.210 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102312,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 581,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-aq2onQjQy6DXV5siHdJXAkOhOlf2qfvl",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 581,
+        "prompt_ms": 375.96,
+        "prompt_per_token_ms": 0.647091222030981,
+        "prompt_per_second": 1545.377167783807,
+        "predicted_n": 50,
+        "predicted_ms": 1366.966,
+        "predicted_per_token_ms": 27.897265306122446,
+        "predicted_per_second": 35.84580743047011
+      }
+    },
+    "response_sha256": "e56fd2c8f843fa356e46bf01819561bf9034d7389c1ff8edc2118de2516ee831"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G04/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "c7cf363a741383294249fd1d7d857b1928ba7751f75ed8da119a77c96addcaa9",
+    "request_sha256": "15ff3491b273f7330307e467919c30dedbd44d7554829e35f477cde22c0f779e",
+    "revision": "On the CQADupStack-Gaming test panel EC9613 (3 queries), BM25 achieved 0.591 nDCG@10, while BM25 + RM3 recorded 0.395 nDCG@10.",
+    "revision_sha256": "41501310b38b11ca51709da38bc3d17d5b739deb754c207862814b9ef17fe207",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel EC9613 (3 queries), BM25 achieved 0.591 nDCG@10, while BM25 + RM3 recorded 0.395 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102314,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 583,
+        "total_tokens": 632,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-XRliV732G9CXqTNOto2VmHC1iHCwniK8",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 583,
+        "prompt_ms": 409.345,
+        "prompt_per_token_ms": 0.7021355060034306,
+        "prompt_per_second": 1424.2265082021277,
+        "predicted_n": 49,
+        "predicted_ms": 1339.415,
+        "predicted_per_token_ms": 27.904479166666665,
+        "predicted_per_second": 35.83654057928275
+      }
+    },
+    "response_sha256": "3405c373b9f64d35a85344686c835d830c190f8db15142e5d81e800ff0fe793c"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G04/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "386ad350d896ab1986e4b5a8ce5fe114ded5bf22d9ec3949298e72fbf1eb8499",
+    "request_sha256": "d183e08157c1b78799babc59b1679017a7c18b07402f256be14b390cec200a38",
+    "revision": "On the CQADupStack-Gaming test panel EC9613 (3 queries), BM25 achieved 0.591 nDCG@10, while BM25 + RM3 recorded 0.395 nDCG@10.",
+    "revision_sha256": "41501310b38b11ca51709da38bc3d17d5b739deb754c207862814b9ef17fe207",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel EC9613 (3 queries), BM25 achieved 0.591 nDCG@10, while BM25 + RM3 recorded 0.395 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102316,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 583,
+        "total_tokens": 632,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Waq1zEDU0TBoXkCxRgMv5ufCeHizDE6B",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 583,
+        "prompt_ms": 379.326,
+        "prompt_per_token_ms": 0.6506449399656947,
+        "prompt_per_second": 1536.9365664362579,
+        "predicted_n": 49,
+        "predicted_ms": 1337.801,
+        "predicted_per_token_ms": 27.870854166666664,
+        "predicted_per_second": 35.87977584110043
+      }
+    },
+    "response_sha256": "461f1367065c75ed58e960b953bf9fbe4098ed7bebb02d50f2753a7f84344895"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G02/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "244b4a92a50f6326738703885db3f10e1bf2cbefbecb8bb16219dcb3a208c61c",
+    "request_sha256": "22e777abdb69b63ba43a8d958c41a50d69a056aa08997569ff3a1e905cf23939",
+    "revision": "On the CQADupStack-Gaming test panel F297D9 (3 queries), BM25 achieved 0.321 nDCG@10, while BM25 + RM3 recorded 0.483 nDCG@10.",
+    "revision_sha256": "96ff0c1131778c4a8b1b52c881cb8ca9ce5148a7451ce2d3a97ac145d87e4a69",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel F297D9 (3 queries), BM25 achieved 0.321 nDCG@10, while BM25 + RM3 recorded 0.483 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102317,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 586,
+        "total_tokens": 636,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-tF5JhejVYAQ1t3Bai0KMyAQ5XItq38Td",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 586,
+        "prompt_ms": 361.937,
+        "prompt_per_token_ms": 0.6176399317406144,
+        "prompt_per_second": 1619.0663015939235,
+        "predicted_n": 50,
+        "predicted_ms": 1366.188,
+        "predicted_per_token_ms": 27.881387755102043,
+        "predicted_per_second": 35.86622046160557
+      }
+    },
+    "response_sha256": "e46ec1da63b64779a711b0b6dee4b4f3714c14ef7d473a7ca8a77173d5191c9b"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G02/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6a1f334d6d739fd7554e715259c1118e2a5ee7bd88e0049d9021b90cf3c0ab2c",
+    "request_sha256": "e9707bc5e4f4edad2ea68ff341435b8da96a004f97a093417a9ca4ef38699fae",
+    "revision": "On the CQADupStack-Gaming test panel F297D9 (3 queries), BM25 achieved 0.321 nDCG@10, while BM25 + RM3 recorded 0.483 nDCG@10.",
+    "revision_sha256": "96ff0c1131778c4a8b1b52c881cb8ca9ce5148a7451ce2d3a97ac145d87e4a69",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel F297D9 (3 queries), BM25 achieved 0.321 nDCG@10, while BM25 + RM3 recorded 0.483 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102319,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 586,
+        "total_tokens": 636,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-IpkR5oNeQGjynS5WWGNHWKa7dLOiaAY7",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 586,
+        "prompt_ms": 441.198,
+        "prompt_per_token_ms": 0.7528976109215016,
+        "prompt_per_second": 1328.2018504163664,
+        "predicted_n": 50,
+        "predicted_ms": 1365.2,
+        "predicted_per_token_ms": 27.86122448979592,
+        "predicted_per_second": 35.89217697040726
+      }
+    },
+    "response_sha256": "bc2e39e956335ef23b7668514131781f15c55e8b119e26b7189f25aca1145c7a"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G05/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "16e1d4966204015190252f4751fefae34127952515357b921925cd78169b8db2",
+    "request_sha256": "4360aea78b9ae3ffbd2453a8e6e1dade59175c3558568316b9e46cb96afc649b",
+    "revision": "On the CQADupStack-Gaming test panel CAB9E3 (3 queries), BM25 achieved 0.430 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10.",
+    "revision_sha256": "185a0cefe66df34adcfb6b4a9450ef77b1796b97bba69508bab24720777a05c8",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel CAB9E3 (3 queries), BM25 achieved 0.430 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102321,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 584,
+        "total_tokens": 634,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-vVg9alsLagTl8Z03uwWgk6aMdZiRiNlp",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 584,
+        "prompt_ms": 387.97,
+        "prompt_per_token_ms": 0.6643321917808219,
+        "prompt_per_second": 1505.2710261102661,
+        "predicted_n": 50,
+        "predicted_ms": 1368.388,
+        "predicted_per_token_ms": 27.92628571428571,
+        "predicted_per_second": 35.80855722207444
+      }
+    },
+    "response_sha256": "388ced878503bf8d8269b61d247d1d413a138985946701ab0b81004bb9228b8a"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G05/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "1a9f27cd7173470d4fb6d5773dd99f740721b68e3c75ada90ee8d7c288578c5b",
+    "request_sha256": "53e8dc44ab2faa09b54d9cec455fd9bad0f0e757e8946c590aa2f55f3a083f0f",
+    "revision": "On the CQADupStack-Gaming test panel CAB9E3 (3 queries), BM25 achieved 0.430 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10.",
+    "revision_sha256": "185a0cefe66df34adcfb6b4a9450ef77b1796b97bba69508bab24720777a05c8",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel CAB9E3 (3 queries), BM25 achieved 0.430 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102323,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 584,
+        "total_tokens": 634,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-833fGg3BYdtedFBD340ZgKN2RAB86pCu",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 584,
+        "prompt_ms": 371.782,
+        "prompt_per_token_ms": 0.6366130136986301,
+        "prompt_per_second": 1570.8130033191494,
+        "predicted_n": 50,
+        "predicted_ms": 1367.024,
+        "predicted_per_token_ms": 27.898448979591834,
+        "predicted_per_second": 35.84428656702443
+      }
+    },
+    "response_sha256": "6db32aae5752475514bcce758ffe01ed56a3101d609a54d0f2f96d49f10952c9"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E01/absent",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "9bb98417b15262063d4f2dc4b31c25efe2534c625f0a239b9a95b5b0e738cb7e",
+    "request_sha256": "fc64319e39f5fbd0e8a9df72b4eba7467777e5cfda458254fabfde01e387dbed",
+    "revision": "On the CQADupStack-English test panel FB749D (3 queries), BM25 achieved 0.129 nDCG@10, while BM25 + RM3 recorded 0.079 nDCG@10.",
+    "revision_sha256": "4e2de5815d26e8840d1d9fe6df9cecd2277afdf3f08837032fea888921f6782f",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel FB749D (3 queries), BM25 achieved 0.129 nDCG@10, while BM25 + RM3 recorded 0.079 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102325,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 578,
+        "total_tokens": 627,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-9eQynbutmdWa89luVtdFj5MIuJ9oqg8p",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 578,
+        "prompt_ms": 362.4,
+        "prompt_per_token_ms": 0.6269896193771626,
+        "prompt_per_second": 1594.9227373068434,
+        "predicted_n": 49,
+        "predicted_ms": 1338.173,
+        "predicted_per_token_ms": 27.878604166666666,
+        "predicted_per_second": 35.86980158768709
+      }
+    },
+    "response_sha256": "5173681d0e848416ce376ba56887e8905618070f837978443b4da295c679cfa4"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E01/present",
+    "model_family": "llama3.1-8b",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "server_alias": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "54a068449211c3121710cb58abf242200cc96e00a1823fa9c49c84e899609146",
+    "request_sha256": "64659caf8cbb74d0c879b41a7fb74963c26aa32a0ca7e28f85eb2140ddd13623",
+    "revision": "On the CQADupStack-English test panel FB749D (3 queries), BM25 achieved 0.129 nDCG@10, while BM25 + RM3 recorded 0.079 nDCG@10.",
+    "revision_sha256": "4e2de5815d26e8840d1d9fe6df9cecd2277afdf3f08837032fea888921f6782f",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel FB749D (3 queries), BM25 achieved 0.129 nDCG@10, while BM25 + RM3 recorded 0.079 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102326,
+      "model": "llama3.1-8b-b9ee694bc180493aa46598efd8ed865e",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 578,
+        "total_tokens": 627,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-iU9QVfl58BxIlUZxPoYaHdwx0FFJpCsT",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 578,
+        "prompt_ms": 381.329,
+        "prompt_per_token_ms": 0.6597387543252595,
+        "prompt_per_second": 1515.7514901830177,
+        "predicted_n": 49,
+        "predicted_ms": 1339.026,
+        "predicted_per_token_ms": 27.896375000000003,
+        "predicted_per_second": 35.8469514408234
+      }
+    },
+    "response_sha256": "8ac5cf41526f682b32c9f250aaf596de4a807df9f6de22006992abd9809fd303"
+  }
+]

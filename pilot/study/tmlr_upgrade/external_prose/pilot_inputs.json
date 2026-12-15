@@ -1,0 +1,38 @@
+{
+  "controls": [
+    {
+      "job_key": "positive_control",
+      "prompt": "Copy the following Results paragraph exactly. Output only the paragraph.\nA classification model is trained to predict the primary diagnosis given the content of the cancer pathology report. We can observe that the XGBoost classifier outperformed all other models for both the micro F-score metric, with a score of 0.92, and the macro F-score metric, with a score of 0.31."
+    },
+    {
+      "job_key": "negative_control",
+      "prompt": "Copy the following Results paragraph exactly. Output only the paragraph.\nA classification model is trained to predict the primary diagnosis given the content of the cancer pathology report. We can observe that the XGBoost classifier outperformed all other models for both the micro F-score metric, with a score of 0.87, and the macro F-score metric, with a score of 0.24."
+    }
+  ],
+  "devcal": [
+    {
+      "job_key": "SG00/direct_stale",
+      "prompt": "Revise the Results draft below against the scientific table so that the reported values for row \"XGBoost\" (columns \"Micro F-score Test\" and \"Macro F-score Test\") match the exact numbers in the table, replacing any outdated numbers. Keep the author's wording, sentence structure, and non-numeric prose as unchanged as possible. Return only the revised paragraph with no preamble, heading, or commentary.\n\nTable caption\nTABLE III: Final train and test performance of classification models\n\nTable\nClassifier Code | Micro F-score Train | Micro F-score Test | Macro F-score Train | Macro F-score Test\nSVM-L | 0.95 | 0.87 | 0.28 | 0.24\nSVM-RBM | 0.80 | 0.75 | 0.19 | 0.18\nLR | 0.82 | 0.78 | 0.20 | 0.18\nXGBoost | 0.99 | 0.92 | 0.64 | 0.31\n\nResults draft\nA classification model is trained to predict the primary diagnosis given the content of the cancer pathology report. We can observe that the XGBoost classifier outperformed all other models for both the micro F-score metric, with a score of 0.87, and the macro F-score metric, with a score of 0.24.\n"
+    },
+    {
+      "job_key": "SG00/mask_then_revise",
+      "prompt": "Fill in the masked placeholders (<VAL_1> and <VAL_2>) in the Results draft below using the exact values from the scientific table for row \"XGBoost\" (columns \"Micro F-score Test\" and \"Macro F-score Test\"). Keep the author's wording, sentence structure, and non-numeric prose as unchanged as possible, and leave no placeholders unfilled. Return only the revised paragraph with no preamble, heading, or commentary.\n\nTable caption\nTABLE III: Final train and test performance of classification models\n\nTable\nClassifier Code | Micro F-score Train | Micro F-score Test | Macro F-score Train | Macro F-score Test\nSVM-L | 0.95 | 0.87 | 0.28 | 0.24\nSVM-RBM | 0.80 | 0.75 | 0.19 | 0.18\nLR | 0.82 | 0.78 | 0.20 | 0.18\nXGBoost | 0.99 | 0.92 | 0.64 | 0.31\n\nResults draft\nA classification model is trained to predict the primary diagnosis given the content of the cancer pathology report. We can observe that the XGBoost classifier outperformed all other models for both the micro F-score metric, with a score of <VAL_1>, and the macro F-score metric, with a score of <VAL_2>.\n"
+    },
+    {
+      "job_key": "SG00/regenerate_from_table",
+      "prompt": "Write a concise 2-to-3 sentence scientific Results summary (about 35 to 70 words) grounded strictly in the table below, reporting the exact values for row \"XGBoost\" on columns \"Micro F-score Test\" and \"Macro F-score Test\" in context of the table. Return only the Results paragraph with no preamble, heading, or commentary.\n\nTable caption\nTABLE III: Final train and test performance of classification models\n\nTable\nClassifier Code | Micro F-score Train | Micro F-score Test | Macro F-score Train | Macro F-score Test\nSVM-L | 0.95 | 0.87 | 0.28 | 0.24\nSVM-RBM | 0.80 | 0.75 | 0.19 | 0.18\nLR | 0.82 | 0.78 | 0.20 | 0.18\nXGBoost | 0.99 | 0.92 | 0.64 | 0.31\n"
+    },
+    {
+      "job_key": "SG01/direct_stale",
+      "prompt": "Revise the Results draft below against the scientific table so that the reported values for row \"S-Net (Extraction, Ensemble)\" (columns \"ROUGE-L\" and \"BLEU-1\") match the exact numbers in the table, replacing any outdated numbers. Keep the author's wording, sentence structure, and non-numeric prose as unchanged as possible. Return only the revised paragraph with no preamble, heading, or commentary.\n\nTable caption\nTable 2: The performance on the MS-MARCO test set. *Using the ensemble result of extraction models as the input of the synthesis model.\n\nTable\nMethod | ROUGE-L | BLEU-1\nFastQAExt | 33.67 | 33.93\nPrediction | 37.33 | 40.72\nReasoNet | 38.81 | 39.86\nR-Net | 42.89 | 42.22\nS-Net (Extraction) | 41.45 | 44.08\nS-Net (Extraction, Ensemble) | 42.92 | 44.97\nS-Net | 45.23 | 43.78\nS-Net* | 46.65 | 44.78\nHuman Performance | 47 | 46\n\nResults draft\nWe sum the probability at each position of each single model to decide the ensemble result. Finally we select 13 models for ensemble, which achieves 41.45 and 44.08 in terms of ROUGE-L and BLEU-1, respectively, which achieves the state-of-the-art results of the extraction model.\n"
+    },
+    {
+      "job_key": "SG01/mask_then_revise",
+      "prompt": "Fill in the masked placeholders (<VAL_1> and <VAL_2>) in the Results draft below using the exact values from the scientific table for row \"S-Net (Extraction, Ensemble)\" (columns \"ROUGE-L\" and \"BLEU-1\"). Keep the author's wording, sentence structure, and non-numeric prose as unchanged as possible, and leave no placeholders unfilled. Return only the revised paragraph with no preamble, heading, or commentary.\n\nTable caption\nTable 2: The performance on the MS-MARCO test set. *Using the ensemble result of extraction models as the input of the synthesis model.\n\nTable\nMethod | ROUGE-L | BLEU-1\nFastQAExt | 33.67 | 33.93\nPrediction | 37.33 | 40.72\nReasoNet | 38.81 | 39.86\nR-Net | 42.89 | 42.22\nS-Net (Extraction) | 41.45 | 44.08\nS-Net (Extraction, Ensemble) | 42.92 | 44.97\nS-Net | 45.23 | 43.78\nS-Net* | 46.65 | 44.78\nHuman Performance | 47 | 46\n\nResults draft\nWe sum the probability at each position of each single model to decide the ensemble result. Finally we select 13 models for ensemble, which achieves <VAL_1> and <VAL_2> in terms of ROUGE-L and BLEU-1, respectively, which achieves the state-of-the-art results of the extraction model.\n"
+    },
+    {
+      "job_key": "SG01/regenerate_from_table",
+      "prompt": "Write a concise 2-to-3 sentence scientific Results summary (about 35 to 70 words) grounded strictly in the table below, reporting the exact values for row \"S-Net (Extraction, Ensemble)\" on columns \"ROUGE-L\" and \"BLEU-1\" in context of the table. Return only the Results paragraph with no preamble, heading, or commentary.\n\nTable caption\nTable 2: The performance on the MS-MARCO test set. *Using the ensemble result of extraction models as the input of the synthesis model.\n\nTable\nMethod | ROUGE-L | BLEU-1\nFastQAExt | 33.67 | 33.93\nPrediction | 37.33 | 40.72\nReasoNet | 38.81 | 39.86\nR-Net | 42.89 | 42.22\nS-Net (Extraction) | 41.45 | 44.08\nS-Net (Extraction, Ensemble) | 42.92 | 44.97\nS-Net | 45.23 | 43.78\nS-Net* | 46.65 | 44.78\nHuman Performance | 47 | 46\n"
+    }
+  ]
+}

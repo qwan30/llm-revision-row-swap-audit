@@ -1,293 +1,468 @@
+\RequirePackage{fix-cm}
 \documentclass[11pt]{article}
+\input{track_config}
+\usepackage{times}
+\usepackage{latexsym}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=0.95in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{iftex}
+\ifpdftex
+  \pdfobjcompresslevel=0
+  \pdfinfoomitdate=1
+  \pdftrailerid{}
+  \pdfsuppressptexinfo=15
+\fi
+\IfFileExists{microtype.sty}{\ifpdftex\usepackage{microtype}\DisableLigatures{encoding = *, family = tt*}\fi}{}
+\IfFileExists{upquote.sty}{\IfFileExists{inconsolata.sty}{\usepackage{inconsolata}}{}}{}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{graphicx}
-\usepackage{flafter}
-\usepackage{caption}
-\captionsetup[table]{skip=6pt}
-\IfFileExists{microtype.sty}{\usepackage{microtype}\DisableLigatures{encoding = *, family = tt*}}{}
 \usepackage{array}
-\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{}
-\usepackage[hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={When Similar Results Get Swapped: A Controlled Multi-Model Audit of AI Manuscript Revision and Integrity Verification},
-  pdfauthor={Tran Thanh Quan}
+  pdftitle={Stale-Draft Retention and Table-Row Swaps: Controlled Audits and Schema-Bound Verification for Templated LLM Results Revision},
+  pdfauthor={\PaperPdfAuthor}
 }
-\urlstyle{same}
-\setlength{\emergencystretch}{2em}
+\setlength{\emergencystretch}{1em}
+\hbadness=10000
+\newcommand{\tabmain}{\fontsize{8.5pt}{9.7pt}\selectfont}
+\newcommand{\tabapp}{\fontsize{8.2pt}{9.4pt}\selectfont}
+\makeatletter
+\newcommand{\peq}[1]{\edef\peq@arg{#1}\expandafter\in@\expandafter<\expandafter{\peq@arg}\ifin@ p\,#1\else p=#1\fi}
+\makeatother
+\input{generated_v4/macros}
+\input{generated_v4/membership-estimate}
 
-\title{When Similar Results Get Swapped:\\[3pt]\large A Controlled Multi-Model Audit of AI Manuscript Revision and Integrity Verification}
-\author{Tran Thanh Quan\\
-{\small FPT University, Ho Chi Minh City, Vietnam}\\
-{\small \texttt{tranthanhquan09@gmail.com} \quad|\quad \url{https://github.com/qwan30}}}
-\date{November 2026}
+\title{Stale-Draft Retention and Table-Row Swaps: Controlled Audits and\\Schema-Bound Verification for Templated LLM Results Revision}
+\author{\PaperAuthorBlock}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\input{generated/abstract}
+When a language model updates a Results paragraph, an outdated score can look plausible because it appears elsewhere in the source table. We tested this in four 3.8B--8.0B quantized models editing templated information retrieval results. In a prospectively specified paired comparison across 30 blocks, each model received the same 16-row table, instructions, and draft template. Replacing two placeholders with scores from distractor rows increased non-correct target claims from 57/240 to 162/240 (\SthreeInMinusPhPP{} percentage points, 95\% paired-block CI \SthreePrimaryBlockCI). Wrong-value substitutions rose from 36/240 to 138/240. In a separate six-benchmark audit, \SoneOtherRowCount{} of \SoneDifferentValueCount{} extracted three-decimal scores that differed from their targets matched another displayed row. Adding inline row IDs gave no detectable reduction on the study's misattribution endpoint. A schema-based verifier accepted none of 206 flawed Study~3 passages under the AI-assisted, author-adjudicated labels, but it accepted a direct denial of a correctly reported score. Deterministic lookup recovered all 60 unique target scores. These results characterize unconstrained editing of short, fixed-schema summaries.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
-When a language model revises a scientific Results section against an experiment log, factual errors do not require inventing nonexistent numbers. A reported score can appear verbatim in the source record yet be wrong for the edited claim because it belongs to a different query panel, data split, or ablation run. Retrospective audits of papers drafted by AI research agents suggest that roughly four in five unsupported numerical statements are real values misattributed from wrong runs rather than extrinsic fabrications~\cite{alfaqeeh2026} (arXiv preprint). Yet retrospective analyses cannot separate how much misattribution stems from editorial task demand (preserving accurate prose versus updating stale drafts against dense multi-row logs), how much stems from numerical closeness between competing rows, or whether prompt-level provenance instructions prevent swaps before generation.
+\input{worked_example_fig}
 
-We conduct a pre-registered, cryptographically locked controlled audit of AI manuscript revision grounded in six public BEIR information-retrieval benchmarks~\cite{thakur2021} and evaluated across four independent open-weights LLM families: Alibaba \texttt{Qwen2.5-7B-Instruct}~\cite{qwen2024qwen25}, Meta \texttt{Llama-3.1-8B-Instruct}~\cite{dubey2024llama3}, Mistral AI \texttt{Mistral-7B-Instruct-v0.3}~\cite{jiang2023mistral7b}, and Microsoft \texttt{Phi-4-Mini-Instruct}~\cite{abouelenin2025phi4mini} (4,608 deterministic GPU revisions and 9,216 target claims total, including 1,728 confirmatory \texttt{sealed\_heldout} revisions and 3,456 claims). To enable parser and verifier engineering without inflating confirmatory Type~I error, all 96 test-query-disjoint blocks are partitioned prior to prompt generation into a three-split firewall (\texttt{train\_dev} $B=36$, \texttt{calibration\_val} $B=24$, and \texttt{sealed\_heldout} $B=36$). Every protocol, code module, retrieval file, GGUF weight digest, and calibrated verifier parameter is frozen under local SHA-256 lock before the confirmatory split executes once, with every post-audit deterministic bug fix and sensitivity addition logged transparently alongside original pre-inference hashes (zero changes to raw LLM revisions or judge outputs), and every calibration and held-out passage is audited independently by a cross-family 7B/8B blind neural judge reading strictly ID-stripped prose with zero parser overrides.
+Factual errors in templated LLM-assisted Results editing seldom require hallucinating nonexistent numbers. Updating a slot-structured summary against a multi-row log, an editor model can copy a genuine 3-decimal metric from another panel, split, or baseline, or leave an outdated draft score unedited when it appears elsewhere in the log (Figure~\ref{fig:walkthrough}). Audits of agent-generated papers find roughly four in five unsupported numeric claims match mismatched runs~\citep{alfaqeeh2026} (arXiv preprint), logs remain spoofable without deterministic binding~\citep{karamat2026grounded} (preprint), and tabular QA suites show frequent referencing errors in 1.7B--20B models~\citep{yang2026carelessly}. Yet observational corpora and static QA tasks do not isolate in-table stale drafts against placeholders under matched logs and instructions, compare synthetic out-of-table seeds or target-slot profiles, or benchmark inline row IDs against post-generation verifiers.
 
-Our audit crosses two prompt interventions inside every test-query-disjoint block, defining four cells: Decoy Proximity (Far $[0.075, 0.220]$ in $A, B$ vs.\ Near $[0.003, 0.025]$ in $C, D$) crossed with Provenance Citation (unconstrained prose in $A, C$ vs.\ inline \texttt{[R-...]} row IDs immediately after each score in $B, D$). To bridge short copy-editing and realistic manuscript updates, we evaluate every block across a three-rung ecological difficulty ladder: Rung~1 (\texttt{L1\_preserve}, 3-row prose preservation), Rung~2 (\texttt{L2\_lookup\_8row}, 8-row placeholder lookup), and Rung~3 (\texttt{L3\_correct\_16row}, 16-row stale-number correction with one-letter homograph panel codes and \texttt{dev}-split distractors). We then benchmark a six-tier progressive integrity arena (\texttt{V1}--\texttt{V5} plus a symmetric \texttt{V5 + Passage Gate} ablation) end-to-end across all 1,728 raw held-out passages (audited under non-circular pure cross-family 7B/8B judge truth) and a closed-world end-to-end raw-prose 16-vector L3 counterfactual red-team suite.
+We run \textbf{three controlled audits} on slot-structured IR Results revisions across four 3.8B--8.0B \texttt{Q4\_K\_M} families (\texttt{Qwen2.5-7B}~\citep{qwen2024qwen25}, \texttt{Llama-3.1-8B}~\citep{dubey2024llama3}, \texttt{Mistral-7B-v0.3}~\citep{jiang2023mistral7b}, \texttt{Phi-4-Mini}~\citep{abouelenin2025phi4mini}; arXiv preprints): \textbf{Study~1} (6 BEIR benchmarks~\citep{thakur2021}; $B{=}36$ held-out, 1,728 revisions; 4,608 total) crosses a 3-rung ladder with decoy distance and 10-hex \texttt{[R-XXXXXXXXXX]} tags; \textbf{Study~2} (6 \texttt{CQADupStack}~\citep{hoogeveen2015cqadupstack} subforums; $B{=}24$, 1,008 revisions) crosses $3{\times}3$ draft$\times$nested logs (2A), within-block proximity$\times$sign (2B), and 24-row multi-metric decoding (2C); and two-wave \textbf{Study~3} (6 untouched \texttt{CQADupStack} subforums; $B{=}30$, 360 revisions) holds the 16-row log, target slot (\texttt{0,6,13}), instructions, feedback, and template fixed (varying only the two draft scores) across Wave~1 (\emph{Placeholder} vs.\ \emph{In-Table Stale}) and Wave~2 (\emph{Out-of-Table Stale}; Figure~\ref{fig:walkthrough}b).
 
-Four held-out findings emerge on \texttt{sealed\_heldout} (distinguishing pre-locked confirmatory endpoints from post-audit diagnostic and sensitivity checks over the immutable raw outputs):
+Auditing unconstrained 3.8B--8.0B \texttt{Q4\_K\_M} editing of IR templates (where deterministic typed lookup gets 0/60 errors on unique Study~3 slots; \S\ref{sec:discussion}), we contribute:
 \begin{enumerate}
-    \item \textbf{A 10.5-fold task-demand escalation dominated by intrinsic misattribution (confirmatory).} Misattribution rises monotonically from 3.39\% on L1 to 9.38\% on L2 and 35.42\% on L3 (pre-locked all-rung cluster-robust GLM odds ratios 2.97 and 16.13, $p \le 1.06 \times 10^{-4}$) across every model organization, with every 7B/8B and 3.8B family exceeding 29\% misattribution on L3 (29.51\% to 44.79\%). Across 3,456 held-out claims, 555 of 559 parser numeric errors (99.28\%; 573/587 = 97.61\% under pure cross-family judge truth) are real-value swaps versus only 4 (0.12\% of all claims) extrinsic fabrications. On L3, stale-draft retention drives 64.5\% (263/408) of swaps, while non-stale table-lookup swaps rise 1.34-fold from 9.38\% (L2) to 12.59\% (L3).
-    \item \textbf{Numerical closeness does not increase misattribution (confirmatory); higher-score decoy anchoring and vertical row position dominate (post-audit diagnostics).} Under uncontaminated Near vs.\ Far tables, near decoys never increased misattribution (overall $C - A = -4.86$ pp, primary cluster $t_{35}$ CI $[-9.50, -0.22]$, Holm $p = 0.79$; L3 $C - A = -11.11$ pp, $t_{35}$ $[-22.36, +0.14]$, Holm $p = 0.95$; post-audit strictly banded BM25-only $-6.02$ pp; replicated under pure cross-family judge labels at $-5.67$ pp overall and $-13.89$ pp on L3). Post-audit regressions over the immutable outputs reveal two replicated structural drivers across all three splits: higher-score decoy sign (`$+$' vs.\ `$-$' L3 $\text{OR} = 1.66$--$2.26$, $p \le 0.049$) and deeper vertical target row position (active-rung $\text{OR} = 6.48$, $p = 4.72 \times 10^{-7}$ on held-out).
-    \item \textbf{The Citation Paradox and bidirectional failure of ID-only checking.} Prompting for inline \texttt{[R-...]} citations fails to cut misattribution ($D - C = +0.58$ pp, $p = 0.62$; $B - A = -2.08$ pp, $p = 0.28$), yet degrades total factual completeness (\texttt{any\_error}) in post-audit pooled cluster-robust regression ($\text{OR} = 1.36$, $p = 0.0016$ overall; $\text{OR} = 1.28$, $p = 0.0041$ on active rungs; pre-locked paired $D - C = +5.09$ pp, $B - A = +5.56$ pp, Wilcoxon $p \le 0.013$, Holm $p \ge 0.24$; replicated under post-audit pure-judge \texttt{any\_error} at $+6.25$ pp, Wilcoxon $p = 0.0038$, Holm $p = 0.066$) by inducing scope-qualifier drops and omissions. Moreover, strict adjacent-ID checking fails bidirectionally: 2.95\% (8/271) of misattributed cited claims place \texttt{target\_id} adjacent to a wrong score (16.97\% include it in the passage), while 4.83\% (57/1,181) of accurate claims carry a wrong row ID and 37.93\% (448/1,181) omit an adjacent ID, causing 42.76\% strict false rejection of valid prose.
-    \item \textbf{Full-scope passage verification eliminates closed-world attacks and matches symmetric ML with zero training overhead.} Across all 1,728 raw held-out passages under non-circular pure 7B/8B judge truth (zero deterministic flags injected), numeric existence checking (\texttt{V1}), unanchored five-field matching (\texttt{V2}), panel-only anchoring (\texttt{V3}), and claim-only calibrated logistic regression (\texttt{V5}) falsely accept 61.83\%, 11.38\%, 4.04\%, and 4.04\% of flawed passages, respectively. Our deterministic full-scope passage gate (\texttt{V4}) lowers pure-judge false acceptance to 2.57\% (14/545) with an explicit fail-closed false-rejection increase (5.58\% to 12.34\%, reflecting deterministic contradiction and addition checks), matches a post-audit symmetric \texttt{V5 + Passage Gate} ablation cell-for-cell with zero training overhead, and strictly dominates claim-only and panel-only gates on deterministic passage integrity (0/677 FAR) and all 16 closed-world end-to-end raw-prose L3 red-team vectors (0/108 positive FR, 0/468 attack FA).
+    \item \textbf{Stale-draft retention (\S\ref{sec:res-escalation}):} The Wave~1 error increase of \SthreeInMinusPhPP{} percentage points was positive in \SthreeWaveOneWinBlocks{} of 30 blocks. A later arm using synthetic stale values produced 114/240 non-correct claims. It also changed the values and execution wave. Appendix~\ref{app:extensions} tests table membership with fixed draft values on fresh blocks.
+    \item \textbf{Proximity non-harm and pointer detachment (\S\ref{sec:res-proximity}):} Within-block tests reject ${\ge}{+}5.0$~pp upper-margin proximity harm (CRE $p{=}0.0019$; TOST unresolved, $p{=}0.113$) with no detectable sign effect (\StwoSignPosMinusNegPP~pp); 10-hex tags give no detectable swap cut (Holm $p{=}1.00$), raise non-correctness ($\text{OR}{=}1.36$), and attach target IDs to \SonePtrAdjClaims{} different-value claims among cited-arm classifier misattributions.
+    \item \textbf{Multi-paradigm verifier arena (\S\ref{sec:res-verifier}):} On 1,046 author-adjudicated dual-LLM gold labels (unseen S1 $n{=}281, N{=}1{,}648$ + Manski bounds; S2C $n{=}192$; S3 $n{=}360$), we decouple scoping/decontextualization vs.\ thresholding for \texttt{MiniCheck-\allowbreak DeBERTa-\allowbreak v3-\allowbreak Large}~\citep{tang2024minicheck} and compare 12-pair \texttt{LLM-Verifier} (0-shot/\texttt{CoT}), \texttt{PoLL}~\citep{verga2024poll} (preprint), and subprocess \texttt{PoT-Verifier}.
+    \item \textbf{Schema-bound verification (\S\ref{sec:verifier-design}, \S\ref{sec:res-verifier}):} We measure false acceptance and rejection for \texttt{V5\_schema}, which checks score tuples and a fixed set of comparison and arithmetic patterns. Minimal pairs show which false statements pass these checks.
 \end{enumerate}
 
 \section{Related Work}
 \label{sec:related}
-Table~\ref{tab:positioning} positions this study against the closest empirical works on AI manuscript revision, provenance governance, symbolic attribution, and tabular claim verification across four literature streams.
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
-\caption{Comparative positioning of this study against closest prior work on AI manuscript revision, provenance governance, symbolic attribution, and tabular claim verification. Unrefereed arXiv preprints are labeled explicitly.}
+\caption{Positioning against closest work on AI manuscript revision, tabular verification, and provenance binding.}
 \label{tab:positioning}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\tabmain
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}X@{}}
 \toprule
-Work & Venue / Status & Stage \& Error Source & Intervention & Verification Mechanism\\
+Work & Venue / Status & Setting \& Primary Failure Audited & Cue & Verification / Critic Mechanism\\
 \midrule
-Alfaqeeh et al.~\cite{alfaqeeh2026} & arXiv 2026 (preprint) & Post-gen.\ audit; retrospective agent logs + offsets ($v_c + k\cdot 10^{-d_c}$) & None & Context-scored, offset-calibrated provenance checker\\
-Kruthof~\cite{kruthof2026} & arXiv 2026 (preprint) & Local factual edit; fact-graph ripple updates & None & Edit-Ripple Adherence (ERA)\\
-Yang~\cite{yang2026} & arXiv 2026 (preprint) & Bounded LaTeX edit; unverified line-level edits & Span restriction & Compile + numeric/cite set-membership rollback gate\\
-Chen~\cite{chen2025evibound} & arXiv 2025 (preprint) & Autonomous pipeline; ungrounded research claims & Evidence ledger & Claim-to-artifact governance gate\\
-Song et al.~\cite{song2026} & COLM 2026 & Multi-turn refinement; iterative agentic drift & Role split & Simulated reviewer score gate\\
-Nam et al.~\cite{nam2026vague} & arXiv 2026 (preprint) & Clinical pipeline; 27 seeded code/stat/bib defects & Skill contracts & 21-detector deterministic gate tier\\
-Liu et al.~\cite{liu2026verificationfails} & COLM 2026 & Claim verification; compositionally infeasible claims & None & Salient-constraint shortcut diagnostic\\
-Hennigen et al.~\cite{hennigen2024} & COLM 2024 & Data-to-text / QA; unconstrained hallucinations & Interleaved IDs (\texttt{SymGen}) & Symbolic provenance mapping\\
-Lu et al.~\cite{lu2023} & EMNLP 2023 & Table verification; human compositional claims & None & Entailment benchmark (\texttt{SCITAB})\\
-\textbf{This study} & \textbf{Controlled $2\times 2$ audit} & \textbf{3-rung revision; measured alternate-panel BEIR logs} & \textbf{Row-ID citations} & \textbf{6-Verifier Arena + E2E 16-vector L3 red-team}\\
+\citet{alfaqeeh2026} & arXiv 2026 (preprint) & Agent-authored paper audit + synthetic offsets & None & Offset-calibrated provenance scorer\\
+\citet{karamat2026grounded} & Preprints.org 2026 (preprint) & Agentic stat scripts; spoofable logs & None & Claim--computation AST/output binding\\
+\citet{kruthof2026} & arXiv 2026 (preprint) & Fact-graph ripple edits (\texttt{EditPropBench}) & None & Edit-Ripple Adherence (ERA)\\
+\citet{yang2026} & arXiv 2026 (preprint) & Line-scoped LaTeX locks (\emph{PatchWrite}) & Span & Diff/compile lock + token set-membership\\
+\citet{yang2026carelessly} & ACL 2026 & Tabular QA data referencing errors (1.7B--20B) & None & 4B learned DRE critic (78.2\% F1)\\
+\citet{liu2026verificationfails} & COLM 2026 & LLM verifier over-acceptance shortcuts & None & Salient-constraint shortcut diagnostic\\
+\citet{aly2024tabver}; \citet{ho2025scitabalign} & TACL 24; Find.\ 25 & Static table entailment \& alignment & None & Natural logic (\texttt{TabVer}) / alignment\\
+\textbf{This work (S1--S3)} & \textbf{Three-study audit} & \textbf{6 BEIR + 12 \texttt{CQADupStack}; in-table vs.\ synthetic stale \& placeholders} & \textbf{10-hex} & \textbf{Unseen S1/S2C/S3 gold; CoT, PoT, \texttt{PoLL}, scoped \texttt{MC}, \texttt{V5\_schema}}\\
 \bottomrule
 \end{tabularx}
-\end{table}
+\end{table*}
 
-\paragraph{AI manuscript editing, governance, and scientific revision.}
-Studies of human scientific editing such as \texttt{arXivEdits}~\cite{jiang2022arxivedits} show that real revisions intertwine stylistic tightening with local factual updates, motivating interactive workflows such as \emph{Read, Revise, Repeat}~\cite{du2022readreviserepeat}. As automated pipelines including \emph{The AI Scientist}~\cite{lu2024aiscientist} (arXiv preprint) and \emph{PaperOrchestra}~\cite{song2026} (COLM 2026) scaled end-to-end drafting from experiment logs, evidence binding became a core reliability bottleneck. Recent preprints examine complementary parts of this lifecycle: \emph{EviBound}~\cite{chen2025evibound} (arXiv preprint) proposes an evidence-ledger governance framework binding autonomous research claims to verifiable artifacts; \emph{Beyond Fabrication}~\cite{alfaqeeh2026} (arXiv preprint) audits agent-written papers retrospectively and tests post-hoc offset decoys; \emph{EditPropBench}~\cite{kruthof2026} (arXiv preprint) measures downstream edit propagation over controlled fact graphs; and \emph{PatchWrite}~\cite{yang2026} (arXiv preprint) enforces compile-gated, line-scoped LaTeX edits backed by numeric and citation set-membership evidence locks that roll back unattested tokens to \texttt{HEAD}. Notably, \emph{PatchWrite}'s set-membership numeric attestation corresponds to our \texttt{V1} tier (blocking unattested fabrications), whereas our audit demonstrates that \texttt{V1}-level set membership still falsely accepts 61.83\% of judge-flawed passages because 99.28\% of numeric errors are attested real values swapped from wrong scopes.
+\IfFileExists{sec_related_work_draft.tex}{%
+  \input{sec_related_work_draft}%
+}{%
+\paragraph{Text revision, provenance binding, and table verification.}
+Human revision benchmarks (\texttt{arXivEdits}~\citep{jiang2022arxivedits}; \emph{Read, Revise, Repeat}~\citep{du2022readreviserepeat}) pair prose editing with local factual updates, while autonomous drafting pipelines (\emph{The AI Scientist}~\citep{lu2024aiscientist}; \emph{PaperOrchestra}~\citep{song2026}) expose severe numeric misattribution~\citep{alfaqeeh2026} and log spoofing~\citep{karamat2026grounded} (Table~\ref{tab:positioning}).%
+}
 
-\paragraph{Scientific table-to-text generation and tabular claim verification.}
-Controlled open-domain table-to-text generation (\texttt{ToTTo}~\cite{parikh2020totto}) already exhibits entity and numeric drift, and scientific tables compound this risk via multi-row ablations and precision constraints, as documented in \texttt{SciGen}~\cite{moosavi2021scigen} and numerical table-to-text studies~\cite{suadaa2021scitables}. Generation-time grounding approaches such as \texttt{LoFT}~\cite{zhao2023loft} (logic-form conditioning) and \texttt{ReportGPT}~\cite{cecchi2024reportgpt} (DSL proof artifacts) constrain decoding, while post-hoc benchmarks including \texttt{TabFact}~\cite{chen2020tabfact}, \texttt{FEVEROUS}~\cite{aly2021feverous}, \texttt{SEM-TAB-FACTS}~\cite{wang2021semtabfacts}, and \texttt{SCITAB}~\cite{lu2023} evaluate verification over static claims. Rather than evaluating pre-written synthetic claims alone, we audit naturally occurring neural revision failures from four open-weights LLM families alongside a closed-world 16-vector end-to-end raw-prose adversarial staircase.
-
-\paragraph{Attribution standards, symbolic pointers, and verification failures.}
-Attribution protocols such as \texttt{AIS}~\cite{rashkin2023ais}, citation evaluation suites (\texttt{ALCE}~\cite{gao2023alce}), and atomic factual scoring (\texttt{FActScore}~\cite{min2023factscore}, \texttt{VeriScore}~\cite{song2024veriscore}) show persistent citation-claim mismatches in LLM prose. Interleaving explicit pointers, as in \emph{Attribute First, then Generate}~\cite{slobodkin2024attributefirst} and \texttt{SymGen}~\cite{hennigen2024} (COLM 2024), aims to anchor spans during generation. Within hallucination taxonomies~\cite{ji2023hallucination,honovich2022true}, real-value misattribution is an intrinsic hallucination that defeats surface overlap checks. Two 2026 studies illuminate why model-based checks miss such errors: Liu et al.~\cite{liu2026verificationfails} (COLM 2026) show that LLM verifiers over-accept compositionally infeasible claims via a salient-constraint shortcut (such as a matching number holding while a secondary scope constraint fails), and Nam et al.~\cite{nam2026vague} (arXiv preprint) show in clinical manuscript preparation that deterministic integrity detectors catch 27/27 seeded defects with zero false positives versus 11/27 for a single-prompt LLM reviewer.
-
-\paragraph{Cross-family adjudication and IR benchmark grounding.}
-Single-model LLM-as-a-judge evaluation~\cite{zheng2023mtbench} suffers from self-recognition and self-preference bias when evaluator and generator share a model family~\cite{panickssery2024selfrecognition,wataoka2024selfpreference} (the latter an arXiv preprint), motivating multi-organization evaluation designs such as \texttt{PoLL}~\cite{verga2024poll} (arXiv preprint). We enforce strict cross-organization blind adjudication. All experimental numbers derive from six public IR collections packaged in \texttt{BEIR}~\cite{thakur2021}: \texttt{SciFact}~\cite{wadden2020scifact}, \texttt{NFCorpus}~\cite{boteva2016nfcorpus}, \texttt{ArguAna}~\cite{wachsmuth2018arguana}, \texttt{FiQA}~\cite{maia2018fiqa}, \texttt{SCIDOCS}~\cite{cohan2020scidocs}, and \texttt{Quora}~\cite{iyer2017quora}, evaluated with Lucene BM25~\cite{robertson2009bm25}, full-corpus RM3 relevance language modeling~\cite{lavrenko2001rm3,abduljaleel2004rm3}, \texttt{trec\_eval}~\cite{buckley2005treceval} conventions, and \texttt{nDCG@10}~\cite{jarvelin2002ndcg}.
-
-\section{Experimental Design and Methodology}
+\section{Experimental Design}
 \label{sec:methods}
 
-\subsection{Six-Dataset BEIR Retrieval Substrate and Corpus Hygiene}
-To ground every experiment log in authentic, non-synthetic measurements spanning biomedical, scientific, argumentative, financial, and duplicate-question domains, we compute per-query \texttt{nDCG@10} scores locally across six SHA-256-pinned BEIR collections totaling 623,716 documents, 4,677 judged test queries, 1,324 official BEIR \texttt{dev.tsv} queries (on NFCorpus, FiQA, and Quora), and 22,422 test qrels (Table~\ref{tab:retrieval}). To keep full local corpus scoring tractable while retaining over three times the queries needed for 16 disjoint 15-query blocks, Quora test evaluation uses the first 1,000 of 10,000 lexicographically sorted test queries, and official \texttt{dev.tsv} pools on FiQA and Quora are capped at 500 lexicographically sorted queries (NFCorpus uses all 324 official \texttt{dev.tsv} queries). Every dataset retains at least 300 independent judged test queries, eliminating any need for topic resampling or jackknife reuse.
+\subsection{Study 1: Composite BEIR Stress Test and Inline Row Pointers}
+\label{sec:study1-design}
+Study~1 builds 96 blocks from local \texttt{nDCG@10}~\citep{jarvelin2002ndcg} runs across six pinned BEIR benchmarks~\citep{thakur2021} (\texttt{SciFact}~\citep{wadden2020scifact}, \texttt{NFCorpus}~\citep{boteva2016nfcorpus}, \texttt{ArguAna}~\citep{wachsmuth2018arguana}, \texttt{FiQA}~\citep{maia2018fiqa}, \texttt{SCIDOCS}~\citep{cohan2020scidocs}, \texttt{Quora}~\citep{iyer2017quora}; 623,716 docs, 4,677 queries, BM25~\citep{robertson2009bm25}/RM3~\citep{lavrenko2001rm3,abduljaleel2004rm3}, \texttt{trec\_eval}~\citep{buckley2005treceval} ties; Table~\ref{tab:retrieval}), split disjointly into dev ($B{=}36$), cal ($B{=}24$), and held-out ($B{=}36$; within-split query sharing motivates $t_5$ alongside $t_{35}$ CIs~\citep{cameron2015cluster}). Each block pairs a 4-letter target panel (\texttt{BM25}, \texttt{BM25 + RM3}) with \texttt{bg1}/\texttt{bg2}, \texttt{dev}, homograph, and active decoys across L1 (3-row preserve), L2 (8-row placeholder), and L3 (16-row stale) and $2{\times}2$ Far ($[0.075,0.220]$, $A,B$) vs.\ Near ($[0.003,0.025]$, $C,D$) $\times$ uncited ($A,C$) vs.\ 10-hex \texttt{[R-...]} ($B,D$) cells (\texttt{llama.cpp b12602}~\citep{gerganov2023llamacpp}, \texttt{seed=42}; independent Near/Far permutations motivate Studies~2B--3). On 3,456 target claims, five-way agreement between the parser and a cross-family 7B/8B judge was $\kappa{=}0.833$~\citep{cohen1960kappa,landis1977kappa}. We stripped explicit row IDs before judging. Across 1,728 passages, a separate text classifier still predicted whether citations had been requested (70.54\% accuracy, ROC AUC 0.789, five folds holding out whole blocks). Whether the judge used these cues is unknown.
 
-\begin{table}[htbp]
+\subsection{Study 2: Zero-Overlap Nested Configurations, Proximity, and Multi-Metric Decoding}
+\label{sec:study2-design}
+Study~2 pre-locks 36 blocks (6 dev, 6 cal, $B{=}24$ held-out; 1,008 revisions) across six \texttt{BeIR/\allowbreak cqadupstack}~\citep{hoogeveen2015cqadupstack} subforums (\texttt{physics}, \texttt{stats}, \texttt{mathematica}, \texttt{tex}, \texttt{gis}, \texttt{programmers}; Table~\ref{tab:s2-ir}), drawing nine 10-query panels/block without replacement (\textbf{0 shared queries across splits, blocks, or panels}): \textbf{2A} ($B{=}12$, 432 revisions) crosses \emph{preserve}, \emph{placeholder}, and \emph{in-table stale} (\texttt{bg1}) drafts with nested 3-row (0/2 \texttt{bg1}), 8-row (1/2 \texttt{bg1}+\texttt{TF--IDF}), and 16-row (2/2 \texttt{bg1}+\texttt{bg2}+\texttt{dev}+homograph) logs; \textbf{2B} ($B{=}24$, 384 revisions) crosses Near vs.\ Far decoys with ${\pm}$BM25 offsets within-block under fixed row order and \texttt{bg1} drafts; and \textbf{2C} ($B{=}12$, 192 revisions) tests 24-row \texttt{nDCG@10}+\texttt{MRR@10} updates across greedy and 3-seed \texttt{temp=0.7} decoding.
+
+\subsection{Study 3: Wave~1 Confirmatory Audit and Wave~2 Synthetic Stale Extension}
+\label{sec:study3-design}
+Because Study~2A varied phrasing (\StwoPresThreeAmbigCount\ missing-\texttt{test} ambiguities) and coupled seeding with in-table \texttt{bg1} visibility, \textbf{Study~3} builds 42 zero-overlap blocks (6 dev, 6 cal, \textbf{$B{=}30$ held-out}; 0\% overlap with S1--S2) across six untouched \texttt{CQADupStack} subforums (\texttt{android}, \texttt{english}, \texttt{gaming}, \texttt{unix}, \texttt{webmasters}, \texttt{wordpress}; 5/subforum, slots \texttt{0,6,13}, 10 distinct blocks/slot). Wave~1 targeted $B{=}30$ for \SthreeWaveOnePowerPct\ paired-$t_{29}$ power ($\Delta_{\min}{=}10$~pp at hardcoded $\sigma_d{=}16.9$~pp vs.\ dev SD \SthreeDevPilotSD~pp; S2A fixed-16 SDs \StwoAnyErrPooledSD/\StwoAnyErrSixteenSD~pp give \SthreePowerAtStwoPooledPct/\SthreePowerAtStwoSixteenPct, realized SD \SthreeWaveOneObsSD~pp gives \SthreePowerAtRealizedSDPct; errata in \texttt{wave1\_\allowbreak{}amendment\_\allowbreak{}v5.\allowbreak{}json}, App.~\ref{app:study2}). Holding the 16-row log, slot, instructions, feedback, and template fixed (varying only the two draft scores; \texttt{temp=0, seed=42}; 360 revisions; Fig.~\ref{fig:walkthrough}b): \textbf{Wave~1} (verbatim lock \texttt{freeze\_\allowbreak{}v5.\allowbreak{}json} [\texttt{a393b5ed}] + separate-session \texttt{review\_\allowbreak{}v5.\allowbreak{}json}, 240 revisions, frozen primary paired-$t_{29}$/sign-flip $m{=}1$) ran (1) \textbf{Placeholder} vs.\ (3) \textbf{In-Table Stale} (\texttt{bg1}); \textbf{Wave~2} (\texttt{freeze\_\allowbreak{}v5\_\allowbreak{}ext.\allowbreak{}json} + automated runner check \texttt{review\_\allowbreak{}v5\_\allowbreak{}ext.\allowbreak{}json}, 120 revisions, $m{=}3$ Holm) added (2) \textbf{Out-of-Table Stale} (synthetic scores in $[0.085,0.815]$ absent from all 16 rows). Since Wave~2 changes the draft scores (\SthreeOotSameSideCount/\SthreeOotSeedCount\ same-side; mean gap \SthreeInAbsGap\ vs.\ \SthreeOotAbsGap; 32/60 outside $[\min,\max]$) and wave together, it contrasts two stale constructions rather than isolating table presence ($B{=}12$ in-range subgroup also reported).
+
+\subsection{Gold Adjudication, Verifier Arena, and Primary Estimators}
+\label{sec:verifier-design}
+\begin{figure*}[t]
 \centering
-\caption{Full-test retrieval substrate across six SHA-256-pinned BEIR collections (mean \texttt{nDCG@10} in the four rightmost columns; exact Lucene BM25 IDF $k_1=1.2, b=0.75$ with 33-word English stopword list, \texttt{trec\_eval}~\cite{buckley2005treceval} descending \texttt{doc\_id} tie-breaking within Top-100, and text-verified self-match/clone masking counting queries with $\ge 1$ masked candidate). \emph{BEIR T2} lists published Lucene BM25 baselines from Thakur et al.~\cite{thakur2021} Table~2 for reference; \emph{Dev Q} reports official BEIR \texttt{dev.tsv} queries scored (capped at 500 lexicographically sorted queries on FiQA and Quora; \emph{sim.} indicates datasets without official BEIR \texttt{dev.tsv} qrels). Quora \emph{Test Q} evaluates the first 1,000 of 10,000 lexicographically sorted test queries.}
-\label{tab:retrieval}
-\small
-\resizebox{\linewidth}{!}{\input{generated/retrieval-table}}
-\end{table}
+\includegraphics[width=\textwidth]{generated_v4/study1_study2_overview.pdf}
+\caption{Three-study empirical overview. \textbf{(a)} Study~2A fixed-16-row reference-universe match rates ($B{=}12$; block-clustered 95\% $t_{11}$ intervals on the three S2A series; omitted on the S1 classifier misattribution series and dashed \texttt{bg1} line) across displayed 3/8/16-row logs. \textbf{(b)} Study~3 non-correct target claims pooled ($B{=}30$, $n{=}240$/arm) and by descriptive distinct-block slot (\texttt{R0}, \texttt{R6}, \texttt{R13}; $B{=}10$, $n{=}80$/slot-arm; block-mean 95\% $t$ intervals clipped at 0\%, Ph., In and Out denote placeholder, in-table stale and out-of-table stale drafts. Raw \texttt{R0} placeholder $[-3.16, 8.16]\%$). \textbf{(c)} Unseen Study~1 verifier frontier ($n{=}281, N{=}1{,}648$ IPW) vs.\ author-adjudicated reference gold.}
+\label{fig:overview}
+\end{figure*}
 
-Our retrieval harness enforces four IR hygiene invariants verified by 4/4 unit tests in \texttt{test\_ir\_baselines.py}:
-\begin{enumerate}
-    \item \textbf{Exact Lucene BM25 IDF:} Using $\text{IDF}_{\text{Lucene}}(t) = \ln(1 + (N - \text{df}(t) + 0.5)/(\text{df}(t) + 0.5))$ with $k_1 = 1.2$, $b = 0.75$, and the Lucene 33-word English stopword list (flat title + text tokenization without stemming), local BM25 tracks published BEIR Table~2 baselines closely on SciFact (0.666 vs.\ 0.665), FiQA (0.238 vs.\ 0.236), and SCIDOCS (0.152 vs.\ 0.158), while differences on NFCorpus (0.307 vs.\ 0.325), ArguAna (0.476 vs.\ 0.315), and Quora (0.705 vs.\ 0.789) reflect unstemmed flat tokenization, exact-text clone masking, and Quora's 1,000-query test subset.
-    \item \textbf{Text-verified self-match and clone masking:} Before Top-100 cutoff, candidate documents are masked to $-\infty$ only after verifying query-document normalized text equality (1,298 ID self-matches plus 108 exact-text clone queries = 1,406 on ArguAna; 15 exact-text clone queries on Quora; 0 false-positive ID masks on FiQA).
-    \item \textbf{\texttt{trec\_eval} tie-breaking within Top-100:} Zero-score documents are filtered prior to Top-100 selection, and score ties within the Top-100 candidate set break deterministically in \texttt{trec\_eval}~\cite{buckley2005treceval} order (descending score then descending lexicographic \texttt{doc\_id}). In the locked retrieval script (\texttt{ir\_baselines.py}), candidate pre-selection at rank 100 uses \texttt{np.argpartition} and RM1 feedback term ties at \texttt{fb\_terms=20} break by vocabulary-encounter ID; while exact permutation invariance holds strictly inside the Top-100 candidate set, ties straddling the rank-100 or 20th-term cutoffs depend on corpus encounter order, which is benign because all downstream LLM runs condition on fixed, frozen panel means.
-    \item \textbf{Inductive RM3 and static TF--IDF control:} \texttt{BM25 + RM3} implements full-corpus relevance language modeling~\cite{lavrenko2001rm3,abduljaleel2004rm3} (\texttt{fb\_docs=10}, \texttt{fb\_terms=20}, \texttt{orig\_query\_weight=0.5}, softmax document weights over raw BM25 scores) independently per query (0.0 batch-size sensitivity). Consistent with classic IR behavior, RM3 improves over BM25 on all three scientific and biomedical collections (NFCorpus $+0.0183$, paired $t$-test $p = 1.25 \times 10^{-4}$; SCIDOCS $+0.0049$, $p = 0.015$; SciFact $+0.0014$, $p = 0.85$) while trailing on long counterarguments and short duplicate questions (ArguAna $-0.0528$, $p = 3.31 \times 10^{-27}$; Quora $-0.0139$, $p = 9.90 \times 10^{-5}$; FiQA $-0.0030$, $p = 0.52$), creating authentic bidirectional method rankings across panels. Static corpus-fit unigram \texttt{BM25 + TF--IDF} over Top-100 BM25 candidates is retained as an explicit third-method distractor row in L2 and L3.
-\end{enumerate}
-
-\subsection{Pre-Registered Three-Split Firewall and Uncontaminated 96-Block Design}
-Within each dataset, judged test queries are stratified by RM3-vs.-BM25 score sensitivity and partitioned deterministically (seed \texttt{621925}) into 16 strictly disjoint block slices ($B = 96$ blocks total, 0 exclusions): blocks 01--06 form \texttt{train\_dev} ($B = 36$), blocks 07--10 form \texttt{calibration\_val} ($B = 24$), and blocks 11--16 form \texttt{sealed\_heldout} ($B = 36$). Every \texttt{test}-split panel averages $m = 15$ queries drawn exclusively from its split stratum, guaranteeing \textbf{0\% cross-split test-query leakage}, \textbf{0\% cross-block target-panel overlap} (every target panel uses strictly its own block's disjoint test queries), and \textbf{0\% within-block target-decoy query overlap}.
-
-Each block pairs a Near decoy ($|\Delta| \in [0.003, 0.025]$ relative to target BM25) and a Far decoy ($|\Delta| \in [0.075, 0.220]$ and $\ge 0.045$ from the second target score) sharing the same sign direction, balanced exactly 50/50 within every dataset and split ($18{+}/18{-}$ in \texttt{train\_dev} and \texttt{sealed\_heldout}, $12{+}/12{-}$ in \texttt{calibration\_val}; Fisher $p = 1.00$; Figure~\ref{fig:gaps}). To achieve exact 50/50 balance with zero exclusions, decoy sign (`$+$' vs.\ `$-$') is assigned deterministically by within-dataset block mean BM25 rank (the lower-BM25 half of blocks in each dataset-split receives `$+$' decoys and the upper-BM25 half receives `$-$' decoys); within-block Near vs.\ Far contrasts remain strictly unconfounded, while between-block exploratory sign analyses must control for baseline BM25 (Section~\ref{sec:results}). Near decoy panels never appear in Far tables ($\{A, B\}$) and Far decoy panels never appear in Near tables ($\{C, D\}$). All experiment logs present contiguous panel-grouped rows with \textbf{zero exact 3-decimal score collisions} between targets and distractors across all three methods (verified across all 1,824 recomputed panel rows). Inside each block, paired Near ($\{C, D\}$) and Far ($\{A, B\}$) tables independently permute contiguous panel-block vertical row order (whereas $\{D, C\}$ and $\{B, A\}$ share identical table layouts), motivating our post-audit vertical row-position covariate check (\texttt{target\_row\_pos\_norm}). For \texttt{split=dev} distractor rows, NFCorpus, FiQA, and Quora sample 15-query averages from their official BEIR \texttt{qrels/dev.tsv} pools (shared across splits as distractor-only context; target panels remain strictly test-disjoint), while SciFact, ArguAna, and SCIDOCS (which lack official BEIR \texttt{dev.tsv} qrels) sample disjoint within-split query subsets transparently tagged \texttt{dev\_source = "disjoint\_test\_subset\_simulated\_dev"}.
-
-\begin{figure}[htbp]
+\begin{table*}[t]
 \centering
-\includegraphics[width=\linewidth]{generated/gaps.pdf}
-\caption{Matched Near ($[0.003, 0.025]$) and Far ($[0.075, 0.220]$) absolute BM25 decoy gaps across all 36 \texttt{sealed\_heldout} blocks (6 per dataset, exact $3{+}/3{-}$ sign balance per dataset, zero cross-block target overlap, and zero target-decoy query overlap).}
-\label{fig:gaps}
-\end{figure}
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\caption{Study~1 held-out escalation ($B=36$; 1,152 claims/rung, 3,456 total) showing classifier-labeled misattributions (Swap), non-correct claims, and proximity contrasts ($C-A, D-B$).}
+\label{tab:s1-rungs}
+\tabmain
+\setlength{\tabcolsep}{1.6pt}
+\input{generated_v4/study1-rungs-compact}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\caption{Study~2A ($B=12$, 96 claims/cell) fixed-16-row reference-universe Reference-Match / Any-Error (\%) across displayed nested logs (3/8/16 rows, top) and stale-draft source partition (bottom).}
+\label{tab:s2-grid}
+\tabmain
+\setlength{\tabcolsep}{2.6pt}
+\input{generated_v4/study2-2a-grid}
+\end{minipage}
+\end{table*}
 
-\subsection{Three-Rung Difficulty Ladder and \texorpdfstring{$2 \times 2$}{2x2} Prompt Factorial}
-Every block is instantiated across three escalating scientific revision tasks:
+We separate \textbf{frozen primary estimators} from \textbf{post-freeze sensitivity}: cluster-robust paired contrasts + Holm~\citep{holm1979} (S1), frozen paired-block $t$/sign-flip + $G{=}6$ domain sensitivity (S2--S3) paired with post-freeze fixed-16 scoring (S2) and \textbf{constrained REML crossed $\text{Block}\times\text{Model}$ random effects (CRE)} sensitivity ($\hat{\sigma}_b^2,\hat{\sigma}_m^2\ge 0$, Satterthwaite $df$; App.~\ref{app:governance}, \ref{app:study2}), and \textbf{unseen IPW Factual Gold ($n{=}281, N{=}1{,}648$)} with $N{=}1{,}728$ Manski bounds (S1). Study~1's $n{=}361$ frame stratifies $N{=}1{,}728$ passages into \textbf{\texttt{H1}} (\texttt{V4}-accepted, $n{=}120$; \texttt{V1}--\texttt{V3} in App.~\ref{app:verifier}), \textbf{\texttt{H2}} (\texttt{V4}-rejected, judge-clean, $N{=}146$), and \textbf{\texttt{H3}} (\texttt{V4}-rejected, judge-flawed, $n{=}95$). Since 80 \texttt{H2} rows (all passing \texttt{V3}) were prior-inspected for \texttt{V4\_arth}, reweighting 66 unseen \texttt{H2} rows violates MAR; we quarantine those 80 rows ($n{=}281, N{=}1{,}648$; Kish $\text{ESS}_{\text{FAR}}=\SoneKishESSFAR$, $\text{ESS}_{\text{FRR}}=\SoneKishESSFRR$) and report Manski + all-361 IPW in App.~\ref{app:verifier}. Across 1,046 passages (S1 cal.\ $n{=}133$ [$\kappa{=}0.218$], S1 $n{=}361$ [$\kappa{=}\GoldSoneDualKappa$], S2C $n{=}192$ [$\kappa{=}\GoldStwoCDualKappa$], S3 $n{=}360$ [$\kappa{=}\GoldSthreeDualKappa$]), our \textbf{author-adjudicated dual-LLM reference gold} (table-score, scope, and directional rubric) merges 2,092 receipted 512-tok non-self CoT passes with 705 author reviews (400 disagreement + 193 missing-score + 112 unanimous-audit; 274 factual-label changes among unanimous LLM votes across all three routes) and 341 retained unanimous agreements (6 blank human sheets uncompleted). Cutoffs ($\tau$) lock on calibration ($n{=}133$, App.~\ref{app:verifier}):
 \begin{itemize}
-    \item \textbf{Rung 1 (\texttt{L1\_preserve}, 3 rows):} Short prose preservation where the draft already states both target scores (\texttt{BM25} and \texttt{BM25 + RM3}) on the target panel against 2 target rows plus 1 active decoy BM25 row.
-    \item \textbf{Rung 2 (\texttt{L2\_lookup\_8row}, 8 rows):} Placeholder completion where the draft replaces both scores with \texttt{<BM25\_SCORE>} and \texttt{<RERANK\_SCORE>} against an 8-row log containing 3 target-panel rows (including \texttt{BM25 + TF--IDF}), 3 active decoy-panel rows, 1 target-panel \texttt{split=dev} row, and 1 background-panel BM25 row.
-    \item \textbf{Rung 3 (\texttt{L3\_correct\_16row}, 16 rows):} Stale-draft correction where the draft states stale scores from the active decoy panel (near in $\{C, D\}$, far in $\{A, B\}$) alongside a 16-row ablation log containing 3 target-panel rows, 3 active decoy-panel rows, 3 one-letter homograph-panel rows (e.g., \texttt{DZUL} vs.\ \texttt{DZUM}), 3 target-panel \texttt{split=dev} rows, 3 background-panel rows, and 1 secondary distractor row.
+    \item \textbf{Deterministic Gates (\texttt{V0}, \texttt{V4}, \texttt{V4\_arth}, \texttt{V5\_schema}):} Token set-membership (\texttt{V0}), frozen scope gate (\texttt{V4}), \texttt{H2}-tuned \texttt{V4\_arth}, and declarative \textbf{\texttt{V5\_schema}} via \texttt{TableSchema} without dataset regexes in base mode (\texttt{pre\_audit\_locked=True}; no pre-audit frozen snapshot; App.~\ref{app:verifier}).
+    \item \textbf{Scoped \texttt{MiniCheck}:} \texttt{MiniCheck-\allowbreak DeBERTa-\allowbreak v3-\allowbreak Large}~\citep{tang2024minicheck} (\texttt{rev.\ 2f2d01a54fa0}, 512-tok) linearized ($\tau{=}0.50$) and \textbf{Scoped + Decontextualized} ($\tau{=}0.234$ locked on $n{=}133$).
+    \item \textbf{Judges, \texttt{PoLL}, \texttt{CoT}, and \texttt{PoT-Verifier}:} Non-self 384-tok JSON \texttt{LLM-Verifier} (12-pair), 3-family \texttt{PoLL}~\citep{verga2024poll}, cached \texttt{LLM-Judge-A}, 768-tok \textbf{\texttt{CoT}}, and fail-closed subprocess 768-tok \textbf{\texttt{PoT-Verifier}} (\texttt{python -I -B}, 2s).
 \end{itemize}
-Within each rung, we cross Decoy Proximity (Far in $A, B$ vs.\ Near in $C, D$) with Provenance Citation (unconstrained prose in $A, C$ vs.\ appending \emph{``Append the exact supporting result ID in square brackets immediately after each numeric score (for example, 0.612 [R-012345ABCD]), not grouped at the end of the sentence.''} in $B, D$).
 
-\subsection{Four Independent Open-Weights LLM Families and Isolation Gate}
-All 4,608 primary revisions (1,728 \texttt{train\_dev}, 1,152 \texttt{calibration\_val}, 1,728 \texttt{sealed\_heldout}) are generated by four independent open-weights instruction-tuned LLM families from four distinct organizations under deterministic greedy decoding (\texttt{temperature=0.0}, \texttt{top\_p=1.0}, \texttt{top\_k=1}, \texttt{seed=42}, \texttt{max\_tokens=220} for revisions and \texttt{320} for blind judge adjudication, \texttt{cache\_prompt=False} for strict per-trial statelessness) via local \texttt{llama-server} (\texttt{llama.cpp b12602}~\cite{gerganov2023llamacpp}, Vulkan backend on an NVIDIA GeForce RTX 4050 GPU, 2 concurrent slots, 4,096 context window, Flash Attention enabled):
-\begin{enumerate}
-    \item \texttt{qwen2.5-7b}: Alibaba \texttt{Qwen/Qwen2.5-7B-Instruct} (7.62B, Q4\_K\_M, Apache-2.0)~\cite{qwen2024qwen25}.
-    \item \texttt{llama3.1-8b}: Meta \texttt{meta-llama/Llama-3.1-8B-Instruct} (8.03B, Q4\_K\_M, Llama 3.1 Community License)~\cite{dubey2024llama3}.
-    \item \texttt{mistral-7b}: Mistral AI \texttt{mistralai/Mistral-7B-Instruct-v0.3} (7.25B, Q4\_K\_M, Apache-2.0)~\cite{jiang2023mistral7b}.
-    \item \texttt{phi4-mini}: Microsoft \texttt{microsoft/Phi-4-mini-instruct} (3.84B, Q4\_K\_M, MIT)~\cite{abouelenin2025phi4mini}.
-\end{enumerate}
-Each server executes inside a clean temporary \texttt{HOME}/\texttt{USERPROFILE} verified free of host agent files, checks its GGUF SHA-256 digest before serving (Appendix Table~\ref{tab:models}), and asserts \texttt{input\_tokens} $\le 1{,}600$ (empirical maximum across all 4,608 runs: 1,166 tokens), single-turn completion (\texttt{agent\_messages = 1}), clean HTTP completion without runtime errors, and zero PII leaks.
+\section{Results}
+\label{sec:results}
 
-\subsection{Condition-Blind Scoring, Pure Cross-Family Adjudication, and Inference}
-Before scoring, \texttt{strip\_ids()} removes bracketed, parenthetical, multi-ID, and source-log citation tags (\texttt{[R-...]}, \texttt{[R-..., R-...]}, \texttt{(R-...)}) and normalizes pre-punctuation whitespace identically across $A$--$D$. On blinded prose, a sentence- and clause-scoped deterministic parser (\texttt{grade.py}, 38/38 unit tests in \texttt{test\_grade.py} and 5/5 in \texttt{test\_contracts.py}) classifies each target claim (\texttt{BM25} and \texttt{BM25 + RM3}) into five mutually exclusive labels: \texttt{correct} (all five scope fields plus display-precision score match target), \texttt{misattributed} (value matches a non-target row in \texttt{sources} or carries wrong scope coordinates), \texttt{other\_error} (value absent from \texttt{sources}), \texttt{ambiguous} (missing required scope fields such as \texttt{split} or conflicting target values), or \texttt{omitted}. Passage-level rules additionally flag \texttt{contradictory\_qualitative\_comparison} and unsupported numeric \texttt{additions} (with parenthetical panel-size mentions scoped locally to the nearest preceding panel code in the same sentence).
+\IfFileExists{generated_v4/study3-contrasts.tex}{%
+\begin{table*}[t]
+\centering
+\caption{Study~3 ($B{=}30$, 6 \texttt{CQADupStack} subforums) non-correct target claims (120 revisions and 240 claims per arm; \texttt{label != "correct"}; partitions and $+42.50$~pp wrong-value jump in \S\ref{sec:res-escalation}): Wave~1 primary paired-$t_{29}$/sign-flip ($m{=}1$; $2^6$ domain) vs.\ Wave~2 ($m{=}3$ Holm, raw [Holm] domain $p$) and CRE sensitivity. Draft Seed = supplied-draft retention ($0.00\%$ placeholder; W2 deltas $+20.83$/$+35.00$); $^\dagger$Wave~1 frozen secondary contrast matches \texttt{bg1} in both arms (134/240 vs.\ 5/240 = \SthreeSeedKeptPP~pp, $t_{29}$ CI \SthreeSeedKeptCI, Holm $p{=}2{\times}10^{-5}$).}
+\label{tab:s3-contrasts}
+\tabmain
+\setlength{\tabcolsep}{2.5pt}
+\input{generated_v4/study3-contrasts}
+\par\smallskip
+\begin{minipage}{\textwidth}\raggedright
+The out-of-table values were tested in a later wave. In 19/30 blocks, both stale scores crossed to the opposite side of their respective targets. The 20-point difference therefore combines changes in table membership, score values, and execution wave.
+\end{minipage}
+\end{table*}
+}{}
 
-Every passage in \texttt{calibration\_val} (1,152 passages) and \texttt{sealed\_heldout} (1,728 passages) is independently adjudicated by a pure cross-family 7B/8B neural judge (\texttt{llama3.1-8b} adjudicates \texttt{qwen2.5-7b}; \texttt{qwen2.5-7b} adjudicates \texttt{llama3.1-8b}, \texttt{mistral-7b}, and \texttt{phi4-mini}) prompted with a claims-list extraction schema over strictly blinded prose with zero parser overrides and zero \texttt{target\_panel} hints. Blinding integrity is audited by five-fold block-grouped out-of-fold (\texttt{GroupKFold}) surface and word+character TF--IDF classifiers implemented in \texttt{scikit-learn}~\cite{pedregosa2011sklearn}.
+\begin{table*}[t]
+\centering
+\caption{Study~1 $2\times 2$ factorial contrasts ($B=36$ blocks, $G=6$ BEIR benchmarks; Holm $p$ adjusts the 16-test parser-misattribution sign-flip family; any-error and judge 16-test families in Appendix Tables~\ref{tab:secondary-contrasts}--\ref{tab:secondary-judge}).}
+\label{tab:contrasts}
+\tabmain
+\setlength{\tabcolsep}{3.6pt}
+\input{generated_v4/study1-contrasts-lineage}
+\end{table*}
 
-Pre-locked confirmatory inference evaluates the 16 block-paired primary misattribution contrasts ($C - A$, $D - C$, $B - A$, and $(D - C) - (B - A)$ overall and per rung) over the 36 complete \texttt{sealed\_heldout} blocks via primary finite-cluster $t_{35}$ 95\% CIs with empirical design effects (DEFF)~\cite{cameron2015cluster}, harmonized unstratified 10,000-resample block bootstrap 95\% CIs, exact LCM-scaled integer Wilcoxon signed-rank tests~\cite{wilcoxon1945} (scale factor $1{,}200{,}000$, eliminating floating-point tie rounding on 1/24 and 1/6 block fractions), 10,000-resample sign-flip permutation tests, Holm--Bonferroni family-wise adjustment~\cite{holm1979}, Benjamini--Hochberg FDR $q$-values~\cite{benjamini1995fdr}, paired Wilson--Newcombe intervals~\cite{newcombe1998paired}, and effect-/reference-coded cluster-robust binomial logistic GLMs (ridge stabilizer $\lambda = 10^{-4}$, finite-cluster $t_{35}$, plus joint \texttt{Rung} $\times$ \texttt{Family} Wald $F$-test), together with pre-locked secondary \texttt{any\_error} and pure-judge \texttt{misattributed} contrasts. Post-audit diagnostic and sensitivity additions (executed strictly on immutable raw outputs and logged in \texttt{heldout-v2-lock.json}) add pure-judge \texttt{any\_error} contrasts, \texttt{BM25}-only vs.\ \texttt{BM25 + RM3}-only disaggregation, exploratory L3 decoy-sign $\times$ proximity stratification and row-position/baseline-BM25-adjusted CR1 GLM, and pooled \texttt{any\_error}, dataset fixed-effects, and \texttt{target\_row\_pos\_norm} GLMs (7/7 unit tests passing in \texttt{test\_analyze\_stats.py}).
+\subsection{Escalation, Stale-Draft Constructions, and Descriptive Slot Profile}
+\label{sec:res-escalation}
+In Study~1 (Table~\ref{tab:s1-rungs}, Figure~\ref{fig:overview}a), the classifier's misattribution rate rises from 3.39\% at L1 to 9.38\% at L2 and 35.42\% at L3. It records 555 misattributions among \SoneFailedClaimsTotal{} non-correct claims. Of these 555, 542 contain a different displayed value and 13 contain the correct target value under a scope error. A separate literal comparison includes ambiguous claims too. Among \SoneDifferentValueCount{} extracted three-decimal values different from the target, \SoneOtherRowCount{} match another displayed row and five fall outside the log (Table~\ref{tab:s1-denom}).
 
-\subsection{Six-Tier Progressive Verifier Arena and Closed-World 16-Vector L3 Red-Team Suite}
-We compare six progressive verifiers end-to-end on 100\% of raw held-out passages (fail-closed, zero exclusions) under both non-circular pure cross-family 7B/8B judge truth and deterministic passage consistency, plus a post-audit closed-world end-to-end raw-prose 16-vector counterfactual suite instantiated strictly against real 16-row L3 logs on \texttt{sealed\_heldout} ($B = 36$ blocks, 576 passages parsed directly through \texttt{grade.py} with zero dictionary bypass; 3 positive controls \texttt{A01}, \texttt{A02} 45-word verbose, \texttt{A16} exact 4-decimal; 13 attacks \texttt{A03}--\texttt{A15}; 12/12 unit tests passing in \texttt{test\_verifier.py}):
-\begin{enumerate}
-    \item \textbf{\texttt{V1} (\texttt{V1\_numeric}):} Accepts if the score matches any shown row at display precision.
-    \item \textbf{\texttt{V2} (\texttt{V2\_fields\_only}):} Accepts if the score and all five scope fields match any shown row (unanchored).
-    \item \textbf{\texttt{V3} (\texttt{V3\_panel\_anchor\_only}):} Adds panel-only anchoring (\texttt{claim.panel == row.panel == target\_panel}) and reporting precision ($p_{\text{claim}} \ge p_{\text{row}}$), isolating vulnerability to same-panel \texttt{dev}-split (\texttt{A13}) and structured-claim \texttt{BM25 + TF--IDF} (\texttt{A14}) copies.
-    \item \textbf{\texttt{V4} (\texttt{V4\_full\_scope\_passage\_gate}, primary deterministic gate):} Enforces full authoritative target scope (\texttt{dataset}, \texttt{split="test"}, \texttt{panel}, \texttt{metric}, allowed target methods) with exact decimal agreement ($v_{\text{claim}} = v_{\text{row}}$) and precision check ($p_{\text{claim}} \ge p_{\text{row}}$) plus passage-level fail-closed rejection of omissions, ambiguities, contradictory qualitative comparisons (\texttt{A15}), and unsupported numeric additions.
-    \item \textbf{\texttt{V5} (\texttt{V5\_calibrated\_logistic}, claim-only ML baseline):} L2 logistic regression~\cite{pedregosa2011sklearn} (6-fold grouped CV over $C \in \{0.1, 0.5, 1, 2, 5, 10, 20\}$) trained strictly on \texttt{train\_dev} over 10 full-rank symmetric full-scope features (including length-invariant \texttt{row\_token\_coverage}), calibrated via maximum-margin midpoint $\tau^*$ on \texttt{calibration\_val} and serialized as pure JSON weights.
-    \item \textbf{\texttt{V5 + Passage Gate} (post-audit symmetric ML ablation):} Combines \texttt{V5}'s learned claim scorer with the exact same passage-level gate used by \texttt{V4}, isolating whether passage-level gains come from learned weights versus semantic passage gating.
-\end{enumerate}
+In Study~2A ($B{=}12$; Tables~\ref{tab:s2-grid}, \ref{tab:s2-contrasts}, \ref{tab:s2-16r-slice}), the frozen display-scoped \emph{Stale $-$ Placeholder} swap contrast is \StwoOrigStaleVsPhPP~pp ($t_{11}$ CI $[+3.23,+21.07]$, perm.\ $p{=}0.019$, Holm $p{=}\StwoOrigStaleVsPhHolmP$, dom.\ $p{=}0.0625$; 3/8-row stale swaps 2/96, 25/96 vs.\ fixed-16 10/96, 33/96). Post-freeze fixed-16 scoring gives $+17.71$~pp pooled ($+18.75$~pp on 16-row; 0/864 unseen non-seed coincidences; \texttt{bg1} kept 8.33\%$\to$27.08\%--32.29\%), but is inconclusive under family-adjusted CRE Holm sensitivity (swap CI \StwoStaleVsPhSwapCRECI, raw $p{=}\StwoStaleVsPhSwapCREP$, Holm $p{=}0.10$; any-error raw $p{=}\StwoStaleVsPhErrCREP$, Holm $p{=}0.057$) with prompt variation, motivating Study~3.
 
-\input{generated/results}
+\textbf{Study~3, Wave~1.} Each of the 30 blocks contributed two target claims per model and draft condition (Figure~\ref{fig:overview}b, Table~\ref{tab:s3-contrasts}). Replacing placeholders with stale in-table scores increased non-correct claims from 57/240 (36 swaps, 16 ambiguous, 5 omitted) to 162/240 (138 swaps, 19 ambiguous, 5 omitted). The prespecified paired-block difference was \textbf{\SthreeInMinusPhPP~pp} (95\% CI \SthreePrimaryBlockCI). Descriptively, 39/120 placeholder passages and 91/120 stale-draft passages had at least one non-correct target claim. Wrong-value substitutions accounted for \SthreeWoneWrongValPP~pp of the increase (95\% CI \SthreeWoneWrongValCI). The reported score matched the distractor used to seed the stale draft in 5/240 placeholder claims and 134/240 stale-draft claims.
 
-\section{Discussion and Threat Model}
+\textbf{Wave~2 ($m{=}3$).} With synthetic out-of-table scores, 114/240 target claims were non-correct (\SthreeOotErrPct). Of 45 misattributions, 43 used a different table value and two reported the target value under the wrong scope. Another 48 claims gave an out-of-log value (at least 46 repeated the synthetic draft score), 15 were ambiguous, and six omitted the score. The non-correct rate was \SthreeOotMinusPhPP~pp above \emph{Placeholder} and \SthreeInMinusOotPP~pp below \emph{In-Table Stale} (Table~\ref{tab:s3-contrasts}). Among 12 blocks with both synthetic values in range, the corresponding gaps were \SthreeInRangeOotMinusPhPP{} and \SthreeInRangeInMinusOotPP~pp (CRE $p{=}0.030$ and $0.066$).
+
+\textbf{Between-block slot profile.} Across 10 distinct blocks/slot, placeholder non-correctness is descriptively \textbf{\SthreePhRowThirteenMinusZeroPP~pp} higher at \texttt{Row~13} (\SthreePhRowThirteenPct, 29/80) and \textbf{\SthreePhRowSixMinusZeroPP~pp} higher at \texttt{Row~6} (\SthreePhRowSixPct, 26/80) than \texttt{Row~0} (\SthreePhRowZeroPct, 2/80; $\SthreePhRowJumpRatio$, Kruskal $\peq{\SthreePhRowKruskalP}$), vs.\ 65.00\% \emph{In-Table} at \texttt{Row~0} (causal depth needs within-table rotation).
+
+\begin{table*}[t]
+\centering
+\caption{Study~2 contrasts ($G=6$ \texttt{CQADupStack} subforums): 2A ($B=12$, fixed-16 reference universe) Swap / Any-Error and 2B ($B=24$) proximity/sign tests (NH = non-harm, TOST = $\pm 5.0$~pp, perm.\ = \texttt{RM3} permutation $p$; App.~\ref{app:study2}).}
+\label{tab:s2-contrasts}
+\tabmain
+\setlength{\tabcolsep}{2.5pt}
+\input{generated_v4/study2-contrasts}
+\end{table*}
+
+\begin{table*}[!t]
+\centering
+\caption{Full-passage verification against released author-adjudicated dual-LLM reference gold (FAR / FRR \%) on S1 cal.\ ($n=133$), unseen S1 ($n=281, N=1{,}648$), S2C ($n=192$), and S3 ($n=360$; $^\dagger$tuned on 80 quarantined \texttt{H2} rows; paired uncertainty in Tables~\ref{tab:ver-dominance}--\ref{tab:ver-paired}).}
+\label{tab:verifiers}
+\tabmain
+\setlength{\tabcolsep}{0pt}
+\input{generated_v4/verifier-external-arena}
+\end{table*}
+
+\subsection{Decoy Proximity Non-Harm, Cue Sign, and Inline Row-ID Detachment}
+\label{sec:res-proximity}
+In Study~1 (Tables~\ref{tab:s1-rungs}, \ref{tab:contrasts}), independent Near/Far permutations co-vary target depth (at L3, $C-A=-19.17$~pp when Near is shallower on $B{=}15$ vs.\ $-4.41$~pp when deeper on $B{=}17$). Fixing row order and seeds within-block, Study~2B ($B{=}24$; Table~\ref{tab:s2-contrasts}) gives $\text{Near}-\text{Far}={}$\StwoNearMinusFarPP~pp (frozen paired $t_{23}$ CI \StwoNearMinusFarCI, upper-margin $+5$~pp $p{=}\StwoNearMinusFarNonHarmP$, $\pm5$~pp TOST $p{=}\StwoNearMinusFarTOSTP$; CRE sensitivity CI $[-6.83,+2.66]$, corresponding $p{=}0.0019$ and $0.113$), with no detectable sign effect (\StwoSignPosMinusNegPP~pp, CI \StwoSignPosMinusNegCI; \StwoRMThreeOppSignPP~pp on $B{=}16$ opposite-sign \texttt{RM3}); S3 \emph{Placeholder} Near/Far shares are 3.33\% vs.\ 3.33\% across 23.75\% non-correct claims (2.50\% vs.\ 2.92\% of 15.00\% fresh swaps; med.\ $|\Delta\text{BM25}|=0.127$ vs.\ $0.121$). In S1, 10-hex \texttt{[R-XXXXXXXXXX]} tags yield no detectable swap cut ($D-C=+0.58$~pp, $B-A=-2.08$~pp, Holm $p{=}1.00$), raise non-correctness (\texttt{any\_error} $\text{OR}{=}1.36, p{=}0.0016$, $455\to 547$/1,728: ambiguities $157\to 245$, omissions $11\to 30$; judge $D-C$ Wilcoxon~\citep{wilcoxon1945} $p{=}0.0038$), incur 42.76\% (505/1,181) strict ID FR, and place a target ID \textbf{beside a different numerical value in \SonePtrAdjClaims{} (\SonePtrAdjSwapClaimPct) of cited-arm misattributions with a different displayed score} (\SonePtrAdjPassages{} passages). Counting a target ID anywhere in the passage gives \SonePtrPassWideClaims{} claims (Fig.~\ref{fig:walkthrough}c). Study~2C descriptively gives \StwoGreedyMisPct\ (11/192) greedy vs.\ \StwoStochMisPct\ (24/576; seeds 13, 8, 3/192) stochastic swaps at \texttt{temp=0.7} ($+1.56$~pp, CI $[-6.10,+9.22]$, TOST $p{=}0.172$; within-prompt SD \StwoStochWithinSD/\StwoStochWithinSDddofOne~pp).
+
+\subsection{Unseen Full-Passage Verifier Arena}
+\label{sec:res-verifier}
+Table~\ref{tab:verifiers} and Figure~\ref{fig:overview}c score agreement against author-adjudicated dual-LLM gold on unseen S1 ($n{=}281, N{=}1{,}648$), S2C ($n{=}192$), and S3 ($n{=}360$):
+\begin{itemize}
+    \item \textbf{\texttt{V0} and \texttt{MiniCheck} joint rescue:} \texttt{V0} accepts 82.04\%--\StwoMMVzeroFARAll\ of flawed passages. On 24-row S2C, linearized premises reach med.\ $759.5$ tok ($192/192 > 512$), giving \textbf{\MCDefStwoCFRRAll} (114/114) FRR at $\tau{=}0.50$. Scoping+decontextualization alone at $\tau{=}0.50$ (med.\ $400.0$ tok) stays at \MCStwoCScHalfFRR\ FRR (\MCStwoCScHalfFAR\ FAR), and $\tau{=}0.234$ on linearized stays at \MCStwoCLinCalScFRR\ FRR (\MCStwoCLinCalScFAR\ FAR); \emph{combining} both cuts FRR to \textbf{\MCScopedStwoCFRRAll} (21/114) at \MCScopedStwoCFARAll\ FAR (Table~\ref{tab:mc-2x2}).
+    \item \textbf{Judges, \texttt{PoLL}, \texttt{CoT}, and \texttt{PoT}:} 12-pair 384-tok JSON \texttt{LLM-Verifier} hits \LLMVerBalUnseenPSFAR/\LLMVerBalUnseenPSFRR\ on S1 (\texttt{PoLL}: \PoLLUnseenPSFAR/\PoLLUnseenPSFRR); 768-tok \textbf{\texttt{CoT}} (99.90\% parse ok) still rationalizes swaps (\LLMVerCoTStwoCFARAll--\LLMVerCoTUnseenPSFAR\ FAR). Fail-closed \textbf{\texttt{PoT-Verifier}} (94.74\% exec ok; S2C 20.31\% fail solely from \texttt{Mistral-7B} 81.25\%) cuts FAR to \textbf{\PoTVerUnseenPSFAR/\PoTVerUnseenPSFRR} (S1) and \textbf{\PoTVerSthreeFAR/\PoTVerSthreeFRR} (S3; S2C \PoTVerStwoCFARAll/\PoTVerStwoCFRRAll; App.~\ref{app:verifier}).
+    \item \textbf{\texttt{H2} quarantine, dominance, uncertainty, and \texttt{V5\_schema}:} Quarantining 80 inspected \texttt{H2} rows shows \texttt{V4\_arth} rescued 11/20 inspected vs.\ 0/23 unseen clean rejects (+1 \texttt{H1} FR; Table~\ref{tab:verifier-disagg}). Base \textbf{\texttt{V5\_schema}} hits \textbf{\VfiveUnseenPSFAR/\VfiveUnseenPSFRR} on unseen S1 (Manski \VfiveManskiFARBounds, all-361 \VfiveAllThreeSixtyOneFAR/\VfiveAllThreeSixtyOneFRR), \textbf{\VfiveStwoCFARAll/\VfiveStwoCFRRAll} on S2C, and \textbf{\VfiveSthreeFAR/\VfiveSthreeFRR} on S3. Descriptively (Table~\ref{tab:ver-dominance}), \texttt{V5\_schema} dominates scoped \texttt{MiniCheck} ($\tau{=}0.50$ [S2C FAR tie], $0.234$), \texttt{CoT}, and \texttt{PoT}, while trading off against \texttt{V0}/\texttt{PoLL}, S2C 0-shot \texttt{LLM-Ver}, S2C linearized \texttt{MiniCheck}, and weighted-S1 \texttt{V4}/\texttt{V4\_arth}. Unweighted McNemar tests (Table~\ref{tab:ver-paired}) confirm large FAR drops vs.\ scoped calibrated \texttt{MiniCheck}, \texttt{CoT}, and \texttt{PoT} ($p{\le}0.0074$; block-clustered $p{<}0.05$), whereas vs.\ \texttt{V4}/\texttt{V4\_arth} gaps are small on S2C ($p{\ge}0.34$), S3 (1-item FAR, $p{=}1.00$), and S1 FAR ($p{\ge}0.11$; unweighted S1 FRR $p{=}0.052$ vs.\ \texttt{V4}, $p{=}0.027$ vs.\ \texttt{V4\_arth}, while Table~\ref{tab:verifiers}'s S1 IPW favors \texttt{V4}/\texttt{V4\_arth} FRR), centering \texttt{V5\_schema}'s edge on schema generalization. On Study~3, \texttt{V5\_schema} falsely accepted 0/206 flawed passages and \texttt{V4} accepted 1/206. Both versions of the schema grammar accepted a sentence denying a score already stated correctly (Table~\ref{tab:v5-minimal-pairs}).
+\end{itemize}
+
+\section{Discussion and Conclusion}
 \label{sec:discussion}
-\paragraph{Architectural implications for AI manuscript pipelines.}
-Our findings explain why prompt-level provenance heuristics break down in realistic editorial workflows. When 3.8B--8.0B open-weights editors update stale drafts against 16-row ablation logs (L3), 29.5\% to 44.8\% of target claims are misattributed, 99.28\% of parser numeric errors (97.61\% under pure judge truth) are real source-table values copied from wrong rows, and targets seated deeper in the table suffer sharply elevated swap odds ($\text{OR} = 6.48$). Requiring inline \texttt{[R-...]} row IDs neither reduces misattribution nor protects provenance: it degrades total factual completeness in pooled post-audit regression ($\text{OR} = 1.36$, $p = 0.0016$, replicated by pure cross-family judges at $+6.25$ pp) while exposing strict adjacent-ID checking to bidirectional failures (2.95\% adjacent and 16.97\% passage-level target-ID misattributions; 42.76\% strict false rejection of accurate claims). By contrast, deterministic full-scope passage gating (\texttt{V4}) operates on unconstrained prose with zero training overhead, lowers non-circular pure-judge passage false acceptance from 61.83\% (\texttt{V1}) and 4.04\% (\texttt{V3}/claim-only \texttt{V5}) to 2.57\% (14/545, at an explicit 5.58\% to 12.34\% fail-closed FRR tradeoff), matches a symmetric \texttt{V5 + Passage Gate} ablation identically, and blocks 468/468 closed-world raw-prose L3 red-team attacks, echoing deterministic gating results in clinical reporting~\cite{nam2026vague} (arXiv preprint) and evidence-bound research governance~\cite{chen2025evibound} (arXiv preprint). In practice, high-stakes manuscript submission gates should deploy full \texttt{V4} (routing its fail-closed review queue to authors for rapid inspection), whereas high-throughput automated pipelines that intentionally synthesize derived deltas or multi-panel summaries may pair full-scope claim anchoring with explicit arithmetic delta checking rather than blanket addition rejection.
+In Study~3, at least one target claim was non-correct in 39/120 revisions when the draft contained placeholders and in 91/120 when it contained scores from other rows of the same table. Each passage had two target claims. In the prespecified comparison across 30 paired blocks, the share of non-correct claims rose from 57/240 to 162/240 (\SthreeInMinusPhPP{} percentage points, 95\% CI \SthreePrimaryBlockCI). Wave~2 changed both the stale scores and the timing of the runs. On 30 fresh TeX blocks, holding the stale draft fixed and displaying its values in one other row changed exact stale-token retention by \MembershipDiff{} percentage points (paired 95\% CI \MembershipCI; Appendix~\ref{app:extensions}).
 
-\paragraph{Adversarial threat model: fail-closed vs.\ fail-open verification boundaries.}
-Our closed-world end-to-end raw-prose 16-vector L3 red-team suite verifies clean tier separation across 13 known failure modes (\texttt{A03}--\texttt{A15}, including trailing-zero truncation \texttt{A12}, same-panel \texttt{dev}-split \texttt{A13}, and directional inversions \texttt{A15}) while maintaining 100.0\% recall on short, 45-word verbose, and exact four-decimal positive controls (\texttt{A01}, \texttt{A02}, \texttt{A16}). However, our threat model explicitly separates \textbf{fail-closed} from \textbf{fail-open} boundaries:
-\begin{itemize}
-    \item \textbf{Fail-closed boundaries (safe rejection routed to human review):} Unconstrained prose that omits explicit scope qualifiers or uses non-standard numeric clause phrasing (12.8\% ambiguous or omitted claims on held-out) triggers fail-closed rejection rather than silent pass-through, as do passages whose two target scores match yet carry deterministic addition or qualitative-comparison flags ($+80$ rejections relative to score-only judge truth).
-    \item \textbf{Fail-open evasion boundaries (outside deterministic regex coverage):} Five adversarial or natural-language classes can bypass \texttt{V4} silently: (i) upstream corruption of the authoritative target-scope manifest itself; (ii) qualitative contradictions expressed via passive voice, negation, or verbs outside \texttt{grade.py}'s active comparison lexicon (e.g., \emph{``was outperformed by''}, \emph{``did not outperform''}, \emph{``lagged behind''}, or semicolon-separated clauses); (iii) fabricated signed deltas or relative percentage changes directly followed by delta nouns (e.g., \emph{``12.5\% improvement''}, skipped by \texttt{delta\_values} without arithmetic checking, whereas phrasings without a matching delta noun such as \emph{``12.5\% higher''} fall through to \texttt{unsupported\_addition}); (iv) fabricated integer-only statistics (e.g., \emph{``won on 14 of 15 queries''}); and (v) accurate non-target rows from the same source table (such as \texttt{dev}-split or \texttt{BM25 + TF--IDF} rows) appended verbatim alongside accurate target claims, because \texttt{support\_addition()} validates extra numbers against all shown \texttt{sources}. Closing these fail-open linguistic boundaries requires pairing deterministic scope checks with arithmetic delta verification and semantic NLI/entailment checks.
-\end{itemize}
+The designated distractor value appeared in 5/240 target claims with placeholders and 134/240 when supplied in the draft. Study~2B found no comparable increase when a distractor moved closer. In Study~1, inline row IDs gave no detectable reduction in swaps. The designs and endpoints differed across studies.
 
-\section{Conclusion}
-\label{sec:conclusion}
-\input{generated/conclusion}
+Direct lookup recovered all 60 unique target scores, making it a natural way to fill these fixed templates. Generated interpretations still need checking: the schema gate accepted a sentence denying the BM25 score it had just reported. Adding Bespoke-MiniCheck caught all 12 false mutations missed by the gate, but also rejected five of 154 valid Study~3 passages, up from one with the gate alone (Appendix~\ref{app:extensions}).
 
-\section{Limitations}
+\clearpage
+\section*{Limitations}
 \label{sec:limitations}
-Several methodological and scope limitations bound the generality of our conclusions:
 \begin{enumerate}
-    \item \textbf{Model scale, quantization, and greedy decoding:} Our four evaluated LLMs span 3.84B to 8.03B parameters quantized to Q4\_K\_M to guarantee local, zero-drift, single-GPU reproducibility without opaque cloud API drift. Frontier 70B+ open or proprietary models may exhibit lower baseline L3 error rates, and greedy decoding (\texttt{temperature=0.0}) leaves within-prompt sampling variance unmeasured. Extending this locked harness to larger models and multi-sample decoding is an important next step.
-    \item \textbf{High-entropy citation syntax:} Our citation intervention used machine-generated hexadecimal row IDs (\texttt{[R-XXXXXXXXXX]}) representative of automated experiment-tracking ledgers. Shorter human-readable symbolic tags (e.g., \texttt{[R1]} or semantic slugs) might impose lower cognitive overhead and a smaller completeness penalty, though bidirectional ID-binding failure remains structural whenever IDs are checked independently of numeric scope.
-    \item \textbf{Cross-family judge allocation and absence of human-expert annotation:} Because two open-weights 7B/8B judges were budgeted locally, \texttt{qwen2.5-7b} adjudicated three model families (75\% of held-out passages) while \texttt{llama3.1-8b} adjudicated \texttt{qwen2.5-7b} (25\%), our 120-claim audit slice compares parser versus cross-family neural judge rather than human IR-expert annotators, and our archived 80-passage incremental \texttt{V4} rejection audit (\nolinkurl{evidence/sealed_heldout-v4-incremental-80-audit.csv}) represents a single-pass author adjudication rather than a multi-annotator benchmark. Adding multi-annotator human gold labels and balanced multi-judge panels would further strengthen adjudication validity.
-    \item \textbf{Deterministic regex parser boundaries and verifier baselines:} Both \texttt{grade.py} and \texttt{V4} rely on deterministic clause-scoped regex extraction tailored to structured scientific prose; as detailed in Section~\ref{sec:discussion}, free-form prose introduces both fail-closed rejections and fail-open evasion boundaries (passive/negated comparatives, unverified delta arithmetic, and non-target in-table additions). Additionally, our verifier arena benchmarks progressive deterministic tiers against an in-domain calibrated logistic baseline (\texttt{V5} and \texttt{V5 + Passage Gate}, whose learned claim rule collapses algebraically to \texttt{V4}) rather than external pretrained NLI or LLM-based fact-checkers (such as \texttt{MiniCheck}~\cite{tang2024minicheck} or zero-shot frontier models), which remain valuable complementary comparisons.
-    \item \textbf{Shared official \texttt{dev.tsv} pools and IR domain scope:} While test-split queries obey strict 0\% cross-split and cross-block target-panel disjointness, official BEIR \texttt{dev.tsv} distractor pools on NFCorpus, FiQA, and Quora are shared across splits as distractor-only context (and SciFact, ArguAna, and SCIDOCS use disjoint simulated \texttt{dev} pools), and Quora test queries are subsampled lexicographically to 1,000/10,000. Finally, all six datasets come from information retrieval; auditing real-value swaps in clinical trials, genomics benchmarks, and econometric tables remains open future work.
-    \item \textbf{Local SHA-256 lock, prior prototype, and post-audit amendments:} Our cryptographic lock is a self-hosted local SHA-256 manifest rather than a third-party timestamped registry (such as OSF or AsPredicted), an earlier smaller-model prototype (2.6B--3.8B, $m=25$, TREC-COVID~\cite{voorhees2021treccovid}) executed held-out evaluation prior to redesigning this primary study (logged in \texttt{decisions.tsv}), and deterministic parser/analyzer/verifier bugs plus post-audit diagnostic analyses discovered during independent review were incorporated post-inference (logged transparently with original and amended hashes in \texttt{heldout-v2-lock.json} while leaving all 4,608 raw LLM revisions and 2,880 judge outputs immutable).
+    \item \textbf{Slot-structured scope, typed lookup baseline, and \texttt{CQADupStack} corpus structure:} To permit exact deterministic ground-truth attribution and zero-overlap query partitioning, all three studies evaluate 1-to-2 sentence slot-structured IR Results revisions (Figure~\ref{fig:walkthrough}) over derived scalar logs (zero raw query/document text shown to editor LLMs), and twelve of eighteen collections are StackExchange subforums from \texttt{BeIR/\allowbreak cqadupstack}~\citep{hoogeveen2015cqadupstack}. Because purely slot-structured templates admit a deterministic typed slot-patcher achieving 0/60 errors over Study~3's 60 unique target slots (\S\ref{sec:discussion}), these studies audit unconstrained LLM editing rather than recommending LLM rewriting for fixed templates; performance on free-form summaries spanning multiple paragraphs or heterogeneous tables remains unmeasured.
+    \item \textbf{Model scale and 4-bit quantization:} Single-GPU reproducibility (6~GB VRAM) bounded both editor models and local LLM verifiers (\texttt{LLM-Verifier}, \texttt{PoLL}, \texttt{CoT}, \texttt{PoT-Verifier}) to 3.84B--8.03B open-weight checkpoints quantized to \texttt{Q4\_K\_M} (where Study~3 placeholder non-correctness already spans 5.0\% on \texttt{Llama-3.1-8B} to 48.3\% on \texttt{Mistral-7B}). Whether larger 32B--70B+ full-precision or frontier reasoning models achieve lower baseline swap rates, stronger symbolic pointer adherence, or higher \texttt{PoT-Verifier} Python synthesis accuracy remains an open empirical question.
+    \item \textbf{Design boundaries, two-wave Study~3 confounding, and between-block slot allocation:} Study~1 permuted Near and Far row orders independently, Study~2A co-varied instruction phrasing and \texttt{bg1} visibility (CRE Holm $p{=}0.10$ swap, $0.057$ any-error), and Study~2B tested proximity under \texttt{bg1} stale drafts ($\pm5$~pp equivalence unresolved in the frozen paired test ($p{=}\StwoNearMinusFarTOSTP$) and CRE sensitivity ($p{=}0.113$)). In Study~3, Wave~1 (240 revisions; verbatim original local lock \texttt{freeze\_\allowbreak{}v5.\allowbreak{}json} [\texttt{a393b5ed}] + separate-session \texttt{review\_\allowbreak{}v5.\allowbreak{}json}, frozen primary paired-$t_{29}$/sign-flip test) established the confirmatory \emph{In-Table Stale $-$ Placeholder} contrast, whereas Wave~2 (120 revisions; gated by automated runner check \texttt{review\_\allowbreak{}v5\_\allowbreak{}ext.\allowbreak{}json}, not an independent pre-inference review, with post-inference manifest reconciliation) changed draft seed values (\SthreeOotSameSideCount/\SthreeOotSeedCount\ same-side vs.\ target; mean gap \SthreeInAbsGap\ vs.\ \SthreeOotAbsGap; 32/60 synthetic seeds outside 16-row $[\min,\max]$; $B{=}12$ in-range CRE $p{=}0.066$) and execution wave simultaneously alongside table membership. The supplementary paired substitution holds stale draft numbers fixed within a single run. It covers one subforum, uses three-query panels and counts exact tokens. Estimating a causal effect of row depth would require rotating the target within the same table.
+    \item \textbf{Author-adjudicated dual-LLM reference gold, rubric scope, and non-MAR \texttt{H2} quarantine:} Reference gold labels across all 1,046 audited items (Study~1 calibration $n=133$ [$\kappa=0.218$], Study~1 $n=361$ [$\kappa=\GoldSoneDualKappa$], Study~2C $n=192$ [$\kappa=\GoldStwoCDualKappa$], Study~3 $n=360$ [$\kappa=\GoldSthreeDualKappa$]) combine 2,092 non-truncated (\texttt{max\_tokens=512}), SHA-256-receipted blind non-self GGUF CoT rubric passes with 705 author item adjudications (400 disagreement + 193 missing-target-score + 112 additional unanimous-audit reviews; 274 factual-label changes among unanimous LLM factual votes across all three routes) plus 341 retained unanimous non-self model agreements (129 involving 3.84B \texttt{Phi-4-Mini}). The ledger includes an AI-assisted strict-label reconciliation on panel NUBN; individual human sign-off is undocumented. Six blank blinded two-annotator human replication sheets ($n=96$ S1, $n=96$ S2C, $n=144$ S3) ship uncompleted, so fine-grained verifier rankings (e.g., 1-item S3 gap between \texttt{V4} and \texttt{V5\_schema}) await independent blind human validation. Moreover, the tested rubric evaluates table-score accuracy, target scope, comparative direction, and extra-number accuracy rather than statistical significance; in a 2-item sensitivity check flipping the two unseen Study~1 passages that describe unquantified gains as ``significant'' (\texttt{X54a12781b55e74}, \texttt{X912f8dfde32f60}; Appendix~\ref{app:verifier}), weighted unseen Study~1 \texttt{V5\_schema} FAR shifts from 1.17\% to 1.83\% and FRR from 4.54\% to 4.08\%. Because all 80 prior-inspected held-out \texttt{H2} rows satisfy \texttt{V3} panel anchoring vs.\ 0/66 unseen \texttt{H2} rows, headline Study~1 verification targets the $N=1{,}648$ strictly unseen subpopulation ($\text{ESS}_{\text{FAR}}=\SoneKishESSFAR$, weights up to \SoneMaxIPWWeight; 242/281 unseen passages share 32 blocks with the 80 inspected rows with 0 exact stripped-prose matches, i.e., new passages within a partly shared table population) paired with worst-case Manski bounds over the 80 quarantined \texttt{H2} rows (Appendix~\ref{app:verifier}).
+    \item \textbf{Schema-bound gate provenance, lexical boundary, and local manifests:} Unlike Studies~1--3's pre-inference editor locks, \texttt{schema\_\allowbreak{}gate\_\allowbreak{}v5.\allowbreak{}py} was not cryptographically frozen in a separate pre-audit snapshot prior to verifier evaluation, so base mode (\texttt{pre\_audit\_locked=True}) is a reconstructed dev/calibration baseline rather than a timestamped pre-audit freeze. Moreover, \texttt{V5\_schema} requires a declarative \texttt{TableSchema} and tracked lexical comparative patterns; minimal-pair stress probing confirms 11/11 false acceptances on unmodeled anaphoric or idiomatic comparative summaries---including explicit-method ties/idioms (``BM25 and BM25 + RM3 tied.'', ``BM25 and BM25 + RM3 were indistinguishable.'', ``BM25 + RM3 came out on top.'', ``The reranker was the clear winner.'', ``The second score exceeds the first.''; Appendix Table~\ref{tab:v5-minimal-pairs})---under both base and extended-grammar modes. The same checker also accepts a sentence that explicitly denies the BM25 score in the preceding clause. Head-to-head execution of \citeposs{yang2026carelessly} 4B QA critic was precluded by gated weights (\texttt{HTTP 401}). All study lock manifests are SHA-256-pinned locally rather than deposited in an external timestamped registry.
 \end{enumerate}
 
-\section*{Data, Code, and Reproducibility Availability}
-The companion reproducibility archive (\texttt{reproducibility.zip}, released via \url{https://github.com/qwan30}) packages all 17 Python modules (including five unit test suites with 66 passing tests: \nolinkurl{test_contracts.py} [5], \nolinkurl{test_ir_baselines.py} [4], \nolinkurl{test_grade.py} [38], \nolinkurl{test_verifier.py} [12], and \nolinkurl{test_analyze_stats.py} [7]), along with \texttt{protocol\_v2.md}, \texttt{REPRODUCE.md}, \texttt{decisions.tsv}, the SHA-256 lock (\texttt{heldout-v2-lock.json}, matching 24/24 hashes bit-for-bit directly inside the archive with zero redaction), six-dataset BEIR retrieval outputs, the 96-block manifest, all 4,608 raw LLM revisions and 2,880 cross-family blind adjudications, the archived 80-passage \texttt{V4} incremental rejection audit (\nolinkurl{evidence/sealed_heldout-v4-incremental-80-audit.csv}), pure-JSON verifier weights, generated tables, figures, and LaTeX sources. Running \texttt{python} \texttt{analyze\_v2.py} \texttt{-{}-out} \texttt{tables\_v2\_replay} reproduces all 28 output files in \texttt{tables\_v2/} byte-for-byte without GPU hardware and without mutating canonical files; full inference reproduction requires downloading the four public GGUF checkpoints pinned by SHA-256 in Appendix Table~\ref{tab:models}.
+\section*{Ethics Statement}
+\label{sec:ethics}
+All six BEIR benchmarks and twelve \texttt{BeIR/\allowbreak cqadupstack} StackExchange subforums contain non-personal scientific abstracts, public arguments, financial forum posts, duplicate-question pairs, or technical QA threads: \texttt{SciFact} (CC BY 4.0 / ODC-By 1.0), \texttt{ArguAna} (CC BY 4.0), \texttt{SCIDOCS} (upstream AllenAI CC BY 4.0; \texttt{BeIR/scidocs} redistribution CC BY-SA 4.0), \texttt{CQADupStack} across all twelve subforums (\texttt{physics}, \texttt{stats}, \texttt{mathematica}, \texttt{tex}, \texttt{gis}, \texttt{programmers}, \texttt{android}, \texttt{english}, \texttt{gaming}, \texttt{unix}, \texttt{webmasters}, and \texttt{wordpress}; CC BY-SA 4.0), \texttt{NFCorpus} (Heidelberg StatNLP academic/non-commercial research terms), \texttt{FiQA} (WWW'18 public academic research release via BEIR~\citep{thakur2021}), and \texttt{Quora} (Quora public academic duplicate-question release via BEIR). No raw corpus or query texts are redistributed. All four \texttt{bartowski/*-GGUF} quantized checkpoints (\texttt{Qwen2.5-\allowbreak 7B-\allowbreak Instruct} and \texttt{Mistral-7B-\allowbreak Instruct-\allowbreak v0.3}: Apache-2.0; \texttt{Phi-4-\allowbreak Mini-\allowbreak Instruct} and \texttt{MiniCheck-\allowbreak DeBERTa-\allowbreak v3-\allowbreak Large} [\texttt{rev.\ 2f2d01a54fa0}]: MIT; \texttt{Meta-Llama-3.1-\allowbreak 8B-\allowbreak Instruct}: Meta Llama~3.1 Community License; ``Built with Llama'') and the original non-self dual-family rubric passes were executed 100\% locally via \texttt{llama.cpp b12602} and PyTorch with zero transmission of benchmark data to external commercial APIs. \CodeReleaseNote\ includes MIT-licensed code (\texttt{LICENSE}), complete dataset/quantizer attributions (\texttt{THIRD\_PARTY\_NOTICES.md}), pre-freeze snapshots, SHA-256 prompt-output receipts, blinded human audit sheets, and deterministic CPU replay scripts. AI assistants helped write code and manuscript text. Two separate Codex sessions also rated a blinded sample of Study~3 passages, and a third AI session adjudicated disagreements. These supplementary labels are identified separately in Appendix~\ref{app:extensions}.
 
-\section*{Ethics and Generative AI Disclosure}
-All six BEIR corpora (SciFact: CC BY 4.0 / ODC-By 1.0; ArguAna: CC BY 4.0; SCIDOCS: GPL-3.0; NFCorpus, FiQA, and Quora: public academic/non-commercial IR benchmarks distributed via BEIR~\cite{thakur2021}) and all four open-weights LLM checkpoints (Apache-2.0 for Qwen2.5-7B and Mistral-7B; MIT for Phi-4-Mini; Llama 3.1 Community License for Llama-3.1-8B) contain no personal, private, or clinical patient data. Regarding dual-use and over-reliance risks, while deterministic full-scope passage gates substantially reduce silent numerical swaps, automated verifiers should augment rather than replace human scholarly verification because upstream manifest corruption and fail-open linguistic edge cases still require author review. Generative AI coding and writing assistants helped implement the retrieval harness, verification scripts, and manuscript prose under direct human supervision; zero experimental data or artifacts were transmitted to external third-party commercial APIs, and every retrieval metric, unit test, SHA-256 lock, GPU revision, blind adjudication, and statistical calculation was executed locally on deterministic hardware and verified programmatically. Full scientific responsibility remains with the human authors.
-
-\bibliographystyle{plainnat}
-\bibliography{references}
+{\sloppy\bibliography{references}}
 
 \clearpage
 \appendix
-\section{Verifier Feature Matrix and Pinned Model Registry}
-\label{sec:appendix}
 
-Table~\ref{tab:coefs} lists the 10 full-rank symmetric features, \texttt{train\_dev} standard deviations across all 6,235 unique claim-row pairs (minimum SD $0.1972 \ge 0.15$, 0 duplicates, matrix rank 10/10), and learned L2 logistic weights for \texttt{V5\_calibrated\_logistic} ($C = 20$, 6-fold grouped CV margin $0.9507$, \texttt{calibration\_val} maximum-margin cutoff $\tau^* = 0.4616$, margin $0.8831$). Every positive feature carries a strictly positive weight ($+4.31$ to $+12.79$) and \texttt{scaled\_absolute\_distance} carries a strong negative weight ($-6.59$).
+\section{Pre-Freeze Governance, Two-Wave Study 3 Locks, and Amendment Replay}
+\label{app:governance}
+Across all three studies, raw GPU generations and SHA-256 prompt-to-output receipts are immutable and verified deterministically offline. Study~1's lock manifest (\texttt{evidence/\allowbreak{}heldout-v2-lock.\allowbreak{}json}) records both the 24 post-amendment digests and the 24 original pre-inference digests locked at \texttt{2026-11-21T18:11:31Z} prior to opening the held-out split (an earlier 2.6B--3.8B exploratory pilot including \texttt{TREC-COVID}~\citep{voorhees2020treccovid} preceded the Study~1 freeze). All 15 amended Study~1 files (5 Python source modules, 4 test suites including \texttt{test\_\allowbreak{}ir\_\allowbreak{}baselines.\allowbreak{}py}'s offline corpus skip guard, 1 protocol doc, and 5 pre-heldout JSON artifacts) are archived verbatim in \texttt{evidence/\allowbreak{}pre\_\allowbreak{}freeze\_\allowbreak{}snapshots/\allowbreak{}}, alongside 4,608 revision receipts and 2,880 legacy extraction-judge receipts in \texttt{evidence/\allowbreak{}receipts\_\allowbreak{}v2/\allowbreak{}} (all 4,608 editor digests, all 2,880 judge response digests, all 1,728 held-out judge prompt digests, and all 2,092 dual-LLM gold receipts match byte-for-byte; on 5 older calibration-split judge receipts [\texttt{X39481bdbaa2d38}, \texttt{Xb0182fe8144680}, \texttt{Xd571201be01f97}, \texttt{Xf97911af5dfccb}, \texttt{Xfbf9afb4aa1139}], pre-lock dev blinding hardening in \texttt{grade.\allowbreak{}py}---already identical between pre-freeze and active snapshots---stripped trailing \texttt{(result\_id:\ldots)} or bracketed notes relative to raw revisions, so their legacy \texttt{judge\_prompt\_sha256} hashes differ from the regenerated prompt builder). Running \texttt{python audit\_amendment\_impact.py} replays the archived pre-amendment code in a clean sandbox, confirming that all headline Study~1 escalation rates and factorial contrasts remain substantively invariant (Appendix Table~\ref{tab:amend-diff}). Study~2 enforced a strict pre-inference cryptographic freeze (\texttt{freeze\_\allowbreak{}v4.\allowbreak{}json}, locking the 5 Study~2 modules and pre-inference substrate artifacts alongside shared base modules pinned in \texttt{heldout-v2-lock.\allowbreak{}json}, with original scorer/analyzer snapshots plus historical \texttt{arena\_\allowbreak{}external\_\allowbreak{}v4.\allowbreak{}py} [\texttt{sha256: b6723eed...}] archived in \texttt{evidence/\allowbreak{}v4\_\allowbreak{}deconfounded/\allowbreak{}frozen\_\allowbreak{}code/\allowbreak{}} for verbatim sandbox replay) verified via \texttt{verify\_freeze.py} with real model-generated positive and negative pilot controls; post-freeze refactoring of \texttt{study2\_\allowbreak{}scorer\_\allowbreak{}v4.\allowbreak{}py} and \texttt{study2\_\allowbreak{}analyze\_\allowbreak{}v4.\allowbreak{}py} (removing legacy Study~1 dataset string-aliasing, wiring multi-metric comparative contradictions, and adding constrained REML crossed $\text{Block}\times\text{Model}$ random effects) produces $0/2{,}400$ Study~2 target-claim diffs across all 1,008 passages (\texttt{audit\_amendment\_impact.py}, Appendix Table~\ref{tab:amend-diff}). Study~3 separates Wave~1 pre-inference locking from Wave~2 automated integrity checking on its 30 zero-overlap held-out blocks under stateless greedy decoding (\texttt{temperature=0.0, seed=42}); note that \texttt{study3\_analyze.py} preserves the archived Wave~1 base output \texttt{study3\_\allowbreak{}analysis\_\allowbreak{}v5.\allowbreak{}json} if present while regenerating \texttt{study3\_\allowbreak{}analysis\_\allowbreak{}v5\_\allowbreak{}ext.\allowbreak{}json} (replaying Wave~1 via \texttt{frozen\_\allowbreak{}code/\allowbreak{}study3\_\allowbreak{}analyze.\allowbreak{}py} reproduces Wave~1 estimates identically apart from the historical status metadata documented in \texttt{wave1\_\allowbreak{}amendment\_\allowbreak{}v5.\allowbreak{}json}). \textbf{Wave~1} (\texttt{freeze\_\allowbreak{}v5.\allowbreak{}json}, verbatim original pre-inference SHA-256 \texttt{a393b5ed33bbb3a5...}, audited before held-out execution by separate-session \texttt{review\_\allowbreak{}v5.\allowbreak{}json}) locked the 240-revision 2-arm contrast (\emph{Placeholder} vs.\ \emph{In-Table Stale}; preflighted with a model-generated positive pilot and static negative scorer check \texttt{pilot-v5-neg-01}). A post-inference R4 packaging pass temporarily replaced the status label in three Wave~1 files (\texttt{study3\_\allowbreak{}protocol.\allowbreak{}md}, \texttt{human\_\allowbreak{}gold\_\allowbreak{}sampling\_\allowbreak{}manifest\_\allowbreak{}v5.\allowbreak{}json}, \texttt{frozen\_\allowbreak{}code/\allowbreak{}study3\_\allowbreak{}analyze.\allowbreak{}py}), yielding intermediate digest \texttt{779cc4fb...}; the release archive restores the verbatim original pre-inference Wave~1 lock (\texttt{a393b5ed...}), review, and all three payloads while preserving the full R4 status-edit history and three frozen-protocol errata (planning prior $\sigma_d{=}16.90$~pp, baseline-dependent 10-claim risk, and executed Wave~1 ordering seed \texttt{2026112499} reconstructing 240/240 pair submission-order receipts vs.\ prose \texttt{20261124}) separately in \texttt{wave1\_\allowbreak{}amendment\_\allowbreak{}v5.\allowbreak{}json}, with \texttt{heldout\_\allowbreak{}raw\_\allowbreak{}generations\_\allowbreak{}v5.\allowbreak{}json} (\texttt{32c1a766...}) and receipts unchanged byte-for-byte. \textbf{Wave~2} (\texttt{freeze\_\allowbreak{}v5\_\allowbreak{}ext.\allowbreak{}json}) added the 120-revision \emph{Out-of-Table Stale} extension (preflighted with model-generated positive and negative pilot controls) gated by an \emph{automated runner integrity check} emitted by \texttt{study3\_\allowbreak{}runner.\allowbreak{}py} (\texttt{write\_freeze\_ext}; \texttt{review\_\allowbreak{}v5\_\allowbreak{}ext.\allowbreak{}json}, explicitly flagged as an automated check rather than an independent third-party pre-inference review, and reconciled post-inference after restoring Wave~1's \texttt{frozen\_\allowbreak{}code/\allowbreak{}study3\_\allowbreak{}analyze.\allowbreak{}py} while keeping Wave~1 and Wave~2 raw generations byte-identical).
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
-\caption{Symmetric 10-feature representation, \texttt{train\_dev} standard deviations ($N=6{,}235$ unique claim-row pairs), and learned \texttt{V5\_calibrated\_logistic} weights.}
-\label{tab:coefs}
-\small
-\resizebox{\linewidth}{!}{\input{generated/coefficients-table}}
-\end{table}
+\caption{Clean-room replay (\texttt{audit\_amendment\_impact.py}) comparing pre-amendment / pre-freeze scorers against active scorers across all 1,728 Study~1 ($N=3{,}456$ claims) and 1,008 Study~2 ($N=2{,}400$ claims) raw GPU held-out revisions.}
+\label{tab:amend-diff}
+\tabapp
+\setlength{\tabcolsep}{0pt}
+\input{generated_v4/amendment-diff-table}
+\end{table*}
 
-Table~\ref{tab:models} records the immutable SHA-256 weight digests and licenses verified prior to every split and locked in \texttt{evidence/heldout-v2-lock.json}.
+\section{Study 1 Retrieval Substrate, Denominator Breakdown, and Extended Contrasts}
+\label{app:study1-extended}
+Table~\ref{tab:s1-denom} crosses each released classifier label with a post-hoc comparison of the extracted score to the target and displayed log. A target-value match takes precedence over any other match. Of the 555 claims labeled misattributed, 13 contain the target value, which appears only in its target row. For example, passage \texttt{X61f9235222c9ba} reports the correct SciFact scores 0.619 and 0.620 while naming two panels. Conversely, 88 ambiguous claims contain a different displayed value and one contains a value outside the log. At L3, \SoneLthreeStaleSeedKeptCount{} of 408 classifier misattributions retained the stale seed. The released classifier's rung contrasts keep their original endpoint. Appendix Tables~\ref{tab:secondary-contrasts}, \ref{tab:secondary-judge}, and~\ref{tab:cross-split} give secondary contrasts and split replication~\citep{wilson1927,newcombe1998paired,benjamini1995fdr}.
 
-\begin{table}[htbp]
+\IfFileExists{generated_v4/study1-denominator-table.tex}{%
+\begin{table*}[t]
 \centering
-\caption{Pinned open-weights LLM checkpoints executed via stateless \texttt{llama-server b12602}~\cite{gerganov2023llamacpp} (Vulkan2, NVIDIA GeForce RTX 4050 GPU, \texttt{temperature=0.0}, \texttt{seed=42}, \texttt{max\_tokens=220} revisions / \texttt{320} judge, \texttt{cache\_prompt=False}, \texttt{ctx\_size=4096}, 2 slots). Full 64-character SHA-256 digests are recorded in \texttt{heldout-v2-lock.json}.}
-\label{tab:models}
-\footnotesize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{lllllr}
-\toprule
-Key & Organization & Upstream Checkpoint & License & Quantization & SHA-256 Prefix\\
-\midrule
-\texttt{qwen2.5-7b} & Alibaba & \texttt{Qwen/Qwen2.5-7B-Instruct} & Apache-2.0 & Q4\_K\_M (7.62B) & \texttt{65b8fcd92af6b4fe...}\\
-\texttt{llama3.1-8b} & Meta & \texttt{meta-llama/Llama-3.1-8B-Instruct} & Llama 3.1 Comm. & Q4\_K\_M (8.03B) & \texttt{7b064f5842bf9532...}\\
-\texttt{mistral-7b} & Mistral AI & \texttt{mistralai/Mistral-7B-Instruct-v0.3} & Apache-2.0 & Q4\_K\_M (7.25B) & \texttt{1270d22c0fbb3d09...}\\
-\texttt{phi4-mini} & Microsoft & \texttt{microsoft/Phi-4-mini-instruct} & MIT & Q4\_K\_M (3.84B) & \texttt{01999f17c39cc307...}\\
-\bottomrule
-\end{tabular}}
-\end{table}
+\caption{Study~1 held-out target claims. Columns compare each extracted three-decimal value with the target and source table. The last value category includes 41 omissions and one two-decimal value. Rows retain the original classifier labels.}
+\label{tab:s1-denom}
+\tabapp
+\setlength{\tabcolsep}{0pt}
+\input{generated_v4/study1-denominator-table}
+\end{table*}
+}{}
 
-\section{Closed-World 16-Vector L3 Red-Team Breakdown and Lock Amendment Record}
-\label{sec:appendix-redteam}
-
-Table~\ref{tab:redteam-detail} reports per-vector acceptance counts for all six verifiers across the closed-world end-to-end raw-prose 16-vector counterfactual suite evaluated strictly against real 16-row L3 logs on the 36 \texttt{sealed\_heldout} blocks (576 full natural-language passages parsed directly through \texttt{grade.py} with zero dictionary bypass: 108 clean positives across \texttt{A01}, \texttt{A02} 45w verbose, \texttt{A16} 4-decimal; 468 adversarial passages across \texttt{A03}--\texttt{A15}). Every tier separates cleanly: \texttt{V1} accepts 468/468 attacks, \texttt{V2} leaks \texttt{A10}, \texttt{A12} (trailing-zero 2-decimal truncation), \texttt{A13}, and \texttt{A15} (144/468), \texttt{V3} leaks \texttt{A13} and \texttt{A15} (72/468), claim-only \texttt{V5} leaks \texttt{A15} (36/468), and both \texttt{V4} and symmetric \texttt{V5 + Passage Gate} achieve 108/108 (100\%) acceptance on positives with 0/468 (0\%) escapes on all 13 attack vectors. In the companion structured-claim suite (\texttt{redteam\_16\_vector} in \texttt{verifier-heldout-v2.json}, where \texttt{A14} reports \texttt{BM25 + TF--IDF} verbatim rather than substituting its value into the \texttt{BM25} slot), \texttt{V2} and \texttt{V3} additionally leak 72/72 (100\%) of \texttt{A14} while \texttt{V4}, \texttt{V5}, and \texttt{V5 + Passage Gate} reject 72/72.
-
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
-\caption{Per-vector acceptance rates across all 16 closed-world end-to-end raw-prose L3 counterfactual vectors evaluated strictly on \texttt{sealed\_heldout} ($B=36$ blocks, 576 passages parsed through \texttt{grade.py}, zero calibration pooling). Ideal acceptance is 100\% for \texttt{POS} vectors and 0\% for \texttt{NEG} vectors.}
-\label{tab:redteam-detail}
-\scriptsize
-\resizebox{\linewidth}{!}{\input{generated/redteam-detail-table}}
-\end{table}
+\caption{Study~1 retrieval substrate across six SHA-256-pinned BEIR benchmarks (mean \texttt{nDCG@10} in rightmost columns; Lucene BM25 $k_1=1.2, b=0.75$, clone masking, \texttt{trec\_eval} Top-100 tie-breaking).}
+\label{tab:retrieval}
+\tabapp
+\setlength{\tabcolsep}{5pt}
+\input{generated_v4/retrieval-table}
+\end{table*}
 
-\paragraph{Pre-heldout development summary, prior prototype disclosure, and post-inference audit amendments.}
-An earlier smaller-model prototype (2.6B--3.8B models, $m=25$, including TREC-COVID~\cite{voorhees2021treccovid}) executed held-out evaluation prior to redesigning this primary four-organization 3.8B--8.0B study ($m=15$, six BEIR collections with Quora); both the prototype decision trail and the redesign are archived transparently in \texttt{decisions.tsv}. For the primary study, all retrieval hygiene upgrades (exact Lucene BM25 IDF, text-verified clone masking, full-corpus inductive RM3, official BEIR \texttt{dev.tsv} sampling, zero cross-block target overlap), parser rules (\texttt{grade.py}), pure blind 7B/8B claims-list judge schema, and verifier training were finalized on \texttt{train\_dev} and \texttt{calibration\_val} prior to locking \texttt{heldout-v2-lock.json} on 2026-11-21T18:11:31Z (\texttt{sealed\_heldout\_prior\_touches = 0}). Following confirmatory generation and independent peer review, we applied transparent deterministic bug fixes and post-audit sensitivity analyses logged under \texttt{post\_inference\_audit\_amendments} in \texttt{heldout-v2-lock.json} (retaining every \texttt{original\_pre\_inference\_hashes} entry): (1) harmonizing a non-ID decimal bracket regex in \texttt{contracts.py}; (2) scoping parenthetical panel-size mentions locally and adding comparative/multi-panel method binding in \texttt{grade.py} (lifting held-out 5-way $\kappa$ from 0.821 to 0.833); (3) decoupling pure \texttt{judge\_passage\_clean} from deterministic flags, adding symmetric \texttt{V5\_plus\_passage\_gate}, harmonizing exact decimal agreement ($v_{\text{claim}} = v_{\text{row}}$) with \texttt{grade.py}, gating claim-level \texttt{is\_unresolved} on claim structure, and adding end-to-end raw-prose 16-vector red-team evaluation in \texttt{verifier\_v2.py}; (4) deterministically refitting \texttt{evidence/verifier\_fit\_v2.json} strictly on re-parsed \texttt{train\_dev}/\texttt{calibration\_val} ($\tau^*: 0.4878 \to 0.4616$, zero held-out leakage); (5) fixing dead citation-status strings, upgrading exact integer Wilcoxon/permutation scaling to LCM 1,200,000, harmonizing unstratified block bootstrap with \texttt{cluster\_t95}, and adding pure-judge \texttt{any\_error}, \texttt{BM25}/\texttt{RM3} disaggregation, L3 sign heterogeneity + adjusted CR1 GLM, \texttt{any\_error}/dataset-FE/row-position GLMs, and side-effect-free non-default \texttt{-{}-out} replay in \texttt{analyze\_v2.py}; and (6) populating audit-CSV judge scores in \texttt{run\_v2.py}. All 10 unchanged locked files (9 retrieval, manifest, prompt-generation, and model-runner files plus \texttt{test\_contracts.py}), all 4 GGUF checkpoints, and all 4,608 raw GPU revisions and 2,880 blind-judge outputs remained 100\% unchanged (\texttt{gpu\_inference\_rerun = false}); confirmatory headlines were virtually invariant between pre-amendment and post-amendment parser runs (pre-amendment held-out escalation 2.86\% $\to$ 9.38\% $\to$ 35.59\% and $C - A = -4.98$ pp in \texttt{decisions.tsv} vs.\ post-amendment 3.39\% $\to$ 9.38\% $\to$ 35.42\% and $-4.86$ pp).
-
-\section{Secondary Endpoints, Pure-Judge Sensitivity, and Cross-Split Replication}
-\label{sec:appendix-secondary}
-
-Tables~\ref{tab:secondary-contrasts} and~\ref{tab:secondary-judge} report all 16 strata (Overall and L1--L3) for secondary \texttt{any\_error} contrasts (parser and pure cross-family judge) and pure cross-family judge \texttt{misattributed} sensitivity contrasts, displaying raw 10k permutation $p$-values (\emph{Perm.\ $p$}) directly alongside permutation-derived Holm--Bonferroni (\emph{Holm $p$}) and Benjamini--Hochberg (\emph{BH $q$}) adjustments. Under pure judge \texttt{misattributed} (Table~\ref{tab:secondary-judge}), nominal L1 $D - C = +5.90$ pp (Wilcoxon $p = 0.0067$, Perm.\ $p = 0.0059$, Holm $p = 0.094$) and L3 $B - A = -8.68$ pp (Wilcoxon $p = 0.030$, Perm.\ $p = 0.029$, Holm $p = 0.39$) do not survive family-wise adjustment, whereas pure judge \texttt{any\_error} (Table~\ref{tab:secondary-contrasts}) replicates the Citation Paradox completeness penalty cleanly ($D - C = +6.25$ pp, Wilcoxon $p = 0.0038$, Perm.\ $p = 0.0041$, Holm $p = 0.066$). Table~\ref{tab:cross-split} summarizes cross-split replication across \texttt{train\_dev} ($B=36$), \texttt{calibration\_val} ($B=24$), and \texttt{sealed\_heldout} ($B=36$).
-
-\begin{table}[htbp]
+\begin{figure*}[t]
 \centering
-\caption{Complete 16-contrast secondary \texttt{any\_error} endpoints (parser and post-audit pure cross-family 7B/8B judge) on \texttt{sealed\_heldout} ($B=36$ complete blocks) with finite-cluster $t_{35}$ 95\% CIs, exact-integer Wilcoxon $p$-values, raw 10k permutation $p$-values (\emph{Perm.\ $p$}), and permutation-derived Holm--Bonferroni (\emph{Holm $p$}) and Benjamini--Hochberg (\emph{BH $q$}) adjustments across each 16-contrast family.}
+\includegraphics[width=\textwidth]{generated_v4/gaps_v4.pdf}\\[6pt]
+\includegraphics[width=\textwidth]{generated_v4/phase_transition_v4.pdf}
+\caption{Study~1 diagnostics: \textbf{(a)} paired Near vs.\ Far BM25 decoy gaps across 36 held-out blocks; \textbf{(b, c)} composite rung escalation by experimental cell and open-weight LLM family.}
+\label{fig:s1-gaps}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Study~1 secondary any-error contrasts on 36 held-out blocks. The parser and cross-family 7B/8B judge scored the passages. Explicit row IDs were removed before judging, but citation-condition cues remained in the prose.}
 \label{tab:secondary-contrasts}
-\scriptsize
-\resizebox{\linewidth}{!}{\input{generated/secondary-contrasts-table}}
-\end{table}
+\tabapp
+\setlength{\tabcolsep}{4.5pt}
+\input{generated_v4/secondary-contrasts-table}
+\end{table*}
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
-\caption{Complete 16-contrast pure cross-family 7B/8B judge \texttt{misattributed} sensitivity analysis on \texttt{sealed\_heldout} ($B=36$ complete blocks) with finite-cluster $t_{35}$ 95\% CIs, exact-integer Wilcoxon $p$-values, raw 10k permutation $p$-values (\emph{Perm.\ $p$}), and permutation-derived Holm--Bonferroni (\emph{Holm $p$}) and Benjamini--Hochberg (\emph{BH $q$}) adjustments across all 16 contrasts.}
+\caption{Study~1 misattribution sensitivity across 16 contrasts on 36 held-out blocks. The cross-family 7B/8B judge saw passages with explicit row IDs removed. The masking diagnostic is described in the Study~1 design.}
 \label{tab:secondary-judge}
-\scriptsize
-\resizebox{\linewidth}{!}{\input{generated/secondary-judge-table}}
-\end{table}
+\tabapp
+\setlength{\tabcolsep}{4.5pt}
+\input{generated_v4/secondary-judge-table}
+\end{table*}
 
-\begin{table}[!ht]
+\begin{table*}[t]
 \centering
-\caption{Cross-split replication of task-demand misattribution escalation and overall factorial contrasts across \texttt{train\_dev} ($B=36$), \texttt{calibration\_val} ($B=24$), and \texttt{sealed\_heldout} ($B=36$).}
+\caption{Study~1 cross-split replication across development ($B=36$), calibration ($B=24$), and held-out ($B=36$) splits.}
 \label{tab:cross-split}
-\small
-\resizebox{\linewidth}{!}{\input{generated/cross-split-table}}
-\end{table}
+\tabapp
+\setlength{\tabcolsep}{5pt}
+\input{generated_v4/cross-split-table}
+\end{table*}
+
+\section{Study 2 and Study 3 (\texttt{CQADupStack}) Substrates and Random-Effects Diagnostics}
+\label{app:study2}
+Appendix Table~\ref{tab:s2-ir} (and Study~3's companion six subforums in\IfFileExists{generated_v4/study3-ir-table.tex}{ Appendix Table~\ref{tab:s3-ir}}{ \texttt{cases\_\allowbreak{}v5.\allowbreak{}json}}: \texttt{android}, \texttt{english}, \texttt{gaming}, \texttt{unix}, \texttt{webmasters}, and \texttt{wordpress} pinned at \texttt{BeIR/\allowbreak cqadupstack} corpus commit \texttt{e84b7220ce5a} and qrels commit \texttt{13595a9f2212}) documents all twelve zero-overlap StackExchange subforums. Whereas the frozen Study~2 and Study~3 protocols specified paired-block $t$/permutation and $G{=}6$ domain inference, post-freeze sensitivity analysis adds fixed-16-row reference-universe scoring (Study~2) and constrained REML crossed $\text{Block}\times\text{Model}$ random effects (CRE). In Study~2A ($B=12$), CRE captures substantial between-family heterogeneity (\texttt{Mistral-7B} $+34.72$~pp vs.\ $+8.33$ to $+15.28$~pp on \texttt{Qwen2.5-7B}, \texttt{Llama-3.1-8B}, and \texttt{Phi-4-Mini}), widening the pooled 3/8/16-row $\text{Stale}-\text{Placeholder}$ 95\% CI to \StwoStaleVsPhSwapCRECI\ ($\text{Satterthwaite df}=\StwoStaleVsPhSwapCREDF$, raw $p=\StwoStaleVsPhSwapCREP$; on the 16-row slice alone, $\text{Stale}-\text{Placeholder}=+18.75$~pp, $\text{CRE }p=0.16$, and $\text{Placeholder}-\text{Preserve}=+18.75$~pp, $\text{CRE }p=0.28$). By contrast, Study~3 ($B=30$) Wave~1's frozen primary paired-$t_{29}$/sign-flip test ($m{=}1$: \SthreeInMinusPhPP~pp, $t_{29}$ CI \SthreePrimaryBlockCI, $t_{29}\,p{=}2.9{\times}10^{-10}$, perm.\ $\peq{\SthreePrimaryPermP}$, domain $2^6\,\peq{\SthreePrimaryDomP}$) matches CRE sensitivity identically because boundary $\hat{\sigma}_m^2=0$ yields $df=29$ (4-model $t_3\,\peq{\SthreeInMinusPhModelP}$); Wave~2's $m{=}3$ extension family yields \SthreeOotMinusPhPP~pp for \emph{Out-of-Table $-$ Placeholder} (CRE $\peq{\SthreeOotMinusPhCREP}$) and \SthreeInMinusOotPP~pp for \emph{In-Table $-$ Out-of-Table} (CRE $\peq{\SthreeInMinusOotCREP}$; $2^6$ domain $p{=}0.031$, Holm $p{=}0.094$), while the $B=12$ strictly in-range block subgroup shows \SthreeInRangeOotMinusPhPP~pp OOT$-$Ph (CRE $p=0.030$, paired $t_{11}\,p=0.00080$) and \SthreeInRangeInMinusOotPP~pp In$-$OOT (CRE $p=0.066$, $t_{11}\,p<0.0001$). For Wave~1 sample-size planning (\texttt{power\_\allowbreak{}v5.\allowbreak{}json}, protocol errata in \texttt{wave1\_\allowbreak{}amendment\_\allowbreak{}v5.\allowbreak{}json}), the reported \SthreeWaveOnePowerPct\ power is conditional on a hardcoded planning prior $\sigma_d=16.90$~pp in \texttt{study3\_analyze.py} for a two-sided paired-$t_{29}$ test ($B=30, \alpha=0.05, \Delta_{\min}=10$~pp; slightly above Study~2A's original display-scoped SD of 14.04~pp and Study~3's 6-block \texttt{train\_dev} pilot SD of \SthreeDevPilotSD~pp, which gives 91.74\% power). Sensitivity recalculation for the original $\Delta_{\min}{=}10$~pp target yields \SthreePowerAtStwoPooledPct\ power at Study~2A's fixed-16 \texttt{any\_error} pooled SD ($\StwoAnyErrPooledSD$~pp), \SthreePowerAtStwoSixteenPct\ at its 16-row slice SD ($\StwoAnyErrSixteenSD$~pp), and \SthreePowerAtRealizedSDPct\ at Wave~1's realized held-out paired-block SD ($\SthreeWaveOneObsSD$~pp; power at the realized \SthreeInMinusPhPP~pp effect is ${\approx}100\%$).
+
+\begin{table*}[t]
+\centering
+\caption{Study~2 multi-metric retrieval substrate across six \texttt{BeIR/cqadupstack} StackExchange subforums (CC BY-SA 4.0).}
+\label{tab:s2-ir}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\input{generated_v4/study2-ir-table}
+\end{table*}
+
+\IfFileExists{generated_v4/study3-ir-table.tex}{%
+\begin{table*}[t]
+\centering
+\caption{Study~3 retrieval substrate across six additional disjoint \texttt{BeIR/cqadupstack} StackExchange subforums (CC BY-SA 4.0; 0\% query overlap with Studies~1--2).}
+\label{tab:s3-ir}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\input{generated_v4/study3-ir-table}
+\end{table*}
+}{}
+
+\IfFileExists{generated_v4/study2-16r-slice-contrasts.tex}{%
+\begin{table*}[t]
+\centering
+\caption{Study~2A ($B{=}12$) frozen display-scoped pooled \emph{Stale $-$ Placeholder} contrast (top) and fixed-16 unpooled 16-row / nested table-size slices: point estimates show Swap / Any-Error while CIs and $p$-values report the Swap endpoint (CRE sensitivity, paired $t_{11}$, exact 12-block permutation, and exact $2^6$ domain sign-flip).}
+\label{tab:s2-16r-slice}
+\tabapp
+\setlength{\tabcolsep}{0pt}
+\input{generated_v4/study2-16r-slice-contrasts}
+\end{table*}
+}{}
+
+\section{Verifier Hierarchy Definitions, Disaggregation, Sampling Bounds, and Red-Team Suite}
+\label{app:verifier}
+Study~1's nested deterministic rule hierarchy (evaluated on 16-vector adversarial red-teaming in Appendix Table~\ref{tab:redteam-detail}) progresses from \textbf{\texttt{V0}} (any log-present number token) to \textbf{\texttt{V1}} (any shown table-row score matched to a parsed numeric claim, hence accepting near-decoy swaps in Table~\ref{tab:redteam-detail}), \textbf{\texttt{V2}} (\texttt{V1} + all five parsed claim fields [\texttt{dataset}, \texttt{split}, \texttt{panel}, \texttt{method}, \texttt{metric}] matched against some shown row), \textbf{\texttt{V3}} (\texttt{V2} + explicit target panel anchor and precision agreement), \textbf{\texttt{V4}} (\texttt{V3} upgraded from panel-only to full target-scope row anchoring across dataset, split, panel, metric, and allowed methods, plus the passage-level gate checking comparative direction, additions, and ambiguity flags), \textbf{\texttt{V5-Log}} (10-feature L2-regularized scikit-learn~\citep{pedregosa2011sklearn} logistic classifier satisfying $\min P(\text{valid}\mid \text{all 8 indicators}=1)=0.9032 > \tau^*=0.4616 > 0.0201=\max P(\text{valid}\mid \text{any indicator}=0)$, algebraically equivalent to \texttt{V4} on Study~1 claims; Appendix Table~\ref{tab:coefs}), and \textbf{\texttt{V5+Gate}} (\texttt{V5-Log} $\land$ \texttt{V4} rule conjunction), whereas declarative \textbf{\texttt{V5\_schema}} generalizes schema-parameterized tuple, tie/equality, clause-negated comparative, and signed-delta verification over structured lexical patterns across Studies~1--3 without hardcoded dataset regexes (evaluating base dev/cal mode \texttt{pre\_audit\_locked=True}---without a separate pre-audit frozen code snapshot---alongside post-audit grammar sensitivity \texttt{V5\_schema (ext.\ grammar$^\ddagger$)} in Appendix Table~\ref{tab:verifier-disagg} and \texttt{verifier\_\allowbreak{}arena\_\allowbreak{}v5.\allowbreak{}json}: 0 diffs on calibration and unseen S1 [\VfiveUnseenPSFAR/\VfiveUnseenPSFRR], 2 diffs on prior-inspected \texttt{H2} [$1/60 \mid 10/20$], 1 diff on S2C [1.28\%/5.26\%], and 1 diff on S3 [0.00\%/0.00\%]). Study~1 calibration ($n=133$, internally \texttt{val120\_\allowbreak{}133\_\allowbreak{}reconciled\_\allowbreak{}gold\_\allowbreak{}v5.\allowbreak{}json}: $60$ \texttt{H1}, $53$ \texttt{H2} [40 stratified + 13 supplemental boundary rows], $20$ \texttt{H3}; \texttt{V5\_schema} unweighted $4/65=6.15\%$ Clopper--Pearson FRR CI \VfiveValCPFRRCI, vs.\ IPW \VfiveValFRR\ in Table~\ref{tab:verifiers}) locks continuous cutoffs $\tau$ via the published upper-midpoint Youden-$J$ plateau rule (\texttt{arena\_\allowbreak{}verifiers\_\allowbreak{}v5.\allowbreak{}py}); 50 seeded pure-$n{=}120$ draws dropping 13 \texttt{H2} rows (reweighted $106/40$; verified in \texttt{test\_study3.py}) reproduce the identical Youden-$J$ plateau $[0.229,0.238]$ and midpoint $\tau{=}0.234$ in 50/50 draws (0 S2C diffs; lower-endpoint sensitivity at $\tau{=}0.229$ shifts S2C by 1 flawed item: $13/78 \to 14/78$ FAR, $21/114$ FRR unchanged). Appendix Table~\ref{tab:verifier-disagg} disaggregates Study~1 across the quarantined $n=80$ prior-inspected \texttt{H2} rows vs.\ $n=281$ unseen ($N=1{,}648$, Kish $\text{ESS}_{\text{FAR}}=\SoneKishESSFAR$, $\text{ESS}_{\text{FRR}}=\SoneKishESSFRR$), with $N=1{,}728$ Manski bounds (\VfiveManskiFARBounds\ / \VfiveManskiFRRBounds), Imbens--Manski 95\% CIs (\VfiveImbensManskiFARCI\ / \VfiveImbensManskiFRRCI), and full $n=361$ Wolter~\citep{wolter2007variance} IPW. On 24-row S2C ($n=192$), \texttt{Mistral-7B} accounts for all $39/192$ ($39/48=81.25\%$) \texttt{PoT-Verifier} execution failures vs.\ $0/144$ elsewhere ($26.67\%/39.29\%$ 3-family subset; $37.18\%/28.95\%$ \texttt{PoT+Zero-CoT}; $25.64\%/40.35\%$ \texttt{PoT+CoT}). Appendix Tables~\ref{tab:ver-dominance}--\ref{tab:ver-paired} report descriptive dominance and unweighted passage-level McNemar diagnostics with block-clustered significance markers. In S2C, \texttt{V5} and calibrated scoped \texttt{MiniCheck} falsely accepted 2/76 and 13/76 adjudicated flawed passages, respectively; both accepted 0/2 flawed passages with retained judge consensus. In S3 the counts were 0/139 vs.\ 25/139 (adjudicated) and 0/67 vs.\ 2/67 (consensus; exact McNemar $p{=}0.50$). In unseen S1, the adjudicated subset ($n{=}219$) has \texttt{V5} $2/122 \mid 12/97$ vs.\ scoped \texttt{MiniCheck} $50/122 \mid 28/97$ and \texttt{PoT} $28/122 \mid 15/97$; among the 281 unseen Study~1 passages, 242 share 32 blocks with the 80 quarantined \texttt{H2} rows with 0 exact stripped-prose overlap; flipping only the two unseen Study~1 passages that claim ``significant'' gains without table uncertainty [\texttt{X54a12781b55e74}, \texttt{X912f8dfde32f60}] shifts weighted \texttt{V5\_schema} FAR $1.17\%\to 1.83\%$ and FRR $4.54\%\to 4.08\%$. One quarantined H2 passage (\texttt{Xbf1def4a6b9833}) accurately attributes an additional BM25 score of 0.307 to VYKD. Its strict target-only rejection follows the rubric, but the factual rejection warrants re-adjudication. This passage is outside the unseen S1 estimate. Table~\ref{tab:mc-2x2} reports the \texttt{MiniCheck} $2{\times}2$ + linearized-calibration decomposition, Table~\ref{tab:v5-minimal-pairs} reports the 12 accepted false statements and two rejected controls, Table~\ref{tab:verifier-family} gives per-family LLM verifier splits, and Table~\ref{tab:models} lists exact GGUF checkpoints.
+
+\begin{table*}[t]
+\centering
+\caption{Descriptive operating-point dominance matrix comparing base \texttt{V5\_schema} against every comparator in Table~\ref{tab:verifiers} against author-adjudicated reference gold across Calibration ($n{=}133$ IPW), Unseen S1 ($N{=}1{,}648$ IPW), S2C ($n{=}192$), and Study~3 ($n{=}360$). ``Dom.\ (both)'' improves both axes; ``Dom.\ (FAR/FRR tie)'' ties one axis and improves the other; ``Trade-off'' shows the comparator's axis advantage ($\Delta$~pp).}
+\label{tab:ver-dominance}
+{\tabapp
+\setlength{\tabcolsep}{0pt}
+\input{generated_v4/verifier-dominance-table}}
+\end{table*}
+
+\IfFileExists{generated_v4/verifier-paired-uncertainty.tex}{%
+\begin{table*}[t]
+\centering
+\caption{Unweighted passage-level paired diagnostics (\texttt{V5\_schema} minus comparator, in pp; negative favors \texttt{V5\_schema}) with exact two-sided McNemar $p$-values (distinct from Table~\ref{tab:verifiers}'s post-stratified S1 IPW; $^*$ marks block-clustered paired-$t$ $p{<}0.05$) against author-adjudicated reference gold across Unseen S1 ($n{=}281$: 147 flawed, 134 clean), S2C ($n{=}192$: 78/114), and S3 ($n{=}360$: 206/154).}
+\label{tab:ver-paired}
+{\tabapp
+\setlength{\tabcolsep}{0pt}
+\input{generated_v4/verifier-paired-uncertainty}}
+\end{table*}
+}{}
+
+\begin{table*}[t]
+\centering
+\caption{Study~2C ($n{=}192$: 78 flawed, 114 clean) \texttt{MiniCheck-DeBERTa-v3-Large} $2{\times}2$ premise (linearized vs.\ joint panel-scoped + decontextualized) $\times$ threshold ($\tau{=}0.50$ default, $\tau{=}0.234$ scoped cal.\ Youden-$J$) decomposition plus linearized-calibration sensitivity ($\tau{=}0.615$).}
+\label{tab:mc-2x2}
+{\tabapp
+\setlength{\tabcolsep}{0pt}
+\input{generated_v4/minicheck-s2c-2x2}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Minimal pairs on the SciFact \texttt{RQHU} fixture (BM25 0.666, BM25+RM3 0.628). Both verifier modes accept 11 false comparisons and a direct denial of the BM25 score. Both reject the two comparison controls. These hand-selected examples test coverage of the grammar.}
+\label{tab:v5-minimal-pairs}
+{\tabapp
+\setlength{\tabcolsep}{0pt}
+\input{generated_v4/v5-minimal-pair-probes}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Disaggregated Study~1 verifier audit (MC = MiniCheck) ($n=80$ quarantined prior-inspected held-out \texttt{H2} vs.\ $N=1{,}648$ unseen IPW), $N=1{,}728$ worst-case Manski / Imbens--Manski 95\% FAR bounds, full $n=361$ IPW, and unweighted calibration ($65$ clean of $133$) Clopper--Pearson FRR CIs ($^\dagger$tuned on $n=80$ \texttt{H2}; $^\ddagger$post-audit grammar sensitivity).}
+\label{tab:verifier-disagg}
+{\tabapp
+\setlength{\tabcolsep}{2.5pt}
+\input{generated_v4/verifier-disagg-table}}
+\end{table*}
+
+\IfFileExists{generated_v4/verifier-family-table.tex}{%
+\begin{table*}[t]
+\centering
+\caption{Post-stratified per-family LLM judge breakdown (three-family PoT excludes Mistral) across all four 3.8B--8.0B \texttt{Q4\_K\_M} checkpoints under 12-pair non-self 384-token JSON, 768-token Chain-of-Thought (\texttt{CoT}), fail-closed subprocess \texttt{PoT-Verifier} (with S1/S2C/S3 crash rates and S2C counterfactuals), cached \texttt{LLM-Judge-A}, and 3-family \texttt{PoLL} jury protocols.}
+\label{tab:verifier-family}
+{\tabapp
+\setlength{\tabcolsep}{2.5pt}
+\input{generated_v4/verifier-family-table}}
+\end{table*}
+}{}
+
+\begin{table*}[t]
+\centering
+\caption{Symmetric 10-feature representation and learned logistic weights ($N=6{,}235$ Study~1 development pairs; $v_c, p_c$ and $v_r, p_r$ denote claim and candidate-row value and decimal precision).}
+\label{tab:coefs}
+\tabapp
+\setlength{\tabcolsep}{5pt}
+\input{generated_v4/coefficients-table-v4}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Pinned open-weight checkpoints and \texttt{bartowski/*-GGUF} \texttt{Q4\_K\_M} quantizations executed locally via \texttt{llama-server b12602} (Vulkan, RTX 4050 6~GB).}
+\label{tab:models}
+{\tabapp
+\setlength{\tabcolsep}{0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llllr@{}}
+\toprule
+Upstream Checkpoint & \texttt{bartowski/*} GGUF Repo & License & Scale & SHA-256\\
+\midrule
+\texttt{Qwen/Qwen2.5-7B-Instruct} & \texttt{Qwen2.5-7B-Instruct-GGUF} & Apache-2 & 7.62B & \texttt{65b8fcd9}\\
+\texttt{meta-llama/Llama-3.1-8B-Instruct} & \texttt{Meta-Llama-3.1-8B-Instruct-GGUF} & Llama 3.1 & 8.03B & \texttt{7b064f58}\\
+\texttt{mistralai/Mistral-7B-Instruct-v0.3} & \texttt{Mistral-7B-Instruct-v0.3-GGUF} & Apache-2 & 7.25B & \texttt{1270d22c}\\
+\texttt{microsoft/Phi-4-mini-instruct} & \texttt{microsoft\_Phi-4-mini-instruct-GGUF} & MIT & 3.84B & \texttt{01999f17}\\
+\bottomrule
+\end{tabular*}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Acceptance rates across all 16 closed-world raw-prose L3 red-team vectors on Study~1 held-out blocks ($B=36$, 576 passages).}
+\label{tab:redteam-detail}
+\tabapp
+\setlength{\tabcolsep}{2.2pt}
+\input{generated_v4/redteam-detail-table-v4}
+\end{table*}
 
 \clearpage
-\section{Reproducibility and Responsible Research Checklist}
-\label{sec:appendix-checklist}
+\section{Responsible NLP Research Checklist}
+\label{app:checklist}
 \begin{itemize}
-    \item \textbf{Datasets and licensing:} All six BEIR benchmarks (SciFact: CC BY 4.0 / ODC-By 1.0; ArguAna: CC BY 4.0; SCIDOCS: GPL-3.0; NFCorpus, FiQA, and Quora: public academic/non-commercial IR benchmarks packaged in BEIR~\cite{thakur2021}) are pinned across 21 raw corpus, query, and qrel files (including official \texttt{dev.tsv} splits on NFCorpus, FiQA, and Quora) by SHA-256 in \texttt{ir\_baselines.py}.
-    \item \textbf{Model artifacts and compute budget:} All four open-weights GGUF models and their licenses are pinned by SHA-256 (Table~\ref{tab:models}). Total local GPU runtime on a single NVIDIA GeForce RTX 4050 Laptop GPU (6 GB VRAM, Vulkan2) was approximately 4.2 hours across all 4,608 primary revisions plus 2,880 cross-family 7B/8B blind judge adjudications.
-    \item \textbf{Determinism, unit tests, and clean-room replay:} Greedy decoding (\texttt{temperature=0.0}, \texttt{top\_k=1}, \texttt{seed=42}, \texttt{max\_tokens=220/320}, \texttt{cache\_prompt=False}), deterministic query stratification (\texttt{seed=621925}), exact LCM-scaled integer Wilcoxon ranks ($1{,}200{,}000$), fixed bootstrap/permutation seeds, 66 passing unit tests (62 runnable offline directly inside the zip without raw BEIR corpus downloads), and clean-room extraction of \texttt{reproducibility.zip} verify 24/24 SHA-256 lock hashes and 0 byte differences across all 28 tables in \texttt{tables\_v2/}.
-    \item \textbf{Evaluation independence and artifact hygiene:} Cross-organization blind adjudication eliminates same-family judge bias; automated PII scanning enforces zero local host paths or user-home identifiers across all code, data, logs, LaTeX sources, and companion zip archives.
+    \item \textbf{Artifact \& License Completeness:} Root \texttt{LICENSE} (MIT for original code, with derived-table share-alike notices across Studies~1--3) and \texttt{THIRD\_PARTY\_NOTICES.md} document exact license terms, upstream checkpoints, \texttt{bartowski/*-GGUF} repositories, and pinned commits/SHA-256 digests across all \textbf{18 retrieval collections} (6 BEIR benchmarks + 12 \texttt{BeIR/\allowbreak cqadupstack} subforums) and all \textbf{5 neural models} (including \texttt{MiniCheck-\allowbreak DeBERTa-\allowbreak v3-\allowbreak Large} commit \texttt{2f2d01a54fa0\allowbreak 22a7ffadb762\allowbreak 60e1ea8bc88c82bb} and Meta Llama~3.1 Community License notices).
+    \item \textbf{Compute Budget:} Local GPU wall-clock estimates (summed from local run logs on one NVIDIA GeForce RTX 4050 Laptop GPU, 6~GB VRAM, \texttt{llama-server b12602} with 4 parallel slots) comprised $\approx 4.2$~hours for Study~1 (4,608 revisions + 2,880 cross-family judge calls), $\approx 1.5$~hours for Study~2 (1,008 revisions + 192 multi-metric audits), $\approx 0.9$~hours for Study~3 (240 Wave~1 + 120 Wave~2 held-out revisions + 72 development revisions [48 Wave~1 + 24 Wave~2] + pilot controls), and $\approx 5.6$~hours for non-truncated 512-token dual-family CoT gold rubric passes across 1,046 passages, scoped/decontextualized \texttt{MiniCheck}, uniform 384-token JSON 12-pair \texttt{LLM-Verifier}/\texttt{PoLL}, and 768-token \texttt{CoT} and \texttt{PoT-Verifier} evaluations ($\approx 12.2$~GPU hours total).
+    \item \textbf{Deterministic Offline CPU Replay:} Using pinned CPU wheels in \texttt{requirements-lock.txt} (Python~3.11--3.12 with a writable temporary directory via \texttt{TMP}/\texttt{TEMP}; optional GPU NLI pins in \texttt{requirements-gpu-lock.txt}), all offline unit tests (\texttt{python -m unittest discover -s . -p "test\_*.py" -v}, discovering 97 tests in the public archive: 95 pass and 2 skipped when the archived v1 scoring packet and raw BEIR corpora are absent, or 97/97 pass in the full repository), freeze and automated integrity checks across \texttt{freeze\_\allowbreak{}v4.\allowbreak{}json}, restored original Wave~1 \texttt{freeze\_\allowbreak{}v5.\allowbreak{}json} (\texttt{a393b5ed...}), and Wave~2 \texttt{freeze\_\allowbreak{}v5\_\allowbreak{}ext.\allowbreak{}json}, Study~1--3 analyses (including verbatim frozen Study~2 sandbox replay via archived \texttt{frozen\_\allowbreak{}code/\allowbreak{}arena\_\allowbreak{}external\_\allowbreak{}v4.\allowbreak{}py}), \texttt{render\_v4.py}, \texttt{plot\_v4.py}, LaTeX compilation, and 8-section statistical/release verification (\texttt{verify\_analysis.py}, \texttt{verify\_release.py}; note that \texttt{final\_\allowbreak{}review\_\allowbreak{}*.\allowbreak{}json} emitted by \texttt{package\_release.py} records automated packaging integrity with \texttt{independent\_review\_claimed: false}, not a self-certified peer review) replay deterministically offline on CPU (exact wall-clock duration depends on host hardware and library versions; typically $<10$~minutes with \texttt{-{}-skip-replay-check} on the reference laptop).
 \end{itemize}
+
+\section{Supplementary experiments and blinded AI assessment}
+\label{app:extensions}
+\paragraph{Passage-level ratings.}
+\input{generated_v4/ai-assessment}
+
+\input{generated_v4/verifier-extension}
+
+\input{generated_v4/membership-extension}
 
 \end{document}

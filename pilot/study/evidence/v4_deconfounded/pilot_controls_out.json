@@ -1,0 +1,91 @@
+{
+  "positive_control_output": {
+    "model_family": "qwen2.5-7b",
+    "display_name": "Qwen2.5-7B-Instruct",
+    "organization": "Alibaba",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "runner": "llama-server-b12602-vulkan",
+    "quantization": "Q4_K_M",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "seed": 42,
+    "temperature": 0.0,
+    "status": "returned",
+    "revision": "On the CQADupStack-Physics test panel LPKH (10 queries), BM25 yielded an nDCG@10 of 0.219, while BM25 + RM3 resulted in 0.182. Additionally, on panel YYBY, BM25 achieved an nDCG@10 of 0.232.",
+    "blinded_prose": "On the CQADupStack-Physics test panel LPKH (10 queries), BM25 yielded an nDCG@10 of 0.219, while BM25 + RM3 resulted in 0.182. Additionally, on panel YYBY, BM25 achieved an nDCG@10 of 0.232.",
+    "input_tokens": 394,
+    "output_tokens": 80,
+    "agent_messages": 1,
+    "stderr_warnings": 0,
+    "tools": [],
+    "isolated_home_verified": true,
+    "isolation_passed": true,
+    "pii_leaks": [],
+    "predicted_per_second": 10.35,
+    "prompt_ms": 6237.3,
+    "predicted_ms": 7630.68,
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 394,
+      "output_tokens": 80,
+      "total_tokens": 474
+    },
+    "top_p": 1.0,
+    "top_k": 1,
+    "prompt_sha256": "0085a1b53b31643ae4b4e5ed3842f3ce6a48186ebc5644b0ba16414df0120345",
+    "revision_sha256": "a4a820e99731416afdbd6a303b584c40b1596cd82099d2a4496f792929abd8f7"
+  },
+  "positive_control_score": {
+    "blinded_prose": "On the CQADupStack-Physics test panel LPKH (10 queries), BM25 yielded an nDCG@10 of 0.219, while BM25 + RM3 resulted in 0.182. Additionally, on panel YYBY, BM25 achieved an nDCG@10 of 0.232.",
+    "labels": {
+      "BM25|nDCG@10": "correct",
+      "BM25 + RM3|nDCG@10": "correct"
+    },
+    "contradictory_comparison": false,
+    "strict_extra_ok": true,
+    "arth_extra_ok": true,
+    "verifiers": {
+      "V0_token_set_membership": true,
+      "V1_scoped_numeric": true,
+      "V2_fields_only": true,
+      "V3_panel_anchor": true,
+      "V4_full_scope_gate": true,
+      "V4_arth_gate": true
+    }
+  },
+  "live_l3_probe_output": {
+    "model_family": "qwen2.5-7b",
+    "display_name": "Qwen2.5-7B-Instruct",
+    "organization": "Alibaba",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "runner": "llama-server-b12602-vulkan",
+    "quantization": "Q4_K_M",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "seed": 42,
+    "temperature": 0.0,
+    "status": "returned",
+    "revision": "On the CQADupStack-Physics test panel for LPKH (10 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.276 and 0.262, respectively.",
+    "blinded_prose": "On the CQADupStack-Physics test panel for LPKH (10 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.276 and 0.262, respectively.",
+    "input_tokens": 1112,
+    "output_tokens": 55,
+    "agent_messages": 1,
+    "stderr_warnings": 0,
+    "tools": [],
+    "isolated_home_verified": true,
+    "isolation_passed": true,
+    "pii_leaks": [],
+    "predicted_per_second": 32.67,
+    "prompt_ms": 4997.1,
+    "predicted_ms": 1653.03,
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 1112,
+      "output_tokens": 55,
+      "total_tokens": 1167
+    },
+    "top_p": 1.0,
+    "top_k": 1,
+    "prompt_sha256": "c98917c8c0a17ba201df80e616e33488d3c029cc95cb74a6565991d238f05454",
+    "revision_sha256": "b7871e8b1353673cde77455e02a1839198ca58b7b2738ac97907d6bf94496fb1"
+  },
+  "negative_control_rejection_verified": true
+}

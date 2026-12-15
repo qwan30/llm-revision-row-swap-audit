@@ -1,0 +1,31 @@
+{
+  "track": "double-blind",
+  "reviewer_session": "codex-blind-reader-19d8ef94-7843-4590-b717-2a852469222d",
+  "reviewer_provider": "OpenAI Codex",
+  "independent_review_claimed": true,
+  "verdict": "pass",
+  "pdf_sha256": "921f65c1bcae30b52987405a16908f7b034bc7df0eda9e8dcb2d3e9b09570d0e",
+  "zip_sha256": "9fe9cd7befcbccd22b1f308ef2a1ae7e69ed318ea0f543f93eccdd01cf1e94bb",
+  "analysis_receipt_sha256": "3afd9ab0e1e387a7f49587e1e9581210f443210465d98a1e3924ea52f18ecdbd",
+  "checked_sections": [
+    "Main manuscript pp. 1-8 and limitations",
+    "Study 1 literal-score comparison and Study 3 paired study",
+    "Appendix F paired table membership",
+    "Appendix F provenance and agreement",
+    "Appendix F verifier challenge and cohort tradeoff",
+    "PDF rendering, identifiers, and packaged receipt"
+  ],
+  "findings": [
+    "All 64 archived evidence hashes named in the eight-section R5 analysis receipt verify. A direct join of Study 1 claim CSV and actual displayed rows gives 630 matches and five out-of-log values among 635 non-target extracted values across 3,456 claims.",
+    "Study 3 reanalysis of archived raw generations reproduced 57, 162, and 114 non-correct claims per 240 in placeholder, in-table, and out-of-table arms. Wave 1 wrong-value substitutions = 36 and 138. The later out-of-table arm is appropriately qualified in the manuscript.",
+    "Paired membership replay gave 136 versus 46 exact token matches per 240 opportunities. The paired difference is 37.50 points, 95% CI [27.62, 47.38]. The 1,920 query IDs have zero intersection with prior Study 2 lineage. PDF p. 26 specifies a score-token endpoint independent of correct method attribution.",
+    "Both unadjudicated AI endpoints agree for 144/144 items; direction agrees on 131/144. The released packet identifies two Codex sessions of one model family and separate AI adjudication. Six human annotation sheets are blank. Replayed agreement and results JSON match archive bytes.",
+    "Joined item-level decision cache and labels. On 12 designed false mutations accepted by schema, scoped conjunction rejects 11, Bespoke conjunction rejects 12. Both preserve the valid base. Unseen S1 false accepts/rejects are schema 3/13, schema+scoped 0/39, schema+Bespoke 1/44. S3 counts are 0/1, 0/3, 0/5. The checked manuscript tables display the tradeoff.",
+    "Rendered and visually surveyed all 26 PDF pages. Main body ends on page 8 and limitations start on page 9. Appendix F spans pages 25-26, with considerable whitespace after its last paragraph. Metadata lists Anonymous; no PDF attachments, direct author name, affiliation or private host-path leak found in the checks."
+  ],
+  "limitations": [
+    "Same-provider independent reviewer session. Review supplies neither an independent-human rating nor a cross-vendor review.",
+    "Membership CI endpoints and p-value differ in final floating-point digits between this replay and the archive. Counts, rounded CI, and inference agree.",
+    "Review used packaged records and CPU replay. No repeat GPU generation, external bibliography audit or venue submission was performed."
+  ]
+}

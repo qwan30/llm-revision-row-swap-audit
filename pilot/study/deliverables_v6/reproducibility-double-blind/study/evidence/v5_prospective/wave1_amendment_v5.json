@@ -1,0 +1,56 @@
+{
+  "record_id": "study3_wave1_post_inference_amendment_history_v5",
+  "restored_original_pre_inference_freeze_file": "freeze_v5.json",
+  "restored_original_pre_inference_freeze_sha256": "a393b5ed33bbb3a545cabc2f460e62762a13b27613aa150d684c9ad5f40008e4",
+  "restored_original_pre_inference_review_file": "review_v5.json",
+  "restored_original_pre_inference_review_sha256": "9449248bab55622e429af40066a6da18dfab9dfbe47bfd65534c08e21446ab37",
+  "prior_r4_post_inference_freeze_sha256": "779cc4fbec4d6e6d672eb33a436abde0966b285d562527c2c5fbc6ad5bb5a942",
+  "r4_post_inference_status_string_edits": [
+    {
+      "file": "study3_protocol.md",
+      "original_pre_inference_sha256": "afcf0f8ef5afb6914f35235547299988f3c423a45ef5b7e3c358e8a928b6c232",
+      "r4_post_inference_sha256": "39c7863607315b3cec257bf57c48da21b4cecc6b0ce0bcb7977dc57fb7ebecf6",
+      "change_summary": "Replaced pre-inference gate string NEEDS_HUMANS with DUAL_LLM_GOLD_COMPLETE_HUMAN_PACKET_SHIPPED in Section 4."
+    },
+    {
+      "file": "human_gold_sampling_manifest_v5.json",
+      "original_pre_inference_sha256": "a518ee74aacddcdab4cb285a963f1ca96d4208a9ee0a49ba02534179cf891a3e",
+      "r4_post_inference_sha256": "5b6264b44f808e272cc88ca557d4a39e0d0ae4cc65e2c272f566997f6b61431a",
+      "change_summary": "Replaced status field NEEDS_HUMANS with DUAL_LLM_GOLD_COMPLETE_HUMAN_PACKET_SHIPPED."
+    },
+    {
+      "file": "frozen_code/study3_analyze.py",
+      "original_pre_inference_sha256": "f5bf3b42393125471a8f4c9c213cc2132e5b9ada88e98bcf43804c284fb1014a",
+      "r4_post_inference_sha256": "947df757801141c007e630402f868a45928229e01d5bcc52347ac3e8fd9ea3cd",
+      "change_summary": "Replaced output metadata string NEEDS_HUMANS with DUAL_LLM_GOLD_COMPLETE_HUMAN_PACKET_SHIPPED; zero scoring or statistical code changes."
+    }
+  ],
+  "immutable_raw_inference_artifacts_verified_unchanged": {
+    "cases_v5.json": "474c0ef678aa402af5c1b17f1d5aaf0baeac3ae57946c2d95dbc420d3a082955",
+    "lineage_v5.tsv": "6bd58805f8ca4115e6fe1c258e82910b86eec10606b4fe0eaee83c4bd9a25be2",
+    "power_v5.json": "30368ff62fb2d509d5bb8d7b54576aae62179da4e000c55e1644117dbe250ef4",
+    "heldout_raw_generations_v5.json": "32c1a7662128cb0f92f6f2e152328ea095135c70bfd9f7228ab996aaa767e56c",
+    "heldout_receipts_v5.jsonl": "1b89a0401c9e811b814e0713b8a34095832a8919681cf967440b802d8ed5340e"
+  },
+  "protocol_errata": [
+    {
+      "file": "study3_protocol.md",
+      "line": 22,
+      "frozen_text_summary": "Referred to sigma_d = 16.9 pp as an empirical Study 2A SD.",
+      "correction": "In frozen_code/study3_analyze.py:150-151, sigma_d = 16.90 pp is a hardcoded planning prior (slightly above Study 2A's original display-scoped pooled SD of 14.04 pp and Study 3's 6-block dev pilot SD of 15.81 pp). Conditional on sigma_d = 16.90 pp (B=30, two-sided alpha=0.05, delta=10 pp), paired-t29 power is 87.94%; sensitivity at Study 2A fixed-16 any_error SDs (22.78 / 43.63 pp) yields 64.2% / 22.9%, and Wave 1's realized held-out SD (25.59 pp) implies 54.4% power for the original +10 pp target."
+    },
+    {
+      "file": "study3_protocol.md",
+      "line": 13,
+      "frozen_text_summary": "Stated that a +10 pp per-claim jump raises 10-claim passage corruption risk by >= 35 pp.",
+      "correction": "Under independence, 1 - (1 - p)^10 increases by >= 35 pp for a +10 pp per-claim shift only at low baselines (e.g., 0.00 -> 0.10 yields +65.13 pp; 0.05 -> 0.15 yields +40.18 pp), whereas higher baselines yield smaller gains (e.g., 0.20 -> 0.30 yields +7.91 pp). Frozen study3_protocol.md is kept byte-identical to preserve pre-inference lock SHA-256 a393b5ed..."
+    },
+    {
+      "file": "study3_protocol.md",
+      "line": 17,
+      "frozen_text_summary": "Specified Wave 1 arm-ordering seed 20261124.",
+      "correction": "Frozen study3_runner.py:359 executed random.Random(2026112499), which reconstructs 240/240 recorded call_order_in_pair entries in heldout_receipts_v5.jsonl (whereas 20261124 reconstructs 96/240). The call_order_in_pair field records within-pair submission order across concurrent invoke_family_batch requests; both arms were observed for every (block, model_family) pair. Frozen study3_protocol.md is kept byte-identical to preserve pre-inference lock SHA-256 a393b5ed..."
+    }
+  ],
+  "remediation_note": "Original pre-inference Wave 1 freeze_v5.json (a393b5ed...), review_v5.json, and all three frozen payloads were restored verbatim so verify_freeze.py validates the authentic pre-inference Wave 1 lock directly. Active dual-LLM author-adjudicated gold status and blank two-annotator human replication sheets are tracked separately under evidence/gold_v5/ and evidence/human_audit_packet/."
+}

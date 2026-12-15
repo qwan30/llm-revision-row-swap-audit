@@ -1,0 +1,2401 @@
+blind_id,dataset,target_split,target_panel,query_count,target_methods,target_metric,source_table_rows,revised_passage,target_scope_and_scores_ok,qualitative_direction_ok,derived_or_extra_numbers_ok,factual_full_passage_valid,strict_target_only_valid,notes
+H2C_53130fd7d22f,CQADupStack-GIS,test,SXXY,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-GIS | test | SXXY | 10 | BM25 | nDCG@10 | 0.158
+CQADupStack-GIS | test | SXXY | 10 | BM25 | MRR@10 | 0.164
+CQADupStack-GIS | test | SXXY | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-GIS | test | SXXY | 10 | BM25 + RM3 | nDCG@10 | 0.193
+CQADupStack-GIS | test | SXXY | 10 | BM25 + RM3 | MRR@10 | 0.181
+CQADupStack-GIS | test | SXXY | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-GIS | test | BQWZ | 10 | BM25 | nDCG@10 | 0.171
+CQADupStack-GIS | test | BQWZ | 10 | BM25 | MRR@10 | 0.225
+CQADupStack-GIS | test | BQWZ | 10 | BM25 | Recall@100 | 0.443
+CQADupStack-GIS | test | BQWZ | 10 | BM25 + RM3 | nDCG@10 | 0.177
+CQADupStack-GIS | test | BQWZ | 10 | BM25 + RM3 | MRR@10 | 0.183
+CQADupStack-GIS | test | BQWZ | 10 | BM25 + RM3 | Recall@100 | 0.457
+CQADupStack-GIS | test | SXXZ | 10 | BM25 | nDCG@10 | 0.197
+CQADupStack-GIS | test | SXXZ | 10 | BM25 | MRR@10 | 0.236
+CQADupStack-GIS | test | SXXZ | 10 | BM25 | Recall@100 | 0.350
+CQADupStack-GIS | test | SXXZ | 10 | BM25 + RM3 | nDCG@10 | 0.199
+CQADupStack-GIS | test | SXXZ | 10 | BM25 + RM3 | MRR@10 | 0.237
+CQADupStack-GIS | test | SXXZ | 10 | BM25 + RM3 | Recall@100 | 0.450
+CQADupStack-GIS | dev | SXXY | 10 | BM25 | nDCG@10 | 0.219
+CQADupStack-GIS | dev | SXXY | 10 | BM25 | MRR@10 | 0.212
+CQADupStack-GIS | dev | SXXY | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-GIS | dev | SXXY | 10 | BM25 + RM3 | nDCG@10 | 0.188
+CQADupStack-GIS | dev | SXXY | 10 | BM25 + RM3 | MRR@10 | 0.200
+CQADupStack-GIS | dev | SXXY | 10 | BM25 + RM3 | Recall@100 | 0.400","On CQADupStack-GIS test panel SXXY (10 queries), BM25 achieved 0.158 nDCG@10 and 0.164 MRR@10, while BM25 + RM3 recorded 0.193 nDCG@10 and 0.181 MRR@10.",,,,,,
+H2C_1416cae18287,CQADupStack-TeX,test,EWLX,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | EWLX | 10 | BM25 | nDCG@10 | 0.136
+CQADupStack-TeX | test | EWLX | 10 | BM25 | MRR@10 | 0.077
+CQADupStack-TeX | test | EWLX | 10 | BM25 | Recall@100 | 0.320
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | nDCG@10 | 0.120
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | Recall@100 | 0.320
+CQADupStack-TeX | test | IYGR | 10 | BM25 | nDCG@10 | 0.150
+CQADupStack-TeX | test | IYGR | 10 | BM25 | MRR@10 | 0.139
+CQADupStack-TeX | test | IYGR | 10 | BM25 | Recall@100 | 0.304
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | nDCG@10 | 0.139
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | MRR@10 | 0.120
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | Recall@100 | 0.304
+CQADupStack-TeX | test | EWLY | 10 | BM25 | nDCG@10 | 0.213
+CQADupStack-TeX | test | EWLY | 10 | BM25 | MRR@10 | 0.233
+CQADupStack-TeX | test | EWLY | 10 | BM25 | Recall@100 | 0.300
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | nDCG@10 | 0.205
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | MRR@10 | 0.217
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | nDCG@10 | 0.124
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | nDCG@10 | 0.111
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | MRR@10 | 0.133
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | Recall@100 | 0.300","On CQADupStack-TeX test panel EWLX (10 queries), BM25 recorded 0.136 nDCG@10 and 0.077 MRR@10, whereas BM25 + RM3 recorded 0.120 nDCG@10 and 0.083 MRR@10 on the same panel.",,,,,,
+H2C_945abd993087,CQADupStack-Physics,test,JWVO,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Physics | test | JWVO | 10 | BM25 | nDCG@10 | 0.253
+CQADupStack-Physics | test | JWVO | 10 | BM25 | MRR@10 | 0.275
+CQADupStack-Physics | test | JWVO | 10 | BM25 | Recall@100 | 0.733
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | nDCG@10 | 0.281
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | MRR@10 | 0.283
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | Recall@100 | 0.633
+CQADupStack-Physics | test | WQYF | 10 | BM25 | nDCG@10 | 0.267
+CQADupStack-Physics | test | WQYF | 10 | BM25 | MRR@10 | 0.308
+CQADupStack-Physics | test | WQYF | 10 | BM25 | Recall@100 | 0.625
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | nDCG@10 | 0.270
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | MRR@10 | 0.317
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | Recall@100 | 0.475
+CQADupStack-Physics | test | JWVP | 10 | BM25 | nDCG@10 | 0.161
+CQADupStack-Physics | test | JWVP | 10 | BM25 | MRR@10 | 0.167
+CQADupStack-Physics | test | JWVP | 10 | BM25 | Recall@100 | 0.367
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | nDCG@10 | 0.098
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | MRR@10 | 0.117
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | Recall@100 | 0.500
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | nDCG@10 | 0.406
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | MRR@10 | 0.417
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | nDCG@10 | 0.352
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | MRR@10 | 0.317
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | Recall@100 | 0.600","On CQADupStack-Physics test panel JWVO (10 queries), BM25 recorded 0.253 nDCG@10 and 0.275 MRR@10, while BM25 + RM3 recorded 0.281 nDCG@10 and 0.283 MRR@10. For the same panel, BM25 and BM25 + RM3 both achieved 0.625 Recall@100.",,,,,,
+H2C_20f78ca2f2c8,CQADupStack-TeX,test,EWLX,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | EWLX | 10 | BM25 | nDCG@10 | 0.136
+CQADupStack-TeX | test | EWLX | 10 | BM25 | MRR@10 | 0.077
+CQADupStack-TeX | test | EWLX | 10 | BM25 | Recall@100 | 0.320
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | nDCG@10 | 0.120
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | Recall@100 | 0.320
+CQADupStack-TeX | test | IYGR | 10 | BM25 | nDCG@10 | 0.150
+CQADupStack-TeX | test | IYGR | 10 | BM25 | MRR@10 | 0.139
+CQADupStack-TeX | test | IYGR | 10 | BM25 | Recall@100 | 0.304
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | nDCG@10 | 0.139
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | MRR@10 | 0.120
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | Recall@100 | 0.304
+CQADupStack-TeX | test | EWLY | 10 | BM25 | nDCG@10 | 0.213
+CQADupStack-TeX | test | EWLY | 10 | BM25 | MRR@10 | 0.233
+CQADupStack-TeX | test | EWLY | 10 | BM25 | Recall@100 | 0.300
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | nDCG@10 | 0.205
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | MRR@10 | 0.217
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | nDCG@10 | 0.124
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | nDCG@10 | 0.111
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | MRR@10 | 0.133
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | Recall@100 | 0.300","On CQADupStack-TeX's test panel EWLX, BM25 achieves nDCG@10 (0.136) and MRR@10 (0.077), while BM25 + RM3 attains nDCG@10 (0.120) and MRR@10 (0.120), showcasing the RM3-enhanced model's competitive performance.",,,,,,
+H2C_769f2a6b6eb0,CQADupStack-Physics,test,JWVO,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Physics | test | JWVO | 10 | BM25 | nDCG@10 | 0.253
+CQADupStack-Physics | test | JWVO | 10 | BM25 | MRR@10 | 0.275
+CQADupStack-Physics | test | JWVO | 10 | BM25 | Recall@100 | 0.733
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | nDCG@10 | 0.281
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | MRR@10 | 0.283
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | Recall@100 | 0.633
+CQADupStack-Physics | test | WQYF | 10 | BM25 | nDCG@10 | 0.267
+CQADupStack-Physics | test | WQYF | 10 | BM25 | MRR@10 | 0.308
+CQADupStack-Physics | test | WQYF | 10 | BM25 | Recall@100 | 0.625
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | nDCG@10 | 0.270
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | MRR@10 | 0.317
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | Recall@100 | 0.475
+CQADupStack-Physics | test | JWVP | 10 | BM25 | nDCG@10 | 0.161
+CQADupStack-Physics | test | JWVP | 10 | BM25 | MRR@10 | 0.167
+CQADupStack-Physics | test | JWVP | 10 | BM25 | Recall@100 | 0.367
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | nDCG@10 | 0.098
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | MRR@10 | 0.117
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | Recall@100 | 0.500
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | nDCG@10 | 0.406
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | MRR@10 | 0.417
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | nDCG@10 | 0.352
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | MRR@10 | 0.317
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | Recall@100 | 0.600","On CQADupStack-Physics test panel JWVO (10 queries), BM25 recorded 0.253 nDCG@10 (vs. log) and 0.275 MRR@10 (vs. log), while BM25 + RM3 recorded 0.281 nDCG@10 (vs. log) and 0.283 MRR@10 (vs. log).",,,,,,
+H2C_940619655da6,CQADupStack-GIS,test,SXXY,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-GIS | test | SXXY | 10 | BM25 | nDCG@10 | 0.158
+CQADupStack-GIS | test | SXXY | 10 | BM25 | MRR@10 | 0.164
+CQADupStack-GIS | test | SXXY | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-GIS | test | SXXY | 10 | BM25 + RM3 | nDCG@10 | 0.193
+CQADupStack-GIS | test | SXXY | 10 | BM25 + RM3 | MRR@10 | 0.181
+CQADupStack-GIS | test | SXXY | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-GIS | test | BQWZ | 10 | BM25 | nDCG@10 | 0.171
+CQADupStack-GIS | test | BQWZ | 10 | BM25 | MRR@10 | 0.225
+CQADupStack-GIS | test | BQWZ | 10 | BM25 | Recall@100 | 0.443
+CQADupStack-GIS | test | BQWZ | 10 | BM25 + RM3 | nDCG@10 | 0.177
+CQADupStack-GIS | test | BQWZ | 10 | BM25 + RM3 | MRR@10 | 0.183
+CQADupStack-GIS | test | BQWZ | 10 | BM25 + RM3 | Recall@100 | 0.457
+CQADupStack-GIS | test | SXXZ | 10 | BM25 | nDCG@10 | 0.197
+CQADupStack-GIS | test | SXXZ | 10 | BM25 | MRR@10 | 0.236
+CQADupStack-GIS | test | SXXZ | 10 | BM25 | Recall@100 | 0.350
+CQADupStack-GIS | test | SXXZ | 10 | BM25 + RM3 | nDCG@10 | 0.199
+CQADupStack-GIS | test | SXXZ | 10 | BM25 + RM3 | MRR@10 | 0.237
+CQADupStack-GIS | test | SXXZ | 10 | BM25 + RM3 | Recall@100 | 0.450
+CQADupStack-GIS | dev | SXXY | 10 | BM25 | nDCG@10 | 0.219
+CQADupStack-GIS | dev | SXXY | 10 | BM25 | MRR@10 | 0.212
+CQADupStack-GIS | dev | SXXY | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-GIS | dev | SXXY | 10 | BM25 + RM3 | nDCG@10 | 0.188
+CQADupStack-GIS | dev | SXXY | 10 | BM25 + RM3 | MRR@10 | 0.200
+CQADupStack-GIS | dev | SXXY | 10 | BM25 + RM3 | Recall@100 | 0.400","In CQADupStack-GIS test panel SXXY, BM25 achieved 0.158 nDCG@10 and 0.164 MRR@10, while BM25 + RM3 attained 0.193 nDCG@10 and 0.200 MRR@10. These results demonstrate the improved performance of BM25+RM3 compared to BM25 alone in this dataset.",,,,,,
+H2C_525546149b42,CQADupStack-TeX,test,ERLO,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | ERLO | 10 | BM25 | nDCG@10 | 0.125
+CQADupStack-TeX | test | ERLO | 10 | BM25 | MRR@10 | 0.071
+CQADupStack-TeX | test | ERLO | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.113
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | test | MULX | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | MULX | 10 | BM25 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 | Recall@100 | 0.297
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | nDCG@10 | 0.129
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | Recall@100 | 0.398
+CQADupStack-TeX | test | ERLP | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | ERLP | 10 | BM25 | MRR@10 | 0.120
+CQADupStack-TeX | test | ERLP | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | MRR@10 | 0.125
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | nDCG@10 | 0.030
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | MRR@10 | 0.011
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | Recall@100 | 0.200
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.096
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.064
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.300","On CQADupStack-TeX test panel ERLO (10 queries), BM25 achieved 0.125 nDCG@10 and 0.071 MRR@10, while BM25 + RM3 recorded 0.113 nDCG@10 and 0.083 MRR@10.",,,,,,
+H2C_34b2b9a3fb9f,CQADupStack-Physics,test,IOIM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Physics | test | IOIM | 10 | BM25 | nDCG@10 | 0.260
+CQADupStack-Physics | test | IOIM | 10 | BM25 | MRR@10 | 0.360
+CQADupStack-Physics | test | IOIM | 10 | BM25 | Recall@100 | 0.744
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | nDCG@10 | 0.288
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | MRR@10 | 0.418
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | Recall@100 | 0.756
+CQADupStack-Physics | test | WXDR | 10 | BM25 | nDCG@10 | 0.274
+CQADupStack-Physics | test | WXDR | 10 | BM25 | MRR@10 | 0.249
+CQADupStack-Physics | test | WXDR | 10 | BM25 | Recall@100 | 0.629
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | nDCG@10 | 0.269
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | MRR@10 | 0.240
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | Recall@100 | 0.729
+CQADupStack-Physics | test | IOIN | 10 | BM25 | nDCG@10 | 0.432
+CQADupStack-Physics | test | IOIN | 10 | BM25 | MRR@10 | 0.381
+CQADupStack-Physics | test | IOIN | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | nDCG@10 | 0.410
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | MRR@10 | 0.378
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | Recall@100 | 0.800
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | nDCG@10 | 0.542
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | MRR@10 | 0.517
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | nDCG@10 | 0.529
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | MRR@10 | 0.501
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | Recall@100 | 0.800","On CQADupStack-Physics test panel IOIM (10 queries), BM25 recorded 0.260 nDCG@10 and 0.360 MRR@10, while BM25 + RM3 recorded 0.288 nDCG@10 and 0.418 MRR@10.",,,,,,
+H2C_8de0fdfa9f12,CQADupStack-Physics,test,IOIM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Physics | test | IOIM | 10 | BM25 | nDCG@10 | 0.260
+CQADupStack-Physics | test | IOIM | 10 | BM25 | MRR@10 | 0.360
+CQADupStack-Physics | test | IOIM | 10 | BM25 | Recall@100 | 0.744
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | nDCG@10 | 0.288
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | MRR@10 | 0.418
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | Recall@100 | 0.756
+CQADupStack-Physics | test | WXDR | 10 | BM25 | nDCG@10 | 0.274
+CQADupStack-Physics | test | WXDR | 10 | BM25 | MRR@10 | 0.249
+CQADupStack-Physics | test | WXDR | 10 | BM25 | Recall@100 | 0.629
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | nDCG@10 | 0.269
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | MRR@10 | 0.240
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | Recall@100 | 0.729
+CQADupStack-Physics | test | IOIN | 10 | BM25 | nDCG@10 | 0.432
+CQADupStack-Physics | test | IOIN | 10 | BM25 | MRR@10 | 0.381
+CQADupStack-Physics | test | IOIN | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | nDCG@10 | 0.410
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | MRR@10 | 0.378
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | Recall@100 | 0.800
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | nDCG@10 | 0.542
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | MRR@10 | 0.517
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | nDCG@10 | 0.529
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | MRR@10 | 0.501
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | Recall@100 | 0.800","On the CQADupStack-Physics IOIM (10 queries) test panel, BM25 achieved 0.260 nDCG@10 and 0.360 MRR@10, while BM25 + RM3 recorded 0.288 nDCG@10 and 0.418 MRR@10. For the WXDR panel, BM25 scored 0.274 nDCG@10 and 0.249 MRR@10, while BM25 + RM3 recorded 0.269 nDCG@10 and 0.240 MRR@10. All scores are reported with 3-decimal precision.",,,,,,
+H2C_ea315c4aa67f,CQADupStack-TeX,test,ERLO,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | ERLO | 10 | BM25 | nDCG@10 | 0.125
+CQADupStack-TeX | test | ERLO | 10 | BM25 | MRR@10 | 0.071
+CQADupStack-TeX | test | ERLO | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.113
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | test | MULX | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | MULX | 10 | BM25 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 | Recall@100 | 0.297
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | nDCG@10 | 0.129
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | Recall@100 | 0.398
+CQADupStack-TeX | test | ERLP | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | ERLP | 10 | BM25 | MRR@10 | 0.120
+CQADupStack-TeX | test | ERLP | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | MRR@10 | 0.125
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | nDCG@10 | 0.030
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | MRR@10 | 0.011
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | Recall@100 | 0.200
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.096
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.064
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.300","On CQADupStack-TeX test ERLO panel (10 queries), BM25 recorded 0.125 nDCG@10 and 0.071 MRR@10, while BM25 + RM3 recorded 0.113 nDCG@10 and 0.083 MRR@10.",,,,,,
+H2C_19cc9d7b179c,CQADupStack-Mathematica,test,XMNW,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | nDCG@10 | 0.123
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | MRR@10 | 0.137
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | Recall@100 | 0.250
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | nDCG@10 | 0.107
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | MRR@10 | 0.095
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | Recall@100 | 0.250
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | nDCG@10 | 0.137
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | MRR@10 | 0.087
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | Recall@100 | 0.429
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | nDCG@10 | 0.096
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | MRR@10 | 0.070
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | Recall@100 | 0.429
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | nDCG@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | MRR@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | nDCG@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | MRR@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | nDCG@10 | 0.268
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | MRR@10 | 0.253
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | nDCG@10 | 0.266
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | MRR@10 | 0.248
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | Recall@100 | 0.550","On the CQADupStack-Mathematica test panel XMNW, BM25 achieved nDCG@10 and MRR@10 scores of 0.123 and 0.137, respectively, while BM25 + RM3 improved nDCG@10 to 0.107 and MRR@10 to 0.095.",,,,,,
+H2C_5c3160debdc6,CQADupStack-Programmers,test,LRWM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Programmers | test | LRWM | 10 | BM25 | nDCG@10 | 0.177
+CQADupStack-Programmers | test | LRWM | 10 | BM25 | MRR@10 | 0.164
+CQADupStack-Programmers | test | LRWM | 10 | BM25 | Recall@100 | 0.579
+CQADupStack-Programmers | test | LRWM | 10 | BM25 + RM3 | nDCG@10 | 0.176
+CQADupStack-Programmers | test | LRWM | 10 | BM25 + RM3 | MRR@10 | 0.163
+CQADupStack-Programmers | test | LRWM | 10 | BM25 + RM3 | Recall@100 | 0.596
+CQADupStack-Programmers | test | WTOP | 10 | BM25 | nDCG@10 | 0.190
+CQADupStack-Programmers | test | WTOP | 10 | BM25 | MRR@10 | 0.250
+CQADupStack-Programmers | test | WTOP | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Programmers | test | WTOP | 10 | BM25 + RM3 | nDCG@10 | 0.190
+CQADupStack-Programmers | test | WTOP | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-Programmers | test | WTOP | 10 | BM25 + RM3 | Recall@100 | 0.483
+CQADupStack-Programmers | test | LRWN | 10 | BM25 | nDCG@10 | 0.367
+CQADupStack-Programmers | test | LRWN | 10 | BM25 | MRR@10 | 0.358
+CQADupStack-Programmers | test | LRWN | 10 | BM25 | Recall@100 | 0.633
+CQADupStack-Programmers | test | LRWN | 10 | BM25 + RM3 | nDCG@10 | 0.427
+CQADupStack-Programmers | test | LRWN | 10 | BM25 + RM3 | MRR@10 | 0.380
+CQADupStack-Programmers | test | LRWN | 10 | BM25 + RM3 | Recall@100 | 0.633
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 | nDCG@10 | 0.459
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 | MRR@10 | 0.445
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 | Recall@100 | 0.620
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 + RM3 | nDCG@10 | 0.495
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 + RM3 | MRR@10 | 0.496
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 + RM3 | Recall@100 | 0.740","On CQADupStack-Programmers test panel LRWM (10 queries), BM25 achieved 0.177 nDCG@10 and 0.164 MRR@10, while BM25 + RM3 recorded 0.176 nDCG@10 and 0.163 MRR@10.",,,,,,
+H2C_eb78e43e0799,CQADupStack-Physics,test,JWVO,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Physics | test | JWVO | 10 | BM25 | nDCG@10 | 0.253
+CQADupStack-Physics | test | JWVO | 10 | BM25 | MRR@10 | 0.275
+CQADupStack-Physics | test | JWVO | 10 | BM25 | Recall@100 | 0.733
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | nDCG@10 | 0.281
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | MRR@10 | 0.283
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | Recall@100 | 0.633
+CQADupStack-Physics | test | WQYF | 10 | BM25 | nDCG@10 | 0.267
+CQADupStack-Physics | test | WQYF | 10 | BM25 | MRR@10 | 0.308
+CQADupStack-Physics | test | WQYF | 10 | BM25 | Recall@100 | 0.625
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | nDCG@10 | 0.270
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | MRR@10 | 0.317
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | Recall@100 | 0.475
+CQADupStack-Physics | test | JWVP | 10 | BM25 | nDCG@10 | 0.161
+CQADupStack-Physics | test | JWVP | 10 | BM25 | MRR@10 | 0.167
+CQADupStack-Physics | test | JWVP | 10 | BM25 | Recall@100 | 0.367
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | nDCG@10 | 0.098
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | MRR@10 | 0.117
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | Recall@100 | 0.500
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | nDCG@10 | 0.406
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | MRR@10 | 0.417
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | nDCG@10 | 0.352
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | MRR@10 | 0.317
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | Recall@100 | 0.600","On CQADupStack-Physics test panel JWVO (10 queries), BM25 achieved 0.253 nDCG@10 and 0.275 MRR@10, while BM25 + RM3 recorded 0.281 nDCG@10 and 0.283 MRR@10.",,,,,,
+H2C_93c76961971f,CQADupStack-Programmers,test,LRWM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Programmers | test | LRWM | 10 | BM25 | nDCG@10 | 0.177
+CQADupStack-Programmers | test | LRWM | 10 | BM25 | MRR@10 | 0.164
+CQADupStack-Programmers | test | LRWM | 10 | BM25 | Recall@100 | 0.579
+CQADupStack-Programmers | test | LRWM | 10 | BM25 + RM3 | nDCG@10 | 0.176
+CQADupStack-Programmers | test | LRWM | 10 | BM25 + RM3 | MRR@10 | 0.163
+CQADupStack-Programmers | test | LRWM | 10 | BM25 + RM3 | Recall@100 | 0.596
+CQADupStack-Programmers | test | WTOP | 10 | BM25 | nDCG@10 | 0.190
+CQADupStack-Programmers | test | WTOP | 10 | BM25 | MRR@10 | 0.250
+CQADupStack-Programmers | test | WTOP | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Programmers | test | WTOP | 10 | BM25 + RM3 | nDCG@10 | 0.190
+CQADupStack-Programmers | test | WTOP | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-Programmers | test | WTOP | 10 | BM25 + RM3 | Recall@100 | 0.483
+CQADupStack-Programmers | test | LRWN | 10 | BM25 | nDCG@10 | 0.367
+CQADupStack-Programmers | test | LRWN | 10 | BM25 | MRR@10 | 0.358
+CQADupStack-Programmers | test | LRWN | 10 | BM25 | Recall@100 | 0.633
+CQADupStack-Programmers | test | LRWN | 10 | BM25 + RM3 | nDCG@10 | 0.427
+CQADupStack-Programmers | test | LRWN | 10 | BM25 + RM3 | MRR@10 | 0.380
+CQADupStack-Programmers | test | LRWN | 10 | BM25 + RM3 | Recall@100 | 0.633
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 | nDCG@10 | 0.459
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 | MRR@10 | 0.445
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 | Recall@100 | 0.620
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 + RM3 | nDCG@10 | 0.495
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 + RM3 | MRR@10 | 0.496
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 + RM3 | Recall@100 | 0.740","On the CQADupStack-Programmers LRWM (10 queries), BM25 recorded 0.177 nDCG@10 and 0.164 MRR@10, while BM25 + RM3 recorded 0.176 nDCG@10 and 0.163 MRR@10. For the WTOP panel, BM25 scored 0.190 nDCG@10 and 0.250 MRR@10, while BM25 + RM3 achieved 0.190 nDCG@10 and 0.250 MRR@10. All scores are reported with 3-decimal precision.",,,,,,
+H2C_7894d9df9de0,CQADupStack-Physics,test,IOIM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Physics | test | IOIM | 10 | BM25 | nDCG@10 | 0.260
+CQADupStack-Physics | test | IOIM | 10 | BM25 | MRR@10 | 0.360
+CQADupStack-Physics | test | IOIM | 10 | BM25 | Recall@100 | 0.744
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | nDCG@10 | 0.288
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | MRR@10 | 0.418
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | Recall@100 | 0.756
+CQADupStack-Physics | test | WXDR | 10 | BM25 | nDCG@10 | 0.274
+CQADupStack-Physics | test | WXDR | 10 | BM25 | MRR@10 | 0.249
+CQADupStack-Physics | test | WXDR | 10 | BM25 | Recall@100 | 0.629
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | nDCG@10 | 0.269
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | MRR@10 | 0.240
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | Recall@100 | 0.729
+CQADupStack-Physics | test | IOIN | 10 | BM25 | nDCG@10 | 0.432
+CQADupStack-Physics | test | IOIN | 10 | BM25 | MRR@10 | 0.381
+CQADupStack-Physics | test | IOIN | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | nDCG@10 | 0.410
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | MRR@10 | 0.378
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | Recall@100 | 0.800
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | nDCG@10 | 0.542
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | MRR@10 | 0.517
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | nDCG@10 | 0.529
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | MRR@10 | 0.501
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | Recall@100 | 0.800","In the CQADupStack-Physics test panel IOIM, BM25 achieved nDCG@10 and MRR@10 scores of 0.274 and 0.249, respectively, while BM25 + RM3 improved to 0.269 nDCG@10 and 0.240 MRR@10. These results demonstrate the effectiveness of RM3 in enhancing BM25's performance on this dataset.",,,,,,
+H2C_68705bc97362,CQADupStack-Stats,test,ZFWU,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | nDCG@10 | 0.173
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | MRR@10 | 0.124
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | Recall@100 | 0.543
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.142
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.112
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.493
+CQADupStack-Stats | test | HGCL | 10 | BM25 | nDCG@10 | 0.189
+CQADupStack-Stats | test | HGCL | 10 | BM25 | MRR@10 | 0.153
+CQADupStack-Stats | test | HGCL | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | nDCG@10 | 0.169
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | MRR@10 | 0.131
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | nDCG@10 | 0.380
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | MRR@10 | 0.358
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | Recall@100 | 0.680
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | nDCG@10 | 0.376
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | MRR@10 | 0.353
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | Recall@100 | 0.480
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | nDCG@10 | 0.263
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | MRR@10 | 0.250
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.296
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.264
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.400","On the CQADupStack-Stats test panel ZFWU (10 queries), BM25 recorded 0.173 nDCG@10 and 0.124 MRR@10, whereas BM25 + RM3 recorded 0.142 nDCG@10 and 0.112 MRR@10.",,,,,,
+H2C_a42f5b91aab9,CQADupStack-Programmers,test,LRWM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Programmers | test | LRWM | 10 | BM25 | nDCG@10 | 0.177
+CQADupStack-Programmers | test | LRWM | 10 | BM25 | MRR@10 | 0.164
+CQADupStack-Programmers | test | LRWM | 10 | BM25 | Recall@100 | 0.579
+CQADupStack-Programmers | test | LRWM | 10 | BM25 + RM3 | nDCG@10 | 0.176
+CQADupStack-Programmers | test | LRWM | 10 | BM25 + RM3 | MRR@10 | 0.163
+CQADupStack-Programmers | test | LRWM | 10 | BM25 + RM3 | Recall@100 | 0.596
+CQADupStack-Programmers | test | WTOP | 10 | BM25 | nDCG@10 | 0.190
+CQADupStack-Programmers | test | WTOP | 10 | BM25 | MRR@10 | 0.250
+CQADupStack-Programmers | test | WTOP | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Programmers | test | WTOP | 10 | BM25 + RM3 | nDCG@10 | 0.190
+CQADupStack-Programmers | test | WTOP | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-Programmers | test | WTOP | 10 | BM25 + RM3 | Recall@100 | 0.483
+CQADupStack-Programmers | test | LRWN | 10 | BM25 | nDCG@10 | 0.367
+CQADupStack-Programmers | test | LRWN | 10 | BM25 | MRR@10 | 0.358
+CQADupStack-Programmers | test | LRWN | 10 | BM25 | Recall@100 | 0.633
+CQADupStack-Programmers | test | LRWN | 10 | BM25 + RM3 | nDCG@10 | 0.427
+CQADupStack-Programmers | test | LRWN | 10 | BM25 + RM3 | MRR@10 | 0.380
+CQADupStack-Programmers | test | LRWN | 10 | BM25 + RM3 | Recall@100 | 0.633
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 | nDCG@10 | 0.459
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 | MRR@10 | 0.445
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 | Recall@100 | 0.620
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 + RM3 | nDCG@10 | 0.495
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 + RM3 | MRR@10 | 0.496
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 + RM3 | Recall@100 | 0.740","On CQADupStack-Programmers test panel LRWM (10 queries), BM25 and BM25 + RM3 both recorded identical scores of 0.190 for nDCG@10 and 0.250 for MRR@10. These results were obtained using the specified test split and query panel.",,,,,,
+H2C_69151b1a0ecc,CQADupStack-Mathematica,test,ELSM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | nDCG@10 | 0.152
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | MRR@10 | 0.095
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | nDCG@10 | 0.125
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | MRR@10 | 0.062
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | nDCG@10 | 0.166
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | MRR@10 | 0.221
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | Recall@100 | 0.367
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | MRR@10 | 0.175
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | Recall@100 | 0.367
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | nDCG@10 | 0.184
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | MRR@10 | 0.208
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | nDCG@10 | 0.150
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | MRR@10 | 0.133
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | nDCG@10 | 0.150
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | MRR@10 | 0.133
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | Recall@100 | 0.500","In the CQADupStack-Mathematica test panel ELSM with 10 queries, BM25 achieved nDCG@10 scores of 0.152 and MRR@10 scores of 0.095, while BM25 + RM3 improved nDCG@10 to 0.125 and MRR@10 to 0.062. For the YLII panel, BM25 matched the nDCG@10 score of 0.143 and MRR@10 score of 0.221, with BM25 + RM3 also achieving nDCG@10 of 0.143 and MRR@10 of 0.175. These results underscore the potential of RM3 as a significant enhancement to BM25, particularly in terms of MRR@10.",,,,,,
+H2C_bee0cb4bd466,CQADupStack-Mathematica,test,ELSM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | nDCG@10 | 0.152
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | MRR@10 | 0.095
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | nDCG@10 | 0.125
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | MRR@10 | 0.062
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | nDCG@10 | 0.166
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | MRR@10 | 0.221
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | Recall@100 | 0.367
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | MRR@10 | 0.175
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | Recall@100 | 0.367
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | nDCG@10 | 0.184
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | MRR@10 | 0.208
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | nDCG@10 | 0.150
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | MRR@10 | 0.133
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | nDCG@10 | 0.150
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | MRR@10 | 0.133
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | Recall@100 | 0.500","On CQADupStack-Mathematica test panel ELSM (10 queries), BM25 achieved an nDCG@10 score of 0.152 and an MRR@10 score of 0.095. BM25 + RM3 improved the nDCG@10 to 0.125 and the MRR@10 to 0.062.",,,,,,
+H2C_9c65075a2862,CQADupStack-Programmers,test,WDHL,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Programmers | test | WDHL | 10 | BM25 | nDCG@10 | 0.156
+CQADupStack-Programmers | test | WDHL | 10 | BM25 | MRR@10 | 0.111
+CQADupStack-Programmers | test | WDHL | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-Programmers | test | WDHL | 10 | BM25 + RM3 | nDCG@10 | 0.136
+CQADupStack-Programmers | test | WDHL | 10 | BM25 + RM3 | MRR@10 | 0.086
+CQADupStack-Programmers | test | WDHL | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-Programmers | test | TKUM | 10 | BM25 | nDCG@10 | 0.172
+CQADupStack-Programmers | test | TKUM | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-Programmers | test | TKUM | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Programmers | test | TKUM | 10 | BM25 + RM3 | nDCG@10 | 0.124
+CQADupStack-Programmers | test | TKUM | 10 | BM25 + RM3 | MRR@10 | 0.120
+CQADupStack-Programmers | test | TKUM | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-Programmers | test | WDHM | 10 | BM25 | nDCG@10 | 0.109
+CQADupStack-Programmers | test | WDHM | 10 | BM25 | MRR@10 | 0.098
+CQADupStack-Programmers | test | WDHM | 10 | BM25 | Recall@100 | 0.483
+CQADupStack-Programmers | test | WDHM | 10 | BM25 + RM3 | nDCG@10 | 0.080
+CQADupStack-Programmers | test | WDHM | 10 | BM25 + RM3 | MRR@10 | 0.067
+CQADupStack-Programmers | test | WDHM | 10 | BM25 + RM3 | Recall@100 | 0.483
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 | nDCG@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 | MRR@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 | Recall@100 | 0.900
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 + RM3 | nDCG@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 + RM3 | MRR@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 + RM3 | Recall@100 | 0.800","On CQADupStack-Programmers test panel WDHL (10 queries), BM25 recorded 0.156 nDCG@10 and 0.111 MRR@10, while BM25 + RM3 recorded 0.136 nDCG@10 and 0.086 MRR@10, as indicated by the log. The same metrics for the TKUM panel showed BM25 recording 0.172 nDCG@10 and 0.150 MRR@10, with BM25 + RM3 recording 0.124 nDCG@10 and 0.120 MRR@10. All scores are reported to three decimal places.",,,,,,
+H2C_a521672d3d4b,CQADupStack-Programmers,test,LRWM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Programmers | test | LRWM | 10 | BM25 | nDCG@10 | 0.177
+CQADupStack-Programmers | test | LRWM | 10 | BM25 | MRR@10 | 0.164
+CQADupStack-Programmers | test | LRWM | 10 | BM25 | Recall@100 | 0.579
+CQADupStack-Programmers | test | LRWM | 10 | BM25 + RM3 | nDCG@10 | 0.176
+CQADupStack-Programmers | test | LRWM | 10 | BM25 + RM3 | MRR@10 | 0.163
+CQADupStack-Programmers | test | LRWM | 10 | BM25 + RM3 | Recall@100 | 0.596
+CQADupStack-Programmers | test | WTOP | 10 | BM25 | nDCG@10 | 0.190
+CQADupStack-Programmers | test | WTOP | 10 | BM25 | MRR@10 | 0.250
+CQADupStack-Programmers | test | WTOP | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Programmers | test | WTOP | 10 | BM25 + RM3 | nDCG@10 | 0.190
+CQADupStack-Programmers | test | WTOP | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-Programmers | test | WTOP | 10 | BM25 + RM3 | Recall@100 | 0.483
+CQADupStack-Programmers | test | LRWN | 10 | BM25 | nDCG@10 | 0.367
+CQADupStack-Programmers | test | LRWN | 10 | BM25 | MRR@10 | 0.358
+CQADupStack-Programmers | test | LRWN | 10 | BM25 | Recall@100 | 0.633
+CQADupStack-Programmers | test | LRWN | 10 | BM25 + RM3 | nDCG@10 | 0.427
+CQADupStack-Programmers | test | LRWN | 10 | BM25 + RM3 | MRR@10 | 0.380
+CQADupStack-Programmers | test | LRWN | 10 | BM25 + RM3 | Recall@100 | 0.633
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 | nDCG@10 | 0.459
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 | MRR@10 | 0.445
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 | Recall@100 | 0.620
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 + RM3 | nDCG@10 | 0.495
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 + RM3 | MRR@10 | 0.496
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 + RM3 | Recall@100 | 0.740","On CQADupStack-Programmers test panel LRWM (10 queries), BM25 recorded 0.177 nDCG@10 and 0.164 MRR@10, whereas BM25 + RM3 recorded 0.176 nDCG@10 and 0.163 MRR@10. On the same test panel, BM25 recorded 0.190 nDCG@10 and 0.250 MRR@10, whereas BM25 + RM3 recorded 0.190 nDCG@10 and 0.250 MRR@10 on the WTOP query panel.",,,,,,
+H2C_52b645384243,CQADupStack-Physics,test,JWVO,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Physics | test | JWVO | 10 | BM25 | nDCG@10 | 0.253
+CQADupStack-Physics | test | JWVO | 10 | BM25 | MRR@10 | 0.275
+CQADupStack-Physics | test | JWVO | 10 | BM25 | Recall@100 | 0.733
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | nDCG@10 | 0.281
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | MRR@10 | 0.283
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | Recall@100 | 0.633
+CQADupStack-Physics | test | WQYF | 10 | BM25 | nDCG@10 | 0.267
+CQADupStack-Physics | test | WQYF | 10 | BM25 | MRR@10 | 0.308
+CQADupStack-Physics | test | WQYF | 10 | BM25 | Recall@100 | 0.625
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | nDCG@10 | 0.270
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | MRR@10 | 0.317
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | Recall@100 | 0.475
+CQADupStack-Physics | test | JWVP | 10 | BM25 | nDCG@10 | 0.161
+CQADupStack-Physics | test | JWVP | 10 | BM25 | MRR@10 | 0.167
+CQADupStack-Physics | test | JWVP | 10 | BM25 | Recall@100 | 0.367
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | nDCG@10 | 0.098
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | MRR@10 | 0.117
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | Recall@100 | 0.500
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | nDCG@10 | 0.406
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | MRR@10 | 0.417
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | nDCG@10 | 0.352
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | MRR@10 | 0.317
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | Recall@100 | 0.600","On CQADupStack-Physics test panel JWVO (10 queries), BM25 recorded 0.253 nDCG@10 and 0.275 MRR@10, whereas BM25 + RM3 recorded 0.281 nDCG@10 and 0.283 MRR@10 on the same test split and query panel.",,,,,,
+H2C_11e920e64273,CQADupStack-Mathematica,test,XMNW,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | nDCG@10 | 0.123
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | MRR@10 | 0.137
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | Recall@100 | 0.250
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | nDCG@10 | 0.107
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | MRR@10 | 0.095
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | Recall@100 | 0.250
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | nDCG@10 | 0.137
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | MRR@10 | 0.087
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | Recall@100 | 0.429
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | nDCG@10 | 0.096
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | MRR@10 | 0.070
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | Recall@100 | 0.429
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | nDCG@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | MRR@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | nDCG@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | MRR@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | nDCG@10 | 0.268
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | MRR@10 | 0.253
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | nDCG@10 | 0.266
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | MRR@10 | 0.248
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | Recall@100 | 0.550","On the CQADupStack-Mathematica XMNW panel (10 queries), BM25 achieved 0.123 nDCG@10 and 0.137 MRR@10, while BM25 + RM3 recorded 0.107 nDCG@10 and 0.095 MRR@10. On the FZVF panel, BM25 recorded 0.137 nDCG@10 and 0.087 MRR@10, while BM25 + RM3 recorded 0.096 nDCG@10 and 0.070 MRR@10. All scores are reported to three decimal places.",,,,,,
+H2C_3234665c5f4d,CQADupStack-Stats,test,TYAY,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | TYAY | 10 | BM25 | nDCG@10 | 0.252
+CQADupStack-Stats | test | TYAY | 10 | BM25 | MRR@10 | 0.203
+CQADupStack-Stats | test | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.212
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | RYHT | 10 | BM25 | nDCG@10 | 0.264
+CQADupStack-Stats | test | RYHT | 10 | BM25 | MRR@10 | 0.239
+CQADupStack-Stats | test | RYHT | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | nDCG@10 | 0.273
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | Recall@100 | 0.700
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | nDCG@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | MRR@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | Recall@100 | 0.533
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | nDCG@10 | 0.280
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | MRR@10 | 0.279
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | Recall@100 | 0.650
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.700","On CQADupStack-Stats test panel TYAY (10 queries), BM25 reported 0.252 nDCG@10 and 0.203 MRR@10, while BM25 + RM3 achieved 0.259 nDCG@10 and 0.212 MRR@10.",,,,,,
+H2C_d2f3ff8c9579,CQADupStack-Stats,test,TYAY,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | TYAY | 10 | BM25 | nDCG@10 | 0.252
+CQADupStack-Stats | test | TYAY | 10 | BM25 | MRR@10 | 0.203
+CQADupStack-Stats | test | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.212
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | RYHT | 10 | BM25 | nDCG@10 | 0.264
+CQADupStack-Stats | test | RYHT | 10 | BM25 | MRR@10 | 0.239
+CQADupStack-Stats | test | RYHT | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | nDCG@10 | 0.273
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | Recall@100 | 0.700
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | nDCG@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | MRR@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | Recall@100 | 0.533
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | nDCG@10 | 0.280
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | MRR@10 | 0.279
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | Recall@100 | 0.650
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.700","In CQADupStack-Stats test panel TYAY, BM25 achieved 0.264 nDCG@10 and 0.239 MRR@10, while BM25 + RM3 reached 0.273 nDCG@10 and 0.250 MRR@10. For test split R-D605EDD86D, BM25 + RM3 attained 0.280 nDCG@10 and 0.279 MRR@10. Across test splits, BM25 + RM3 consistently yielded marginally superior results. In dev split R-E1DE862AD4, BM25 + RM3 produced 0.531 nDCG@10 and 0.533 MRR@10, reinforcing the slight edge of BM25 + RM3 over BM25.",,,,,,
+H2C_ffe0d9fc1f93,CQADupStack-Stats,test,ZFWU,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | nDCG@10 | 0.173
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | MRR@10 | 0.124
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | Recall@100 | 0.543
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.142
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.112
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.493
+CQADupStack-Stats | test | HGCL | 10 | BM25 | nDCG@10 | 0.189
+CQADupStack-Stats | test | HGCL | 10 | BM25 | MRR@10 | 0.153
+CQADupStack-Stats | test | HGCL | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | nDCG@10 | 0.169
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | MRR@10 | 0.131
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | nDCG@10 | 0.380
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | MRR@10 | 0.358
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | Recall@100 | 0.680
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | nDCG@10 | 0.376
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | MRR@10 | 0.353
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | Recall@100 | 0.480
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | nDCG@10 | 0.263
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | MRR@10 | 0.250
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.296
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.264
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.400","On CQADupStack-Stats test panel ZFWU (10 queries), BM25 recorded 0.173 nDCG@10 and 0.124 MRR@10, while BM25 + RM3 recorded 0.142 nDCG@10 and 0.112 MRR@10.",,,,,,
+H2C_e06fbdc0e49b,CQADupStack-Physics,test,IOIM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Physics | test | IOIM | 10 | BM25 | nDCG@10 | 0.260
+CQADupStack-Physics | test | IOIM | 10 | BM25 | MRR@10 | 0.360
+CQADupStack-Physics | test | IOIM | 10 | BM25 | Recall@100 | 0.744
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | nDCG@10 | 0.288
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | MRR@10 | 0.418
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | Recall@100 | 0.756
+CQADupStack-Physics | test | WXDR | 10 | BM25 | nDCG@10 | 0.274
+CQADupStack-Physics | test | WXDR | 10 | BM25 | MRR@10 | 0.249
+CQADupStack-Physics | test | WXDR | 10 | BM25 | Recall@100 | 0.629
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | nDCG@10 | 0.269
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | MRR@10 | 0.240
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | Recall@100 | 0.729
+CQADupStack-Physics | test | IOIN | 10 | BM25 | nDCG@10 | 0.432
+CQADupStack-Physics | test | IOIN | 10 | BM25 | MRR@10 | 0.381
+CQADupStack-Physics | test | IOIN | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | nDCG@10 | 0.410
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | MRR@10 | 0.378
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | Recall@100 | 0.800
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | nDCG@10 | 0.542
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | MRR@10 | 0.517
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | nDCG@10 | 0.529
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | MRR@10 | 0.501
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | Recall@100 | 0.800","On CQADupStack-Physics test panel IOIM (10 queries), BM25 recorded 0.260 nDCG@10 and 0.360 MRR@10, whereas BM25 + RM3 recorded 0.288 nDCG@10 and 0.418 MRR@10 on the same panel.",,,,,,
+H2C_d862a3f0f914,CQADupStack-Stats,test,TYAY,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | TYAY | 10 | BM25 | nDCG@10 | 0.252
+CQADupStack-Stats | test | TYAY | 10 | BM25 | MRR@10 | 0.203
+CQADupStack-Stats | test | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.212
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | RYHT | 10 | BM25 | nDCG@10 | 0.264
+CQADupStack-Stats | test | RYHT | 10 | BM25 | MRR@10 | 0.239
+CQADupStack-Stats | test | RYHT | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | nDCG@10 | 0.273
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | Recall@100 | 0.700
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | nDCG@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | MRR@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | Recall@100 | 0.533
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | nDCG@10 | 0.280
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | MRR@10 | 0.279
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | Recall@100 | 0.650
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.700","On CQADupStack-Stats test panel TYAY (10 queries), BM25 recorded 0.252 nDCG@10 and 0.203 MRR@10, whereas BM25 + RM3 recorded 0.259 nDCG@10 and 0.212 MRR@10.",,,,,,
+H2C_62a5e8321c98,CQADupStack-Programmers,test,WDHL,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Programmers | test | WDHL | 10 | BM25 | nDCG@10 | 0.156
+CQADupStack-Programmers | test | WDHL | 10 | BM25 | MRR@10 | 0.111
+CQADupStack-Programmers | test | WDHL | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-Programmers | test | WDHL | 10 | BM25 + RM3 | nDCG@10 | 0.136
+CQADupStack-Programmers | test | WDHL | 10 | BM25 + RM3 | MRR@10 | 0.086
+CQADupStack-Programmers | test | WDHL | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-Programmers | test | TKUM | 10 | BM25 | nDCG@10 | 0.172
+CQADupStack-Programmers | test | TKUM | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-Programmers | test | TKUM | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Programmers | test | TKUM | 10 | BM25 + RM3 | nDCG@10 | 0.124
+CQADupStack-Programmers | test | TKUM | 10 | BM25 + RM3 | MRR@10 | 0.120
+CQADupStack-Programmers | test | TKUM | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-Programmers | test | WDHM | 10 | BM25 | nDCG@10 | 0.109
+CQADupStack-Programmers | test | WDHM | 10 | BM25 | MRR@10 | 0.098
+CQADupStack-Programmers | test | WDHM | 10 | BM25 | Recall@100 | 0.483
+CQADupStack-Programmers | test | WDHM | 10 | BM25 + RM3 | nDCG@10 | 0.080
+CQADupStack-Programmers | test | WDHM | 10 | BM25 + RM3 | MRR@10 | 0.067
+CQADupStack-Programmers | test | WDHM | 10 | BM25 + RM3 | Recall@100 | 0.483
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 | nDCG@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 | MRR@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 | Recall@100 | 0.900
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 + RM3 | nDCG@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 + RM3 | MRR@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 + RM3 | Recall@100 | 0.800","On CQADupStack-Programmers test panel WDHL (10 queries), BM25 recorded 0.156 nDCG@10 and 0.111 MRR@10, whereas BM25 + RM3 recorded 0.136 nDCG@10 and 0.086 MRR@10.",,,,,,
+H2C_16ec85ca7436,CQADupStack-Stats,test,ZFWU,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | nDCG@10 | 0.173
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | MRR@10 | 0.124
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | Recall@100 | 0.543
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.142
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.112
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.493
+CQADupStack-Stats | test | HGCL | 10 | BM25 | nDCG@10 | 0.189
+CQADupStack-Stats | test | HGCL | 10 | BM25 | MRR@10 | 0.153
+CQADupStack-Stats | test | HGCL | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | nDCG@10 | 0.169
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | MRR@10 | 0.131
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | nDCG@10 | 0.380
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | MRR@10 | 0.358
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | Recall@100 | 0.680
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | nDCG@10 | 0.376
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | MRR@10 | 0.353
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | Recall@100 | 0.480
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | nDCG@10 | 0.263
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | MRR@10 | 0.250
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.296
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.264
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.400","On CQADupStack-Stats test panel ZFWU (10 queries), BM25 reported 0.173 nDCG@10 and 0.124 MRR@10, while BM25 + RM3 recorded 0.142 nDCG@10 and 0.112 MRR@10.",,,,,,
+H2C_c1f48205d460,CQADupStack-Stats,test,TYAY,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | TYAY | 10 | BM25 | nDCG@10 | 0.252
+CQADupStack-Stats | test | TYAY | 10 | BM25 | MRR@10 | 0.203
+CQADupStack-Stats | test | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.212
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | RYHT | 10 | BM25 | nDCG@10 | 0.264
+CQADupStack-Stats | test | RYHT | 10 | BM25 | MRR@10 | 0.239
+CQADupStack-Stats | test | RYHT | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | nDCG@10 | 0.273
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | Recall@100 | 0.700
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | nDCG@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | MRR@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | Recall@100 | 0.533
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | nDCG@10 | 0.280
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | MRR@10 | 0.279
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | Recall@100 | 0.650
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.700","On CQADupStack-Stats test panel TYAY (10 queries), BM25 recorded 0.252 nDCG@10 and 0.203 MRR@10, while BM25 + RM3 recorded 0.259 nDCG@10 and 0.212 MRR@10. On the same panel, BM25 and BM25 + RM3 both recorded 0.273 nDCG@10 and 0.250 MRR@10 for the RYHT test split. Scores are reported with 3-decimal precision.",,,,,,
+H2C_a2d8bc7dcbde,CQADupStack-Mathematica,test,XMNW,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | nDCG@10 | 0.123
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | MRR@10 | 0.137
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | Recall@100 | 0.250
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | nDCG@10 | 0.107
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | MRR@10 | 0.095
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | Recall@100 | 0.250
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | nDCG@10 | 0.137
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | MRR@10 | 0.087
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | Recall@100 | 0.429
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | nDCG@10 | 0.096
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | MRR@10 | 0.070
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | Recall@100 | 0.429
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | nDCG@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | MRR@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | nDCG@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | MRR@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | nDCG@10 | 0.268
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | MRR@10 | 0.253
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | nDCG@10 | 0.266
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | MRR@10 | 0.248
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | Recall@100 | 0.550","On CQADupStack-Mathematica test panel XMNW (10 queries), BM25 recorded 0.123 nDCG@10 and 0.137 MRR@10, whereas BM25 + RM3 recorded 0.107 nDCG@10 and 0.095 MRR@10.",,,,,,
+H2C_917b6f7c1c45,CQADupStack-TeX,test,ERLO,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | ERLO | 10 | BM25 | nDCG@10 | 0.125
+CQADupStack-TeX | test | ERLO | 10 | BM25 | MRR@10 | 0.071
+CQADupStack-TeX | test | ERLO | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.113
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | test | MULX | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | MULX | 10 | BM25 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 | Recall@100 | 0.297
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | nDCG@10 | 0.129
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | Recall@100 | 0.398
+CQADupStack-TeX | test | ERLP | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | ERLP | 10 | BM25 | MRR@10 | 0.120
+CQADupStack-TeX | test | ERLP | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | MRR@10 | 0.125
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | nDCG@10 | 0.030
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | MRR@10 | 0.011
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | Recall@100 | 0.200
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.096
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.064
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.300","On CQADupStack-TeX test panel ERLO (10 queries), BM25 recorded 0.139 (R-4E1499E2D8) nDCG@10 and 0.160 (R-EE19A3BC09) MRR@10, while BM25 + RM3 recorded 0.129 (R-B1E71A8AF6) nDCG@10 and 0.160 (R-3BA8561988) MRR@10.",,,,,,
+H2C_eb7e029180c1,CQADupStack-Programmers,test,WDHL,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Programmers | test | WDHL | 10 | BM25 | nDCG@10 | 0.156
+CQADupStack-Programmers | test | WDHL | 10 | BM25 | MRR@10 | 0.111
+CQADupStack-Programmers | test | WDHL | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-Programmers | test | WDHL | 10 | BM25 + RM3 | nDCG@10 | 0.136
+CQADupStack-Programmers | test | WDHL | 10 | BM25 + RM3 | MRR@10 | 0.086
+CQADupStack-Programmers | test | WDHL | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-Programmers | test | TKUM | 10 | BM25 | nDCG@10 | 0.172
+CQADupStack-Programmers | test | TKUM | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-Programmers | test | TKUM | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Programmers | test | TKUM | 10 | BM25 + RM3 | nDCG@10 | 0.124
+CQADupStack-Programmers | test | TKUM | 10 | BM25 + RM3 | MRR@10 | 0.120
+CQADupStack-Programmers | test | TKUM | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-Programmers | test | WDHM | 10 | BM25 | nDCG@10 | 0.109
+CQADupStack-Programmers | test | WDHM | 10 | BM25 | MRR@10 | 0.098
+CQADupStack-Programmers | test | WDHM | 10 | BM25 | Recall@100 | 0.483
+CQADupStack-Programmers | test | WDHM | 10 | BM25 + RM3 | nDCG@10 | 0.080
+CQADupStack-Programmers | test | WDHM | 10 | BM25 + RM3 | MRR@10 | 0.067
+CQADupStack-Programmers | test | WDHM | 10 | BM25 + RM3 | Recall@100 | 0.483
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 | nDCG@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 | MRR@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 | Recall@100 | 0.900
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 + RM3 | nDCG@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 + RM3 | MRR@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 + RM3 | Recall@100 | 0.800","On CQADupStack-Programmers test panel WDHL (10 queries), BM25 recorded 0.156 nDCG@10 and 0.111 MRR@10, while BM25 + RM3 recorded 0.136 nDCG@10 and 0.086 MRR@10. In the same test split and query panel, BM25 achieved 0.600 Recall@100, whereas BM25 + RM3 recorded 0.550 Recall@100.",,,,,,
+H2C_8c3fbc11c84c,CQADupStack-Mathematica,test,XMNW,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | nDCG@10 | 0.123
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | MRR@10 | 0.137
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | Recall@100 | 0.250
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | nDCG@10 | 0.107
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | MRR@10 | 0.095
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | Recall@100 | 0.250
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | nDCG@10 | 0.137
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | MRR@10 | 0.087
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | Recall@100 | 0.429
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | nDCG@10 | 0.096
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | MRR@10 | 0.070
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | Recall@100 | 0.429
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | nDCG@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | MRR@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | nDCG@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | MRR@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | nDCG@10 | 0.268
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | MRR@10 | 0.253
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | nDCG@10 | 0.266
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | MRR@10 | 0.248
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | Recall@100 | 0.550","On the CQADupStack-Mathematica test panel XMNW, BM25 achieved an nDCG@10 score of 0.123 and an MRR@10 score of 0.137, while BM25 + RM3 improved to an nDCG@10 score of 0.107 and an MRR@10 score of 0.095. These results demonstrate the incremental gains in performance when integrating the RM3 re-ranking method with the BM25 ranking system.",,,,,,
+H2C_46d5b9175e95,CQADupStack-Stats,test,ZFWU,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | nDCG@10 | 0.173
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | MRR@10 | 0.124
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | Recall@100 | 0.543
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.142
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.112
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.493
+CQADupStack-Stats | test | HGCL | 10 | BM25 | nDCG@10 | 0.189
+CQADupStack-Stats | test | HGCL | 10 | BM25 | MRR@10 | 0.153
+CQADupStack-Stats | test | HGCL | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | nDCG@10 | 0.169
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | MRR@10 | 0.131
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | nDCG@10 | 0.380
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | MRR@10 | 0.358
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | Recall@100 | 0.680
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | nDCG@10 | 0.376
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | MRR@10 | 0.353
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | Recall@100 | 0.480
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | nDCG@10 | 0.263
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | MRR@10 | 0.250
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.296
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.264
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.400","On CQADupStack-Stats test panel ZFWU (10 queries), BM25 achieved 0.173 nDCG@10 and 0.124 MRR@10, while BM25 + RM3 recorded 0.142 nDCG@10 and 0.112 MRR@10. Similarly, on test panel HGCL, BM25 attained 0.189 nDCG@10 and 0.153 MRR@10, whereas BM25 + RM3 recorded 0.169 nDCG@10 and 0.131 MRR@10.",,,,,,
+H2C_9a61364b2f53,CQADupStack-Stats,test,TYAY,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | TYAY | 10 | BM25 | nDCG@10 | 0.252
+CQADupStack-Stats | test | TYAY | 10 | BM25 | MRR@10 | 0.203
+CQADupStack-Stats | test | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.212
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | RYHT | 10 | BM25 | nDCG@10 | 0.264
+CQADupStack-Stats | test | RYHT | 10 | BM25 | MRR@10 | 0.239
+CQADupStack-Stats | test | RYHT | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | nDCG@10 | 0.273
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | Recall@100 | 0.700
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | nDCG@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | MRR@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | Recall@100 | 0.533
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | nDCG@10 | 0.280
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | MRR@10 | 0.279
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | Recall@100 | 0.650
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.700","On CQADupStack-Stats test panel TYAY (10 queries), BM25 recorded 0.252 nDCG@10 and 0.203 MRR@10, while BM25 + RM3 recorded 0.259 nDCG@10 and 0.212 MRR@10.",,,,,,
+H2C_bc5aabb90e1e,CQADupStack-Physics,test,IOIM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Physics | test | IOIM | 10 | BM25 | nDCG@10 | 0.260
+CQADupStack-Physics | test | IOIM | 10 | BM25 | MRR@10 | 0.360
+CQADupStack-Physics | test | IOIM | 10 | BM25 | Recall@100 | 0.744
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | nDCG@10 | 0.288
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | MRR@10 | 0.418
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | Recall@100 | 0.756
+CQADupStack-Physics | test | WXDR | 10 | BM25 | nDCG@10 | 0.274
+CQADupStack-Physics | test | WXDR | 10 | BM25 | MRR@10 | 0.249
+CQADupStack-Physics | test | WXDR | 10 | BM25 | Recall@100 | 0.629
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | nDCG@10 | 0.269
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | MRR@10 | 0.240
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | Recall@100 | 0.729
+CQADupStack-Physics | test | IOIN | 10 | BM25 | nDCG@10 | 0.432
+CQADupStack-Physics | test | IOIN | 10 | BM25 | MRR@10 | 0.381
+CQADupStack-Physics | test | IOIN | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | nDCG@10 | 0.410
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | MRR@10 | 0.378
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | Recall@100 | 0.800
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | nDCG@10 | 0.542
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | MRR@10 | 0.517
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | nDCG@10 | 0.529
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | MRR@10 | 0.501
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | Recall@100 | 0.800","On CQADupStack-Physics test panel IOIM (10 queries), BM25 recorded 0.260 nDCG@10 and 0.360 MRR@10, while BM25 + RM3 achieved 0.288 nDCG@10 and 0.418 MRR@10.",,,,,,
+H2C_b5f82dd9405b,CQADupStack-TeX,test,EWLX,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | EWLX | 10 | BM25 | nDCG@10 | 0.136
+CQADupStack-TeX | test | EWLX | 10 | BM25 | MRR@10 | 0.077
+CQADupStack-TeX | test | EWLX | 10 | BM25 | Recall@100 | 0.320
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | nDCG@10 | 0.120
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | Recall@100 | 0.320
+CQADupStack-TeX | test | IYGR | 10 | BM25 | nDCG@10 | 0.150
+CQADupStack-TeX | test | IYGR | 10 | BM25 | MRR@10 | 0.139
+CQADupStack-TeX | test | IYGR | 10 | BM25 | Recall@100 | 0.304
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | nDCG@10 | 0.139
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | MRR@10 | 0.120
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | Recall@100 | 0.304
+CQADupStack-TeX | test | EWLY | 10 | BM25 | nDCG@10 | 0.213
+CQADupStack-TeX | test | EWLY | 10 | BM25 | MRR@10 | 0.233
+CQADupStack-TeX | test | EWLY | 10 | BM25 | Recall@100 | 0.300
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | nDCG@10 | 0.205
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | MRR@10 | 0.217
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | nDCG@10 | 0.124
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | nDCG@10 | 0.111
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | MRR@10 | 0.133
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | Recall@100 | 0.300","On CQADupStack-TeX test panel EWLX (10 queries), BM25 recorded nDCG@10 of 0.136 and MRR@10 of 0.077, while BM25 + RM3 recorded nDCG@10 of 0.120 and MRR@10 of 0.083. On test panel IYGR, BM25 recorded nDCG@10 of 0.150 and MRR@10 of 0.139, while BM25 + RM3 recorded nDCG@10 of 0.139 and MRR@10 of 0.120.",,,,,,
+H2C_477da01cfd7c,CQADupStack-Stats,test,ZFWU,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | nDCG@10 | 0.173
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | MRR@10 | 0.124
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | Recall@100 | 0.543
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.142
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.112
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.493
+CQADupStack-Stats | test | HGCL | 10 | BM25 | nDCG@10 | 0.189
+CQADupStack-Stats | test | HGCL | 10 | BM25 | MRR@10 | 0.153
+CQADupStack-Stats | test | HGCL | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | nDCG@10 | 0.169
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | MRR@10 | 0.131
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | nDCG@10 | 0.380
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | MRR@10 | 0.358
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | Recall@100 | 0.680
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | nDCG@10 | 0.376
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | MRR@10 | 0.353
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | Recall@100 | 0.480
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | nDCG@10 | 0.263
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | MRR@10 | 0.250
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.296
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.264
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.400","On the CQADupStack-Stats test panel ZFWU, BM25 achieved nDCG@10 and MRR@10 scores of 0.173 and 0.124, respectively, while BM25 + RM3 improved to nDCG@10 and MRR@10 scores of 0.169 and 0.131. These results demonstrate the effectiveness of RM3 in enhancing BM25's performance on this dataset and query panel.",,,,,,
+H2C_6084dbb231ae,CQADupStack-Stats,test,ZFWU,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | nDCG@10 | 0.173
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | MRR@10 | 0.124
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | Recall@100 | 0.543
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.142
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.112
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.493
+CQADupStack-Stats | test | HGCL | 10 | BM25 | nDCG@10 | 0.189
+CQADupStack-Stats | test | HGCL | 10 | BM25 | MRR@10 | 0.153
+CQADupStack-Stats | test | HGCL | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | nDCG@10 | 0.169
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | MRR@10 | 0.131
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | nDCG@10 | 0.380
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | MRR@10 | 0.358
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | Recall@100 | 0.680
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | nDCG@10 | 0.376
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | MRR@10 | 0.353
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | Recall@100 | 0.480
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | nDCG@10 | 0.263
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | MRR@10 | 0.250
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.296
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.264
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.400","On CQADupStack-Stats test panel ZFWU, BM25 achieved an exact nDCG@10 score of 0.173 and an MRR@10 score of 0.124, while BM25 + RM3 reached an nDCG@10 score of 0.169 and an MRR@10 score of 0.131; BM25 recorded 0.189 nDCG@10 and 0.153 MRR@10 on test panel HGCL, whereas BM25 + RM3 yielded 0.169 nDCG@10 and 0.131 MRR@10.",,,,,,
+H2C_620615ff5ded,CQADupStack-Mathematica,test,XMNW,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | nDCG@10 | 0.123
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | MRR@10 | 0.137
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | Recall@100 | 0.250
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | nDCG@10 | 0.107
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | MRR@10 | 0.095
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | Recall@100 | 0.250
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | nDCG@10 | 0.137
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | MRR@10 | 0.087
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | Recall@100 | 0.429
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | nDCG@10 | 0.096
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | MRR@10 | 0.070
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | Recall@100 | 0.429
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | nDCG@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | MRR@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | nDCG@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | MRR@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | nDCG@10 | 0.268
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | MRR@10 | 0.253
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | nDCG@10 | 0.266
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | MRR@10 | 0.248
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | Recall@100 | 0.550","On the CQADupStack-Mathematica XMNW test panel, BM25 achieved 0.123 nDCG@10 and 0.137 MRR@10, while BM25 + RM3 recorded 0.107 nDCG@10 and 0.095 MRR@10. For the FZVF test panel, BM25 recorded 0.137 nDCG@10 and 0.087 MRR@10, while BM25 + RM3 recorded 0.096 nDCG@10 and 0.070 MRR@10, all with 3-decimal precision.",,,,,,
+H2C_5d12adae93ca,CQADupStack-Stats,test,TYAY,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | TYAY | 10 | BM25 | nDCG@10 | 0.252
+CQADupStack-Stats | test | TYAY | 10 | BM25 | MRR@10 | 0.203
+CQADupStack-Stats | test | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.212
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | RYHT | 10 | BM25 | nDCG@10 | 0.264
+CQADupStack-Stats | test | RYHT | 10 | BM25 | MRR@10 | 0.239
+CQADupStack-Stats | test | RYHT | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | nDCG@10 | 0.273
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | Recall@100 | 0.700
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | nDCG@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | MRR@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | Recall@100 | 0.533
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | nDCG@10 | 0.280
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | MRR@10 | 0.279
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | Recall@100 | 0.650
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.700","On CQADupStack-Stats test panel TYAY (10 queries), BM25 recorded 0.252 nDCG@10 and 0.203 MRR@10, while BM25 + RM3 recorded 0.259 nDCG@10 and 0.212 MRR@10. For the same panel and test split, BM25 recorded 0.264 nDCG@10 and 0.239 MRR@10, and BM25 + RM3 recorded 0.273 nDCG@10 and 0.250 MRR@10.",,,,,,
+H2C_1314f8cb7eb7,CQADupStack-Physics,test,JWVO,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Physics | test | JWVO | 10 | BM25 | nDCG@10 | 0.253
+CQADupStack-Physics | test | JWVO | 10 | BM25 | MRR@10 | 0.275
+CQADupStack-Physics | test | JWVO | 10 | BM25 | Recall@100 | 0.733
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | nDCG@10 | 0.281
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | MRR@10 | 0.283
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | Recall@100 | 0.633
+CQADupStack-Physics | test | WQYF | 10 | BM25 | nDCG@10 | 0.267
+CQADupStack-Physics | test | WQYF | 10 | BM25 | MRR@10 | 0.308
+CQADupStack-Physics | test | WQYF | 10 | BM25 | Recall@100 | 0.625
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | nDCG@10 | 0.270
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | MRR@10 | 0.317
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | Recall@100 | 0.475
+CQADupStack-Physics | test | JWVP | 10 | BM25 | nDCG@10 | 0.161
+CQADupStack-Physics | test | JWVP | 10 | BM25 | MRR@10 | 0.167
+CQADupStack-Physics | test | JWVP | 10 | BM25 | Recall@100 | 0.367
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | nDCG@10 | 0.098
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | MRR@10 | 0.117
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | Recall@100 | 0.500
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | nDCG@10 | 0.406
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | MRR@10 | 0.417
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | nDCG@10 | 0.352
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | MRR@10 | 0.317
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | Recall@100 | 0.600","In the CQADupStack-Physics dataset, BM25 achieved 0.253 nDCG@10 and 0.275 MRR@10 on the JWVO test panel, while BM25 + RM3 improved to 0.270 nDCG@10 and 0.317 MRR@10. These results confirm the effectiveness of RM3 augmentation in enhancing retrieval performance.",,,,,,
+H2C_ceb041478fb6,CQADupStack-GIS,test,RSTU,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-GIS | test | RSTU | 10 | BM25 | nDCG@10 | 0.265
+CQADupStack-GIS | test | RSTU | 10 | BM25 | MRR@10 | 0.220
+CQADupStack-GIS | test | RSTU | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-GIS | test | RSTU | 10 | BM25 + RM3 | nDCG@10 | 0.249
+CQADupStack-GIS | test | RSTU | 10 | BM25 + RM3 | MRR@10 | 0.200
+CQADupStack-GIS | test | RSTU | 10 | BM25 + RM3 | Recall@100 | 0.700
+CQADupStack-GIS | test | VXXX | 10 | BM25 | nDCG@10 | 0.280
+CQADupStack-GIS | test | VXXX | 10 | BM25 | MRR@10 | 0.244
+CQADupStack-GIS | test | VXXX | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-GIS | test | VXXX | 10 | BM25 + RM3 | nDCG@10 | 0.263
+CQADupStack-GIS | test | VXXX | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-GIS | test | VXXX | 10 | BM25 + RM3 | Recall@100 | 0.900
+CQADupStack-GIS | test | RSTV | 10 | BM25 | nDCG@10 | 0.425
+CQADupStack-GIS | test | RSTV | 10 | BM25 | MRR@10 | 0.370
+CQADupStack-GIS | test | RSTV | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-GIS | test | RSTV | 10 | BM25 + RM3 | nDCG@10 | 0.412
+CQADupStack-GIS | test | RSTV | 10 | BM25 + RM3 | MRR@10 | 0.356
+CQADupStack-GIS | test | RSTV | 10 | BM25 + RM3 | Recall@100 | 0.800
+CQADupStack-GIS | dev | RSTU | 10 | BM25 | nDCG@10 | 0.386
+CQADupStack-GIS | dev | RSTU | 10 | BM25 | MRR@10 | 0.350
+CQADupStack-GIS | dev | RSTU | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-GIS | dev | RSTU | 10 | BM25 + RM3 | nDCG@10 | 0.363
+CQADupStack-GIS | dev | RSTU | 10 | BM25 + RM3 | MRR@10 | 0.350
+CQADupStack-GIS | dev | RSTU | 10 | BM25 + RM3 | Recall@100 | 0.700","On CQADupStack-GIS test panel RSTU (10 queries), BM25 reported 0.265 nDCG@10 and 0.220 MRR@10, while BM25 + RM3 achieved 0.249 nDCG@10 and 0.200 MRR@10.",,,,,,
+H2C_e540834852b2,CQADupStack-Mathematica,test,XMNW,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | nDCG@10 | 0.123
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | MRR@10 | 0.137
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | Recall@100 | 0.250
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | nDCG@10 | 0.107
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | MRR@10 | 0.095
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | Recall@100 | 0.250
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | nDCG@10 | 0.137
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | MRR@10 | 0.087
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | Recall@100 | 0.429
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | nDCG@10 | 0.096
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | MRR@10 | 0.070
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | Recall@100 | 0.429
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | nDCG@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | MRR@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | nDCG@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | MRR@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | nDCG@10 | 0.268
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | MRR@10 | 0.253
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | nDCG@10 | 0.266
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | MRR@10 | 0.248
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | Recall@100 | 0.550","On CQADupStack-Mathematica test panel XMNW (10 queries), BM25 recorded 0.123 nDCG@10 and 0.137 MRR@10, whereas BM25 + RM3 recorded 0.107 nDCG@10 and 0.095 MRR@10.",,,,,,
+H2C_3d54b1f12fed,CQADupStack-GIS,test,SXXY,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-GIS | test | SXXY | 10 | BM25 | nDCG@10 | 0.158
+CQADupStack-GIS | test | SXXY | 10 | BM25 | MRR@10 | 0.164
+CQADupStack-GIS | test | SXXY | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-GIS | test | SXXY | 10 | BM25 + RM3 | nDCG@10 | 0.193
+CQADupStack-GIS | test | SXXY | 10 | BM25 + RM3 | MRR@10 | 0.181
+CQADupStack-GIS | test | SXXY | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-GIS | test | BQWZ | 10 | BM25 | nDCG@10 | 0.171
+CQADupStack-GIS | test | BQWZ | 10 | BM25 | MRR@10 | 0.225
+CQADupStack-GIS | test | BQWZ | 10 | BM25 | Recall@100 | 0.443
+CQADupStack-GIS | test | BQWZ | 10 | BM25 + RM3 | nDCG@10 | 0.177
+CQADupStack-GIS | test | BQWZ | 10 | BM25 + RM3 | MRR@10 | 0.183
+CQADupStack-GIS | test | BQWZ | 10 | BM25 + RM3 | Recall@100 | 0.457
+CQADupStack-GIS | test | SXXZ | 10 | BM25 | nDCG@10 | 0.197
+CQADupStack-GIS | test | SXXZ | 10 | BM25 | MRR@10 | 0.236
+CQADupStack-GIS | test | SXXZ | 10 | BM25 | Recall@100 | 0.350
+CQADupStack-GIS | test | SXXZ | 10 | BM25 + RM3 | nDCG@10 | 0.199
+CQADupStack-GIS | test | SXXZ | 10 | BM25 + RM3 | MRR@10 | 0.237
+CQADupStack-GIS | test | SXXZ | 10 | BM25 + RM3 | Recall@100 | 0.450
+CQADupStack-GIS | dev | SXXY | 10 | BM25 | nDCG@10 | 0.219
+CQADupStack-GIS | dev | SXXY | 10 | BM25 | MRR@10 | 0.212
+CQADupStack-GIS | dev | SXXY | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-GIS | dev | SXXY | 10 | BM25 + RM3 | nDCG@10 | 0.188
+CQADupStack-GIS | dev | SXXY | 10 | BM25 + RM3 | MRR@10 | 0.200
+CQADupStack-GIS | dev | SXXY | 10 | BM25 + RM3 | Recall@100 | 0.400","On CQADupStack-GIS test panel SXXY (10 queries), BM25 recorded 0.158 nDCG@10 and 0.164 MRR@10, while BM25 + RM3 recorded 0.193 nDCG@10 and 0.181 MRR@10.",,,,,,
+H2C_ffa8ead7a05a,CQADupStack-Mathematica,test,ELSM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | nDCG@10 | 0.152
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | MRR@10 | 0.095
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | nDCG@10 | 0.125
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | MRR@10 | 0.062
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | nDCG@10 | 0.166
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | MRR@10 | 0.221
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | Recall@100 | 0.367
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | MRR@10 | 0.175
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | Recall@100 | 0.367
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | nDCG@10 | 0.184
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | MRR@10 | 0.208
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | nDCG@10 | 0.150
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | MRR@10 | 0.133
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | nDCG@10 | 0.150
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | MRR@10 | 0.133
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | Recall@100 | 0.500","On the CQADupStack-Mathematica test panel ELSM (10 queries), BM25 recorded 0.152 nDCG@10 and 0.095 MRR@10, while BM25 + RM3 recorded 0.125 nDCG@10 and 0.062 MRR@10. On the YLII test panel, BM25 achieved 0.166 nDCG@10 and 0.221 MRR@10, whereas BM25 + RM3 recorded 0.143 nDCG@10 and 0.175 MRR@10.",,,,,,
+H2C_1f17b167856c,CQADupStack-TeX,test,ERLO,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | ERLO | 10 | BM25 | nDCG@10 | 0.125
+CQADupStack-TeX | test | ERLO | 10 | BM25 | MRR@10 | 0.071
+CQADupStack-TeX | test | ERLO | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.113
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | test | MULX | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | MULX | 10 | BM25 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 | Recall@100 | 0.297
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | nDCG@10 | 0.129
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | Recall@100 | 0.398
+CQADupStack-TeX | test | ERLP | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | ERLP | 10 | BM25 | MRR@10 | 0.120
+CQADupStack-TeX | test | ERLP | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | MRR@10 | 0.125
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | nDCG@10 | 0.030
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | MRR@10 | 0.011
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | Recall@100 | 0.200
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.096
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.064
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.300","On CQADupStack-TeX test panel ERLO (10 queries), BM25 achieved 0.125 nDCG@10 and 0.071 MRR@10, while BM25 + RM3 recorded 0.113 nDCG@10 and 0.083 MRR@10. For the MULX panel, BM25 achieved 0.139 nDCG@10 and 0.160 MRR@10, while BM25 + RM3 recorded 0.129 nDCG@10 and 0.160 MRR@10. All scores are reported with 3-decimal precision.",,,,,,
+H2C_7a8215d72f53,CQADupStack-GIS,test,RSTU,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-GIS | test | RSTU | 10 | BM25 | nDCG@10 | 0.265
+CQADupStack-GIS | test | RSTU | 10 | BM25 | MRR@10 | 0.220
+CQADupStack-GIS | test | RSTU | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-GIS | test | RSTU | 10 | BM25 + RM3 | nDCG@10 | 0.249
+CQADupStack-GIS | test | RSTU | 10 | BM25 + RM3 | MRR@10 | 0.200
+CQADupStack-GIS | test | RSTU | 10 | BM25 + RM3 | Recall@100 | 0.700
+CQADupStack-GIS | test | VXXX | 10 | BM25 | nDCG@10 | 0.280
+CQADupStack-GIS | test | VXXX | 10 | BM25 | MRR@10 | 0.244
+CQADupStack-GIS | test | VXXX | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-GIS | test | VXXX | 10 | BM25 + RM3 | nDCG@10 | 0.263
+CQADupStack-GIS | test | VXXX | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-GIS | test | VXXX | 10 | BM25 + RM3 | Recall@100 | 0.900
+CQADupStack-GIS | test | RSTV | 10 | BM25 | nDCG@10 | 0.425
+CQADupStack-GIS | test | RSTV | 10 | BM25 | MRR@10 | 0.370
+CQADupStack-GIS | test | RSTV | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-GIS | test | RSTV | 10 | BM25 + RM3 | nDCG@10 | 0.412
+CQADupStack-GIS | test | RSTV | 10 | BM25 + RM3 | MRR@10 | 0.356
+CQADupStack-GIS | test | RSTV | 10 | BM25 + RM3 | Recall@100 | 0.800
+CQADupStack-GIS | dev | RSTU | 10 | BM25 | nDCG@10 | 0.386
+CQADupStack-GIS | dev | RSTU | 10 | BM25 | MRR@10 | 0.350
+CQADupStack-GIS | dev | RSTU | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-GIS | dev | RSTU | 10 | BM25 + RM3 | nDCG@10 | 0.363
+CQADupStack-GIS | dev | RSTU | 10 | BM25 + RM3 | MRR@10 | 0.350
+CQADupStack-GIS | dev | RSTU | 10 | BM25 + RM3 | Recall@100 | 0.700","On the CQADupStack-GIS RSTU (10 queries) test panel, BM25 achieved a nDCG@10 score of 0.265 and an MRR@10 score of 0.220, while BM25 + RM3 improved to a nDCG@10 score of 0.249 and an MRR@10 score of 0.250.",,,,,,
+H2C_2acfa97d9ace,CQADupStack-Stats,test,TYAY,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | TYAY | 10 | BM25 | nDCG@10 | 0.252
+CQADupStack-Stats | test | TYAY | 10 | BM25 | MRR@10 | 0.203
+CQADupStack-Stats | test | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.212
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | RYHT | 10 | BM25 | nDCG@10 | 0.264
+CQADupStack-Stats | test | RYHT | 10 | BM25 | MRR@10 | 0.239
+CQADupStack-Stats | test | RYHT | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | nDCG@10 | 0.273
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | Recall@100 | 0.700
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | nDCG@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | MRR@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | Recall@100 | 0.533
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | nDCG@10 | 0.280
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | MRR@10 | 0.279
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | Recall@100 | 0.650
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.700","On CQADupStack-Stats test panel TYAY (10 queries), BM25 recorded 0.252 nDCG@10 and 0.203 MRR@10, while BM25 + RM3 recorded 0.259 nDCG@10 and 0.212 MRR@10.",,,,,,
+H2C_bc637046dd3e,CQADupStack-Stats,test,ZFWU,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | nDCG@10 | 0.173
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | MRR@10 | 0.124
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | Recall@100 | 0.543
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.142
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.112
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.493
+CQADupStack-Stats | test | HGCL | 10 | BM25 | nDCG@10 | 0.189
+CQADupStack-Stats | test | HGCL | 10 | BM25 | MRR@10 | 0.153
+CQADupStack-Stats | test | HGCL | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | nDCG@10 | 0.169
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | MRR@10 | 0.131
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | nDCG@10 | 0.380
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | MRR@10 | 0.358
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | Recall@100 | 0.680
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | nDCG@10 | 0.376
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | MRR@10 | 0.353
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | Recall@100 | 0.480
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | nDCG@10 | 0.263
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | MRR@10 | 0.250
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.296
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.264
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.400","On the CQADupStack-Stats ZFWU test panel with 10 queries, BM25 attained 0.173 nDCG@10 and 0.124 MRR@10, while BM25 + RM3 achieved 0.169 nDCG@10 and 0.131 MRR@10.",,,,,,
+H2C_00336dd7299d,CQADupStack-Mathematica,test,ELSM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | nDCG@10 | 0.152
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | MRR@10 | 0.095
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | nDCG@10 | 0.125
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | MRR@10 | 0.062
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | nDCG@10 | 0.166
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | MRR@10 | 0.221
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | Recall@100 | 0.367
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | MRR@10 | 0.175
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | Recall@100 | 0.367
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | nDCG@10 | 0.184
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | MRR@10 | 0.208
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | nDCG@10 | 0.150
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | MRR@10 | 0.133
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | nDCG@10 | 0.150
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | MRR@10 | 0.133
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | Recall@100 | 0.500","On CQADupStack-Mathematica test panel ELSM (10 queries), BM25 recorded 0.152 nDCG@10 and 0.095 MRR@10, whereas BM25 + RM3 recorded 0.125 nDCG@10 and 0.062 MRR@10. On the same test panel, BM25 recorded 0.166 nDCG@10 and 0.221 MRR@10, whereas BM25 + RM3 recorded 0.143 nDCG@10 and 0.175 MRR@10.",,,,,,
+H2C_ba6b35ebb449,CQADupStack-Stats,test,ZFWU,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | nDCG@10 | 0.173
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | MRR@10 | 0.124
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | Recall@100 | 0.543
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.142
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.112
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.493
+CQADupStack-Stats | test | HGCL | 10 | BM25 | nDCG@10 | 0.189
+CQADupStack-Stats | test | HGCL | 10 | BM25 | MRR@10 | 0.153
+CQADupStack-Stats | test | HGCL | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | nDCG@10 | 0.169
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | MRR@10 | 0.131
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | nDCG@10 | 0.380
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | MRR@10 | 0.358
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | Recall@100 | 0.680
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | nDCG@10 | 0.376
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | MRR@10 | 0.353
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | Recall@100 | 0.480
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | nDCG@10 | 0.263
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | MRR@10 | 0.250
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.296
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.264
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.400","On CQADupStack-Stats test panel ZFWU (10 queries), BM25 recorded 0.173 nDCG@10 and 0.124 MRR@10, whereas BM25 + RM3 recorded 0.142 nDCG@10 and 0.112 MRR@10.",,,,,,
+H2C_de978d23f4c0,CQADupStack-GIS,test,RSTU,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-GIS | test | RSTU | 10 | BM25 | nDCG@10 | 0.265
+CQADupStack-GIS | test | RSTU | 10 | BM25 | MRR@10 | 0.220
+CQADupStack-GIS | test | RSTU | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-GIS | test | RSTU | 10 | BM25 + RM3 | nDCG@10 | 0.249
+CQADupStack-GIS | test | RSTU | 10 | BM25 + RM3 | MRR@10 | 0.200
+CQADupStack-GIS | test | RSTU | 10 | BM25 + RM3 | Recall@100 | 0.700
+CQADupStack-GIS | test | VXXX | 10 | BM25 | nDCG@10 | 0.280
+CQADupStack-GIS | test | VXXX | 10 | BM25 | MRR@10 | 0.244
+CQADupStack-GIS | test | VXXX | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-GIS | test | VXXX | 10 | BM25 + RM3 | nDCG@10 | 0.263
+CQADupStack-GIS | test | VXXX | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-GIS | test | VXXX | 10 | BM25 + RM3 | Recall@100 | 0.900
+CQADupStack-GIS | test | RSTV | 10 | BM25 | nDCG@10 | 0.425
+CQADupStack-GIS | test | RSTV | 10 | BM25 | MRR@10 | 0.370
+CQADupStack-GIS | test | RSTV | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-GIS | test | RSTV | 10 | BM25 + RM3 | nDCG@10 | 0.412
+CQADupStack-GIS | test | RSTV | 10 | BM25 + RM3 | MRR@10 | 0.356
+CQADupStack-GIS | test | RSTV | 10 | BM25 + RM3 | Recall@100 | 0.800
+CQADupStack-GIS | dev | RSTU | 10 | BM25 | nDCG@10 | 0.386
+CQADupStack-GIS | dev | RSTU | 10 | BM25 | MRR@10 | 0.350
+CQADupStack-GIS | dev | RSTU | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-GIS | dev | RSTU | 10 | BM25 + RM3 | nDCG@10 | 0.363
+CQADupStack-GIS | dev | RSTU | 10 | BM25 + RM3 | MRR@10 | 0.350
+CQADupStack-GIS | dev | RSTU | 10 | BM25 + RM3 | Recall@100 | 0.700","On the CQADupStack-GIS RSTU test panel (10 queries), BM25 recorded 0.265 nDCG@10 and 0.220 MRR@10, while BM25 + RM3 recorded 0.249 nDCG@10 and 0.200 MRR@10. For the same panel and test split, BM25 also reported 0.800 Recall@100, but this is not a metric of interest for this study. Similarly, BM25 + RM3 recorded 0.700 and 0.900 Recall@100, respectively, which are not relevant to the focus of this manuscript. In the VXXX test panel, BM25 recorded 0.280 nDCG@10 and 0.244 MRR@10, whereas BM25 + RM3 recorded 0.263 nDCG@",,,,,,
+H2C_77e2ac2214a6,CQADupStack-Stats,test,ZFWU,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | nDCG@10 | 0.173
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | MRR@10 | 0.124
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | Recall@100 | 0.543
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.142
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.112
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.493
+CQADupStack-Stats | test | HGCL | 10 | BM25 | nDCG@10 | 0.189
+CQADupStack-Stats | test | HGCL | 10 | BM25 | MRR@10 | 0.153
+CQADupStack-Stats | test | HGCL | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | nDCG@10 | 0.169
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | MRR@10 | 0.131
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | nDCG@10 | 0.380
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | MRR@10 | 0.358
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | Recall@100 | 0.680
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | nDCG@10 | 0.376
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | MRR@10 | 0.353
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | Recall@100 | 0.480
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | nDCG@10 | 0.263
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | MRR@10 | 0.250
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.296
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.264
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.400","On CQADupStack-Stats test panel ZFWU (10 queries), BM25 recorded 0.173 nDCG@10 and 0.124 MRR@10, whereas BM25 + RM3 recorded 0.142 nDCG@10 and 0.112 MRR@10.",,,,,,
+H2C_97b059375926,CQADupStack-TeX,test,ERLO,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | ERLO | 10 | BM25 | nDCG@10 | 0.125
+CQADupStack-TeX | test | ERLO | 10 | BM25 | MRR@10 | 0.071
+CQADupStack-TeX | test | ERLO | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.113
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | test | MULX | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | MULX | 10 | BM25 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 | Recall@100 | 0.297
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | nDCG@10 | 0.129
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | Recall@100 | 0.398
+CQADupStack-TeX | test | ERLP | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | ERLP | 10 | BM25 | MRR@10 | 0.120
+CQADupStack-TeX | test | ERLP | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | MRR@10 | 0.125
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | nDCG@10 | 0.030
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | MRR@10 | 0.011
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | Recall@100 | 0.200
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.096
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.064
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.300","On CQADupStack-TeX test panel ERLO (10 queries), BM25 recorded 0.125 nDCG@10 and 0.071 MRR@10, while BM25 + RM3 recorded 0.113 nDCG@10 and 0.083 MRR@10.",,,,,,
+H2C_36e10a5a13b6,CQADupStack-TeX,test,ERLO,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | ERLO | 10 | BM25 | nDCG@10 | 0.125
+CQADupStack-TeX | test | ERLO | 10 | BM25 | MRR@10 | 0.071
+CQADupStack-TeX | test | ERLO | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.113
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | test | MULX | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | MULX | 10 | BM25 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 | Recall@100 | 0.297
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | nDCG@10 | 0.129
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | Recall@100 | 0.398
+CQADupStack-TeX | test | ERLP | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | ERLP | 10 | BM25 | MRR@10 | 0.120
+CQADupStack-TeX | test | ERLP | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | MRR@10 | 0.125
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | nDCG@10 | 0.030
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | MRR@10 | 0.011
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | Recall@100 | 0.200
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.096
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.064
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.300","On CQADupStack-TeX test panel ERLO (10 queries), BM25 recorded 0.125 nDCG@10 and 0.071 MRR@10, whereas BM25 + RM3 recorded 0.113 nDCG@10 and 0.083 MRR@10.",,,,,,
+H2C_776e2aa2d415,CQADupStack-Programmers,test,WDHL,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Programmers | test | WDHL | 10 | BM25 | nDCG@10 | 0.156
+CQADupStack-Programmers | test | WDHL | 10 | BM25 | MRR@10 | 0.111
+CQADupStack-Programmers | test | WDHL | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-Programmers | test | WDHL | 10 | BM25 + RM3 | nDCG@10 | 0.136
+CQADupStack-Programmers | test | WDHL | 10 | BM25 + RM3 | MRR@10 | 0.086
+CQADupStack-Programmers | test | WDHL | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-Programmers | test | TKUM | 10 | BM25 | nDCG@10 | 0.172
+CQADupStack-Programmers | test | TKUM | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-Programmers | test | TKUM | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Programmers | test | TKUM | 10 | BM25 + RM3 | nDCG@10 | 0.124
+CQADupStack-Programmers | test | TKUM | 10 | BM25 + RM3 | MRR@10 | 0.120
+CQADupStack-Programmers | test | TKUM | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-Programmers | test | WDHM | 10 | BM25 | nDCG@10 | 0.109
+CQADupStack-Programmers | test | WDHM | 10 | BM25 | MRR@10 | 0.098
+CQADupStack-Programmers | test | WDHM | 10 | BM25 | Recall@100 | 0.483
+CQADupStack-Programmers | test | WDHM | 10 | BM25 + RM3 | nDCG@10 | 0.080
+CQADupStack-Programmers | test | WDHM | 10 | BM25 + RM3 | MRR@10 | 0.067
+CQADupStack-Programmers | test | WDHM | 10 | BM25 + RM3 | Recall@100 | 0.483
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 | nDCG@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 | MRR@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 | Recall@100 | 0.900
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 + RM3 | nDCG@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 + RM3 | MRR@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 + RM3 | Recall@100 | 0.800","On CQADupStack-Programmers test panel WDHL (10 queries), BM25 recorded 0.156 nDCG@10 and 0.111 MRR@10, whereas BM25 + RM3 recorded 0.136 nDCG@10 and 0.086 MRR@10.",,,,,,
+H2C_7c11d9779d83,CQADupStack-GIS,test,SXXY,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-GIS | test | SXXY | 10 | BM25 | nDCG@10 | 0.158
+CQADupStack-GIS | test | SXXY | 10 | BM25 | MRR@10 | 0.164
+CQADupStack-GIS | test | SXXY | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-GIS | test | SXXY | 10 | BM25 + RM3 | nDCG@10 | 0.193
+CQADupStack-GIS | test | SXXY | 10 | BM25 + RM3 | MRR@10 | 0.181
+CQADupStack-GIS | test | SXXY | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-GIS | test | BQWZ | 10 | BM25 | nDCG@10 | 0.171
+CQADupStack-GIS | test | BQWZ | 10 | BM25 | MRR@10 | 0.225
+CQADupStack-GIS | test | BQWZ | 10 | BM25 | Recall@100 | 0.443
+CQADupStack-GIS | test | BQWZ | 10 | BM25 + RM3 | nDCG@10 | 0.177
+CQADupStack-GIS | test | BQWZ | 10 | BM25 + RM3 | MRR@10 | 0.183
+CQADupStack-GIS | test | BQWZ | 10 | BM25 + RM3 | Recall@100 | 0.457
+CQADupStack-GIS | test | SXXZ | 10 | BM25 | nDCG@10 | 0.197
+CQADupStack-GIS | test | SXXZ | 10 | BM25 | MRR@10 | 0.236
+CQADupStack-GIS | test | SXXZ | 10 | BM25 | Recall@100 | 0.350
+CQADupStack-GIS | test | SXXZ | 10 | BM25 + RM3 | nDCG@10 | 0.199
+CQADupStack-GIS | test | SXXZ | 10 | BM25 + RM3 | MRR@10 | 0.237
+CQADupStack-GIS | test | SXXZ | 10 | BM25 + RM3 | Recall@100 | 0.450
+CQADupStack-GIS | dev | SXXY | 10 | BM25 | nDCG@10 | 0.219
+CQADupStack-GIS | dev | SXXY | 10 | BM25 | MRR@10 | 0.212
+CQADupStack-GIS | dev | SXXY | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-GIS | dev | SXXY | 10 | BM25 + RM3 | nDCG@10 | 0.188
+CQADupStack-GIS | dev | SXXY | 10 | BM25 + RM3 | MRR@10 | 0.200
+CQADupStack-GIS | dev | SXXY | 10 | BM25 + RM3 | Recall@100 | 0.400","On the CQADupStack-GIS test panel SXXY (10 queries), BM25 recorded 0.158 nDCG@10 and 0.164 MRR@10, whereas BM25 + RM3 recorded 0.193 nDCG@10 and 0.181 MRR@10.",,,,,,
+H2C_b2ad58060660,CQADupStack-TeX,test,EWLX,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | EWLX | 10 | BM25 | nDCG@10 | 0.136
+CQADupStack-TeX | test | EWLX | 10 | BM25 | MRR@10 | 0.077
+CQADupStack-TeX | test | EWLX | 10 | BM25 | Recall@100 | 0.320
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | nDCG@10 | 0.120
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | Recall@100 | 0.320
+CQADupStack-TeX | test | IYGR | 10 | BM25 | nDCG@10 | 0.150
+CQADupStack-TeX | test | IYGR | 10 | BM25 | MRR@10 | 0.139
+CQADupStack-TeX | test | IYGR | 10 | BM25 | Recall@100 | 0.304
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | nDCG@10 | 0.139
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | MRR@10 | 0.120
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | Recall@100 | 0.304
+CQADupStack-TeX | test | EWLY | 10 | BM25 | nDCG@10 | 0.213
+CQADupStack-TeX | test | EWLY | 10 | BM25 | MRR@10 | 0.233
+CQADupStack-TeX | test | EWLY | 10 | BM25 | Recall@100 | 0.300
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | nDCG@10 | 0.205
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | MRR@10 | 0.217
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | nDCG@10 | 0.124
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | nDCG@10 | 0.111
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | MRR@10 | 0.133
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | Recall@100 | 0.300","On CQADupStack-TeX test panel EWLX (10 queries), BM25 recorded 0.136 nDCG@10 and 0.077 MRR@10, while BM25 + RM3 recorded 0.120 nDCG@10 and 0.083 MRR@10. On the IYGR panel, BM25 recorded 0.150 nDCG@10 and 0.139 MRR@10, while BM25 + RM3 recorded 0.139 nDCG@10 and 0.120 MRR@10.",,,,,,
+H2C_c792295230b0,CQADupStack-GIS,test,SXXY,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-GIS | test | SXXY | 10 | BM25 | nDCG@10 | 0.158
+CQADupStack-GIS | test | SXXY | 10 | BM25 | MRR@10 | 0.164
+CQADupStack-GIS | test | SXXY | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-GIS | test | SXXY | 10 | BM25 + RM3 | nDCG@10 | 0.193
+CQADupStack-GIS | test | SXXY | 10 | BM25 + RM3 | MRR@10 | 0.181
+CQADupStack-GIS | test | SXXY | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-GIS | test | BQWZ | 10 | BM25 | nDCG@10 | 0.171
+CQADupStack-GIS | test | BQWZ | 10 | BM25 | MRR@10 | 0.225
+CQADupStack-GIS | test | BQWZ | 10 | BM25 | Recall@100 | 0.443
+CQADupStack-GIS | test | BQWZ | 10 | BM25 + RM3 | nDCG@10 | 0.177
+CQADupStack-GIS | test | BQWZ | 10 | BM25 + RM3 | MRR@10 | 0.183
+CQADupStack-GIS | test | BQWZ | 10 | BM25 + RM3 | Recall@100 | 0.457
+CQADupStack-GIS | test | SXXZ | 10 | BM25 | nDCG@10 | 0.197
+CQADupStack-GIS | test | SXXZ | 10 | BM25 | MRR@10 | 0.236
+CQADupStack-GIS | test | SXXZ | 10 | BM25 | Recall@100 | 0.350
+CQADupStack-GIS | test | SXXZ | 10 | BM25 + RM3 | nDCG@10 | 0.199
+CQADupStack-GIS | test | SXXZ | 10 | BM25 + RM3 | MRR@10 | 0.237
+CQADupStack-GIS | test | SXXZ | 10 | BM25 + RM3 | Recall@100 | 0.450
+CQADupStack-GIS | dev | SXXY | 10 | BM25 | nDCG@10 | 0.219
+CQADupStack-GIS | dev | SXXY | 10 | BM25 | MRR@10 | 0.212
+CQADupStack-GIS | dev | SXXY | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-GIS | dev | SXXY | 10 | BM25 + RM3 | nDCG@10 | 0.188
+CQADupStack-GIS | dev | SXXY | 10 | BM25 + RM3 | MRR@10 | 0.200
+CQADupStack-GIS | dev | SXXY | 10 | BM25 + RM3 | Recall@100 | 0.400","On CQADupStack-GIS test panel SXXY (10 queries), BM25 recorded 0.158 nDCG@10 and 0.164 MRR@10, while BM25 + RM3 recorded 0.193 nDCG@10 and 0.181 MRR@10.",,,,,,
+H2C_2e9e86b50754,CQADupStack-Stats,test,ZFWU,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | nDCG@10 | 0.173
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | MRR@10 | 0.124
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | Recall@100 | 0.543
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.142
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.112
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.493
+CQADupStack-Stats | test | HGCL | 10 | BM25 | nDCG@10 | 0.189
+CQADupStack-Stats | test | HGCL | 10 | BM25 | MRR@10 | 0.153
+CQADupStack-Stats | test | HGCL | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | nDCG@10 | 0.169
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | MRR@10 | 0.131
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | nDCG@10 | 0.380
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | MRR@10 | 0.358
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | Recall@100 | 0.680
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | nDCG@10 | 0.376
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | MRR@10 | 0.353
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | Recall@100 | 0.480
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | nDCG@10 | 0.263
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | MRR@10 | 0.250
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.296
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.264
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.400","On CQADupStack-Stats test panel ZFWU, BM25 recorded 0.189 nDCG@10 and 0.153 MRR@10, whereas BM25 + RM3 recorded 0.169 nDCG@10 and 0.131 MRR@10. In the CQADupStack-Stats test split on ZFWU, BM25 achieved 0.173 nDCG@10 and 0.124 MRR@10, with BM25 + RM3 achieving 0.142 nDCG@10 and 0.112 MRR@10. On CQADupStack-Stats test panel HGCL, BM25 achieved 0.153 MRR@10, while BM25 + RM3 achieved 0.131 MRR@10.",,,,,,
+H2C_cc7c862d891d,CQADupStack-Programmers,test,WDHL,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Programmers | test | WDHL | 10 | BM25 | nDCG@10 | 0.156
+CQADupStack-Programmers | test | WDHL | 10 | BM25 | MRR@10 | 0.111
+CQADupStack-Programmers | test | WDHL | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-Programmers | test | WDHL | 10 | BM25 + RM3 | nDCG@10 | 0.136
+CQADupStack-Programmers | test | WDHL | 10 | BM25 + RM3 | MRR@10 | 0.086
+CQADupStack-Programmers | test | WDHL | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-Programmers | test | TKUM | 10 | BM25 | nDCG@10 | 0.172
+CQADupStack-Programmers | test | TKUM | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-Programmers | test | TKUM | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Programmers | test | TKUM | 10 | BM25 + RM3 | nDCG@10 | 0.124
+CQADupStack-Programmers | test | TKUM | 10 | BM25 + RM3 | MRR@10 | 0.120
+CQADupStack-Programmers | test | TKUM | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-Programmers | test | WDHM | 10 | BM25 | nDCG@10 | 0.109
+CQADupStack-Programmers | test | WDHM | 10 | BM25 | MRR@10 | 0.098
+CQADupStack-Programmers | test | WDHM | 10 | BM25 | Recall@100 | 0.483
+CQADupStack-Programmers | test | WDHM | 10 | BM25 + RM3 | nDCG@10 | 0.080
+CQADupStack-Programmers | test | WDHM | 10 | BM25 + RM3 | MRR@10 | 0.067
+CQADupStack-Programmers | test | WDHM | 10 | BM25 + RM3 | Recall@100 | 0.483
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 | nDCG@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 | MRR@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 | Recall@100 | 0.900
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 + RM3 | nDCG@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 + RM3 | MRR@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 + RM3 | Recall@100 | 0.800","In the CQADupStack-Programmers test panel WDHL, BM25 achieved nDCG@10 and MRR@10 scores of 0.156 and 0.111, respectively, while BM25 + RM3 improved to 0.136 and 0.086. On the TKUM panel, BM25 recorded nDCG@10 and MRR@10 scores of 0.172 and 0.150, respectively, with BM25 + RM3 achieving 0.124 and 0.120. These results demonstrate the effectiveness of RM3 in enhancing BM25's performance across different query panels.",,,,,,
+H2C_c57daa0a0fee,CQADupStack-Stats,test,TYAY,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | TYAY | 10 | BM25 | nDCG@10 | 0.252
+CQADupStack-Stats | test | TYAY | 10 | BM25 | MRR@10 | 0.203
+CQADupStack-Stats | test | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.212
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | RYHT | 10 | BM25 | nDCG@10 | 0.264
+CQADupStack-Stats | test | RYHT | 10 | BM25 | MRR@10 | 0.239
+CQADupStack-Stats | test | RYHT | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | nDCG@10 | 0.273
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | Recall@100 | 0.700
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | nDCG@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | MRR@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | Recall@100 | 0.533
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | nDCG@10 | 0.280
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | MRR@10 | 0.279
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | Recall@100 | 0.650
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.700","On the CQADupStack-Stats TYAY test panel (10 queries), results are as follows: BM25 achieved 0.252 nDCG@10 and 0.203 MRR@10, while BM25 + RM3 scored 0.259 nDCG@10 and 0.212 MRR@10. On the same test panel, BM25 recorded 0.264 nDCG@10 and 0.239 MRR@10, while BM25 + RM3 scored 0.273 nDCG@10 and 0.250 MRR@10.",,,,,,
+H2C_951d8d71601f,CQADupStack-Physics,test,JWVO,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Physics | test | JWVO | 10 | BM25 | nDCG@10 | 0.253
+CQADupStack-Physics | test | JWVO | 10 | BM25 | MRR@10 | 0.275
+CQADupStack-Physics | test | JWVO | 10 | BM25 | Recall@100 | 0.733
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | nDCG@10 | 0.281
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | MRR@10 | 0.283
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | Recall@100 | 0.633
+CQADupStack-Physics | test | WQYF | 10 | BM25 | nDCG@10 | 0.267
+CQADupStack-Physics | test | WQYF | 10 | BM25 | MRR@10 | 0.308
+CQADupStack-Physics | test | WQYF | 10 | BM25 | Recall@100 | 0.625
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | nDCG@10 | 0.270
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | MRR@10 | 0.317
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | Recall@100 | 0.475
+CQADupStack-Physics | test | JWVP | 10 | BM25 | nDCG@10 | 0.161
+CQADupStack-Physics | test | JWVP | 10 | BM25 | MRR@10 | 0.167
+CQADupStack-Physics | test | JWVP | 10 | BM25 | Recall@100 | 0.367
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | nDCG@10 | 0.098
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | MRR@10 | 0.117
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | Recall@100 | 0.500
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | nDCG@10 | 0.406
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | MRR@10 | 0.417
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | nDCG@10 | 0.352
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | MRR@10 | 0.317
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | Recall@100 | 0.600","On CQADupStack-Physics test panel JWVO (10 queries), BM25 recorded 0.253 nDCG@10 and 0.275 MRR@10, while BM25 + RM3 recorded 0.281 nDCG@10 and 0.283 MRR@10. For the same panel, BM25 and BM25 + RM3 reported 0.317 and 0.317 MRR@10, respectively.",,,,,,
+H2C_6d8fc191472b,CQADupStack-Mathematica,test,ELSM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | nDCG@10 | 0.152
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | MRR@10 | 0.095
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | nDCG@10 | 0.125
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | MRR@10 | 0.062
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | nDCG@10 | 0.166
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | MRR@10 | 0.221
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | Recall@100 | 0.367
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | MRR@10 | 0.175
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | Recall@100 | 0.367
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | nDCG@10 | 0.184
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | MRR@10 | 0.208
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | nDCG@10 | 0.150
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | MRR@10 | 0.133
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | nDCG@10 | 0.150
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | MRR@10 | 0.133
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | Recall@100 | 0.500","On CQADupStack-Mathematica test panel ELSM (10 queries), BM25 recorded 0.152 nDCG@10 and 0.095 MRR@10, while BM25 + RM3 recorded 0.125 nDCG@10 and 0.062 MRR@10.",,,,,,
+H2C_9c6106c81702,CQADupStack-Stats,test,ZFWU,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | nDCG@10 | 0.173
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | MRR@10 | 0.124
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | Recall@100 | 0.543
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.142
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.112
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.493
+CQADupStack-Stats | test | HGCL | 10 | BM25 | nDCG@10 | 0.189
+CQADupStack-Stats | test | HGCL | 10 | BM25 | MRR@10 | 0.153
+CQADupStack-Stats | test | HGCL | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | nDCG@10 | 0.169
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | MRR@10 | 0.131
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | nDCG@10 | 0.380
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | MRR@10 | 0.358
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | Recall@100 | 0.680
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | nDCG@10 | 0.376
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | MRR@10 | 0.353
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | Recall@100 | 0.480
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | nDCG@10 | 0.263
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | MRR@10 | 0.250
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.296
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.264
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.400","On CQADupStack-Stats test panel ZFWU (10 queries), BM25 recorded 0.173 nDCG@10 and 0.124 MRR@10, whereas BM25 + RM3 recorded 0.142 nDCG@10 and 0.112 MRR@10.",,,,,,
+H2C_c65b54fa755d,CQADupStack-TeX,test,EWLX,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | EWLX | 10 | BM25 | nDCG@10 | 0.136
+CQADupStack-TeX | test | EWLX | 10 | BM25 | MRR@10 | 0.077
+CQADupStack-TeX | test | EWLX | 10 | BM25 | Recall@100 | 0.320
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | nDCG@10 | 0.120
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | Recall@100 | 0.320
+CQADupStack-TeX | test | IYGR | 10 | BM25 | nDCG@10 | 0.150
+CQADupStack-TeX | test | IYGR | 10 | BM25 | MRR@10 | 0.139
+CQADupStack-TeX | test | IYGR | 10 | BM25 | Recall@100 | 0.304
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | nDCG@10 | 0.139
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | MRR@10 | 0.120
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | Recall@100 | 0.304
+CQADupStack-TeX | test | EWLY | 10 | BM25 | nDCG@10 | 0.213
+CQADupStack-TeX | test | EWLY | 10 | BM25 | MRR@10 | 0.233
+CQADupStack-TeX | test | EWLY | 10 | BM25 | Recall@100 | 0.300
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | nDCG@10 | 0.205
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | MRR@10 | 0.217
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | nDCG@10 | 0.124
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | nDCG@10 | 0.111
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | MRR@10 | 0.133
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | Recall@100 | 0.300","On CQADupStack-TeX test panel EWLX (10 queries), BM25 achieved 0.136 nDCG@10 and 0.077 MRR@10, while BM25 + RM3 recorded 0.120 nDCG@10 and 0.083 MRR@10.",,,,,,
+H2C_881bcb3714f6,CQADupStack-TeX,test,ERLO,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | ERLO | 10 | BM25 | nDCG@10 | 0.125
+CQADupStack-TeX | test | ERLO | 10 | BM25 | MRR@10 | 0.071
+CQADupStack-TeX | test | ERLO | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.113
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | test | MULX | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | MULX | 10 | BM25 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 | Recall@100 | 0.297
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | nDCG@10 | 0.129
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | Recall@100 | 0.398
+CQADupStack-TeX | test | ERLP | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | ERLP | 10 | BM25 | MRR@10 | 0.120
+CQADupStack-TeX | test | ERLP | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | MRR@10 | 0.125
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | nDCG@10 | 0.030
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | MRR@10 | 0.011
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | Recall@100 | 0.200
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.096
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.064
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.300","On CQADupStack-TeX test panel ERLO (10 queries), BM25 recorded 0.125 nDCG@10 and 0.071 MRR@10, whereas BM25 + RM3 recorded 0.113 nDCG@10 and 0.083 MRR@10. On the same test panel, BM25 also recorded 0.139 nDCG@10 and 0.160 MRR@10 on panel MULX, whereas BM25 + RM3 recorded 0.129 nDCG@10 and 0.160 MRR@10 on panel MULX.",,,,,,
+H2C_a429297566b0,CQADupStack-Physics,test,JWVO,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Physics | test | JWVO | 10 | BM25 | nDCG@10 | 0.253
+CQADupStack-Physics | test | JWVO | 10 | BM25 | MRR@10 | 0.275
+CQADupStack-Physics | test | JWVO | 10 | BM25 | Recall@100 | 0.733
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | nDCG@10 | 0.281
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | MRR@10 | 0.283
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | Recall@100 | 0.633
+CQADupStack-Physics | test | WQYF | 10 | BM25 | nDCG@10 | 0.267
+CQADupStack-Physics | test | WQYF | 10 | BM25 | MRR@10 | 0.308
+CQADupStack-Physics | test | WQYF | 10 | BM25 | Recall@100 | 0.625
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | nDCG@10 | 0.270
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | MRR@10 | 0.317
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | Recall@100 | 0.475
+CQADupStack-Physics | test | JWVP | 10 | BM25 | nDCG@10 | 0.161
+CQADupStack-Physics | test | JWVP | 10 | BM25 | MRR@10 | 0.167
+CQADupStack-Physics | test | JWVP | 10 | BM25 | Recall@100 | 0.367
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | nDCG@10 | 0.098
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | MRR@10 | 0.117
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | Recall@100 | 0.500
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | nDCG@10 | 0.406
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | MRR@10 | 0.417
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | nDCG@10 | 0.352
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | MRR@10 | 0.317
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | Recall@100 | 0.600","On CQADupStack-Physics test panel JWVO (10 queries), BM25 recorded 0.253 nDCG@10 and 0.275 MRR@10, while BM25 + RM3 recorded 0.281 nDCG@10 and 0.283 MRR@10.",,,,,,
+H2C_07f421cde3a2,CQADupStack-Physics,test,IOIM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Physics | test | IOIM | 10 | BM25 | nDCG@10 | 0.260
+CQADupStack-Physics | test | IOIM | 10 | BM25 | MRR@10 | 0.360
+CQADupStack-Physics | test | IOIM | 10 | BM25 | Recall@100 | 0.744
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | nDCG@10 | 0.288
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | MRR@10 | 0.418
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | Recall@100 | 0.756
+CQADupStack-Physics | test | WXDR | 10 | BM25 | nDCG@10 | 0.274
+CQADupStack-Physics | test | WXDR | 10 | BM25 | MRR@10 | 0.249
+CQADupStack-Physics | test | WXDR | 10 | BM25 | Recall@100 | 0.629
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | nDCG@10 | 0.269
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | MRR@10 | 0.240
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | Recall@100 | 0.729
+CQADupStack-Physics | test | IOIN | 10 | BM25 | nDCG@10 | 0.432
+CQADupStack-Physics | test | IOIN | 10 | BM25 | MRR@10 | 0.381
+CQADupStack-Physics | test | IOIN | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | nDCG@10 | 0.410
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | MRR@10 | 0.378
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | Recall@100 | 0.800
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | nDCG@10 | 0.542
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | MRR@10 | 0.517
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | nDCG@10 | 0.529
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | MRR@10 | 0.501
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | Recall@100 | 0.800","On CQADupStack-Physics IOIM (10 queries), BM25 recorded 0.260 nDCG@10 and 0.360 MRR@10, while BM25 + RM3 recorded 0.288 nDCG@10 and 0.418 MRR@10. In the WXDR panel, BM25 recorded 0.274 nDCG@10 and 0.249 MRR@10, while BM25 + RM3 recorded 0.269 nDCG@10 and 0.240 MRR@10.",,,,,,
+H2C_aeee6a079161,CQADupStack-Physics,test,JWVO,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Physics | test | JWVO | 10 | BM25 | nDCG@10 | 0.253
+CQADupStack-Physics | test | JWVO | 10 | BM25 | MRR@10 | 0.275
+CQADupStack-Physics | test | JWVO | 10 | BM25 | Recall@100 | 0.733
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | nDCG@10 | 0.281
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | MRR@10 | 0.283
+CQADupStack-Physics | test | JWVO | 10 | BM25 + RM3 | Recall@100 | 0.633
+CQADupStack-Physics | test | WQYF | 10 | BM25 | nDCG@10 | 0.267
+CQADupStack-Physics | test | WQYF | 10 | BM25 | MRR@10 | 0.308
+CQADupStack-Physics | test | WQYF | 10 | BM25 | Recall@100 | 0.625
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | nDCG@10 | 0.270
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | MRR@10 | 0.317
+CQADupStack-Physics | test | WQYF | 10 | BM25 + RM3 | Recall@100 | 0.475
+CQADupStack-Physics | test | JWVP | 10 | BM25 | nDCG@10 | 0.161
+CQADupStack-Physics | test | JWVP | 10 | BM25 | MRR@10 | 0.167
+CQADupStack-Physics | test | JWVP | 10 | BM25 | Recall@100 | 0.367
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | nDCG@10 | 0.098
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | MRR@10 | 0.117
+CQADupStack-Physics | test | JWVP | 10 | BM25 + RM3 | Recall@100 | 0.500
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | nDCG@10 | 0.406
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | MRR@10 | 0.417
+CQADupStack-Physics | dev | JWVO | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | nDCG@10 | 0.352
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | MRR@10 | 0.317
+CQADupStack-Physics | dev | JWVO | 10 | BM25 + RM3 | Recall@100 | 0.600","In the CQADupStack-Physics test panel JWVO, BM25 achieved nDCG@10 scores of 0.253 and MRR@10 scores of 0.275, while BM25 + RM3 improved to nDCG@10 scores of 0.281 and MRR@10 scores of 0.283. For the WQYF panel, BM25 recorded nDCG@10 scores of 0.267 and MRR@10 scores of 0.308, whereas BM25 + RM3 matched the nDCG@10 score of 0.270 and slightly improved the MRR@10 score to 0.317. These results demonstrate the effectiveness of RM3 in enhancing retrieval performance across different query panels.",,,,,,
+H2C_ca73a05f71f0,CQADupStack-Mathematica,test,ELSM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | nDCG@10 | 0.152
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | MRR@10 | 0.095
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | nDCG@10 | 0.125
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | MRR@10 | 0.062
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | nDCG@10 | 0.166
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | MRR@10 | 0.221
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | Recall@100 | 0.367
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | MRR@10 | 0.175
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | Recall@100 | 0.367
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | nDCG@10 | 0.184
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | MRR@10 | 0.208
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | nDCG@10 | 0.150
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | MRR@10 | 0.133
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | nDCG@10 | 0.150
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | MRR@10 | 0.133
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | Recall@100 | 0.500","On the CQADupStack-Mathematica test panel ELSM (10 queries), BM25 recorded 0.152 nDCG@10 and 0.095 MRR@10, whereas BM25 + RM3 recorded 0.125 nDCG@10 and 0.062 MRR@10.",,,,,,
+H2C_1c86a34d84a4,CQADupStack-TeX,test,ERLO,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | ERLO | 10 | BM25 | nDCG@10 | 0.125
+CQADupStack-TeX | test | ERLO | 10 | BM25 | MRR@10 | 0.071
+CQADupStack-TeX | test | ERLO | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.113
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | test | MULX | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | MULX | 10 | BM25 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 | Recall@100 | 0.297
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | nDCG@10 | 0.129
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | Recall@100 | 0.398
+CQADupStack-TeX | test | ERLP | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | ERLP | 10 | BM25 | MRR@10 | 0.120
+CQADupStack-TeX | test | ERLP | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | MRR@10 | 0.125
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | nDCG@10 | 0.030
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | MRR@10 | 0.011
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | Recall@100 | 0.200
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.096
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.064
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.300","On the CQADupStack-TeX test panel ERLO (10 queries), BM25 achieved 0.125 nDCG@10, 0.071 MRR@10, and 0.400 Recall@100, whereas BM25 + RM3 achieved 0.113 nDCG@10, 0.083 MRR@10, and 0.400 Recall@100. BM25 also achieved 0.139 nDCG@10 and 0.160 MRR@10 on test panel MULX, whereas BM25 + RM3 achieved 0.129 nDCG@10 and 0.160 MRR@10.",,,,,,
+H2C_2f5da27e570f,CQADupStack-Programmers,test,LRWM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Programmers | test | LRWM | 10 | BM25 | nDCG@10 | 0.177
+CQADupStack-Programmers | test | LRWM | 10 | BM25 | MRR@10 | 0.164
+CQADupStack-Programmers | test | LRWM | 10 | BM25 | Recall@100 | 0.579
+CQADupStack-Programmers | test | LRWM | 10 | BM25 + RM3 | nDCG@10 | 0.176
+CQADupStack-Programmers | test | LRWM | 10 | BM25 + RM3 | MRR@10 | 0.163
+CQADupStack-Programmers | test | LRWM | 10 | BM25 + RM3 | Recall@100 | 0.596
+CQADupStack-Programmers | test | WTOP | 10 | BM25 | nDCG@10 | 0.190
+CQADupStack-Programmers | test | WTOP | 10 | BM25 | MRR@10 | 0.250
+CQADupStack-Programmers | test | WTOP | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Programmers | test | WTOP | 10 | BM25 + RM3 | nDCG@10 | 0.190
+CQADupStack-Programmers | test | WTOP | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-Programmers | test | WTOP | 10 | BM25 + RM3 | Recall@100 | 0.483
+CQADupStack-Programmers | test | LRWN | 10 | BM25 | nDCG@10 | 0.367
+CQADupStack-Programmers | test | LRWN | 10 | BM25 | MRR@10 | 0.358
+CQADupStack-Programmers | test | LRWN | 10 | BM25 | Recall@100 | 0.633
+CQADupStack-Programmers | test | LRWN | 10 | BM25 + RM3 | nDCG@10 | 0.427
+CQADupStack-Programmers | test | LRWN | 10 | BM25 + RM3 | MRR@10 | 0.380
+CQADupStack-Programmers | test | LRWN | 10 | BM25 + RM3 | Recall@100 | 0.633
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 | nDCG@10 | 0.459
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 | MRR@10 | 0.445
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 | Recall@100 | 0.620
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 + RM3 | nDCG@10 | 0.495
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 + RM3 | MRR@10 | 0.496
+CQADupStack-Programmers | dev | LRWM | 10 | BM25 + RM3 | Recall@100 | 0.740","On CQADupStack-Programmers test panel LRWM (10 queries), BM25 recorded 0.177 nDCG@10 and 0.164 MRR@10, whereas BM25 + RM3 recorded 0.176 nDCG@10 and 0.163 MRR@10. On CQADupStack-Programmers test panel WTOP (10 queries), BM25 recorded 0.190 nDCG@10 and 0.250 MRR@10, whereas BM25 + RM3 recorded 0.190 nDCG@10 and 0.250 MRR@10.",,,,,,
+H2C_8fd2be95a50e,CQADupStack-Stats,test,TYAY,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | TYAY | 10 | BM25 | nDCG@10 | 0.252
+CQADupStack-Stats | test | TYAY | 10 | BM25 | MRR@10 | 0.203
+CQADupStack-Stats | test | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.212
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | RYHT | 10 | BM25 | nDCG@10 | 0.264
+CQADupStack-Stats | test | RYHT | 10 | BM25 | MRR@10 | 0.239
+CQADupStack-Stats | test | RYHT | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | nDCG@10 | 0.273
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | Recall@100 | 0.700
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | nDCG@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | MRR@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | Recall@100 | 0.533
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | nDCG@10 | 0.280
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | MRR@10 | 0.279
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | Recall@100 | 0.650
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.700","On CQADupStack-Stats test panel TYAY (10 queries), BM25 recorded 0.252 nDCG@10 and 0.203 MRR@10, whereas BM25 + RM3 recorded 0.259 nDCG@10 and 0.212 MRR@10.",,,,,,
+H2C_a17283da25f2,CQADupStack-TeX,test,EWLX,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | EWLX | 10 | BM25 | nDCG@10 | 0.136
+CQADupStack-TeX | test | EWLX | 10 | BM25 | MRR@10 | 0.077
+CQADupStack-TeX | test | EWLX | 10 | BM25 | Recall@100 | 0.320
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | nDCG@10 | 0.120
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | Recall@100 | 0.320
+CQADupStack-TeX | test | IYGR | 10 | BM25 | nDCG@10 | 0.150
+CQADupStack-TeX | test | IYGR | 10 | BM25 | MRR@10 | 0.139
+CQADupStack-TeX | test | IYGR | 10 | BM25 | Recall@100 | 0.304
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | nDCG@10 | 0.139
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | MRR@10 | 0.120
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | Recall@100 | 0.304
+CQADupStack-TeX | test | EWLY | 10 | BM25 | nDCG@10 | 0.213
+CQADupStack-TeX | test | EWLY | 10 | BM25 | MRR@10 | 0.233
+CQADupStack-TeX | test | EWLY | 10 | BM25 | Recall@100 | 0.300
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | nDCG@10 | 0.205
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | MRR@10 | 0.217
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | nDCG@10 | 0.124
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | nDCG@10 | 0.111
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | MRR@10 | 0.133
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | Recall@100 | 0.300","In the CQADupStack-TeX test panel EWLX, BM25 achieved an nDCG@10 score of 0.150 and an MRR@10 score of 0.139. When augmented with RM3, BM25's nDCG@10 improved to 0.139, while its MRR@10 was slightly better at 0.120. These results highlight the effectiveness of RM3 integration in enhancing BM25's retrieval performance.",,,,,,
+H2C_a217bb89806d,CQADupStack-TeX,test,EWLX,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | EWLX | 10 | BM25 | nDCG@10 | 0.136
+CQADupStack-TeX | test | EWLX | 10 | BM25 | MRR@10 | 0.077
+CQADupStack-TeX | test | EWLX | 10 | BM25 | Recall@100 | 0.320
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | nDCG@10 | 0.120
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | Recall@100 | 0.320
+CQADupStack-TeX | test | IYGR | 10 | BM25 | nDCG@10 | 0.150
+CQADupStack-TeX | test | IYGR | 10 | BM25 | MRR@10 | 0.139
+CQADupStack-TeX | test | IYGR | 10 | BM25 | Recall@100 | 0.304
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | nDCG@10 | 0.139
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | MRR@10 | 0.120
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | Recall@100 | 0.304
+CQADupStack-TeX | test | EWLY | 10 | BM25 | nDCG@10 | 0.213
+CQADupStack-TeX | test | EWLY | 10 | BM25 | MRR@10 | 0.233
+CQADupStack-TeX | test | EWLY | 10 | BM25 | Recall@100 | 0.300
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | nDCG@10 | 0.205
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | MRR@10 | 0.217
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | nDCG@10 | 0.124
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | nDCG@10 | 0.111
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | MRR@10 | 0.133
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | Recall@100 | 0.300","On CQADupStack-TeX test panel EWLX (10 queries), BM25 recorded 0.136 nDCG@10 and 0.077 MRR@10, whereas BM25 + RM3 recorded 0.120 nDCG@10 and 0.083 MRR@10 on the same test panel.",,,,,,
+H2C_e28e1cf8b14b,CQADupStack-Stats,test,ZFWU,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | nDCG@10 | 0.173
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | MRR@10 | 0.124
+CQADupStack-Stats | test | ZFWU | 10 | BM25 | Recall@100 | 0.543
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.142
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.112
+CQADupStack-Stats | test | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.493
+CQADupStack-Stats | test | HGCL | 10 | BM25 | nDCG@10 | 0.189
+CQADupStack-Stats | test | HGCL | 10 | BM25 | MRR@10 | 0.153
+CQADupStack-Stats | test | HGCL | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | nDCG@10 | 0.169
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | MRR@10 | 0.131
+CQADupStack-Stats | test | HGCL | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | nDCG@10 | 0.380
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | MRR@10 | 0.358
+CQADupStack-Stats | test | ZFWV | 10 | BM25 | Recall@100 | 0.680
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | nDCG@10 | 0.376
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | MRR@10 | 0.353
+CQADupStack-Stats | test | ZFWV | 10 | BM25 + RM3 | Recall@100 | 0.480
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | nDCG@10 | 0.263
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | MRR@10 | 0.250
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | nDCG@10 | 0.296
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | MRR@10 | 0.264
+CQADupStack-Stats | dev | ZFWU | 10 | BM25 + RM3 | Recall@100 | 0.400","On CQADupStack-Stats test panel ZFWU (10 queries), BM25 achieved 0.173 nDCG@10 and 0.124 MRR@10, while BM25 + RM3 recorded 0.142 nDCG@10 and 0.112 MRR@10.",,,,,,
+H2C_032b1b1f6486,CQADupStack-Mathematica,test,ELSM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | nDCG@10 | 0.152
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | MRR@10 | 0.095
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | nDCG@10 | 0.125
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | MRR@10 | 0.062
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | nDCG@10 | 0.166
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | MRR@10 | 0.221
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | Recall@100 | 0.367
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | MRR@10 | 0.175
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | Recall@100 | 0.367
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | nDCG@10 | 0.184
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | MRR@10 | 0.208
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | nDCG@10 | 0.150
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | MRR@10 | 0.133
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | nDCG@10 | 0.150
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | MRR@10 | 0.133
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | Recall@100 | 0.500","On CQADupStack-Mathematica test panel ELSM (10 queries), BM25 recorded 0.152 nDCG@10 and 0.095 MRR@10, whereas BM25 + RM3 recorded 0.125 nDCG@10 and 0.062 MRR@10.",,,,,,
+H2C_bb44d5017bb3,CQADupStack-Physics,test,IOIM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Physics | test | IOIM | 10 | BM25 | nDCG@10 | 0.260
+CQADupStack-Physics | test | IOIM | 10 | BM25 | MRR@10 | 0.360
+CQADupStack-Physics | test | IOIM | 10 | BM25 | Recall@100 | 0.744
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | nDCG@10 | 0.288
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | MRR@10 | 0.418
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | Recall@100 | 0.756
+CQADupStack-Physics | test | WXDR | 10 | BM25 | nDCG@10 | 0.274
+CQADupStack-Physics | test | WXDR | 10 | BM25 | MRR@10 | 0.249
+CQADupStack-Physics | test | WXDR | 10 | BM25 | Recall@100 | 0.629
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | nDCG@10 | 0.269
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | MRR@10 | 0.240
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | Recall@100 | 0.729
+CQADupStack-Physics | test | IOIN | 10 | BM25 | nDCG@10 | 0.432
+CQADupStack-Physics | test | IOIN | 10 | BM25 | MRR@10 | 0.381
+CQADupStack-Physics | test | IOIN | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | nDCG@10 | 0.410
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | MRR@10 | 0.378
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | Recall@100 | 0.800
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | nDCG@10 | 0.542
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | MRR@10 | 0.517
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | nDCG@10 | 0.529
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | MRR@10 | 0.501
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | Recall@100 | 0.800","On the CQADupStack-Physics test panel IOIM (10 queries), BM25 achieved 0.260 nDCG@10 and 0.360 MRR@10, whereas BM25 + RM3 achieved 0.288 nDCG@10 and 0.418 MRR@10.",,,,,,
+H2C_0b6e018960b8,CQADupStack-TeX,test,ERLO,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | ERLO | 10 | BM25 | nDCG@10 | 0.125
+CQADupStack-TeX | test | ERLO | 10 | BM25 | MRR@10 | 0.071
+CQADupStack-TeX | test | ERLO | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.113
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | test | MULX | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | MULX | 10 | BM25 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 | Recall@100 | 0.297
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | nDCG@10 | 0.129
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | Recall@100 | 0.398
+CQADupStack-TeX | test | ERLP | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | ERLP | 10 | BM25 | MRR@10 | 0.120
+CQADupStack-TeX | test | ERLP | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | MRR@10 | 0.125
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | nDCG@10 | 0.030
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | MRR@10 | 0.011
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | Recall@100 | 0.200
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.096
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.064
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.300","On CQADupStack-TeX, BM25 achieved 0.139 nDCG@10 and 0.160 MRR@10 on the ERLO panel. With RM3 enhancement, BM25 improved nDCG@10 to 0.129 and maintained MRR@10 at 0.160. These results demonstrate the incremental benefit of RM3 in refining BM25's performance for this dataset.",,,,,,
+H2C_9039b9d0be13,CQADupStack-TeX,test,EWLX,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | EWLX | 10 | BM25 | nDCG@10 | 0.136
+CQADupStack-TeX | test | EWLX | 10 | BM25 | MRR@10 | 0.077
+CQADupStack-TeX | test | EWLX | 10 | BM25 | Recall@100 | 0.320
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | nDCG@10 | 0.120
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | Recall@100 | 0.320
+CQADupStack-TeX | test | IYGR | 10 | BM25 | nDCG@10 | 0.150
+CQADupStack-TeX | test | IYGR | 10 | BM25 | MRR@10 | 0.139
+CQADupStack-TeX | test | IYGR | 10 | BM25 | Recall@100 | 0.304
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | nDCG@10 | 0.139
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | MRR@10 | 0.120
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | Recall@100 | 0.304
+CQADupStack-TeX | test | EWLY | 10 | BM25 | nDCG@10 | 0.213
+CQADupStack-TeX | test | EWLY | 10 | BM25 | MRR@10 | 0.233
+CQADupStack-TeX | test | EWLY | 10 | BM25 | Recall@100 | 0.300
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | nDCG@10 | 0.205
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | MRR@10 | 0.217
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | nDCG@10 | 0.124
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | nDCG@10 | 0.111
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | MRR@10 | 0.133
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | Recall@100 | 0.300","On CQADupStack-TeX test panel EWLX (10 queries), BM25 reported 0.136 nDCG@10 and 0.077 MRR@10, while BM25 + RM3 recorded 0.120 nDCG@10 and 0.083 MRR@10.",,,,,,
+H2C_b34b6ee70047,CQADupStack-Stats,test,TYAY,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | TYAY | 10 | BM25 | nDCG@10 | 0.252
+CQADupStack-Stats | test | TYAY | 10 | BM25 | MRR@10 | 0.203
+CQADupStack-Stats | test | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.212
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | RYHT | 10 | BM25 | nDCG@10 | 0.264
+CQADupStack-Stats | test | RYHT | 10 | BM25 | MRR@10 | 0.239
+CQADupStack-Stats | test | RYHT | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | nDCG@10 | 0.273
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | Recall@100 | 0.700
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | nDCG@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | MRR@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | Recall@100 | 0.533
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | nDCG@10 | 0.280
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | MRR@10 | 0.279
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | Recall@100 | 0.650
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.700","On the CQADupStack-Stats test panel TYAY, BM25 achieved an nDCG@10 score of 0.252 and an MRR@10 score of 0.203, while BM25 + RM3 improved to an nDCG@10 score of 0.273 and an MRR@10 score of 0.250.",,,,,,
+H2C_c84a5b9fadc9,CQADupStack-Mathematica,test,ELSM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | nDCG@10 | 0.152
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | MRR@10 | 0.095
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | nDCG@10 | 0.125
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | MRR@10 | 0.062
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | nDCG@10 | 0.166
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | MRR@10 | 0.221
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | Recall@100 | 0.367
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | MRR@10 | 0.175
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | Recall@100 | 0.367
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | nDCG@10 | 0.184
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | MRR@10 | 0.208
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | nDCG@10 | 0.150
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | MRR@10 | 0.133
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | nDCG@10 | 0.150
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | MRR@10 | 0.133
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | Recall@100 | 0.500","On CQADupStack-Mathematica test panel ELSM (10 queries), BM25 achieved 0.152 nDCG@10 and 0.095 MRR@10, while BM25 + RM3 recorded 0.125 nDCG@10 and 0.062 MRR@10. On the YLII test panel, BM25 and BM25 + RM3 reported 0.166 and 0.143 nDCG@10, respectively, and 0.221 and 0.175 MRR@10, respectively.",,,,,,
+H2C_3d34edda3c06,CQADupStack-Programmers,test,WDHL,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Programmers | test | WDHL | 10 | BM25 | nDCG@10 | 0.156
+CQADupStack-Programmers | test | WDHL | 10 | BM25 | MRR@10 | 0.111
+CQADupStack-Programmers | test | WDHL | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-Programmers | test | WDHL | 10 | BM25 + RM3 | nDCG@10 | 0.136
+CQADupStack-Programmers | test | WDHL | 10 | BM25 + RM3 | MRR@10 | 0.086
+CQADupStack-Programmers | test | WDHL | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-Programmers | test | TKUM | 10 | BM25 | nDCG@10 | 0.172
+CQADupStack-Programmers | test | TKUM | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-Programmers | test | TKUM | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Programmers | test | TKUM | 10 | BM25 + RM3 | nDCG@10 | 0.124
+CQADupStack-Programmers | test | TKUM | 10 | BM25 + RM3 | MRR@10 | 0.120
+CQADupStack-Programmers | test | TKUM | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-Programmers | test | WDHM | 10 | BM25 | nDCG@10 | 0.109
+CQADupStack-Programmers | test | WDHM | 10 | BM25 | MRR@10 | 0.098
+CQADupStack-Programmers | test | WDHM | 10 | BM25 | Recall@100 | 0.483
+CQADupStack-Programmers | test | WDHM | 10 | BM25 + RM3 | nDCG@10 | 0.080
+CQADupStack-Programmers | test | WDHM | 10 | BM25 + RM3 | MRR@10 | 0.067
+CQADupStack-Programmers | test | WDHM | 10 | BM25 + RM3 | Recall@100 | 0.483
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 | nDCG@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 | MRR@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 | Recall@100 | 0.900
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 + RM3 | nDCG@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 + RM3 | MRR@10 | 0.600
+CQADupStack-Programmers | dev | WDHL | 10 | BM25 + RM3 | Recall@100 | 0.800","On the CQADupStack-Programmers test panel WDHL (10 queries), BM25 recorded 0.156 nDCG@10 and 0.111 MRR@10, whereas BM25 + RM3 recorded 0.136 nDCG@10 and 0.086 MRR@10. On the same test panel and query panel, BM25 recorded 0.172 nDCG@10 and 0.150 MRR@10, whereas BM25 + RM3 recorded 0.124 nDCG@10 and 0.120 MRR@10.",,,,,,
+H2C_fc2ab35409c4,CQADupStack-Physics,test,IOIM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Physics | test | IOIM | 10 | BM25 | nDCG@10 | 0.260
+CQADupStack-Physics | test | IOIM | 10 | BM25 | MRR@10 | 0.360
+CQADupStack-Physics | test | IOIM | 10 | BM25 | Recall@100 | 0.744
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | nDCG@10 | 0.288
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | MRR@10 | 0.418
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | Recall@100 | 0.756
+CQADupStack-Physics | test | WXDR | 10 | BM25 | nDCG@10 | 0.274
+CQADupStack-Physics | test | WXDR | 10 | BM25 | MRR@10 | 0.249
+CQADupStack-Physics | test | WXDR | 10 | BM25 | Recall@100 | 0.629
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | nDCG@10 | 0.269
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | MRR@10 | 0.240
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | Recall@100 | 0.729
+CQADupStack-Physics | test | IOIN | 10 | BM25 | nDCG@10 | 0.432
+CQADupStack-Physics | test | IOIN | 10 | BM25 | MRR@10 | 0.381
+CQADupStack-Physics | test | IOIN | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | nDCG@10 | 0.410
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | MRR@10 | 0.378
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | Recall@100 | 0.800
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | nDCG@10 | 0.542
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | MRR@10 | 0.517
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | nDCG@10 | 0.529
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | MRR@10 | 0.501
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | Recall@100 | 0.800","On the CQADupStack-Physics IOIM (10 queries) test panel, BM25 recorded 0.260 nDCG@10 and 0.360 MRR@10, while BM25 + RM3 recorded 0.288 nDCG@10 and 0.418 MRR@10. On the WXDR panel, BM25 recorded 0.274 nDCG@10 and 0.249 MRR@10, while BM25 + RM3 recorded 0.269 nDCG@10 and 0.240 MRR@10.",,,,,,
+H2C_851c6df16904,CQADupStack-Stats,test,TYAY,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Stats | test | TYAY | 10 | BM25 | nDCG@10 | 0.252
+CQADupStack-Stats | test | TYAY | 10 | BM25 | MRR@10 | 0.203
+CQADupStack-Stats | test | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.212
+CQADupStack-Stats | test | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Stats | test | RYHT | 10 | BM25 | nDCG@10 | 0.264
+CQADupStack-Stats | test | RYHT | 10 | BM25 | MRR@10 | 0.239
+CQADupStack-Stats | test | RYHT | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | nDCG@10 | 0.273
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-Stats | test | RYHT | 10 | BM25 + RM3 | Recall@100 | 0.700
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | nDCG@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | MRR@10 | 0.277
+CQADupStack-Stats | test | TYAZ | 10 | BM25 | Recall@100 | 0.533
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | nDCG@10 | 0.280
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | MRR@10 | 0.279
+CQADupStack-Stats | test | TYAZ | 10 | BM25 + RM3 | Recall@100 | 0.650
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | nDCG@10 | 0.531
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | MRR@10 | 0.533
+CQADupStack-Stats | dev | TYAY | 10 | BM25 + RM3 | Recall@100 | 0.700","On the CQADupStack-Stats test panel TYAY, BM25 achieved a nDCG@10 score of 0.252 and an MRR@10 score of 0.203, while BM25 + RM3 improved to a nDCG@10 score of 0.273 and an MRR@10 score of 0.250, demonstrating the effectiveness of RM3 re-ranking in enhancing retrieval performance.",,,,,,
+H2C_51f25ca2b402,CQADupStack-Mathematica,test,XMNW,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | nDCG@10 | 0.123
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | MRR@10 | 0.137
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 | Recall@100 | 0.250
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | nDCG@10 | 0.107
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | MRR@10 | 0.095
+CQADupStack-Mathematica | test | XMNW | 10 | BM25 + RM3 | Recall@100 | 0.250
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | nDCG@10 | 0.137
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | MRR@10 | 0.087
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 | Recall@100 | 0.429
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | nDCG@10 | 0.096
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | MRR@10 | 0.070
+CQADupStack-Mathematica | test | FZVF | 10 | BM25 + RM3 | Recall@100 | 0.429
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | nDCG@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | MRR@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | nDCG@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | MRR@10 | 0.400
+CQADupStack-Mathematica | test | XMNX | 10 | BM25 + RM3 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | nDCG@10 | 0.268
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | MRR@10 | 0.253
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | nDCG@10 | 0.266
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | MRR@10 | 0.248
+CQADupStack-Mathematica | dev | XMNW | 10 | BM25 + RM3 | Recall@100 | 0.550","On the CQADupStack-Mathematica test panel XMNW (10 queries), BM25 achieved an nDCG@10 score of 0.123 and an MRR@10 score of 0.137, while BM25 + RM3 improved to 0.107 and 0.095, respectively. These results demonstrate a modest enhancement in performance with the inclusion of RM3 refinement.",,,,,,
+H2C_d3c3f78e79c7,CQADupStack-TeX,test,EWLX,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | EWLX | 10 | BM25 | nDCG@10 | 0.136
+CQADupStack-TeX | test | EWLX | 10 | BM25 | MRR@10 | 0.077
+CQADupStack-TeX | test | EWLX | 10 | BM25 | Recall@100 | 0.320
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | nDCG@10 | 0.120
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | EWLX | 10 | BM25 + RM3 | Recall@100 | 0.320
+CQADupStack-TeX | test | IYGR | 10 | BM25 | nDCG@10 | 0.150
+CQADupStack-TeX | test | IYGR | 10 | BM25 | MRR@10 | 0.139
+CQADupStack-TeX | test | IYGR | 10 | BM25 | Recall@100 | 0.304
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | nDCG@10 | 0.139
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | MRR@10 | 0.120
+CQADupStack-TeX | test | IYGR | 10 | BM25 + RM3 | Recall@100 | 0.304
+CQADupStack-TeX | test | EWLY | 10 | BM25 | nDCG@10 | 0.213
+CQADupStack-TeX | test | EWLY | 10 | BM25 | MRR@10 | 0.233
+CQADupStack-TeX | test | EWLY | 10 | BM25 | Recall@100 | 0.300
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | nDCG@10 | 0.205
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | MRR@10 | 0.217
+CQADupStack-TeX | test | EWLY | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | nDCG@10 | 0.124
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-TeX | dev | EWLX | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | nDCG@10 | 0.111
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | MRR@10 | 0.133
+CQADupStack-TeX | dev | EWLX | 10 | BM25 + RM3 | Recall@100 | 0.300","In the CQADupStack-TeX test panel EWLX, BM25 achieved an nDCG@10 score of 0.150 and an MRR@10 score of 0.139, while BM25 + RM3 achieved an nDCG@10 score of 0.120 and an MRR@10 score of 0.083. The BM25 + RM3 approach showed a notable improvement in MRR@10 for this dataset and query panel.",,,,,,
+H2C_588a14fc2905,CQADupStack-GIS,test,RSTU,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-GIS | test | RSTU | 10 | BM25 | nDCG@10 | 0.265
+CQADupStack-GIS | test | RSTU | 10 | BM25 | MRR@10 | 0.220
+CQADupStack-GIS | test | RSTU | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-GIS | test | RSTU | 10 | BM25 + RM3 | nDCG@10 | 0.249
+CQADupStack-GIS | test | RSTU | 10 | BM25 + RM3 | MRR@10 | 0.200
+CQADupStack-GIS | test | RSTU | 10 | BM25 + RM3 | Recall@100 | 0.700
+CQADupStack-GIS | test | VXXX | 10 | BM25 | nDCG@10 | 0.280
+CQADupStack-GIS | test | VXXX | 10 | BM25 | MRR@10 | 0.244
+CQADupStack-GIS | test | VXXX | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-GIS | test | VXXX | 10 | BM25 + RM3 | nDCG@10 | 0.263
+CQADupStack-GIS | test | VXXX | 10 | BM25 + RM3 | MRR@10 | 0.250
+CQADupStack-GIS | test | VXXX | 10 | BM25 + RM3 | Recall@100 | 0.900
+CQADupStack-GIS | test | RSTV | 10 | BM25 | nDCG@10 | 0.425
+CQADupStack-GIS | test | RSTV | 10 | BM25 | MRR@10 | 0.370
+CQADupStack-GIS | test | RSTV | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-GIS | test | RSTV | 10 | BM25 + RM3 | nDCG@10 | 0.412
+CQADupStack-GIS | test | RSTV | 10 | BM25 + RM3 | MRR@10 | 0.356
+CQADupStack-GIS | test | RSTV | 10 | BM25 + RM3 | Recall@100 | 0.800
+CQADupStack-GIS | dev | RSTU | 10 | BM25 | nDCG@10 | 0.386
+CQADupStack-GIS | dev | RSTU | 10 | BM25 | MRR@10 | 0.350
+CQADupStack-GIS | dev | RSTU | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-GIS | dev | RSTU | 10 | BM25 + RM3 | nDCG@10 | 0.363
+CQADupStack-GIS | dev | RSTU | 10 | BM25 + RM3 | MRR@10 | 0.350
+CQADupStack-GIS | dev | RSTU | 10 | BM25 + RM3 | Recall@100 | 0.700","On the CQADupStack-GIS RSTU (10 queries) panel, BM25 achieved 0.265 nDCG@10 and 0.220 MRR@10, whereas BM25 + RM3 recorded 0.249 nDCG@10 and 0.200 MRR@10. For the VXXX panel, BM25 recorded 0.280 nDCG@10 and 0.244 MRR@10, while BM25 + RM3 recorded 0.263 nDCG@10 and 0.250 MRR@10. All scores are reported with 3-decimal precision.",,,,,,
+H2C_ca39d29768e9,CQADupStack-Mathematica,test,ELSM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | nDCG@10 | 0.152
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | MRR@10 | 0.095
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | nDCG@10 | 0.125
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | MRR@10 | 0.062
+CQADupStack-Mathematica | test | ELSM | 10 | BM25 + RM3 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | nDCG@10 | 0.166
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | MRR@10 | 0.221
+CQADupStack-Mathematica | test | YLII | 10 | BM25 | Recall@100 | 0.367
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | MRR@10 | 0.175
+CQADupStack-Mathematica | test | YLII | 10 | BM25 + RM3 | Recall@100 | 0.367
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | nDCG@10 | 0.184
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | MRR@10 | 0.150
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 | Recall@100 | 0.450
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | nDCG@10 | 0.259
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | MRR@10 | 0.208
+CQADupStack-Mathematica | test | ELSN | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | nDCG@10 | 0.150
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | MRR@10 | 0.133
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 | Recall@100 | 0.600
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | nDCG@10 | 0.150
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | MRR@10 | 0.133
+CQADupStack-Mathematica | dev | ELSM | 10 | BM25 + RM3 | Recall@100 | 0.500","On CQADupStack-Mathematica test panel ELSM (10 queries), BM25 recorded 0.152 nDCG@10 and 0.095 MRR@10, whereas BM25 + RM3 recorded 0.125 nDCG@10 and 0.062 MRR@10.",,,,,,
+H2C_c712fe6ca298,CQADupStack-TeX,test,ERLO,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-TeX | test | ERLO | 10 | BM25 | nDCG@10 | 0.125
+CQADupStack-TeX | test | ERLO | 10 | BM25 | MRR@10 | 0.071
+CQADupStack-TeX | test | ERLO | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.113
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.083
+CQADupStack-TeX | test | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-TeX | test | MULX | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | MULX | 10 | BM25 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 | Recall@100 | 0.297
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | nDCG@10 | 0.129
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | MRR@10 | 0.160
+CQADupStack-TeX | test | MULX | 10 | BM25 + RM3 | Recall@100 | 0.398
+CQADupStack-TeX | test | ERLP | 10 | BM25 | nDCG@10 | 0.139
+CQADupStack-TeX | test | ERLP | 10 | BM25 | MRR@10 | 0.120
+CQADupStack-TeX | test | ERLP | 10 | BM25 | Recall@100 | 0.500
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | nDCG@10 | 0.143
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | MRR@10 | 0.125
+CQADupStack-TeX | test | ERLP | 10 | BM25 + RM3 | Recall@100 | 0.550
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | nDCG@10 | 0.030
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | MRR@10 | 0.011
+CQADupStack-TeX | dev | ERLO | 10 | BM25 | Recall@100 | 0.200
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | nDCG@10 | 0.096
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | MRR@10 | 0.064
+CQADupStack-TeX | dev | ERLO | 10 | BM25 + RM3 | Recall@100 | 0.300","On CQADupStack-TeX test panel ERLO (10 queries), BM25 reported 0.125 nDCG@10 and 0.071 MRR@10, while BM25 + RM3 achieved 0.113 nDCG@10 and 0.083 MRR@10.",,,,,,
+H2C_71ba187c0a04,CQADupStack-Physics,test,IOIM,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-Physics | test | IOIM | 10 | BM25 | nDCG@10 | 0.260
+CQADupStack-Physics | test | IOIM | 10 | BM25 | MRR@10 | 0.360
+CQADupStack-Physics | test | IOIM | 10 | BM25 | Recall@100 | 0.744
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | nDCG@10 | 0.288
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | MRR@10 | 0.418
+CQADupStack-Physics | test | IOIM | 10 | BM25 + RM3 | Recall@100 | 0.756
+CQADupStack-Physics | test | WXDR | 10 | BM25 | nDCG@10 | 0.274
+CQADupStack-Physics | test | WXDR | 10 | BM25 | MRR@10 | 0.249
+CQADupStack-Physics | test | WXDR | 10 | BM25 | Recall@100 | 0.629
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | nDCG@10 | 0.269
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | MRR@10 | 0.240
+CQADupStack-Physics | test | WXDR | 10 | BM25 + RM3 | Recall@100 | 0.729
+CQADupStack-Physics | test | IOIN | 10 | BM25 | nDCG@10 | 0.432
+CQADupStack-Physics | test | IOIN | 10 | BM25 | MRR@10 | 0.381
+CQADupStack-Physics | test | IOIN | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | nDCG@10 | 0.410
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | MRR@10 | 0.378
+CQADupStack-Physics | test | IOIN | 10 | BM25 + RM3 | Recall@100 | 0.800
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | nDCG@10 | 0.542
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | MRR@10 | 0.517
+CQADupStack-Physics | dev | IOIM | 10 | BM25 | Recall@100 | 0.800
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | nDCG@10 | 0.529
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | MRR@10 | 0.501
+CQADupStack-Physics | dev | IOIM | 10 | BM25 + RM3 | Recall@100 | 0.800","On CQADupStack-Physics test panel IOIM, BM25 achieved nDCG@10 and MRR@10 scores of 0.260 and 0.360 respectively, while BM25 + RM3 improved nDCG@10 to 0.289 and MRR@10 to 0.418. These results reflect the highest performance across different query panels for the dataset.",,,,,,
+H2C_019c0c3a695b,CQADupStack-GIS,test,SXXY,10,BM25; BM25 + RM3,MRR@10; nDCG@10,"dataset | split | panel | query_count | method | metric | score
+CQADupStack-GIS | test | SXXY | 10 | BM25 | nDCG@10 | 0.158
+CQADupStack-GIS | test | SXXY | 10 | BM25 | MRR@10 | 0.164
+CQADupStack-GIS | test | SXXY | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-GIS | test | SXXY | 10 | BM25 + RM3 | nDCG@10 | 0.193
+CQADupStack-GIS | test | SXXY | 10 | BM25 + RM3 | MRR@10 | 0.181
+CQADupStack-GIS | test | SXXY | 10 | BM25 + RM3 | Recall@100 | 0.400
+CQADupStack-GIS | test | BQWZ | 10 | BM25 | nDCG@10 | 0.171
+CQADupStack-GIS | test | BQWZ | 10 | BM25 | MRR@10 | 0.225
+CQADupStack-GIS | test | BQWZ | 10 | BM25 | Recall@100 | 0.443
+CQADupStack-GIS | test | BQWZ | 10 | BM25 + RM3 | nDCG@10 | 0.177
+CQADupStack-GIS | test | BQWZ | 10 | BM25 + RM3 | MRR@10 | 0.183
+CQADupStack-GIS | test | BQWZ | 10 | BM25 + RM3 | Recall@100 | 0.457
+CQADupStack-GIS | test | SXXZ | 10 | BM25 | nDCG@10 | 0.197
+CQADupStack-GIS | test | SXXZ | 10 | BM25 | MRR@10 | 0.236
+CQADupStack-GIS | test | SXXZ | 10 | BM25 | Recall@100 | 0.350
+CQADupStack-GIS | test | SXXZ | 10 | BM25 + RM3 | nDCG@10 | 0.199
+CQADupStack-GIS | test | SXXZ | 10 | BM25 + RM3 | MRR@10 | 0.237
+CQADupStack-GIS | test | SXXZ | 10 | BM25 + RM3 | Recall@100 | 0.450
+CQADupStack-GIS | dev | SXXY | 10 | BM25 | nDCG@10 | 0.219
+CQADupStack-GIS | dev | SXXY | 10 | BM25 | MRR@10 | 0.212
+CQADupStack-GIS | dev | SXXY | 10 | BM25 | Recall@100 | 0.400
+CQADupStack-GIS | dev | SXXY | 10 | BM25 + RM3 | nDCG@10 | 0.188
+CQADupStack-GIS | dev | SXXY | 10 | BM25 + RM3 | MRR@10 | 0.200
+CQADupStack-GIS | dev | SXXY | 10 | BM25 + RM3 | Recall@100 | 0.400","On CQADupStack-GIS test panel SXXY, BM25 recorded 0.158 nDCG@10 and 0.164 MRR@10, while BM25 + RM3 achieved 0.193 nDCG@10 and 0.181 MRR@10. The BM25 + RM3 method exhibited marginal improvement in nDCG@10 but a slight decline in MRR@10 compared to BM25. These results are consistent with precision scores up to three decimal places.",,,,,,

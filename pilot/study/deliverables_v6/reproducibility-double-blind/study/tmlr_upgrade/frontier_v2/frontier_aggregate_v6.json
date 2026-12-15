@@ -1,0 +1,428 @@
+{
+  "study": "Matched numeric endpoints by model and quantization",
+  "analysis_status": "exploratory_post_hoc",
+  "inference": {
+    "paired_unit": "block within study; 30 per contrast; two targets per arm",
+    "bootstrap": "percentile 95% of mean paired risk difference in percentage points",
+    "seed": 20261202,
+    "draws": 20000,
+    "holm": "Local family of 15 tests and separate hosted family of 12. Unobserved hosted tests take p=1 for adjustment only."
+  },
+  "q8_provenance": "Wave 1 and SciGen carry an earlier run binding (120 responses). Historical manifest bytes were unavailable. Study 3C carries the available manifest (60 responses). Prompt and revision hashes match all 180.",
+  "configurations": {
+    "qwen2.5-7b": {
+      "family": "Qwen",
+      "quantization": "Q4_K_M",
+      "n_responses": 180,
+      "quality": {
+        "finish_reasons": {
+          "unrecorded": 60,
+          "stop": 120
+        },
+        "nonstandard_finish_ids": [],
+        "empty_revision_ids": [],
+        "missing_finish_by_study": {
+          "wave1": 60
+        },
+        "freeze_binding_by_study": {
+          "wave1": {},
+          "study3c": {
+            "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c": 60
+          },
+          "scigen": {
+            "6dd7f028d213be131cf1f9612b89a6a8f1c33546cf1c4034981787d54f01f7cd": 60
+          }
+        }
+      },
+      "contrasts": {
+        "wave1": {
+          "endpoint": "target_error",
+          "arm_a": "stale",
+          "arm_b": "placeholder",
+          "n_blocks": 30,
+          "arm_a_pct": 65.0,
+          "arm_b_pct": 13.333333333333334,
+          "difference_pp": 51.666666666666664,
+          "paired_bootstrap_95_pp": [
+            35.0,
+            68.33333333333333
+          ],
+          "exact_signflip_p": 9.5367431640625e-06,
+          "holm_p": 0.000133514404296875
+        },
+        "study3c": {
+          "endpoint": "target_slot_stale",
+          "arm_a": "present",
+          "arm_b": "absent",
+          "n_blocks": 30,
+          "arm_a_pct": 13.333333333333334,
+          "arm_b_pct": 0.0,
+          "difference_pp": 13.333333333333334,
+          "paired_bootstrap_95_pp": [
+            3.3333333333333335,
+            26.666666666666668
+          ],
+          "exact_signflip_p": 0.125,
+          "holm_p": 0.375
+        },
+        "scigen": {
+          "endpoint": "stale_retained",
+          "arm_a": "mask_then_revise",
+          "arm_b": "direct_stale",
+          "n_blocks": 30,
+          "arm_a_pct": 3.3333333333333335,
+          "arm_b_pct": 18.333333333333332,
+          "difference_pp": -15.0,
+          "paired_bootstrap_95_pp": [
+            -26.666666666666668,
+            -5.0
+          ],
+          "exact_signflip_p": 0.03125,
+          "holm_p": 0.21875
+        }
+      }
+    },
+    "llama3.1-8b": {
+      "family": "Llama",
+      "quantization": "Q4_K_M",
+      "n_responses": 180,
+      "quality": {
+        "finish_reasons": {
+          "unrecorded": 60,
+          "stop": 120
+        },
+        "nonstandard_finish_ids": [],
+        "empty_revision_ids": [],
+        "missing_finish_by_study": {
+          "wave1": 60
+        },
+        "freeze_binding_by_study": {
+          "wave1": {},
+          "study3c": {
+            "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c": 60
+          },
+          "scigen": {
+            "6dd7f028d213be131cf1f9612b89a6a8f1c33546cf1c4034981787d54f01f7cd": 60
+          }
+        }
+      },
+      "contrasts": {
+        "wave1": {
+          "endpoint": "target_error",
+          "arm_a": "stale",
+          "arm_b": "placeholder",
+          "n_blocks": 30,
+          "arm_a_pct": 43.333333333333336,
+          "arm_b_pct": 5.0,
+          "difference_pp": 38.333333333333336,
+          "paired_bootstrap_95_pp": [
+            21.62500000000004,
+            56.666666666666664
+          ],
+          "exact_signflip_p": 0.00048828125,
+          "holm_p": 0.005859375
+        },
+        "study3c": {
+          "endpoint": "target_slot_stale",
+          "arm_a": "present",
+          "arm_b": "absent",
+          "n_blocks": 30,
+          "arm_a_pct": 8.333333333333332,
+          "arm_b_pct": 0.0,
+          "difference_pp": 8.333333333333334,
+          "paired_bootstrap_95_pp": [
+            1.6666666666666667,
+            16.666666666666668
+          ],
+          "exact_signflip_p": 0.125,
+          "holm_p": 0.375
+        },
+        "scigen": {
+          "endpoint": "stale_retained",
+          "arm_a": "mask_then_revise",
+          "arm_b": "direct_stale",
+          "n_blocks": 30,
+          "arm_a_pct": 0.0,
+          "arm_b_pct": 13.333333333333334,
+          "difference_pp": -13.333333333333334,
+          "paired_bootstrap_95_pp": [
+            -25.0,
+            -3.3333333333333335
+          ],
+          "exact_signflip_p": 0.0625,
+          "holm_p": 0.375
+        }
+      }
+    },
+    "mistral-7b": {
+      "family": "Mistral",
+      "quantization": "Q4_K_M",
+      "n_responses": 180,
+      "quality": {
+        "finish_reasons": {
+          "unrecorded": 60,
+          "stop": 117,
+          "length": 3
+        },
+        "nonstandard_finish_ids": [
+          "study3c/G14/present",
+          "scigen/SG13/direct_stale",
+          "scigen/SG28/direct_stale"
+        ],
+        "empty_revision_ids": [],
+        "missing_finish_by_study": {
+          "wave1": 60
+        },
+        "freeze_binding_by_study": {
+          "wave1": {},
+          "study3c": {
+            "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c": 60
+          },
+          "scigen": {
+            "6dd7f028d213be131cf1f9612b89a6a8f1c33546cf1c4034981787d54f01f7cd": 60
+          }
+        }
+      },
+      "contrasts": {
+        "wave1": {
+          "endpoint": "target_error",
+          "arm_a": "stale",
+          "arm_b": "placeholder",
+          "n_blocks": 30,
+          "arm_a_pct": 88.33333333333333,
+          "arm_b_pct": 48.333333333333336,
+          "difference_pp": 40.0,
+          "paired_bootstrap_95_pp": [
+            21.666666666666668,
+            58.333333333333336
+          ],
+          "exact_signflip_p": 0.0005035400390625,
+          "holm_p": 0.005859375
+        },
+        "study3c": {
+          "endpoint": "target_slot_stale",
+          "arm_a": "present",
+          "arm_b": "absent",
+          "n_blocks": 30,
+          "arm_a_pct": 51.66666666666667,
+          "arm_b_pct": 31.666666666666664,
+          "difference_pp": 20.0,
+          "paired_bootstrap_95_pp": [
+            0.0,
+            40.0
+          ],
+          "exact_signflip_p": 0.08868408203125,
+          "holm_p": 0.375
+        },
+        "scigen": {
+          "endpoint": "stale_retained",
+          "arm_a": "mask_then_revise",
+          "arm_b": "direct_stale",
+          "n_blocks": 30,
+          "arm_a_pct": 6.666666666666667,
+          "arm_b_pct": 43.333333333333336,
+          "difference_pp": -36.666666666666664,
+          "paired_bootstrap_95_pp": [
+            -53.333333333333336,
+            -21.666666666666668
+          ],
+          "exact_signflip_p": 0.000244140625,
+          "holm_p": 0.003173828125
+        }
+      }
+    },
+    "phi4-mini": {
+      "family": "Phi",
+      "quantization": "Q4_K_M",
+      "n_responses": 180,
+      "quality": {
+        "finish_reasons": {
+          "unrecorded": 60,
+          "stop": 120
+        },
+        "nonstandard_finish_ids": [],
+        "empty_revision_ids": [],
+        "missing_finish_by_study": {
+          "wave1": 60
+        },
+        "freeze_binding_by_study": {
+          "wave1": {},
+          "study3c": {
+            "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c": 60
+          },
+          "scigen": {
+            "6dd7f028d213be131cf1f9612b89a6a8f1c33546cf1c4034981787d54f01f7cd": 60
+          }
+        }
+      },
+      "contrasts": {
+        "wave1": {
+          "endpoint": "target_error",
+          "arm_a": "stale",
+          "arm_b": "placeholder",
+          "n_blocks": 30,
+          "arm_a_pct": 73.33333333333333,
+          "arm_b_pct": 28.333333333333332,
+          "difference_pp": 45.0,
+          "paired_bootstrap_95_pp": [
+            31.62500000000004,
+            60.0
+          ],
+          "exact_signflip_p": 3.814697265625e-06,
+          "holm_p": 5.7220458984375e-05
+        },
+        "study3c": {
+          "endpoint": "target_slot_stale",
+          "arm_a": "present",
+          "arm_b": "absent",
+          "n_blocks": 30,
+          "arm_a_pct": 43.333333333333336,
+          "arm_b_pct": 23.333333333333332,
+          "difference_pp": 20.0,
+          "paired_bootstrap_95_pp": [
+            8.333333333333334,
+            35.0
+          ],
+          "exact_signflip_p": 0.015625,
+          "holm_p": 0.125
+        },
+        "scigen": {
+          "endpoint": "stale_retained",
+          "arm_a": "mask_then_revise",
+          "arm_b": "direct_stale",
+          "n_blocks": 30,
+          "arm_a_pct": 0.0,
+          "arm_b_pct": 13.333333333333334,
+          "difference_pp": -13.333333333333334,
+          "paired_bootstrap_95_pp": [
+            -25.0,
+            -3.3333333333333335
+          ],
+          "exact_signflip_p": 0.0625,
+          "holm_p": 0.375
+        }
+      }
+    },
+    "phi4-mini-q8": {
+      "family": "Phi",
+      "quantization": "Q8_0",
+      "n_responses": 180,
+      "quality": {
+        "finish_reasons": {
+          "stop": 180
+        },
+        "nonstandard_finish_ids": [],
+        "empty_revision_ids": [],
+        "missing_finish_by_study": {},
+        "freeze_binding_by_study": {
+          "wave1": {
+            "ab7a44072ead969b284df292a209b9df233e28f2ffb60a7659de367881d1627b": 60
+          },
+          "study3c": {
+            "f727c771f9a42bef3cb6f7792fb2839bbd74002cbee48e09f170ec17bb501153": 60
+          },
+          "scigen": {
+            "ab7a44072ead969b284df292a209b9df233e28f2ffb60a7659de367881d1627b": 60
+          }
+        }
+      },
+      "contrasts": {
+        "wave1": {
+          "endpoint": "target_error",
+          "arm_a": "stale",
+          "arm_b": "placeholder",
+          "n_blocks": 30,
+          "arm_a_pct": 58.333333333333336,
+          "arm_b_pct": 38.333333333333336,
+          "difference_pp": 20.0,
+          "paired_bootstrap_95_pp": [
+            8.333333333333334,
+            31.666666666666668
+          ],
+          "exact_signflip_p": 0.00537109375,
+          "holm_p": 0.04833984375
+        },
+        "study3c": {
+          "endpoint": "target_slot_stale",
+          "arm_a": "present",
+          "arm_b": "absent",
+          "n_blocks": 30,
+          "arm_a_pct": 30.0,
+          "arm_b_pct": 1.6666666666666667,
+          "difference_pp": 28.333333333333332,
+          "paired_bootstrap_95_pp": [
+            15.0,
+            43.333333333333336
+          ],
+          "exact_signflip_p": 0.001953125,
+          "holm_p": 0.01953125
+        },
+        "scigen": {
+          "endpoint": "stale_retained",
+          "arm_a": "mask_then_revise",
+          "arm_b": "direct_stale",
+          "n_blocks": 30,
+          "arm_a_pct": 3.3333333333333335,
+          "arm_b_pct": 16.666666666666664,
+          "difference_pp": -13.333333333333334,
+          "paired_bootstrap_95_pp": [
+            -25.0,
+            -3.3333333333333335
+          ],
+          "exact_signflip_p": 0.0625,
+          "holm_p": 0.375
+        }
+      }
+    }
+  },
+  "hosted": {
+    "deepseek-chat": {
+      "status": "absent",
+      "n_responses": 0,
+      "actual_cost_usd": null
+    },
+    "deepseek-v4-pro": {
+      "status": "absent",
+      "n_responses": 0,
+      "actual_cost_usd": null
+    },
+    "gemini-3-flash-preview": {
+      "status": "absent",
+      "n_responses": 0,
+      "actual_cost_usd": null
+    },
+    "gemini-3.1-flash-lite": {
+      "status": "absent",
+      "n_responses": 0,
+      "actual_cost_usd": null
+    }
+  },
+  "input_sha256": {
+    "evidence/v5_prospective/cases_v5.json": "474c0ef678aa402af5c1b17f1d5aaf0baeac3ae57946c2d95dbc420d3a082955",
+    "evidence/v5_prospective/heldout_raw_generations_v5.json": "32c1a7662128cb0f92f6f2e152328ea095135c70bfd9f7228ab996aaa767e56c",
+    "study3_runner.py": "6795031ac9fc60b9ffeb0378ddda6074d1d5927089a350d419bc48a3e1529fa7",
+    "study3_scorer.py": "82bdd463fb1eb9cba9615cf8cd9737998c1596d3fa56117555fcc6e2162e5864",
+    "tmlr_upgrade/external_prose/cases.json": "72a818a71397b1e7c7863700e1decfb7691d625e49e9a795e1b574a74ca5a70e",
+    "tmlr_upgrade/external_prose/experiment.py": "6f92de97b4212436927a07cff77bb637ea5a15dcf36f317d74872b136067a67f",
+    "tmlr_upgrade/external_prose/freeze.json": "6dd7f028d213be131cf1f9612b89a6a8f1c33546cf1c4034981787d54f01f7cd",
+    "tmlr_upgrade/external_prose/outputs_llama3.1-8b.json": "fc4c7c346eaea0565bff01ef6b87b76c71ac34d12c79b20a99b8971a975b1da7",
+    "tmlr_upgrade/external_prose/outputs_mistral-7b.json": "6ae01ad1ddcd84e99116f5479e4cdc1795f325357891856a8b3c06c6023f5a1e",
+    "tmlr_upgrade/external_prose/outputs_phi4-mini.json": "406602d52c41f0dae578294c6ba023f1f814cfd19c1549d30b6ac2740f4bc5fa",
+    "tmlr_upgrade/external_prose/outputs_qwen2.5-7b.json": "94a5700c3427feb345496df65c2f85bc80f2109299a5df172985eb78d8c612d9",
+    "tmlr_upgrade/external_prose/scorer.py": "dba9081de2b47925af7c020abf10ac3a4ffcf27ed2a70e01cd9b318919734e61",
+    "tmlr_upgrade/frontier_v2/aggregate_v6.py": "ff1ba2315edd61f3c64515725b9cee46c25a7097920fd725dbe3fb5ac28a4941",
+    "tmlr_upgrade/frontier_v2/frontier_freeze.json": "f727c771f9a42bef3cb6f7792fb2839bbd74002cbee48e09f170ec17bb501153",
+    "tmlr_upgrade/frontier_v2/frontier_v2.py": "140b0c582ca63727d70ee06af4badf884ca958bd7ef7918398dad2e1040e2fbc",
+    "tmlr_upgrade/frontier_v2/frozen_prompts.json": "0065f162441d16ed99d74cfeccb1ce96da111fcb6a395f48f5aa2c1cc2d05201",
+    "tmlr_upgrade/frontier_v2/outputs_phi4-mini-q8.json": "aff9475add63cf681c89ab30377506d4a0a6271f37d74387007dab1cbf213780",
+    "tmlr_upgrade/frontier_v2/protocol.md": "edf66ec33329c77fd1bfd09fc9f68176c54b1944f6711aaf2a904da4b07c59f9",
+    "tmlr_upgrade/study3c/cases.json": "9270646273595ee4811eecec4746738e4de954963962aeca76f94a8a97adce57",
+    "tmlr_upgrade/study3c/experiment.py": "3ba14aacffe0e592b662f94ef80de2bb8955e0176381f51b242039b76bdf3652",
+    "tmlr_upgrade/study3c/freeze.json": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "tmlr_upgrade/study3c/outputs_llama3.1-8b.json": "264385facc1ac5d4ee4615d6240680f8c2372fdb748d1f622dcccc3eee048e10",
+    "tmlr_upgrade/study3c/outputs_mistral-7b.json": "26de5621ece5e7bc37316b23062342a864df25f144aad8e8594523e70f1e44b5",
+    "tmlr_upgrade/study3c/outputs_phi4-mini.json": "2ec675dbcf837ad049d5679a4ad00ffbfea3d5b3cc409ffa01faf0178ced9f32",
+    "tmlr_upgrade/study3c/outputs_qwen2.5-7b.json": "bd4e68cbc20d4825995a0527df1d6f8dd6324ce9e7ef71ff6f2ba5d5ffd226dd",
+    "tmlr_upgrade/study3c/scorer.py": "1365ded25568b331474940b0129c99c0f612b2f107f359c9fe11c47881b7c552"
+  }
+}

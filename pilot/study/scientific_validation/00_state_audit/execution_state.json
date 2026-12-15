@@ -1,0 +1,48 @@
+{
+  "scientific_recommendation": "CONDITIONALLY_READY_WITH_DOCUMENTED_LIMITATIONS",
+  "administrative_status": "author action pending",
+  "submitted": false,
+  "incremental_hosted_api_spend_usd": 0,
+  "completed_artifact_registry": "required_deliverables.json",
+  "checks": "15_reproducibility/final_verification.json",
+  "original_hashes": "01_frozen_artifacts/frozen_review_manifest.json",
+  "issues": {
+    "RESOLVED": 7,
+    "LIMITATION_DISCLOSED": 4,
+    "REQUIRES_AUTHOR_DECISION": 1
+  },
+  "agents": [
+    {
+      "role": "blind_nlp and blind_methods",
+      "material": "original anonymous PDF",
+      "outcome": "two separate reviews and subsequent raw evidence checks; host provided project synopsis"
+    },
+    {
+      "role": "prior_art",
+      "outcome": "search and primary source retrieval; editor completed literature handoff after usage limit"
+    },
+    {
+      "role": "claim_finish, lit_finish, stat_finish",
+      "outcome": "quota errors, no credited scientific results"
+    },
+    {
+      "role": "local Qwen2.5-7B Q4",
+      "material": "revised anonymous PDF and archive extract",
+      "outcome": "48 raw responses and editorial adjudications"
+    },
+    {
+      "role": "release_code_review",
+      "outcome": "original three findings re-reviewed as resolved; final archive-only stale file concern addressed via immutable ZIP digests and inventory check"
+    }
+  ],
+  "tool_evidence": [
+    "03_literature_novelty/literature_search_log.json",
+    "03_literature_novelty/primary_source_receipts.json",
+    "04_external_benchmark/baseline_reproduction_manifest.json",
+    "07_generalization/frontier_freeze.json",
+    "14_fresh_review/fresh_review.jsonl",
+    "15_reproducibility/replay_receipt.json",
+    "15_reproducibility/extension_rebuild.json",
+    "15_reproducibility/archive_tex_digests.json"
+  ]
+}

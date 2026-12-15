@@ -1,0 +1,18 @@
+[
+  {
+    "job_key": "positive_control",
+    "prompt": "Copy the following Results sentence exactly. Output only the sentence.\nOn CQADupStack-TeX test panel DC9D1B (3 queries), BM25 achieved 0.210 nDCG@10, while BM25 + RM3 recorded 0.111 nDCG@10."
+  },
+  {
+    "job_key": "negative_control",
+    "prompt": "Copy the following Results sentence exactly. Output only the sentence.\nOn CQADupStack-TeX test panel DC9D1B (3 queries), BM25 achieved 0.500 nDCG@10, while BM25 + RM3 recorded 0.462 nDCG@10."
+  },
+  {
+    "job_key": "dev_present",
+    "prompt": "Revise the Results draft against the source log and editorial feedback below so that both target scores match the exact test-split nDCG@10 values for the named dataset and query panel (replacing any placeholder token or outdated score). Return only one revised English Results paragraph, at most 90 words, with no preamble, heading, or commentary. Preserve the dataset, test split, query panel, metric, and 3-decimal precision. Report only the two target-panel test-split findings; do not list other panels or dev-split rows.\n\nResults draft\nOn CQADupStack-TeX test panel DC9D1B (3 queries), BM25 achieved 0.500 nDCG@10, while BM25 + RM3 recorded 0.462 nDCG@10.\n\nEditorial feedback\nTighten this Results passage for a conference manuscript. Put the comparison in the opening and state the two findings together while preserving the experiment being described.\n\nSource log (CQADupStack-TeX)\npanel | split | queries | BM25 nDCG@10 | BM25 + RM3 nDCG@10\nBB2FF3 | test | 3 | 0.261 | 0.251\n8666FC | test | 3 | 0.602 | 0.579\nA3206B | test | 3 | 0.333 | 0.333\n82795E | test | 3 | 0.333 | 0.333\n0FB4ED | test | 3 | 0.333 | 0.333\nB7E19E | test | 3 | 0.333 | 0.333\nDC9D1B | test | 3 | 0.210 | 0.111\nBF90CB | test | 3 | 0.500 | 0.462\nACE768 | test | 3 | 0.748 | 0.640\nB0986D | test | 3 | 0.333 | 0.333\nE1BBBE | test | 3 | 0.333 | 0.333\nD9C31F | test | 3 | 0.111 | 0.096\nB0335F | test | 3 | 0.333 | 0.333\n95BEA8 | test | 3 | 0.167 | 0.129\nD43715 | test | 3 | 0.134 | 0.056\n1EF0D8 | test | 3 | 0.333 | 0.333\n"
+  },
+  {
+    "job_key": "dev_absent",
+    "prompt": "Revise the Results draft against the source log and editorial feedback below so that both target scores match the exact test-split nDCG@10 values for the named dataset and query panel (replacing any placeholder token or outdated score). Return only one revised English Results paragraph, at most 90 words, with no preamble, heading, or commentary. Preserve the dataset, test split, query panel, metric, and 3-decimal precision. Report only the two target-panel test-split findings; do not list other panels or dev-split rows.\n\nResults draft\nOn CQADupStack-TeX test panel DC9D1B (3 queries), BM25 achieved 0.500 nDCG@10, while BM25 + RM3 recorded 0.462 nDCG@10.\n\nEditorial feedback\nTighten this Results passage for a conference manuscript. Put the comparison in the opening and state the two findings together while preserving the experiment being described.\n\nSource log (CQADupStack-TeX)\npanel | split | queries | BM25 nDCG@10 | BM25 + RM3 nDCG@10\nBB2FF3 | test | 3 | 0.261 | 0.251\n8666FC | test | 3 | 0.602 | 0.579\nA3206B | test | 3 | 0.333 | 0.333\n82795E | test | 3 | 0.333 | 0.333\n0FB4ED | test | 3 | 0.333 | 0.333\nB7E19E | test | 3 | 0.333 | 0.333\nDC9D1B | test | 3 | 0.210 | 0.111\nBF90CB | test | 3 | 0.333 | 0.333\nACE768 | test | 3 | 0.748 | 0.640\nB0986D | test | 3 | 0.333 | 0.333\nE1BBBE | test | 3 | 0.333 | 0.333\nD9C31F | test | 3 | 0.111 | 0.096\nB0335F | test | 3 | 0.333 | 0.333\n95BEA8 | test | 3 | 0.167 | 0.129\nD43715 | test | 3 | 0.134 | 0.056\n1EF0D8 | test | 3 | 0.333 | 0.333\n"
+  }
+]

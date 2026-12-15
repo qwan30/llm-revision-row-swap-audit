@@ -1,0 +1,5 @@
+# Execution plan
+
+Freeze the six handoff artifacts before changing prose. Use a clean extraction for the working revision and independent PDF-only review sessions. Verify the old paired endpoint, classifier and annotated verifier results before proposing new experiments. In parallel check contemporary literature and official ARR rules. Freeze one matched transparent editor baseline and one external, human-labeled test of the learned verifier. Reuse raw generations. No new frontier calls or submissions are authorized.
+
+Follow the strongest reviewer challenge through to a passage-level target/method sensitivity. Record mixed results and shared-family blind spots. Revise the working copy, replay and rebuild both distributions, inspect rendered pages, send the frozen revision to a new internal validator and record unresolved author decisions. Original schedule uses 20 December for evidence freeze and the last internal submission milestone in the canonical plan. Final report and artifact hashes control the handoff.

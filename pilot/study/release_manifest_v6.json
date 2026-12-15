@@ -1,0 +1,42 @@
+{
+  "track": "double-blind",
+  "pdf_path": "deliverables_v6/revision-study-double-blind.pdf",
+  "reproducibility_zip": "deliverables_v6/reproducibility-double-blind.zip",
+  "min_font_pt": 7.0,
+  "max_main_body_pages": 12,
+  "analysis_receipt": "evidence/analysis_receipt_v6.json",
+  "strict_analysis_receipt": true,
+  "required_analysis_sections": [
+    "sampling",
+    "scorer_invariance",
+    "operating_points",
+    "pareto_claims",
+    "contrasts",
+    "treatment_checks",
+    "gold_audits",
+    "scope_claims"
+  ],
+  "require_bound_analysis_artifacts": true,
+  "require_license": true,
+  "required_notices": [
+    "SciGen",
+    "CC BY-NC-SA 4.0",
+    "TabFact",
+    "CC BY 4.0",
+    "JmlrOrg/tmlr-style-file",
+    "LICENSE-TMLR-template.txt"
+  ],
+  "freeze_file_in_zip": "study/evidence/study1_and_study2_freeze_manifest_v4.json",
+  "release_urls": [
+    "https://github.com/UKPLab/SciGen",
+    "https://openreview.net/forum?id=rkeJRhNYDH",
+    "https://aclanthology.org/2024.emnlp-main.499/"
+  ],
+  "forbidden_identity_sha256": [
+    "914a4395a769e446e13c0a3cb989282cf630b9dcf7df8a2dab2fe8a0e4708164",
+    "86f1739b02f445ce3c5f34cd8df6a69c08c5c10b7b5b83697a402881d40aa359",
+    "9fd947f6d617dd43350c0d43da37c86542b07ebbc22f8ad85a6775818de2220a",
+    "ec7833c4694db5a1d454dd39f324d77b089e89117e4d19033c27d698f0245bcb",
+    "7b0aaacd69a8b83a07fe186dbef1c704a3ca72e72eb8a03b0389eae32ed45c3f"
+  ]
+}

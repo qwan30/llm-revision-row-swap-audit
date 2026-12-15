@@ -1,0 +1,5 @@
+# Sensitivity to scoring and clustering
+
+See robustness_analysis.csv for all prespecified and post-hoc endpoints, denominators, block bootstrap, exact sign-flips and leave-one-out ranges. Loose substring matching, decimal magnitude, and two- or three-place rounding happen to give identical counts in these recorded outputs. They have distinct behavior on synthetic boundary examples in study3b_reanalysis.json. A negation or disavowal can contain a correct literal.
+
+The post-hoc AI scope reading assigns 90 versus 43 stale tokens to the named target and corresponding method. This gives +19.58 pp [10.19, 28.97], versus +37.50 pp for any occurrence. Counting the ambiguous panel cases gives +20.42 pp. Forty-two present-arm occurrences explicitly describe another panel. One reviewer read these passages with the arm visible. The target/method contrast for Mistral is −3.33 pp even though its literal recurrence contrast is positive. The pooled sensitivity is not an independent confirmatory experiment.

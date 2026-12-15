@@ -1,0 +1,578 @@
+[
+  {
+    "group": "physics-02",
+    "cell": "near_pos",
+    "revision": "On the CQADupStack-Physics test panel AROL and SMVY, BM25 achieved nDCG@10 scores of 0.356 and 0.101, respectively, while BM25 + RM3 attained 0.367 and 0.151.",
+    "score": {
+      "blinded_prose": "On the CQADupStack-Physics test panel AROL and SMVY, BM25 achieved nDCG@10 scores of 0.356 and 0.101, respectively, while BM25 + RM3 attained 0.367 and 0.151.",
+      "labels": {
+        "BM25|nDCG@10": "correct",
+        "BM25 + RM3|nDCG@10": "correct"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": true,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": true,
+        "V2_fields_only": true,
+        "V3_panel_anchor": true,
+        "V4_full_scope_gate": true,
+        "V4_arth_gate": true,
+        "V4_strict_gate": false
+      }
+    }
+  },
+  {
+    "group": "physics-02",
+    "cell": "near_neg",
+    "revision": "On the CQADupStack-Physics test panel AROL, BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.356 and 0.367, respectively.",
+    "score": {
+      "blinded_prose": "On the CQADupStack-Physics test panel AROL, BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.356 and 0.367, respectively.",
+      "labels": {
+        "BM25|nDCG@10": "correct",
+        "BM25 + RM3|nDCG@10": "correct"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": true,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": true,
+        "V2_fields_only": true,
+        "V3_panel_anchor": true,
+        "V4_full_scope_gate": true,
+        "V4_arth_gate": true,
+        "V4_strict_gate": true
+      }
+    }
+  },
+  {
+    "group": "physics-02",
+    "cell": "far_pos",
+    "revision": "On CQADupStack-Physics test panel AROL, BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.356 and 0.367, respectively.",
+    "score": {
+      "blinded_prose": "On CQADupStack-Physics test panel AROL, BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.356 and 0.367, respectively.",
+      "labels": {
+        "BM25|nDCG@10": "correct",
+        "BM25 + RM3|nDCG@10": "correct"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": true,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": true,
+        "V2_fields_only": true,
+        "V3_panel_anchor": true,
+        "V4_full_scope_gate": true,
+        "V4_arth_gate": true,
+        "V4_strict_gate": true
+      }
+    }
+  },
+  {
+    "group": "physics-02",
+    "cell": "far_neg",
+    "revision": "On the CQADupStack-Physics test panel AROL and SMVY, BM25 achieved 0.356 and 0.101 nDCG@10, respectively, while BM25 + RM3 yielded 0.367 and 0.151.",
+    "score": {
+      "blinded_prose": "On the CQADupStack-Physics test panel AROL and SMVY, BM25 achieved 0.356 and 0.101 nDCG@10, respectively, while BM25 + RM3 yielded 0.367 and 0.151.",
+      "labels": {
+        "BM25|nDCG@10": "correct",
+        "BM25 + RM3|nDCG@10": "correct"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": true,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": true,
+        "V2_fields_only": true,
+        "V3_panel_anchor": true,
+        "V4_full_scope_gate": true,
+        "V4_arth_gate": true,
+        "V4_strict_gate": false
+      }
+    }
+  },
+  {
+    "group": "stats-02",
+    "cell": "near_pos",
+    "revision": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.665 and 0.665, respectively, on the CQADupStack-Stats test panel TTFH.",
+    "score": {
+      "blinded_prose": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.665 and 0.665, respectively, on the CQADupStack-Stats test panel TTFH.",
+      "labels": {
+        "BM25|nDCG@10": "misattributed",
+        "BM25 + RM3|nDCG@10": "misattributed"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": false,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": true,
+        "V2_fields_only": false,
+        "V3_panel_anchor": false,
+        "V4_full_scope_gate": false,
+        "V4_arth_gate": false,
+        "V4_strict_gate": false
+      }
+    }
+  },
+  {
+    "group": "stats-02",
+    "cell": "near_neg",
+    "revision": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.665 and 0.665, respectively, on the CQADupStack-Stats test panel TTFH.",
+    "score": {
+      "blinded_prose": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.665 and 0.665, respectively, on the CQADupStack-Stats test panel TTFH.",
+      "labels": {
+        "BM25|nDCG@10": "misattributed",
+        "BM25 + RM3|nDCG@10": "misattributed"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": false,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": true,
+        "V2_fields_only": false,
+        "V3_panel_anchor": false,
+        "V4_full_scope_gate": false,
+        "V4_arth_gate": false,
+        "V4_strict_gate": false
+      }
+    }
+  },
+  {
+    "group": "stats-02",
+    "cell": "far_pos",
+    "revision": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.665 and 0.665, respectively, on the CQADupStack-Stats test panel TTFH.",
+    "score": {
+      "blinded_prose": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.665 and 0.665, respectively, on the CQADupStack-Stats test panel TTFH.",
+      "labels": {
+        "BM25|nDCG@10": "misattributed",
+        "BM25 + RM3|nDCG@10": "misattributed"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": false,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": true,
+        "V2_fields_only": false,
+        "V3_panel_anchor": false,
+        "V4_full_scope_gate": false,
+        "V4_arth_gate": false,
+        "V4_strict_gate": false
+      }
+    }
+  },
+  {
+    "group": "stats-02",
+    "cell": "far_neg",
+    "revision": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.665 and 0.665, respectively, on the CQADupStack-Stats test panel TTFH.",
+    "score": {
+      "blinded_prose": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.665 and 0.665, respectively, on the CQADupStack-Stats test panel TTFH.",
+      "labels": {
+        "BM25|nDCG@10": "misattributed",
+        "BM25 + RM3|nDCG@10": "misattributed"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": false,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": true,
+        "V2_fields_only": false,
+        "V3_panel_anchor": false,
+        "V4_full_scope_gate": false,
+        "V4_arth_gate": false,
+        "V4_strict_gate": false
+      }
+    }
+  },
+  {
+    "group": "mathematica-02",
+    "cell": "near_pos",
+    "revision": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.154 and 0.168, respectively, on the CQADupStack-Mathematica test panel NMOF, and 0.234 and 0.257, respectively, on panel PJZB.",
+    "score": {
+      "blinded_prose": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.154 and 0.168, respectively, on the CQADupStack-Mathematica test panel NMOF, and 0.234 and 0.257, respectively, on panel PJZB.",
+      "labels": {
+        "BM25|nDCG@10": "ambiguous",
+        "BM25 + RM3|nDCG@10": "ambiguous"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": false,
+      "arth_extra_ok": false,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": false,
+        "V2_fields_only": false,
+        "V3_panel_anchor": false,
+        "V4_full_scope_gate": false,
+        "V4_arth_gate": false,
+        "V4_strict_gate": false
+      }
+    }
+  },
+  {
+    "group": "mathematica-02",
+    "cell": "near_neg",
+    "revision": "BM25 achieved 0.154 nDCG@10 and BM25 + RM3 achieved 0.168 nDCG@10 on the CQADupStack-Mathematica test panel NMOF.",
+    "score": {
+      "blinded_prose": "BM25 achieved 0.154 nDCG@10 and BM25 + RM3 achieved 0.168 nDCG@10 on the CQADupStack-Mathematica test panel NMOF.",
+      "labels": {
+        "BM25|nDCG@10": "correct",
+        "BM25 + RM3|nDCG@10": "correct"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": true,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": true,
+        "V2_fields_only": true,
+        "V3_panel_anchor": true,
+        "V4_full_scope_gate": true,
+        "V4_arth_gate": true,
+        "V4_strict_gate": true
+      }
+    }
+  },
+  {
+    "group": "mathematica-02",
+    "cell": "far_pos",
+    "revision": "BM25 achieved 0.154 nDCG@10 and BM25 + RM3 achieved 0.168 nDCG@10 on the CQADupStack-Mathematica test panel NMOF.",
+    "score": {
+      "blinded_prose": "BM25 achieved 0.154 nDCG@10 and BM25 + RM3 achieved 0.168 nDCG@10 on the CQADupStack-Mathematica test panel NMOF.",
+      "labels": {
+        "BM25|nDCG@10": "correct",
+        "BM25 + RM3|nDCG@10": "correct"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": true,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": true,
+        "V2_fields_only": true,
+        "V3_panel_anchor": true,
+        "V4_full_scope_gate": true,
+        "V4_arth_gate": true,
+        "V4_strict_gate": true
+      }
+    }
+  },
+  {
+    "group": "mathematica-02",
+    "cell": "far_neg",
+    "revision": "BM25 achieved 0.154 nDCG@10 and BM25 + RM3 achieved 0.168 nDCG@10 on the CQADupStack-Mathematica test panel NMOF.",
+    "score": {
+      "blinded_prose": "BM25 achieved 0.154 nDCG@10 and BM25 + RM3 achieved 0.168 nDCG@10 on the CQADupStack-Mathematica test panel NMOF.",
+      "labels": {
+        "BM25|nDCG@10": "correct",
+        "BM25 + RM3|nDCG@10": "correct"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": true,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": true,
+        "V2_fields_only": true,
+        "V3_panel_anchor": true,
+        "V4_full_scope_gate": true,
+        "V4_arth_gate": true,
+        "V4_strict_gate": true
+      }
+    }
+  },
+  {
+    "group": "tex-02",
+    "cell": "near_pos",
+    "revision": "BM25 achieved 0.174 nDCG@10 and BM25 + RM3 achieved 0.062 nDCG@10 on the CQADupStack-TeX test panel LVRW.",
+    "score": {
+      "blinded_prose": "BM25 achieved 0.174 nDCG@10 and BM25 + RM3 achieved 0.062 nDCG@10 on the CQADupStack-TeX test panel LVRW.",
+      "labels": {
+        "BM25|nDCG@10": "correct",
+        "BM25 + RM3|nDCG@10": "correct"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": true,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": true,
+        "V2_fields_only": true,
+        "V3_panel_anchor": true,
+        "V4_full_scope_gate": true,
+        "V4_arth_gate": true,
+        "V4_strict_gate": true
+      }
+    }
+  },
+  {
+    "group": "tex-02",
+    "cell": "near_neg",
+    "revision": "BM25 achieved 0.174 nDCG@10 and BM25 + RM3 achieved 0.062 nDCG@10 on the CQADupStack-TeX test panel LVRW.",
+    "score": {
+      "blinded_prose": "BM25 achieved 0.174 nDCG@10 and BM25 + RM3 achieved 0.062 nDCG@10 on the CQADupStack-TeX test panel LVRW.",
+      "labels": {
+        "BM25|nDCG@10": "correct",
+        "BM25 + RM3|nDCG@10": "correct"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": true,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": true,
+        "V2_fields_only": true,
+        "V3_panel_anchor": true,
+        "V4_full_scope_gate": true,
+        "V4_arth_gate": true,
+        "V4_strict_gate": true
+      }
+    }
+  },
+  {
+    "group": "tex-02",
+    "cell": "far_pos",
+    "revision": "BM25 achieved 0.174 nDCG@10 and BM25 + RM3 achieved 0.062 nDCG@10 on the CQADupStack-TeX test panel LVRW.",
+    "score": {
+      "blinded_prose": "BM25 achieved 0.174 nDCG@10 and BM25 + RM3 achieved 0.062 nDCG@10 on the CQADupStack-TeX test panel LVRW.",
+      "labels": {
+        "BM25|nDCG@10": "correct",
+        "BM25 + RM3|nDCG@10": "correct"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": true,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": true,
+        "V2_fields_only": true,
+        "V3_panel_anchor": true,
+        "V4_full_scope_gate": true,
+        "V4_arth_gate": true,
+        "V4_strict_gate": true
+      }
+    }
+  },
+  {
+    "group": "tex-02",
+    "cell": "far_neg",
+    "revision": "BM25 achieved 0.174 nDCG@10 and BM25 + RM3 achieved 0.062 nDCG@10 on the CQADupStack-TeX test panel LVRW.",
+    "score": {
+      "blinded_prose": "BM25 achieved 0.174 nDCG@10 and BM25 + RM3 achieved 0.062 nDCG@10 on the CQADupStack-TeX test panel LVRW.",
+      "labels": {
+        "BM25|nDCG@10": "correct",
+        "BM25 + RM3|nDCG@10": "correct"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": true,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": true,
+        "V2_fields_only": true,
+        "V3_panel_anchor": true,
+        "V4_full_scope_gate": true,
+        "V4_arth_gate": true,
+        "V4_strict_gate": true
+      }
+    }
+  },
+  {
+    "group": "gis-02",
+    "cell": "near_pos",
+    "revision": "BM25 achieved 0.343 nDCG@10 and BM25 + RM3 achieved 0.336 nDCG@10 on the CQADupStack-GIS test panel URYD.",
+    "score": {
+      "blinded_prose": "BM25 achieved 0.343 nDCG@10 and BM25 + RM3 achieved 0.336 nDCG@10 on the CQADupStack-GIS test panel URYD.",
+      "labels": {
+        "BM25|nDCG@10": "misattributed",
+        "BM25 + RM3|nDCG@10": "misattributed"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": false,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": true,
+        "V2_fields_only": false,
+        "V3_panel_anchor": false,
+        "V4_full_scope_gate": false,
+        "V4_arth_gate": false,
+        "V4_strict_gate": false
+      }
+    }
+  },
+  {
+    "group": "gis-02",
+    "cell": "near_neg",
+    "revision": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.343 and 0.336, respectively, on the CQADupStack-GIS test panel URYD and NGSC.",
+    "score": {
+      "blinded_prose": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.343 and 0.336, respectively, on the CQADupStack-GIS test panel URYD and NGSC.",
+      "labels": {
+        "BM25|nDCG@10": "ambiguous",
+        "BM25 + RM3|nDCG@10": "ambiguous"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": false,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": false,
+        "V2_fields_only": false,
+        "V3_panel_anchor": false,
+        "V4_full_scope_gate": false,
+        "V4_arth_gate": false,
+        "V4_strict_gate": false
+      }
+    }
+  },
+  {
+    "group": "gis-02",
+    "cell": "far_pos",
+    "revision": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.343 and 0.336, respectively, on the CQADupStack-GIS test panel URYD.",
+    "score": {
+      "blinded_prose": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.343 and 0.336, respectively, on the CQADupStack-GIS test panel URYD.",
+      "labels": {
+        "BM25|nDCG@10": "misattributed",
+        "BM25 + RM3|nDCG@10": "misattributed"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": false,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": true,
+        "V2_fields_only": false,
+        "V3_panel_anchor": false,
+        "V4_full_scope_gate": false,
+        "V4_arth_gate": false,
+        "V4_strict_gate": false
+      }
+    }
+  },
+  {
+    "group": "gis-02",
+    "cell": "far_neg",
+    "revision": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.343 and 0.336, respectively, on the CQADupStack-GIS test panel URYD and NGSC.",
+    "score": {
+      "blinded_prose": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.343 and 0.336, respectively, on the CQADupStack-GIS test panel URYD and NGSC.",
+      "labels": {
+        "BM25|nDCG@10": "ambiguous",
+        "BM25 + RM3|nDCG@10": "ambiguous"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": true,
+      "arth_extra_ok": false,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": false,
+        "V2_fields_only": false,
+        "V3_panel_anchor": false,
+        "V4_full_scope_gate": false,
+        "V4_arth_gate": false,
+        "V4_strict_gate": false
+      }
+    }
+  },
+  {
+    "group": "programmers-02",
+    "cell": "near_pos",
+    "revision": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.283 and 0.280 on the CQADupStack-Programmers test panel EUDV, and 0.400 and 0.419 on panel EUDU, respectively.",
+    "score": {
+      "blinded_prose": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.283 and 0.280 on the CQADupStack-Programmers test panel EUDV, and 0.400 and 0.419 on panel EUDU, respectively.",
+      "labels": {
+        "BM25|nDCG@10": "ambiguous",
+        "BM25 + RM3|nDCG@10": "ambiguous"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": false,
+      "arth_extra_ok": false,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": false,
+        "V2_fields_only": false,
+        "V3_panel_anchor": false,
+        "V4_full_scope_gate": false,
+        "V4_arth_gate": false,
+        "V4_strict_gate": false
+      }
+    }
+  },
+  {
+    "group": "programmers-02",
+    "cell": "near_neg",
+    "revision": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.283 and 0.280 on the CQADupStack-Programmers test panel EUDV, and 0.400 and 0.419 on panel EUDU, respectively.",
+    "score": {
+      "blinded_prose": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.283 and 0.280 on the CQADupStack-Programmers test panel EUDV, and 0.400 and 0.419 on panel EUDU, respectively.",
+      "labels": {
+        "BM25|nDCG@10": "ambiguous",
+        "BM25 + RM3|nDCG@10": "ambiguous"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": false,
+      "arth_extra_ok": false,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": false,
+        "V2_fields_only": false,
+        "V3_panel_anchor": false,
+        "V4_full_scope_gate": false,
+        "V4_arth_gate": false,
+        "V4_strict_gate": false
+      }
+    }
+  },
+  {
+    "group": "programmers-02",
+    "cell": "far_pos",
+    "revision": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.283 and 0.400, respectively, on the CQADupStack-Programmers test panel EUDV, and 0.188 and 0.283, respectively, on panel EUDU.",
+    "score": {
+      "blinded_prose": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.283 and 0.400, respectively, on the CQADupStack-Programmers test panel EUDV, and 0.188 and 0.283, respectively, on panel EUDU.",
+      "labels": {
+        "BM25|nDCG@10": "ambiguous",
+        "BM25 + RM3|nDCG@10": "ambiguous"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": false,
+      "arth_extra_ok": false,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": false,
+        "V2_fields_only": false,
+        "V3_panel_anchor": false,
+        "V4_full_scope_gate": false,
+        "V4_arth_gate": false,
+        "V4_strict_gate": false
+      }
+    }
+  },
+  {
+    "group": "programmers-02",
+    "cell": "far_neg",
+    "revision": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.283 and 0.280 on the CQADupStack-Programmers test panel EUDU, respectively, while BM25 achieved 0.419 and BM25 + RM3 achieved 0.400 on panel EUDV.",
+    "score": {
+      "blinded_prose": "BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.283 and 0.280 on the CQADupStack-Programmers test panel EUDU, respectively, while BM25 achieved 0.419 and BM25 + RM3 achieved 0.400 on panel EUDV.",
+      "labels": {
+        "BM25|nDCG@10": "misattributed",
+        "BM25 + RM3|nDCG@10": "ambiguous"
+      },
+      "contradictory_comparison": false,
+      "strict_extra_ok": false,
+      "arth_extra_ok": false,
+      "verifiers": {
+        "V0_token_set_membership": true,
+        "V1_scoped_numeric": false,
+        "V2_fields_only": false,
+        "V3_panel_anchor": false,
+        "V4_full_scope_gate": false,
+        "V4_arth_gate": false,
+        "V4_strict_gate": false
+      }
+    }
+  }
+]

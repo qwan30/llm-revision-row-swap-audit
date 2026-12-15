@@ -1,0 +1,37 @@
+{
+  "run_id": "study2-v4-deconfounded-20261122",
+  "executor_session": "coordinator-c3eeb50f",
+  "protocol": "study2_protocol.md",
+  "analysis": "frozen_code/study2_analyze_v4.py",
+  "rubric": "frozen_code/study2_scorer_v4.py",
+  "lineage": "lineage_v4.tsv",
+  "pilot_receipts": "pilot_receipts_v4.jsonl",
+  "expected_attempt_ids": [
+    "pilot-pos-01",
+    "pilot-neg-01"
+  ],
+  "require_pilot_controls": true,
+  "allow_cross_split_context": false,
+  "cluster_dependence_mode": null,
+  "model_gguf_sha256": {
+    "qwen2.5-7b": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "llama3.1-8b": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "mistral-7b": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "phi4-mini": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2"
+  },
+  "frozen_files": {
+    "study2_protocol.md": "0c6cca1fde5f3fa3936d3c3f604bd83ce9052da10f70bd9a347170192f1ac1be",
+    "cases_v4.json": "a5d252f3a58ec5900f4dcc91c9f1391db9f605b060a025fccb1642e0599b6df2",
+    "lineage_v4.tsv": "d37a5fcdb7756c3f65ea503c7ca8949fb527b32b033776cec001d4d70ec5cc4d",
+    "ir_summary_v4.json": "f9edabd121ac4cfd47523ccc737e10b08025a22aa76a0d2a43634c96fd8841a5",
+    "pilot_controls_in.json": "b7feb9832082e793e3fd1fa8a2001231a65e79bef799ff3d3c79fd26d2f8e614",
+    "pilot_controls_out.json": "ed3330da6cd62009449af81286e7ce3bb22814be01b5fa6322f2acc3a2c2872e",
+    "pilot_receipts_v4.jsonl": "0771d5b8b3d2b1970493e3aa63fb4a7269ffdd7bd6ac1e86c7ffc96d027bbbb4",
+    "calibration_probe_v4.json": "54a14b6b9fcff2546a27572f4f770155809741e26b3e8cc91d48b2d053a06e64",
+    "frozen_code/study2_substrate.py": "a711c5e280a0ff1576fc5e8f771f0a20a61a6aff34b7ca193c69deb79856d4e3",
+    "frozen_code/study2_scorer_v4.py": "40b8a739e44609cc155d1fbc717ff9e08483f0f5b5727d47363fe87f9dd4b93c",
+    "frozen_code/study2_runner_v4.py": "f3b5f301eb12f5101266f794b2e5ef6cc1afb3e399f9bd09b1d98c191aba1dcd",
+    "frozen_code/study2_analyze_v4.py": "da0d040832cdd0d31bf03aafbcd191107ce73a3540ce1c6b092461a779ce5ec9",
+    "frozen_code/test_study2_v4.py": "007dc71a79e3729bc083098fad529b5348f36a3af7e34c82497ec56f84c2e718"
+  }
+}

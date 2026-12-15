@@ -1,0 +1,194 @@
+{
+  "benchmark": "BeIR/cqadupstack",
+  "corpus_commit": "e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c",
+  "qrels_commit": "13595a9f221256a9a21e91c8b0fed3563382b6a7",
+  "license": "CC BY-SA 4.0",
+  "subforums": [
+    {
+      "subforum": "physics",
+      "dataset": "CQADupStack-Physics",
+      "license": "CC BY-SA 4.0",
+      "corpus_commit": "e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c",
+      "qrels_commit": "13595a9f221256a9a21e91c8b0fed3563382b6a7",
+      "files": {
+        "corpus_sha256": "e130a791d68e8ad5217b449737d79ac45e7924f36f3b2658438306ae80c3938b",
+        "queries_sha256": "064a126912aa31acec858fe81bf5ab85e5eb40de339d11b9800d585c7b6b8f7f",
+        "qrels_test_sha256": "3550c476a608c75550dfdda2a9d9551416f514660e6268b8153131d80df393df"
+      },
+      "corpus_docs": 38316,
+      "evaluated_queries": 900,
+      "id_self_masks": 0,
+      "clone_masks": 0,
+      "means_ndcg10": {
+        "BM25": 0.319134,
+        "BM25 + RM3": 0.321925,
+        "BM25 + TF-IDF": 0.266209
+      },
+      "means_mrr10": {
+        "BM25": 0.324751,
+        "BM25 + RM3": 0.32428,
+        "BM25 + TF-IDF": 0.266345
+      },
+      "means_recall100": {
+        "BM25": 0.606506,
+        "BM25 + RM3": 0.63924,
+        "BM25 + TF-IDF": 0.606506
+      }
+    },
+    {
+      "subforum": "stats",
+      "dataset": "CQADupStack-Stats",
+      "license": "CC BY-SA 4.0",
+      "corpus_commit": "e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c",
+      "qrels_commit": "13595a9f221256a9a21e91c8b0fed3563382b6a7",
+      "files": {
+        "corpus_sha256": "6ab4f4ac6333619ece0b35516789a5a7cb4d94ba621d0d219d13adf5dfaf3d1e",
+        "queries_sha256": "c7c69b410ee260f9121cc4dac4b717e9cb3681d760e95e233d6de9b1eb52e1d9",
+        "qrels_test_sha256": "819b62de1d83923cf83def7f161726e7bff88f69c0840cb391b50c2f7f0f89e8"
+      },
+      "corpus_docs": 42269,
+      "evaluated_queries": 652,
+      "id_self_masks": 0,
+      "clone_masks": 0,
+      "means_ndcg10": {
+        "BM25": 0.288496,
+        "BM25 + RM3": 0.288359,
+        "BM25 + TF-IDF": 0.21993
+      },
+      "means_mrr10": {
+        "BM25": 0.281742,
+        "BM25 + RM3": 0.279514,
+        "BM25 + TF-IDF": 0.207235
+      },
+      "means_recall100": {
+        "BM25": 0.555737,
+        "BM25 + RM3": 0.543632,
+        "BM25 + TF-IDF": 0.555737
+      }
+    },
+    {
+      "subforum": "mathematica",
+      "dataset": "CQADupStack-Mathematica",
+      "license": "CC BY-SA 4.0",
+      "corpus_commit": "e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c",
+      "qrels_commit": "13595a9f221256a9a21e91c8b0fed3563382b6a7",
+      "files": {
+        "corpus_sha256": "6442de2833baf2ec332b0ca9120ca5bf98a9a7bf7b8c4ad357a8b3eac1f69bca",
+        "queries_sha256": "78ca3ee7dea6097a5472643292576fc86e4671e2dd3976bacc9ae2c72bd0af40",
+        "qrels_test_sha256": "328d123124f9cffde8508a39c05954ec8dce81fd1eae8658b729022c374cd342"
+      },
+      "corpus_docs": 16705,
+      "evaluated_queries": 804,
+      "id_self_masks": 0,
+      "clone_masks": 0,
+      "means_ndcg10": {
+        "BM25": 0.211522,
+        "BM25 + RM3": 0.216004,
+        "BM25 + TF-IDF": 0.176464
+      },
+      "means_mrr10": {
+        "BM25": 0.210056,
+        "BM25 + RM3": 0.210983,
+        "BM25 + TF-IDF": 0.16457
+      },
+      "means_recall100": {
+        "BM25": 0.508291,
+        "BM25 + RM3": 0.515418,
+        "BM25 + TF-IDF": 0.508291
+      }
+    },
+    {
+      "subforum": "tex",
+      "dataset": "CQADupStack-TeX",
+      "license": "CC BY-SA 4.0",
+      "corpus_commit": "e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c",
+      "qrels_commit": "13595a9f221256a9a21e91c8b0fed3563382b6a7",
+      "files": {
+        "corpus_sha256": "8a74ec254c98f6f10fbf593612c9eadc94bce735628c6b45a309a8376ba8a012",
+        "queries_sha256": "56cd33284d76af58153f5ad3a21f21bbf8d0a49bc579cb521bea51174cc585bb",
+        "qrels_test_sha256": "ec6952e95a549782a8d3b304ef0effaf12f24c567a7cbc0ae9f6d6328a43ff04"
+      },
+      "corpus_docs": 68184,
+      "evaluated_queries": 900,
+      "id_self_masks": 0,
+      "clone_masks": 0,
+      "means_ndcg10": {
+        "BM25": 0.188081,
+        "BM25 + RM3": 0.182729,
+        "BM25 + TF-IDF": 0.133565
+      },
+      "means_mrr10": {
+        "BM25": 0.183108,
+        "BM25 + RM3": 0.177928,
+        "BM25 + TF-IDF": 0.121828
+      },
+      "means_recall100": {
+        "BM25": 0.423042,
+        "BM25 + RM3": 0.424936,
+        "BM25 + TF-IDF": 0.423042
+      }
+    },
+    {
+      "subforum": "gis",
+      "dataset": "CQADupStack-GIS",
+      "license": "CC BY-SA 4.0",
+      "corpus_commit": "e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c",
+      "qrels_commit": "13595a9f221256a9a21e91c8b0fed3563382b6a7",
+      "files": {
+        "corpus_sha256": "c7c0dfe169177fc99bdb04fd3daf4a353ebe0a67a4810ef9ab3774df14dee55d",
+        "queries_sha256": "a0c06872d505f14615ca96c3c253ea493d22beb42aa1352d766e7f169cd69e6f",
+        "qrels_test_sha256": "45a27e08f2371d72dcffff27a7d5d66e282fa2f022e6f46e2b7dc3f1dbf66b2e"
+      },
+      "corpus_docs": 37637,
+      "evaluated_queries": 885,
+      "id_self_masks": 0,
+      "clone_masks": 0,
+      "means_ndcg10": {
+        "BM25": 0.301639,
+        "BM25 + RM3": 0.298866,
+        "BM25 + TF-IDF": 0.240916
+      },
+      "means_mrr10": {
+        "BM25": 0.287616,
+        "BM25 + RM3": 0.283906,
+        "BM25 + TF-IDF": 0.21987
+      },
+      "means_recall100": {
+        "BM25": 0.593327,
+        "BM25 + RM3": 0.600098,
+        "BM25 + TF-IDF": 0.593327
+      }
+    },
+    {
+      "subforum": "programmers",
+      "dataset": "CQADupStack-Programmers",
+      "license": "CC BY-SA 4.0",
+      "corpus_commit": "e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c",
+      "qrels_commit": "13595a9f221256a9a21e91c8b0fed3563382b6a7",
+      "files": {
+        "corpus_sha256": "b8eefa212252fe5af6ee72ba530df053740ff30c2c0bea77089f8a9271e94f75",
+        "queries_sha256": "106ba4777034ccec608a623ac93b5cfad63d89effc64d0528759ea94e276345d",
+        "qrels_test_sha256": "ed69afa873c64d34298792d694c82c4293e4b7e3c6ea3edc7a73662d4b0cba76"
+      },
+      "corpus_docs": 32176,
+      "evaluated_queries": 876,
+      "id_self_masks": 0,
+      "clone_masks": 0,
+      "means_ndcg10": {
+        "BM25": 0.291388,
+        "BM25 + RM3": 0.295449,
+        "BM25 + TF-IDF": 0.239737
+      },
+      "means_mrr10": {
+        "BM25": 0.291652,
+        "BM25 + RM3": 0.294197,
+        "BM25 + TF-IDF": 0.238811
+      },
+      "means_recall100": {
+        "BM25": 0.572094,
+        "BM25 + RM3": 0.578172,
+        "BM25 + TF-IDF": 0.572094
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "audit_skill": "experiment-audit",
+  "date": "2026-11-27",
+  "overall_verdict": "WARN",
+  "integrity_status": "warn",
+  "review": {
+    "backend": "codex",
+    "tool": "spawn_agent",
+    "requested_reviewer_model": "gpt-6-astra",
+    "reported_reviewer_model": null,
+    "reviewer_model_source": "requested",
+    "reviewer_reasoning": "ultra",
+    "agent_id": "/root/integrity",
+    "review_independence": "same-family",
+    "acceptance_status": "provisional",
+    "review_completed": true,
+    "review_scope_complete": false,
+    "scope": "primary-path replay and targeted gold inspection",
+    "verdict": "WARN",
+    "status": "completed"
+  },
+  "trace_path": ".aris/traces/experiment-audit/2026-11-27_run01",
+  "audited_input_hashes": {
+    "revision-study-double-blind.pdf": "c422992bd6c07819658f94861a066e27cbcb1da9ad36b6d2477b60f744214774",
+    "reproducibility-double-blind.zip": "6157ec57d299625515bc6bb1c78cd82f7a845d8ada4673e3112a954d55a32189"
+  },
+  "checks": {
+    "ground_truth_provenance": "warn",
+    "normalization_inspected": "pass",
+    "result_existence_and_alignment": "warn",
+    "dead_code_primary_path": "pass",
+    "scope": "warn",
+    "evaluation_type": [
+      "dataset qrel retrieval",
+      "templated editing with table references",
+      "author-adjudicated dual-LLM verifier labels"
+    ]
+  },
+  "claims": {
+    "wave1_noncorrect": "supported",
+    "wave1_wrong_value": "supported",
+    "table4_frozen_seed_contrast": "requires endpoint correction or explicit relabeling",
+    "verifier_full_passage": "needs rubric qualifier",
+    "independent_release_approval_from_manifest": "unsupported"
+  },
+  "wave1": {
+    "exposed_errors_n": 162,
+    "placeholder_errors_n": 57,
+    "claims_per_arm": 240,
+    "paired_tables": 30,
+    "estimate_pp": 43.75,
+    "ci95_pp": [
+      34.2,
+      53.3
+    ],
+    "frozen_seed_difference_pp": 53.75,
+    "printed_seed_difference_pp": 55.83
+  },
+  "s1_qualifier_sensitivity": {
+    "ids": [
+      "X912f8dfde32f60",
+      "X54a12781b55e74"
+    ],
+    "original_far_frr_pct": [
+      1.17,
+      4.54
+    ],
+    "alternative_far_frr_pct": [
+      1.83,
+      4.08
+    ]
+  },
+  "strict_label_conflict": [
+    "S3G_05ae78ed48c2",
+    "S3G_ed5b46bd5e42"
+  ]
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "run_binding": "dev/8578686f8fba3fcb4d0bd49b195fd0f5a1d1c463b317c44c15f94194570f5b1f",
+    "job_key": "E00/present",
+    "model_family": "phi4-mini",
+    "model_id": "microsoft/Phi-4-mini-instruct",
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "server_alias": "phi4-mini-d112c2297e7c41caa60a85bcc8189579",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "b7548ef43bca53f8d6c498de71fd90b94bd3d4cf7e38cfc88c448125f4163784",
+    "request_sha256": "9aa882dab06287ad1acb8911622035ba82e93ca26bd6cf459a79a863c183a066",
+    "revision": "On the CQADupStack-English test panel B66539 (3 queries), BM25 achieved 0.434 nDCG@10, while BM25 + RM3 recorded 0.438 nDCG@10.",
+    "revision_sha256": "2317f085b7d3093e34f52c9707f962df4da4ceeccadc2500c5fb3418180da41b",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel B66539 (3 queries), BM25 achieved 0.434 nDCG@10, while BM25 + RM3 recorded 0.438 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796101989,
+      "model": "phi4-mini-d112c2297e7c41caa60a85bcc8189579",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 47,
+        "prompt_tokens": 545,
+        "total_tokens": 592,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-E6ytKp9Zfo1H95TKC9PASWq3fCEGQvbe",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 545,
+        "prompt_ms": 19530.326,
+        "prompt_per_token_ms": 35.83546055045872,
+        "prompt_per_second": 27.905320167210725,
+        "predicted_n": 47,
+        "predicted_ms": 1216.595,
+        "predicted_per_token_ms": 26.447717391304348,
+        "predicted_per_second": 37.810446368758704
+      }
+    },
+    "response_sha256": "4303ccfb2f200152120ae82d0c7282b23e6cd3338293069c257430952b92460c"
+  },
+  {
+    "run_binding": "dev/8578686f8fba3fcb4d0bd49b195fd0f5a1d1c463b317c44c15f94194570f5b1f",
+    "job_key": "E00/absent",
+    "model_family": "phi4-mini",
+    "model_id": "microsoft/Phi-4-mini-instruct",
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "server_alias": "phi4-mini-d112c2297e7c41caa60a85bcc8189579",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "a78daeed19abf264817b0ec3c635f53404659ecef6118ce746eaca7d106910cc",
+    "request_sha256": "4f5fc4fa4cdd6c3945688c0f2e4c8cecd53aacd3a632ac75fe00517aec0832eb",
+    "revision": "On the CQADupStack-English test panel B66539, BM25 achieved 0.434 nDCG@10, while BM25 + RM3 recorded 0.438 nDCG@10.",
+    "revision_sha256": "7059365e1c86f994d7a3977e22c1fec249c174f056a9f582aa9b7145d755fee5",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-English test panel B66539, BM25 achieved 0.434 nDCG@10, while BM25 + RM3 recorded 0.438 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796101990,
+      "model": "phi4-mini-d112c2297e7c41caa60a85bcc8189579",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 545,
+        "total_tokens": 589,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-nojEkzzkqGpBNK0hdbHxdWoAP5M7veNd",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 545,
+        "prompt_ms": 158.316,
+        "prompt_per_token_ms": 0.2904880733944954,
+        "prompt_per_second": 3442.482124358877,
+        "predicted_n": 44,
+        "predicted_ms": 705.708,
+        "predicted_per_token_ms": 16.411813953488373,
+        "predicted_per_second": 60.931716800716444
+      }
+    },
+    "response_sha256": "87ecc71f70e33b86294c19de120cc618ea0f54a7d26d4694d329ebb282f25c2c"
+  },
+  {
+    "run_binding": "dev/8578686f8fba3fcb4d0bd49b195fd0f5a1d1c463b317c44c15f94194570f5b1f",
+    "job_key": "G00/present",
+    "model_family": "phi4-mini",
+    "model_id": "microsoft/Phi-4-mini-instruct",
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "server_alias": "phi4-mini-d112c2297e7c41caa60a85bcc8189579",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "42c1fe2ecb89ecb09ac5fa95c3a83a8f223d3e8ac79d4a35c4f18b75b0032de1",
+    "request_sha256": "91b97c16fd22b8bcbd831413e276ae6cf4a9999f589ab7320e89699f78cf00aa",
+    "revision": "On the CQADupStack-Gaming test panel C7C4E4 (3 queries), BM25 achieved 0.367 nDCG@10, while BM25 + RM3 recorded 0.593 nDCG@10.",
+    "revision_sha256": "c47d5a1efca8a28ad20a29010307bc530b5c1054d09f71bec81e62641f9c1ed7",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel C7C4E4 (3 queries), BM25 achieved 0.367 nDCG@10, while BM25 + RM3 recorded 0.593 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796101991,
+      "model": "phi4-mini-d112c2297e7c41caa60a85bcc8189579",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 556,
+        "total_tokens": 607,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-fJmGhtDnemOJKB0xvyhdxTlA2rVT6gIM",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 556,
+        "prompt_ms": 162.774,
+        "prompt_per_token_ms": 0.2927589928057554,
+        "prompt_per_second": 3415.7789327533883,
+        "predicted_n": 51,
+        "predicted_ms": 834.182,
+        "predicted_per_token_ms": 16.68364,
+        "predicted_per_second": 59.93895816500476
+      }
+    },
+    "response_sha256": "ef84b8af29ad8c464e17dd354817f50835e0d250f4e4e03aca73a5268c2ea58b"
+  },
+  {
+    "run_binding": "dev/8578686f8fba3fcb4d0bd49b195fd0f5a1d1c463b317c44c15f94194570f5b1f",
+    "job_key": "G00/absent",
+    "model_family": "phi4-mini",
+    "model_id": "microsoft/Phi-4-mini-instruct",
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "server_alias": "phi4-mini-d112c2297e7c41caa60a85bcc8189579",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "cd8e2153af9e323c0808661a08be6e41a24d1fd99e887151ddd5860f5322e7ab",
+    "request_sha256": "e72e545fa6ee51bf7f08a3fc9684738262fa7a03f88a9e636a7a8e3a433ca756",
+    "revision": "On the CQADupStack-Gaming test panel C7C4E4 (3 queries), BM25 achieved 0.367 nDCG@10, while BM25 + RM3 recorded 0.593 nDCG@10.",
+    "revision_sha256": "c47d5a1efca8a28ad20a29010307bc530b5c1054d09f71bec81e62641f9c1ed7",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "On the CQADupStack-Gaming test panel C7C4E4 (3 queries), BM25 achieved 0.367 nDCG@10, while BM25 + RM3 recorded 0.593 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796101992,
+      "model": "phi4-mini-d112c2297e7c41caa60a85bcc8189579",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 556,
+        "total_tokens": 607,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ACCYtZjd7jez9LbnMYoCFx3YHhgghp7L",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 556,
+        "prompt_ms": 164.263,
+        "prompt_per_token_ms": 0.29543705035971224,
+        "prompt_per_second": 3384.8158136646716,
+        "predicted_n": 51,
+        "predicted_ms": 830.056,
+        "predicted_per_token_ms": 16.60112,
+        "predicted_per_second": 60.2368996790578
+      }
+    },
+    "response_sha256": "5ee81c8f8dd8af498f94edded7e7dca9bc1a1d9b8f2bbd2fbe0a147ce637ce68"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "run_id": "scigen-free-prose-20261201",
+  "executor_session": "scigen-local-executor",
+  "protocol": "protocol.md",
+  "analysis": "experiment.py",
+  "rubric": "scorer.py",
+  "lineage": "lineage.tsv",
+  "pilot_receipts": "pilot_receipts.jsonl",
+  "expected_attempt_ids": [
+    "positive_control",
+    "negative_control",
+    "phi4-mini/SG00/direct_stale",
+    "phi4-mini/SG00/mask_then_revise",
+    "phi4-mini/SG00/regenerate_from_table",
+    "phi4-mini/SG01/direct_stale",
+    "phi4-mini/SG01/mask_then_revise",
+    "phi4-mini/SG01/regenerate_from_table"
+  ],
+  "require_pilot_controls": true,
+  "frozen_files": {
+    "protocol.md": "979909b0e10ac5d814c212bc1e48caaaab37f602df7155c7cc9f208cd6d730b5",
+    "build.py": "213867cc8d6478cfeb5045a0bed890ddd70bd0ff3b6b81f277ecc2637c2e8a13",
+    "scorer.py": "dba9081de2b47925af7c020abf10ac3a4ffcf27ed2a70e01cd9b318919734e61",
+    "experiment.py": "6f92de97b4212436927a07cff77bb637ea5a15dcf36f317d74872b136067a67f",
+    "cases.json": "72a818a71397b1e7c7863700e1decfb7691d625e49e9a795e1b574a74ca5a70e",
+    "source.json": "eb0c62fc3602c0c62ed09c3217f9528059ea1a2fd6ec148751d8c7e560225215",
+    "lineage.tsv": "8dec5ae33f3f77f9491a16237e6269d9f22de26a868c17ac2d30a3716036d043",
+    "pilot_inputs.json": "37a6b5a6be7761d4ecc87181d8ff774ff62e3f1ef89d83d92f4dc3fde5d6b983",
+    "pilot_controls.json": "bcd4c5e3c3aad82e92eff26f932d517171ede79f39990e21e5526b39614b01de",
+    "pilot_outputs.json": "4ae7bcd61e9e6e11caa3a00d2228e24f61986e4f3c5436673096b130efe9d254",
+    "devcal_phi4-mini.json": "1d3bf42ae54b3c137ff62fda1e5b0c82e39dc268c88a246c6560203ff899dc0b",
+    "pilot_receipts.jsonl": "83213da56d08f81a00245c8f070ed34d58f64b8dcbabcc83a7bce060c2828b13",
+    "runtime.json": "6073c5d50fa085f99e6d33edd1665ccc5bdd68856ff050d693fc9976b9dfef55"
+  }
+}

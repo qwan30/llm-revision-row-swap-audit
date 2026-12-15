@@ -1,0 +1,22 @@
+{
+  "verdict": "pass",
+  "reviewer_model": "Gemini 4 Neon (High)",
+  "pdf_sha256": "80650e62974303a0dff9dbde965bd57a26478ca7a16ae7f9e9c6217c9d566262",
+  "zip_sha256": "a63186fd10b9819030761feb1fd110f0401dac4d5615166b64765b44a2d23311",
+  "analysis_receipt_sha256": "96ea6c3f2aae68292e6360da5bcef085fb0eb1feb848af6b8e287f482904003b",
+  "findings": [
+    "PDF /Author is 'Anonymous' (Info dict and raw UTF-16BE bytes; XMP empty), double-blind clean.",
+    "Page 5 counts are internally consistent (30 articles = 8 expert + 22 medium; 4 models -> 240 value slots, 120 passages, 256 background occurrences = 4x64; Direct 188/240=78.3%, 53/240=22.1%, 230/256=89.8%; Masked 220/240=91.7%, 6/240=2.5%, 248/256=96.9%; Table-only 52/256=20.3%; exact patch 30/30, 60/60, 0/60, 64/64, ROUGE-L 1.000).",
+    "ZIP (607 entries) contains zero compile logs (no pass*.txt, bibtex.txt, or LaTeX build artifacts; only 3 .txt files: LICENSE-TMLR-template.txt, requirements-gpu-lock.txt, requirements-lock.txt).",
+    "Page 5 exact-replacement counts match all 7 macros in study/paper_v6/scigen_exact_span.tex (Cases=30, Slots=60, Targets=60, Donors=0, Exact=30, Background=64, Rouge=1.000).",
+    "study/tmlr_upgrade/external_prose/exact_span_baseline.py fill_known_slots() fills <VAL_1> and <VAL_2> in case['masked_draft'] solely from case['rows'][case['target_row_index']] at case['target_col_indices']; case['human_draft'] is only read afterward in render() for score_revision() and exact-match scoring."
+  ],
+  "receipt_kind": "scoped_cross_vendor_artifact_review",
+  "track": "double-blind",
+  "reviewer_session": "ada56c0a-fa04-448c-b5e4-e6cc7e1a69f8",
+  "scope": [
+    "PDF double-blind author metadata",
+    "SciGen page 5 and frozen exact-span check",
+    "ZIP build-log exclusions"
+  ]
+}

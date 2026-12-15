@@ -1,0 +1,8 @@
+endpoint,label_source,human_gold_dependency,scope
+Wave 1 non-correct,fixed tuple parser,none for frozen metric,Natural language interpretation limited by parsing
+Study 3B recurrence,exact token regex,none,All occurrences irrespective of referent
+Study 3B target attribution,one unblinded AI interpretation,human validation absent,Exploratory scope-specific sensitivity
+IR full-passage FAR/FRR,author-supervised and dual-AI reference,human validation absent,Relative to recorded reference only
+AI subsample agreement,two same-family sessions,none to compute agreement; human accuracy unknown,144/360 stratified sample
+Constructed false statements,known arithmetic and stipulated anaphora,none within controlled generation,No natural population prevalence
+TabFact accuracy,released human annotations,public labels available for these statements,48 separate public tables

@@ -1,0 +1,40 @@
+{
+  "track": "preprint",
+  "pdf_path": "deliverables/revision-study.pdf",
+  "reproducibility_zip": "deliverables/reproducibility.zip",
+  "freeze_file_in_zip": "study/evidence/study1_and_study2_freeze_manifest_v4.json",
+  "min_font_pt": 7.0,
+  "max_main_body_pages": 8,
+  "max_total_pages": 30,
+  "require_license": true,
+  "required_notices": [
+    "CC BY 4.0",
+    "CC BY-SA 4.0",
+    "NFCorpus",
+    "Llama 3.1 Community License",
+    "Apache-2.0",
+    "MiniCheck",
+    "Bespoke-MiniCheck-7B",
+    "CC BY-NC 4.0",
+    "bartowski"
+  ],
+  "analysis_receipt": "evidence/analysis_receipt_r5.json",
+  "required_analysis_sections": [
+    "sampling",
+    "scorer_invariance",
+    "operating_points",
+    "pareto_claims",
+    "contrasts",
+    "treatment_checks",
+    "gold_audits",
+    "scope_claims"
+  ],
+  "require_bound_analysis_artifacts": true,
+  "release_urls": [
+    "https://github.com/qwan30",
+    "https://aclanthology.org/2026.acl-long.762/",
+    "https://proceedings.colm.cc/paper_files/paper/2026/hash/6546d4ab1e224ea9625c7c42ad25d6c8-Abstract-Conference.html",
+    "https://proceedings.colm.cc/paper_files/paper/2026/hash/cbc80272426028bd561f3889af65c704-Abstract-Conference.html"
+  ],
+  "final_review": "final_review_preprint.json"
+}

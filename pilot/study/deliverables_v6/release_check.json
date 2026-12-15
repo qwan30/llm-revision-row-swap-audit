@@ -1,0 +1,53 @@
+{
+  "status": 0,
+  "command": [
+    "verify_release.py",
+    "release_manifest_v6.json",
+    "--strict-blind-manifest",
+    "--check-urls",
+    "--repo",
+    "D:\\projects\\research-paper"
+  ],
+  "checked_from": "clean staging with strict manifest, followed by separate reviewer hash binding on unchanged files",
+  "checked_at": "2026-12-12T05:00:52.218354+00:00",
+  "pdf_sha256": "95dd42ff649125635117d95196dd8b2ef718cb2f54b93aa212839433834348be",
+  "zip_sha256": "8992cf3c550bfee658c769656247045fa36a40580596101dc05a724adb296c7b",
+  "pdf_pages": 53,
+  "smallest_nonblank_span_pt": 7.1731,
+  "output": "PASS release release_manifest_v6.json",
+  "final_review_sha256": "f392ea215f814992e635c45b33115837e17b68a6b67e3a51be3d8666f46cdc4e",
+  "analysis_receipt_sha256": "96ea6c3f2aae68292e6360da5bcef085fb0eb1feb848af6b8e287f482904003b",
+  "bound_evidence_files": 162,
+  "analysis_sections": [
+    "sampling",
+    "scorer_invariance",
+    "operating_points",
+    "pareto_claims",
+    "contrasts",
+    "treatment_checks",
+    "gold_audits",
+    "scope_claims"
+  ],
+  "tests": {
+    "archived_offline_suite": "16 passed",
+    "local_including_overleaf": "21 passed"
+  },
+  "overleaf": {
+    "zip_path": "overleaf-v6-double-blind.zip",
+    "zip_bytes": 225271,
+    "zip_sha256": "8d08e1a5f8798b12b25f14a67ffac8e18086e112f92e1bc06e44fe903c64bef2",
+    "file_count": 47,
+    "legacy_file_count": 31,
+    "compile_check": {
+      "compiled": true,
+      "latex_errors": 0,
+      "undefined_warnings": 0,
+      "overfull_hbox_count": 0,
+      "pages": 53,
+      "min_rendered_font_pt": 7.9701,
+      "pdf_bytes": 916942,
+      "pdf_sha256": "95dd42ff649125635117d95196dd8b2ef718cb2f54b93aa212839433834348be"
+    }
+  },
+  "cleanroom_replay": "passed, identical PDF and ZIP"
+}

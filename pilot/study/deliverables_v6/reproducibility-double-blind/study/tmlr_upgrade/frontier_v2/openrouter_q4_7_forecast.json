@@ -1,0 +1,197 @@
+{
+  "as_of_utc": "2026-12-02T06:07:22.923073+00:00",
+  "smoke_total_usd": 0.051057502,
+  "smoke_budget_usd": 0.15,
+  "heldout_prompts_submitted": 0,
+  "batch_jobs_submitted": 0,
+  "n_prompts_per_model": 180,
+  "formula": "input = 116488 * model smoke prompt tokens / 545; visible = 10379 * model smoke non-reasoning completion tokens / 47; output = visible + 180 * measured smoke reasoning tokens. Training-free estimate for identical prompt, one dev observation per setting. No cache discount; no account/payment fees.",
+  "stress_scenario": "Inputs 15% above projected; 768 total output tokens per request including reasoning. A budget scenario, not a forecast of successful completion or an absolute spending guarantee.",
+  "hashes": {
+    "cost_estimate.json": "c574e2c3cf0b829ddb4cd70aba3ecb4b8cca9035fe926654568b0f5b911adb90",
+    "openrouter_q4_7_smoke_receipt.json": "a8bed2030fe6774f1c1d7abfe4170170a1fd8ab090f55cea0453e39660948ebd",
+    "openrouter_q4_7_batch_routes.json": "a83d34060dc3d262e769be824de2ee58738d019df911847211e2308216caf9bf",
+    "frozen_prompts.json": "0065f162441d16ed99d74cfeccb1ce96da111fcb6a395f48f5aa2c1cc2d05201"
+  },
+  "devcal_phi4_hash": "cb1713e69adc215f6cad64752518d68be20a56432ec9c9cbc4e77d0ca5788d75",
+  "per_model": {
+    "deepseek/deepseek-v4.1-flash-1017": {
+      "returned_model_id": "deepseek/deepseek-v4.1-flash-1017",
+      "generation_record_model": "deepseek/deepseek-v4.1-flash-20261017",
+      "standard_provider": "DeepInfra",
+      "default_reasoning_tokens": 347,
+      "default_finish": "stop",
+      "low_reasoning_tokens": null,
+      "usable_probe_settings": "provider default",
+      "forecast_input_tokens": 123541,
+      "forecast_nonreasoning_completion_tokens": 13250,
+      "forecast_reasoning_tokens": 62460,
+      "regular_price_per_million": {
+        "input_per_million": 0.098,
+        "output_per_million": 0.294
+      },
+      "batch_price_per_million": {
+        "input_per_million": 0.035,
+        "output_per_million": 0.149
+      },
+      "batch_provider_at_quoted_price": "together",
+      "usd_standard_180": 0.03436573482662503,
+      "usd_batch_180": 0.015604707362092523,
+      "usd_regular_768_output_plus_15pct_input": 0.05456567598678899,
+      "usd_prefer_batch_768_output_plus_15pct_input": 0.02557030142385321
+    },
+    "deepseek/deepseek-v4-pro-0813": {
+      "returned_model_id": "deepseek/deepseek-v4-pro-0813",
+      "generation_record_model": "deepseek/deepseek-v4-pro-20260813",
+      "standard_provider": "DeepInfra",
+      "default_reasoning_tokens": 0,
+      "default_finish": "stop",
+      "low_reasoning_tokens": null,
+      "usable_probe_settings": "provider default",
+      "forecast_input_tokens": 117984,
+      "forecast_nonreasoning_completion_tokens": 13471,
+      "forecast_reasoning_tokens": 0,
+      "regular_price_per_million": {
+        "input_per_million": 1.3,
+        "output_per_million": 2.6
+      },
+      "batch_price_per_million": null,
+      "batch_provider_at_quoted_price": null,
+      "usd_standard_180": 0.18840303324614482,
+      "usd_batch_180": null,
+      "usd_regular_768_output_plus_15pct_input": 0.5358103433394495,
+      "usd_prefer_batch_768_output_plus_15pct_input": 0.5358103433394495
+    },
+    "google/gemini-4-hydrogen": {
+      "returned_model_id": "google/gemini-4-hydrogen",
+      "generation_record_model": "google/gemini-4-hydrogen-20261112",
+      "standard_provider": "Google AI Studio",
+      "default_reasoning_tokens": 768,
+      "default_finish": "length",
+      "low_reasoning_tokens": 519,
+      "usable_probe_settings": "low",
+      "forecast_input_tokens": 145557,
+      "forecast_nonreasoning_completion_tokens": 13912,
+      "forecast_reasoning_tokens": 93420,
+      "regular_price_per_million": {
+        "input_per_million": 1.5,
+        "output_per_million": 7.5
+      },
+      "batch_price_per_million": {
+        "input_per_million": 0.75,
+        "output_per_million": 3.75
+      },
+      "batch_provider_at_quoted_price": "google-vertex/global",
+      "usd_standard_180": 1.0233269221745072,
+      "usd_batch_180": 0.5116634610872536,
+      "usd_regular_768_output_plus_15pct_input": 1.2878850748623853,
+      "usd_prefer_batch_768_output_plus_15pct_input": 0.6439425374311927
+    },
+    "google/gemini-4-neon": {
+      "returned_model_id": "google/gemini-4-neon",
+      "generation_record_model": "google/gemini-4-neon-20261118",
+      "standard_provider": "Google AI Studio",
+      "default_reasoning_tokens": 768,
+      "default_finish": "length",
+      "low_reasoning_tokens": 695,
+      "usable_probe_settings": "low",
+      "forecast_input_tokens": 145557,
+      "forecast_nonreasoning_completion_tokens": 12808,
+      "forecast_reasoning_tokens": 125100,
+      "regular_price_per_million": {
+        "input_per_million": 3.0,
+        "output_per_million": 15.0
+      },
+      "batch_price_per_million": {
+        "input_per_million": 1.5,
+        "output_per_million": 7.5
+      },
+      "batch_provider_at_quoted_price": "google-vertex/global",
+      "usd_standard_180": 2.505291610306461,
+      "usd_batch_180": 1.2526458051532305,
+      "usd_regular_768_output_plus_15pct_input": 2.5757701497247707,
+      "usd_prefer_batch_768_output_plus_15pct_input": 1.2878850748623853
+    },
+    "openai/gpt-6.2-sol": {
+      "returned_model_id": "openai/gpt-6.2-sol",
+      "generation_record_model": "openai/gpt-6.2-sol-20261117",
+      "standard_provider": "OpenAI",
+      "default_reasoning_tokens": 0,
+      "default_finish": "stop",
+      "low_reasoning_tokens": null,
+      "usable_probe_settings": "provider default",
+      "forecast_input_tokens": 117129,
+      "forecast_nonreasoning_completion_tokens": 10821,
+      "forecast_reasoning_tokens": 0,
+      "regular_price_per_million": {
+        "input_per_million": 2.0,
+        "output_per_million": 10.0
+      },
+      "batch_price_per_million": {
+        "input_per_million": 1.0,
+        "output_per_million": 5.0
+      },
+      "batch_provider_at_quoted_price": "openai",
+      "usd_standard_180": 0.34246503244192855,
+      "usd_batch_180": 0.17123251622096428,
+      "usd_regular_768_output_plus_15pct_input": 1.6517972022018348,
+      "usd_prefer_batch_768_output_plus_15pct_input": 0.8258986011009174
+    },
+    "anthropic/claude-sonnet-5.5": {
+      "returned_model_id": "anthropic/claude-sonnet-5.5",
+      "generation_record_model": "anthropic/claude-sonnet-5.5-20260928",
+      "standard_provider": "Anthropic",
+      "default_reasoning_tokens": 0,
+      "default_finish": "stop",
+      "low_reasoning_tokens": null,
+      "usable_probe_settings": "provider default",
+      "forecast_input_tokens": 152824,
+      "forecast_nonreasoning_completion_tokens": 15900,
+      "forecast_reasoning_tokens": 0,
+      "regular_price_per_million": {
+        "input_per_million": 2.0,
+        "output_per_million": 10.0
+      },
+      "batch_price_per_million": {
+        "input_per_million": 1.0,
+        "output_per_million": 5.0
+      },
+      "batch_provider_at_quoted_price": "anthropic",
+      "usd_standard_180": 0.4646448596525473,
+      "usd_batch_180": 0.23232242982627366,
+      "usd_regular_768_output_plus_15pct_input": 1.733894524770642,
+      "usd_prefer_batch_768_output_plus_15pct_input": 0.866947262385321
+    },
+    "anthropic/claude-opus-5.5": {
+      "returned_model_id": "anthropic/claude-opus-5.5",
+      "generation_record_model": "anthropic/claude-opus-5.5-20260921",
+      "standard_provider": "Anthropic",
+      "default_reasoning_tokens": 138,
+      "default_finish": "stop",
+      "low_reasoning_tokens": null,
+      "usable_probe_settings": "provider default",
+      "forecast_input_tokens": 152824,
+      "forecast_nonreasoning_completion_tokens": 17446,
+      "forecast_reasoning_tokens": 24840,
+      "regular_price_per_million": {
+        "input_per_million": 4.0,
+        "output_per_million": 20.0
+      },
+      "batch_price_per_million": {
+        "input_per_million": 2.0,
+        "output_per_million": 10.0
+      },
+      "batch_provider_at_quoted_price": "anthropic",
+      "usd_standard_180": 1.4570058895178606,
+      "usd_batch_180": 0.7285029447589303,
+      "usd_regular_768_output_plus_15pct_input": 3.467789049541284,
+      "usd_prefer_batch_768_output_plus_15pct_input": 1.733894524770642
+    }
+  },
+  "totals_usd": {
+    "regular": 6.015503082166075,
+    "mixed_batch_where_available": 3.1003748976548895,
+    "regular_cap_scenario": 11.307512020427156,
+    "mixed_cap_scenario": 5.919948645313761
+  }
+}

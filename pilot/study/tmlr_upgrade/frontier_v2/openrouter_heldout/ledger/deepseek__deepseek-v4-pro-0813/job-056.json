@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "id": "wave1/webmasters-s3-05/stale",
+    "prompt_sha256": "1d018d5a84bd4cf99c4ec6437cfbbaa941a026f82e366af11ff3cca395a10e7b",
+    "protocol_sha256": "5a0fa4960eeda16c88a555481c3fb35272daddf91db9d9138ee23a9ffcdc37ab",
+    "request_sha256": "1b0dc54b08870c92fc43720937c46b6e444b9ac44f00937e39416c46f14dd68d"
+  },
+  "state": "accepted",
+  "http_status": 200,
+  "response": {
+    "id": "gen-1796262170-WEmsruq4Q2ibt7EFBd5S",
+    "object": "chat.completion",
+    "created": 1796262170,
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "provider": "DeepInfra",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "On the CQADupStack-Webmasters test split, query panel KZRD (10 queries), BM25 and BM25 + RM3 both achieved 0.526 nDCG@10.",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1004,
+      "completion_tokens": 44,
+      "total_tokens": 1048,
+      "cost": 0.0014196,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0014196,
+        "upstream_inference_prompt_cost": 0.0013052,
+        "upstream_inference_completions_cost": 0.0001144
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "utc": "2026-12-03T01:42:50.884493+00:00"
+}

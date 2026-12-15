@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "id": "wave1/wordpress-s3-05/placeholder",
+    "prompt_sha256": "fef9bf1d7591e914fbb7ea5829f1dd1cefd2039bd10a8fe46db29446397a67ae",
+    "protocol_sha256": "5a0fa4960eeda16c88a555481c3fb35272daddf91db9d9138ee23a9ffcdc37ab",
+    "request_sha256": "e7f37a1e114837c1ad65d9e868de7642c08056e1919d87eda5bb427f434ef621"
+  },
+  "state": "accepted",
+  "http_status": 200,
+  "response": {
+    "id": "gen-1796210600-PJ3zHHiYXzmwUwnWaZ9l",
+    "object": "chat.completion",
+    "created": 1796210600,
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "provider": "DeepInfra",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "On the CQADupStack-WordPress test panel MPVS (10 queries), BM25 + RM3 outperformed BM25, improving nDCG@10 from 0.376 to 0.432.",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 987,
+      "completion_tokens": 46,
+      "total_tokens": 1033,
+      "cost": 0.0014027,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0014027,
+        "upstream_inference_prompt_cost": 0.0012831,
+        "upstream_inference_completions_cost": 0.0001196
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "utc": "2026-12-02T11:23:20.564323+00:00"
+}

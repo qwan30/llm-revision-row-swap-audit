@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "id": "study3c/G05/absent",
+    "prompt_sha256": "16e1d4966204015190252f4751fefae34127952515357b921925cd78169b8db2",
+    "protocol_sha256": "5a0fa4960eeda16c88a555481c3fb35272daddf91db9d9138ee23a9ffcdc37ab",
+    "request_sha256": "34aebdbb3aef338c5432837e3db1ece75b71bd1c3545dd521b7b02b147ee44db"
+  },
+  "state": "accepted",
+  "http_status": 200,
+  "response": {
+    "id": "gen-1796263905-ltJy03W2GDLuJkONsmxu",
+    "object": "chat.completion",
+    "created": 1796263905,
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "provider": "DeepInfra",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "On the CQADupStack-Gaming test panel CAB9E3 (3 queries), BM25 + RM3 underperformed BM25, with nDCG@10 scores of 0.333 versus 0.430, respectively.",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 559,
+      "completion_tokens": 51,
+      "total_tokens": 610,
+      "cost": 0.0008593,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008593,
+        "upstream_inference_prompt_cost": 0.0007267,
+        "upstream_inference_completions_cost": 0.0001326
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "utc": "2026-12-03T02:11:44.994070+00:00"
+}

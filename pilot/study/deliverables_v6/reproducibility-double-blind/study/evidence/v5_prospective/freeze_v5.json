@@ -1,0 +1,40 @@
+{
+  "run_id": "study3-v5-prospective-20261124",
+  "executor_session": "gemini-prospective-executor-885fd753",
+  "protocol": "study3_protocol.md",
+  "analysis": "frozen_code/study3_analyze.py",
+  "rubric": "frozen_code/study3_scorer.py",
+  "lineage": "lineage_v5.tsv",
+  "pilot_receipts": "pilot_receipts_v5.jsonl",
+  "expected_attempt_ids": [
+    "pilot-v5-pos-01",
+    "pilot-v5-neg-01"
+  ],
+  "require_pilot_controls": true,
+  "allow_cross_split_context": false,
+  "cluster_dependence_mode": null,
+  "model_gguf_sha256": {
+    "qwen2.5-7b": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "llama3.1-8b": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "mistral-7b": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "phi4-mini": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2"
+  },
+  "frozen_files": {
+    "study3_protocol.md": "afcf0f8ef5afb6914f35235547299988f3c423a45ef5b7e3c358e8a928b6c232",
+    "cases_v5.json": "474c0ef678aa402af5c1b17f1d5aaf0baeac3ae57946c2d95dbc420d3a082955",
+    "lineage_v5.tsv": "6bd58805f8ca4115e6fe1c258e82910b86eec10606b4fe0eaee83c4bd9a25be2",
+    "pilot_controls_in_v5.json": "40a0516ba5435f684e445ced59bcb912aca91dceb66cc38bbbc1d7c8ece8c5cf",
+    "pilot_controls_out_v5.json": "a806dcbb5742190ffe4f535942de41633e6d94607804542e1ce69ede5a24b551",
+    "pilot_receipts_v5.jsonl": "f235b2cd83dded2c70ef6ef1d3220a6e9163099fd3886d24ecc455c18ef612c4",
+    "dev_raw_generations_v5.json": "8b38e61798283ea7c3396ebe0bfe7f02dc70499e95616d49f0a9d664abffadb0",
+    "power_v5.json": "30368ff62fb2d509d5bb8d7b54576aae62179da4e000c55e1644117dbe250ef4",
+    "human_gold_sampling_manifest_v5.json": "a518ee74aacddcdab4cb285a963f1ca96d4208a9ee0a49ba02534179cf891a3e",
+    "frozen_code/contracts.py": "9c430079999f4999c2aa8b96f728ba4cbacb9c370946603311bd92ef4a744415",
+    "frozen_code/run.py": "a4e59e65b6734285bb7319ef22607dd3247ebb836f812f2fade36b10dbadcea6",
+    "frozen_code/grade.py": "46e4ca380dc0bf50261f70bd62cac7a771f50448bd9a5096771b88eeee6c0e9e",
+    "frozen_code/study3_scorer.py": "e5c13fa4d75fc6f0c8ea91b78fe604aee13c75cd1cf2130cf9690a14cc752418",
+    "frozen_code/study3_analyze.py": "f5bf3b42393125471a8f4c9c213cc2132e5b9ada88e98bcf43804c284fb1014a",
+    "frozen_code/study3_runner.py": "e9abb000d410a424b5fa0dc37c71d585a119cdeb61df460cc3249daa719bf30d",
+    "frozen_code/test_study3.py": "8a58ccb70abc8eecb4c57f075c6f676a6d3ce6797f84d4d8041f153d7b150148"
+  }
+}

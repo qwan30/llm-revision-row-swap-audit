@@ -1,0 +1,74 @@
+[
+  {
+    "directory": ".",
+    "args": [
+      "-m",
+      "pytest",
+      "-q",
+      "test_analyze_stats.py",
+      "test_contracts.py",
+      "test_grade.py",
+      "test_ir_baselines.py",
+      "test_package_release_v6.py",
+      "test_render_v6.py",
+      "test_schema_gate_v5.py",
+      "test_study2_v4.py",
+      "test_study3.py",
+      "test_sync_analysis_v6.py",
+      "test_verifier.py"
+    ],
+    "status": 0,
+    "summary": "100 passed, 2 skipped in 20.93s"
+  },
+  {
+    "directory": "ai_replication",
+    "args": [
+      "-m",
+      "pytest",
+      "-q",
+      "test_reconciliation.py"
+    ],
+    "status": 0,
+    "summary": "4 passed in 3.22s"
+  },
+  {
+    "directory": "study3b",
+    "args": [
+      "-m",
+      "pytest",
+      "-q",
+      "test_capture.py"
+    ],
+    "status": 0,
+    "summary": "3 passed in 1.87s"
+  },
+  {
+    "directory": "tmlr_upgrade/study3c",
+    "args": [
+      "-m",
+      "pytest",
+      "-q",
+      "test_scorer.py"
+    ],
+    "status": 0,
+    "summary": "2 passed in 1.90s"
+  },
+  {
+    "directory": "tmlr_upgrade/external_prose",
+    "args": [
+      "test_scorer.py"
+    ],
+    "status": 0,
+    "summary": "ALL SCIGEN SCORER TESTS PASSED (32 cases verified)"
+  },
+  {
+    "directory": "tmlr_upgrade/frontier_v2",
+    "args": [
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "status": 0,
+    "summary": "14 passed in 3.96s"
+  }
+]

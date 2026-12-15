@@ -1,0 +1,46 @@
+{
+  "protocol_sha256": "5a0fa4960eeda16c88a555481c3fb35272daddf91db9d9138ee23a9ffcdc37ab",
+  "recorded_utc": "2026-12-02T11:31:20.641664+00:00",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "route": {
+    "mode": "batch",
+    "provider_tag": "morph/fp8",
+    "observed_smoke_model_revision": "deepseek/deepseek-v4.1-flash-20261017",
+    "max_usd_per_million": {
+      "input_per_million": 0.036,
+      "output_per_million": 0.15
+    },
+    "reasoning_effort": null,
+    "conservative_reservation_usd": 0.033257575
+  },
+  "prior_submission": {
+    "id": "batch-1796210529-5W6zhNWuh1A2SlwhZ6bN",
+    "object": "batch",
+    "endpoint": "/v1/chat/completions",
+    "model": "deepseek/deepseek-v4.1-flash-20261017",
+    "completion_window": "24h",
+    "status": "failed",
+    "created_at": 1796210529,
+    "finalized_at": 1796210536,
+    "provider": "Together",
+    "expires_at": null,
+    "request_counts": {
+      "total": 180,
+      "completed": 0,
+      "failed": 0
+    },
+    "usage": null,
+    "results": null,
+    "error": {
+      "message": "Failed to submit batch to provider."
+    }
+  },
+  "prior_results": {
+    "object": "list",
+    "data": [],
+    "has_more": false,
+    "next_cursor": null
+  },
+  "reason": "The original Together batch failed at provider submission; zero rows completed. Use the same 180 frozen requests via the available Morph FP8 batch endpoint. All prior and new reservations combined remain below the owner approved maximum.",
+  "max_total_reserved_usd_including_original_and_replacement": "7.528399551"
+}

@@ -1,0 +1,34 @@
+{
+  "verdict": "pass",
+  "track": "double-blind",
+  "receipt_kind": "independent_pre_submission_ai_reviews",
+  "reviewed_at": "2026-12-12T04:52:00.732713+00:00",
+  "pdf_sha256": "95dd42ff649125635117d95196dd8b2ef718cb2f54b93aa212839433834348be",
+  "zip_sha256": "8992cf3c550bfee658c769656247045fa36a40580596101dc05a724adb296c7b",
+  "analysis_receipt_sha256": "96ea6c3f2aae68292e6360da5bcef085fb0eb1feb848af6b8e287f482904003b",
+  "reviewer_model": "Gemini 4 Neon (High)",
+  "reviewer_session": "219bc181-4675-444f-addb-30f1f36fdcfd",
+  "scope": "Fresh cross-vendor blind review from a directory containing only this PDF and ZIP. The model received the extracted pp. 1-7, author metadata, archive summary, hash verification counts, exact span macros, and excerpts of the scoring code and README. It did not independently rerun the archive. See the separate blind Codex review for direct checks on the full pair.",
+  "review_input_sha256": "b31ab37b60eb4648f372e6e23eb76d7178d670dcb7df7a91b156ea01e70e1bf6",
+  "cross_vendor_response": "**Verdict: PASS** (no concrete submission blockers observed; remaining items are disclosed limitations and reviewer-risk caveats).\n\n- **Scope (pp. 1, 3\u20136):** Fits TMLR. Claims are bounded to four local 4-bit checkpoints (3.84B\u20138.03B). Primary results are established: prespecified Study 3 Wave 1 (+43.75 pp, 95% CI [+34.20, +53.30], p. 4) and prospective Study 3C (70/240 vs. 33/240, +15.42 pp, p = 0.00116, p. 4) use paired-block inference, full denominators, and clear prespecified vs. post-hoc separation (Table 1, p. 3).\n- **Reader interest (pp. 1, 3, 6):** Relevant to table-grounded editing and verification. *Inference:* broader interest may be tempered because principal results cover small 4-bit models, Phi-4-Mini's Wave 1 gap drops from +45.00 pp (Q4) to +20.00 pp (Q8, different output cap, p. 6), and the seven-model hosted probe is incomplete (pp. 3, 6).\n- **Anonymous format (pp. 1, 7; metadata):** Compliant; double-blind header, anonymous metadata, and no identifying text appear in pages 1\u20137 or README. Minor: p. 7 lists \"blinded human audit sheets\" though p. 6 reports them blank.\n- **Statistical & label caveats (pp. 2\u20134, 6\u20137):** Disclosed: Study 3C shows asymmetric unresolved (14 vs. 3) and contradictory (4 vs. 1) parser counts and counts stale assignments despite contradictions (pp. 4, 6); Wave 2 confounds score construction with run wave (pp. 3\u20134, 6); IR verifier metrics rely on dual-LLM/author adjudication (plus AI sessions, p. 7) with blank independent human sheets and shared table blocks (p. 6); Fig. 1(c)\u2013(d) (p. 2) uses shorthand deferred to appendices.\n- **SciGen (pp. 1, 5\u20136; Table 3; code/macros):** Counts match text, Table 3, macros, and code (53/240 vs. 6/240 donor; 248/256 vs. 52/256 background via `d in rev_decs`). Disclosed limits: 8 expert / 22 medium articles deviate from the expert-only protocol (p. 5), and deterministic patching restores 30/30 excerpts with known spans/cells; localization stays open (22/64 comparators over-masked, pp. 5\u20136).\n- **Reproducibility (metadata; README):** Verified offline package (162/162 bound artifacts, `verify_replay_v6.py`, `exact_span_baseline.py --check`). Caveats: byte-for-byte replay targets Windows CPython 3.12.10/zlib 1.3.1/TeX Live 2026, replays archived outputs only, and retains a mismatched historical `requirements-lock.txt`.\n",
+  "independent_full_pair_review": {
+    "reviewer": "Codex, fresh blind session",
+    "reviewer_session": "final_independent_review",
+    "verdict": "pass",
+    "scope": "PDF and archive including independent rescoring. No inference, new annotations or comprehensive external citation audit.",
+    "pdf_sha256": "95dd42ff649125635117d95196dd8b2ef718cb2f54b93aa212839433834348be",
+    "zip_sha256": "8992cf3c550bfee658c769656247045fa36a40580596101dc05a724adb296c7b",
+    "analysis_receipt_sha256": "96ea6c3f2aae68292e6360da5bcef085fb0eb1feb848af6b8e287f482904003b",
+    "findings": [
+      "pp. 4 and 24. Wave 1 recount 57 and 162 of 240. Paired difference +43.75 pp [34.20,53.30]. Study 3C +15.42 [6.78,24.06], exact sign-flip p=0.00115967.",
+      "pp. 5 and 49-51. Rescored 360 SciGen revisions. Pooled counts 230, 248 and 52 of 256. Masking minus regeneration +73.42 pp [58.99,87.86] over 23 eligible articles. Recurrence 6 vs 53 of 240. Exact replacement 30/30 after cell normalization.",
+      "pp. 6-7 and 50-53. Six blank human grading sheets distinguished from TabFact labels. Archived hosted sample 180 Flash and 79 Pro, including 27 capped and 23 blank Flash outputs. No transfer conclusion warranted.",
+      "Anonymous metadata, title block, disclosure, archive integrity and 162 evidence hashes passed. Both TMLR criteria met for submission."
+    ],
+    "minor_findings": [
+      "p. 2 Figure 1 is dense and uses verifier abbreviations and informal phrasing.",
+      "p. 5 could specify how numeric cell adornments are removed for exact replacement."
+    ]
+  },
+  "decision_boundary": "Readiness to submit based on the manuscript and artifacts. No assertion of acceptance, human peer review, author eligibility or approval."
+}

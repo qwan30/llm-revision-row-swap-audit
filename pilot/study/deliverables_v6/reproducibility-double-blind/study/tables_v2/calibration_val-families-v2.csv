@@ -1,0 +1,13 @@
+split_role,rung,model_family,claims,correct,misattributed,other_error,ambiguous,omitted,misattribution_rate,misattribution_pct,any_error_pct
+calibration_val,L1_preserve,qwen2.5-7b,192,161,5,0,25,1,0.02604,2.6,16.15
+calibration_val,L1_preserve,llama3.1-8b,192,126,18,3,27,18,0.09375,9.38,34.38
+calibration_val,L1_preserve,mistral-7b,192,77,14,0,91,10,0.07292,7.29,59.9
+calibration_val,L1_preserve,phi4-mini,192,192,0,0,0,0,0.0,0.0,0.0
+calibration_val,L2_lookup_8row,qwen2.5-7b,192,184,8,0,0,0,0.04167,4.17,4.17
+calibration_val,L2_lookup_8row,llama3.1-8b,192,181,9,0,2,0,0.04688,4.69,5.73
+calibration_val,L2_lookup_8row,mistral-7b,192,167,7,0,18,0,0.03646,3.65,13.02
+calibration_val,L2_lookup_8row,phi4-mini,192,150,41,0,1,0,0.21354,21.35,21.88
+calibration_val,L3_correct_16row,qwen2.5-7b,192,89,70,0,31,2,0.36458,36.46,53.65
+calibration_val,L3_correct_16row,llama3.1-8b,192,94,57,0,41,0,0.29688,29.69,51.04
+calibration_val,L3_correct_16row,mistral-7b,192,89,79,0,24,0,0.41146,41.15,53.65
+calibration_val,L3_correct_16row,phi4-mini,192,78,92,1,21,0,0.47917,47.92,59.38

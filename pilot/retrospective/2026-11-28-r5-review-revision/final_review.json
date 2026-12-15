@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-28",
+  "track": "double-blind",
+  "scope": "Manuscript response to the November 28 review. Replay of archived generations.",
+  "pdf_sha256": "db769c1013bcdbb3701c6db317381b197cac957a1ea7dc2b10f39ac64b5598bf",
+  "zip_sha256": "dca0bf99e1ae4ec130c890f99aac7222f1211af8e69178e560985a945398c75a",
+  "analysis_receipt_sha256": "4cff55302a0823c67145fe31ea0a51ca43adcd9fa7298a9f325533570e3123ea",
+  "manuscript_pages": 25,
+  "main_body_pages": 8,
+  "study1_masking_page": 4,
+  "wave1_passage_counts_page": 6,
+  "wave2_table_note_page": 7,
+  "appendix_caption_page": 21,
+  "changes": [
+    "Study 1 condition masking and five-way parser/judge agreement clarified in Methods and Tables 11 and 12.",
+    "Study 3 Wave 1 descriptive passage counts reported alongside prespecified claim endpoint.",
+    "Table 4 documents the joint stale-score offset reversal in 19/30 blocks and the execution wave.",
+    "Wave 2 classifier misattributions distinguish 43 wrong values from two correct values reported under the wrong scope.",
+    "Abstract specifies AI-assisted label provenance. Free-form performance is described as unmeasured."
+  ],
+  "verification": {
+    "freeze_checks_passed": 3,
+    "archive_tests_passed": 95,
+    "archive_tests_skipped": [
+      "archived v1 scoring packet absent",
+      "raw BEIR SciFact corpus absent"
+    ],
+    "analysis_sections_passed": 8,
+    "analysis_receipt_replayed_byte_identically": true,
+    "overleaf_pdf_rebuilt_byte_identically": true,
+    "strict_anonymous_release": "pass"
+  },
+  "evidence_audit": "Fresh-context Codex same-family scoped audit. Recomputed Study 1 diagnostic and all 360 Study 3 scores, and tested the schema counterexample. Provisional given design and gold provenance.",
+  "cross_vendor_review": "Fresh single-turn local Qwen2.5-7B Q4_K_M read selected anonymous final PDF passages and extracted ZIP diagnostics. It mislabeled the Study 3 passage counts as Study 2 in its response. Its commentary is not used as numerical evidence.",
+  "cross_vendor_response_sha256": "5ecab91775bf9a8a4cd54282a9f64a9a00185fe3505352dcd8fa7b097bd0bab9",
+  "independent_human_validation": false,
+  "new_editor_generations": 0
+}

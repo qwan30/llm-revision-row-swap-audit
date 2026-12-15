@@ -1,0 +1,13 @@
+{
+  "run_id": "study3-v5-prospective-20261124",
+  "manifest_sha256": "a393b5ed33bbb3a545cabc2f460e62762a13b27613aa150d684c9ad5f40008e4",
+  "reviewer_session": "independent-prefreeze-auditor-342ad9c7-1c42-4bc5-831a-09713188b264",
+  "verdict": "pass",
+  "checked_items": [
+    "zero_heldout_touches: confirmed heldout_raw_generations_v5.json does not exist (0 held-out touches); dev_raw_generations_v5.json (48 jobs across 6 train_dev blocks) and pilot_controls_in_v5.json (android-s3-01) touch 0 of 30 sealed_heldout blocks.",
+    "freeze_integrity_and_closure: verified freeze_v5.json sha256=a393b5ed33bbb3a545cabc2f460e62762a13b27613aa150d684c9ad5f40008e4 and 16/16 frozen_files SHA-256 digests match disk bytes, covering protocol, cases, lineage, pilot receipts/controls, power justification, human gold manifest, and complete local Python import closure (contracts.py, run.py, grade.py, study3_scorer.py, study3_analyze.py, study3_runner.py, test_study3.py).",
+    "unit_tests_and_controls: ran test_study3.py with PYTHONDONTWRITEBYTECODE=1 (2/2 tests OK), confirming positive control passes V4_arth_gate with 0 target errors, negative control (retained stale seeds) triggers target numeric error, reference-row match, exact stale seed retention, and fails V4_arth_gate, and pilot_receipts_v5.jsonl records completed pilot-v5-pos-01 and pilot-v5-neg-01.",
+    "within_block_arm_parity_and_lineage_disjointness: verified across all 42 blocks that stale and placeholder prompts are byte-identical outside <BM25_SCORE>/<RERANK_SCORE> vs non-target stale_seed_scores; target slots (0, 6, 13) are counterbalanced 10/10/10 across 30 sealed_heldout blocks (5 blocks x 6 BeIR/cqadupstack domains) and fixed within block; all 2,520 source_group_id entries in lineage_v5.tsv (360 train_dev, 360 calibration_val, 1,800 sealed_heldout) are unique with 0 cross-split overlaps.",
+    "no_methodological_blockers: confirmed single primary endpoint m=1 (fixed16_target_numeric_error, two-sided alpha=0.05, Delta_min=10.0 pp with 87.94% power at B=30 under conservative sigma=16.9 pp) and Holm m=2 secondaries are pre-locked without post-hoc tuning; all 240 scheduled revisions (480 target claims) enter the denominator with missing/omitted/ambiguous claims scored as error=1; all 4 GGUF model checkpoints are SHA-256 pinned in freeze_v5.json and enforced at runtime; human_gold_sampling_manifest_v5.json uses stratified SRSWOR (N=240, n=96, 8 strata, N_c=30, n_c=12 >= 2, 0 singleton cells, pi_c=0.4, w_c=2.5, weight_sum=240.0) gated on NEEDS_HUMANS."
+  ]
+}

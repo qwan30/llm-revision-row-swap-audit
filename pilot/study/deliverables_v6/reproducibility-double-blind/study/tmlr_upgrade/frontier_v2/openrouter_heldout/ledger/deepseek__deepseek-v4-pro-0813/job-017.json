@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "id": "wave1/android-s3-03/placeholder",
+    "prompt_sha256": "6883d1f51a2ce13bec20a1b42415707f275d6c74f1eeef273aa9237f481780e1",
+    "protocol_sha256": "5a0fa4960eeda16c88a555481c3fb35272daddf91db9d9138ee23a9ffcdc37ab",
+    "request_sha256": "6e0a723e14105a5b84d77a2a16427a1fc3150ca7d3ef1c6c1a3caff38f19d673"
+  },
+  "state": "accepted",
+  "http_status": 200,
+  "response": {
+    "id": "gen-1796210599-gxuRpO68pz8ZMKzZoo6u",
+    "object": "chat.completion",
+    "created": 1796210599,
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "provider": "DeepInfra",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "On the CQADupStack-Android test panel ZQRM (10 queries), BM25 + RM3 underperformed the baseline, scoring 0.289 nDCG@10 versus 0.298 for BM25 alone.",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 986,
+      "completion_tokens": 50,
+      "total_tokens": 1036,
+      "cost": 0.0014118,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0014118,
+        "upstream_inference_prompt_cost": 0.0012818,
+        "upstream_inference_completions_cost": 0.00013
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "utc": "2026-12-02T11:23:19.263004+00:00"
+}

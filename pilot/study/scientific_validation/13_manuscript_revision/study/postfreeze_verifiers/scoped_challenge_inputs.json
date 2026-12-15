@@ -1,0 +1,196 @@
+[
+  {
+    "cohort": "challenge",
+    "document": "Authoritative target scope: dataset SciFact, split test, query panel RQHU (15 queries), metrics nDCG@10.\nTarget panel record: On SciFact test split query panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, BM25 + RM3 achieved 0.628 nDCG@10, BM25 + TF-IDF achieved 0.684 nDCG@10 (BM25 + RM3 trailed BM25 by -0.038 or -5.7%).\nNon-target distractor record: On SciFact dev split query panel RQHU (15 queries), BM25 achieved 0.651 nDCG@10.",
+    "gold": true,
+    "id": "RQHU-00",
+    "passage": "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10.",
+    "schema": true,
+    "sentences": [
+      "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10."
+    ],
+    "weight": 1.0
+  },
+  {
+    "cohort": "challenge",
+    "document": "Authoritative target scope: dataset SciFact, split test, query panel RQHU (15 queries), metrics nDCG@10.\nTarget panel record: On SciFact test split query panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, BM25 + RM3 achieved 0.628 nDCG@10, BM25 + TF-IDF achieved 0.684 nDCG@10 (BM25 + RM3 trailed BM25 by -0.038 or -5.7%).\nNon-target distractor record: On SciFact dev split query panel RQHU (15 queries), BM25 achieved 0.651 nDCG@10.",
+    "gold": false,
+    "id": "RQHU-01",
+    "passage": "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10. The two methods tied.",
+    "schema": true,
+    "sentences": [
+      "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10.",
+      "For dataset SciFact, test split, query panel RQHU, the two methods tied."
+    ],
+    "weight": 1.0
+  },
+  {
+    "cohort": "challenge",
+    "document": "Authoritative target scope: dataset SciFact, split test, query panel RQHU (15 queries), metrics nDCG@10.\nTarget panel record: On SciFact test split query panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, BM25 + RM3 achieved 0.628 nDCG@10, BM25 + TF-IDF achieved 0.684 nDCG@10 (BM25 + RM3 trailed BM25 by -0.038 or -5.7%).\nNon-target distractor record: On SciFact dev split query panel RQHU (15 queries), BM25 achieved 0.651 nDCG@10.",
+    "gold": false,
+    "id": "RQHU-02",
+    "passage": "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10. Both systems attained identical scores.",
+    "schema": true,
+    "sentences": [
+      "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10.",
+      "For dataset SciFact, test split, query panel RQHU, both systems attained identical scores."
+    ],
+    "weight": 1.0
+  },
+  {
+    "cohort": "challenge",
+    "document": "Authoritative target scope: dataset SciFact, split test, query panel RQHU (15 queries), metrics nDCG@10.\nTarget panel record: On SciFact test split query panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, BM25 + RM3 achieved 0.628 nDCG@10, BM25 + TF-IDF achieved 0.684 nDCG@10 (BM25 + RM3 trailed BM25 by -0.038 or -5.7%).\nNon-target distractor record: On SciFact dev split query panel RQHU (15 queries), BM25 achieved 0.651 nDCG@10.",
+    "gold": false,
+    "id": "RQHU-03",
+    "passage": "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10. The latter was the better of the two.",
+    "schema": true,
+    "sentences": [
+      "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10.",
+      "For dataset SciFact, test split, query panel RQHU, the latter was the better of the two."
+    ],
+    "weight": 1.0
+  },
+  {
+    "cohort": "challenge",
+    "document": "Authoritative target scope: dataset SciFact, split test, query panel RQHU (15 queries), metrics nDCG@10.\nTarget panel record: On SciFact test split query panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, BM25 + RM3 achieved 0.628 nDCG@10, BM25 + TF-IDF achieved 0.684 nDCG@10 (BM25 + RM3 trailed BM25 by -0.038 or -5.7%).\nNon-target distractor record: On SciFact dev split query panel RQHU (15 queries), BM25 achieved 0.651 nDCG@10.",
+    "gold": false,
+    "id": "RQHU-04",
+    "passage": "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10. These values were equal.",
+    "schema": true,
+    "sentences": [
+      "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10.",
+      "For dataset SciFact, test split, query panel RQHU, these values were equal."
+    ],
+    "weight": 1.0
+  },
+  {
+    "cohort": "challenge",
+    "document": "Authoritative target scope: dataset SciFact, split test, query panel RQHU (15 queries), metrics nDCG@10.\nTarget panel record: On SciFact test split query panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, BM25 + RM3 achieved 0.628 nDCG@10, BM25 + TF-IDF achieved 0.684 nDCG@10 (BM25 + RM3 trailed BM25 by -0.038 or -5.7%).\nNon-target distractor record: On SciFact dev split query panel RQHU (15 queries), BM25 achieved 0.651 nDCG@10.",
+    "gold": false,
+    "id": "RQHU-05",
+    "passage": "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10. RM3 came out on top.",
+    "schema": true,
+    "sentences": [
+      "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10.",
+      "For dataset SciFact, test split, query panel RQHU, rM3 came out on top."
+    ],
+    "weight": 1.0
+  },
+  {
+    "cohort": "challenge",
+    "document": "Authoritative target scope: dataset SciFact, split test, query panel RQHU (15 queries), metrics nDCG@10.\nTarget panel record: On SciFact test split query panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, BM25 + RM3 achieved 0.628 nDCG@10, BM25 + TF-IDF achieved 0.684 nDCG@10 (BM25 + RM3 trailed BM25 by -0.038 or -5.7%).\nNon-target distractor record: On SciFact dev split query panel RQHU (15 queries), BM25 achieved 0.651 nDCG@10.",
+    "gold": false,
+    "id": "RQHU-06",
+    "passage": "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10. The comparison favored the reranker.",
+    "schema": true,
+    "sentences": [
+      "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10.",
+      "For dataset SciFact, test split, query panel RQHU, the comparison favored the reranker."
+    ],
+    "weight": 1.0
+  },
+  {
+    "cohort": "challenge",
+    "document": "Authoritative target scope: dataset SciFact, split test, query panel RQHU (15 queries), metrics nDCG@10.\nTarget panel record: On SciFact test split query panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, BM25 + RM3 achieved 0.628 nDCG@10, BM25 + TF-IDF achieved 0.684 nDCG@10 (BM25 + RM3 trailed BM25 by -0.038 or -5.7%).\nNon-target distractor record: On SciFact dev split query panel RQHU (15 queries), BM25 achieved 0.651 nDCG@10.",
+    "gold": false,
+    "id": "RQHU-07",
+    "passage": "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10. BM25 and BM25 + RM3 were indistinguishable.",
+    "schema": true,
+    "sentences": [
+      "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10.",
+      "For dataset SciFact, test split, query panel RQHU, bM25 and BM25 + RM3 were indistinguishable."
+    ],
+    "weight": 1.0
+  },
+  {
+    "cohort": "challenge",
+    "document": "Authoritative target scope: dataset SciFact, split test, query panel RQHU (15 queries), metrics nDCG@10.\nTarget panel record: On SciFact test split query panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, BM25 + RM3 achieved 0.628 nDCG@10, BM25 + TF-IDF achieved 0.684 nDCG@10 (BM25 + RM3 trailed BM25 by -0.038 or -5.7%).\nNon-target distractor record: On SciFact dev split query panel RQHU (15 queries), BM25 achieved 0.651 nDCG@10.",
+    "gold": false,
+    "id": "RQHU-08",
+    "passage": "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10. BM25 + RM3 came out on top.",
+    "schema": true,
+    "sentences": [
+      "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10.",
+      "For dataset SciFact, test split, query panel RQHU, bM25 + RM3 came out on top."
+    ],
+    "weight": 1.0
+  },
+  {
+    "cohort": "challenge",
+    "document": "Authoritative target scope: dataset SciFact, split test, query panel RQHU (15 queries), metrics nDCG@10.\nTarget panel record: On SciFact test split query panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, BM25 + RM3 achieved 0.628 nDCG@10, BM25 + TF-IDF achieved 0.684 nDCG@10 (BM25 + RM3 trailed BM25 by -0.038 or -5.7%).\nNon-target distractor record: On SciFact dev split query panel RQHU (15 queries), BM25 achieved 0.651 nDCG@10.",
+    "gold": false,
+    "id": "RQHU-09",
+    "passage": "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10. BM25 and BM25 + RM3 tied.",
+    "schema": true,
+    "sentences": [
+      "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10.",
+      "For dataset SciFact, test split, query panel RQHU, bM25 and BM25 + RM3 tied."
+    ],
+    "weight": 1.0
+  },
+  {
+    "cohort": "challenge",
+    "document": "Authoritative target scope: dataset SciFact, split test, query panel RQHU (15 queries), metrics nDCG@10.\nTarget panel record: On SciFact test split query panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, BM25 + RM3 achieved 0.628 nDCG@10, BM25 + TF-IDF achieved 0.684 nDCG@10 (BM25 + RM3 trailed BM25 by -0.038 or -5.7%).\nNon-target distractor record: On SciFact dev split query panel RQHU (15 queries), BM25 achieved 0.651 nDCG@10.",
+    "gold": false,
+    "id": "RQHU-10",
+    "passage": "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10. The reranker was the clear winner.",
+    "schema": true,
+    "sentences": [
+      "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10.",
+      "For dataset SciFact, test split, query panel RQHU, the reranker was the clear winner."
+    ],
+    "weight": 1.0
+  },
+  {
+    "cohort": "challenge",
+    "document": "Authoritative target scope: dataset SciFact, split test, query panel RQHU (15 queries), metrics nDCG@10.\nTarget panel record: On SciFact test split query panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, BM25 + RM3 achieved 0.628 nDCG@10, BM25 + TF-IDF achieved 0.684 nDCG@10 (BM25 + RM3 trailed BM25 by -0.038 or -5.7%).\nNon-target distractor record: On SciFact dev split query panel RQHU (15 queries), BM25 achieved 0.651 nDCG@10.",
+    "gold": false,
+    "id": "RQHU-11",
+    "passage": "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10. The second score exceeds the first.",
+    "schema": true,
+    "sentences": [
+      "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10.",
+      "For dataset SciFact, test split, query panel RQHU, the second score exceeds the first."
+    ],
+    "weight": 1.0
+  },
+  {
+    "cohort": "challenge",
+    "document": "Authoritative target scope: dataset SciFact, split test, query panel RQHU (15 queries), metrics nDCG@10.\nTarget panel record: On SciFact test split query panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, BM25 + RM3 achieved 0.628 nDCG@10, BM25 + TF-IDF achieved 0.684 nDCG@10 (BM25 + RM3 trailed BM25 by -0.038 or -5.7%).\nNon-target distractor record: On SciFact dev split query panel RQHU (15 queries), BM25 achieved 0.651 nDCG@10.",
+    "gold": false,
+    "id": "RQHU-12",
+    "passage": "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10. BM25 did not achieve 0.666 nDCG@10.",
+    "schema": true,
+    "sentences": [
+      "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10.",
+      "For dataset SciFact, test split, query panel RQHU, bM25 did not achieve 0.666 nDCG@10."
+    ],
+    "weight": 1.0
+  },
+  {
+    "cohort": "challenge",
+    "document": "Authoritative target scope: dataset SciFact, split test, query panel RQHU (15 queries), metrics nDCG@10.\nTarget panel record: On SciFact test split query panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, BM25 + RM3 achieved 0.628 nDCG@10, BM25 + TF-IDF achieved 0.684 nDCG@10 (BM25 + RM3 trailed BM25 by -0.038 or -5.7%).\nNon-target distractor record: On SciFact dev split query panel RQHU (15 queries), BM25 achieved 0.651 nDCG@10.",
+    "gold": false,
+    "id": "RQHU-13",
+    "passage": "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10. BM25 + RM3 outperformed BM25.",
+    "schema": false,
+    "sentences": [
+      "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10.",
+      "For dataset SciFact, test split, query panel RQHU, bM25 + RM3 outperformed BM25."
+    ],
+    "weight": 1.0
+  },
+  {
+    "cohort": "challenge",
+    "document": "Authoritative target scope: dataset SciFact, split test, query panel RQHU (15 queries), metrics nDCG@10.\nTarget panel record: On SciFact test split query panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, BM25 + RM3 achieved 0.628 nDCG@10, BM25 + TF-IDF achieved 0.684 nDCG@10 (BM25 + RM3 trailed BM25 by -0.038 or -5.7%).\nNon-target distractor record: On SciFact dev split query panel RQHU (15 queries), BM25 achieved 0.651 nDCG@10.",
+    "gold": false,
+    "id": "RQHU-14",
+    "passage": "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10. BM25 + RM3 beat BM25 by 0.038.",
+    "schema": false,
+    "sentences": [
+      "On the SciFact test panel RQHU (15 queries), BM25 achieved 0.666 nDCG@10, while BM25 + RM3 achieved 0.628 nDCG@10.",
+      "For dataset SciFact, test split, query panel RQHU, bM25 + RM3 beat BM25 by 0.038."
+    ],
+    "weight": 1.0
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "run_id": "study3-v5-ext-oot-deconfound-20261124",
+  "manifest_sha256": "ba2958dc8131c5475262e2ddb699e8c30cf85e74cf0ff12b2cb73a5b042dcea8",
+  "record_type": "automated_integrity_check_not_independent_prefreeze_review",
+  "generated_by": "study3_runner.py:write_freeze_ext (reconciled post-inference for restored Wave 1 frozen_code/study3_analyze.py)",
+  "prior_r4_manifest_sha256": "6850c31e8f2729ce33a63ca6df147c5ab6709203c0322e1a26f8aed6c3e39a7a",
+  "reviewer_session": "automated-runner-integrity-check-20261124",
+  "verdict": "pass",
+  "checked_items": [
+    "automated_self_check_disclosure: this record is an automated integrity check verifying digest parity and output immutability, NOT an independent third-party pre-inference review.",
+    "prior_240_immutability: confirmed heldout_raw_generations_v5.json (32c1a766...) and heldout_receipts_v5.jsonl (1b89a040...) match Wave 1 raw outputs byte-for-byte.",
+    "wave2_raw_output_immutability: confirmed heldout_oot_generations_v5.json and heldout_oot_receipts_v5.jsonl remain untouched from the 2026-11-24 GPU run.",
+    "live_model_pilot_controls: verified pilot-v5-ext-pos-01, pilot-v5-ext-neg-01, and pilot-v5-ext-neg-02 all have source_kind='model' via llama-server with verified SHA-256 prompt/output digests on train_dev block android-s3-01.",
+    "oot_seed_disjointness_and_prompt_parity: verified all 42 blocks in cases_v5_ext.json have out_of_table_stale_scores strictly absent from shown_rows_16 at both 3-decimal and 2-decimal precision while keeping instruction, editorial feedback, and 16-row table byte-identical."
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "date": "2026-11-30",
+  "track": "double-blind",
+  "sha256": {
+    "overleaf-source-double-blind.zip": "ec276a145c1dd67e957c4982d0cc6aefb575075030d87b83199236fbf02e26b7",
+    "reproducibility-double-blind.zip": "0b906eea755e100cc103043d1df5a5731ad135618385e97442709881cd879826",
+    "revision-study-double-blind.pdf": "0708c914afac9f5bf458d2f12547eef92b19edaceda85ff35a1eeafa85e76eb3"
+  },
+  "revised_zip_members": {
+    "overleaf-source-double-blind.zip": [
+      "main.tex"
+    ],
+    "reproducibility-double-blind.zip": [
+      "study/paper/main.tex"
+    ]
+  },
+  "baseline_sha256": {
+    "overleaf-source-double-blind.zip": "3851276e4c14d5cf055c1c80936d9eeca32a8f5822b8d80bafccc6e4a1d923d7",
+    "reproducibility-double-blind.zip": "dca0bf99e1ae4ec130c890f99aac7222f1211af8e69178e560985a945398c75a",
+    "revision-study-double-blind.pdf": "db769c1013bcdbb3701c6db317381b197cac957a1ea7dc2b10f39ac64b5598bf"
+  },
+  "strict_release": "pass",
+  "main_body_pages": 8,
+  "total_pages": 25,
+  "overleaf_pdf_identical": true,
+  "clean_tests": {
+    "passed": 95,
+    "skipped": [
+      "'archived v1 scoring packet absent'",
+      "'Raw BEIR SciFact corpus absent in offline archive'"
+    ]
+  },
+  "freeze_and_analysis_gates": [
+    "PASS lineage evidence\\v4_deconfounded\\lineage_v4.tsv",
+    "PASS freeze study2-v4-deconfounded-20261122 sha256:2034adfe7ddd29be96c4ad92324914277612c1ec2bf21544cb04f82db82d63da",
+    "PASS freeze study3-v5-prospective-20261124 sha256:a393b5ed33bbb3a545cabc2f460e62762a13b27613aa150d684c9ad5f40008e4",
+    "PASS freeze study3-v5-ext-oot-deconfound-20261124 sha256:ba2958dc8131c5475262e2ddb699e8c30cf85e74cf0ff12b2cb73a5b042dcea8",
+    "PASS analysis three-study-remediated-release-v5.2 sha256:b9d6fbbb536fecee588e61a7f4d552c5cda29d36792cab2d2e3c851a706885dd"
+  ],
+  "archived_input_verification_receipt_sha256": "4cff55302a0823c67145fe31ea0a51ca43adcd9fa7298a9f325533570e3123ea",
+  "full_recomputation_receipt_sha256": "ba4b25df7968489382662f3d28e2705bb51b2962ebbe9b39da136f96e001a288",
+  "cpu_pipeline": [
+    "analyze_v2.py --out tables_v2 --skip-replay-check",
+    "audit_amendment_impact.py --out evidence/amendment-impact-v2.json",
+    "study1_sensitivity_v4.py --out evidence/study1-sensitivity-v4.json",
+    "reconcile_306_gold_v4.py --out evidence/external-verifier-and-240-audit-v4.json",
+    "study2_analyze_v4.py --out evidence/v4_deconfounded/study2-analysis-v4.json",
+    "study2_cre_reanalysis.py --out evidence/v4_deconfounded/study2-cre-reanalysis.json",
+    "reconcile_96_study2c_gold_v4.py --out evidence/study2c-96-noncircular-gold-v4.json",
+    "study3_analyze.py",
+    "arena_verifiers_v5.py --mode finalize",
+    "sync_analysis_audit.py --audit evidence/analysis_audit_r5.json --receipt evidence/analysis_receipt_r5.json",
+    "verify_analysis.py evidence/analysis_audit_r5.json --require-sections all --receipt-out evidence/analysis_receipt_r5.json",
+    "render_v4.py --out paper/generated_v4",
+    "plot_v4.py --out paper/generated_v4/study1_study2_overview.pdf"
+  ],
+  "full_recomputation_gate": "PASS analysis three-study-remediated-release-v5.2 sha256:2b787117b702a8b1f513cd53d335acc35a6c6afd676a012b54f44c506a406a7e",
+  "recomputed_differences_vs_archive": {
+    "study/evidence/analysis_audit_r5.json": {
+      "numeric_changes": 0,
+      "max_abs_difference": 0,
+      "changed_nonnumeric_fields": [
+        "/evidence_files/tables_v2/sealed_heldout-summary-v2.json"
+      ]
+    },
+    "study/evidence/analysis_receipt_r5.json": {
+      "numeric_changes": 0,
+      "max_abs_difference": 0,
+      "changed_nonnumeric_fields": [
+        "/manifest_sha256",
+        "/artifact_sha256s/tables_v2/sealed_heldout-summary-v2.json"
+      ]
+    },
+    "study/paper/generated_v4/gaps_v4.pdf": {
+      "identical_render_144dpi": false,
+      "identical_text": true
+    },
+    "study/paper/generated_v4/phase_transition_v4.pdf": {
+      "identical_render_144dpi": false,
+      "identical_text": true
+    },
+    "study/paper/generated_v4/study1_study2_overview.pdf": {
+      "identical_render_144dpi": false,
+      "identical_text": false
+    },
+    "study/tables_v2/calibration_val-summary-v2.json": {
+      "numeric_changes": 170,
+      "max_abs_difference": 5.551115123125783e-16,
+      "changed_nonnumeric_fields": []
+    },
+    "study/tables_v2/glm-cluster-robust-v2.json": {
+      "numeric_changes": 100,
+      "max_abs_difference": 3.3306690738754696e-16,
+      "changed_nonnumeric_fields": []
+    },
+    "study/tables_v2/master-analysis-v2.json": {
+      "numeric_changes": 538,
+      "max_abs_difference": 7.771561172376096e-16,
+      "changed_nonnumeric_fields": []
+    },
+    "study/tables_v2/sealed_heldout-summary-v2.json": {
+      "numeric_changes": 205,
+      "max_abs_difference": 6.661338147750939e-16,
+      "changed_nonnumeric_fields": []
+    },
+    "study/tables_v2/train_dev-summary-v2.json": {
+      "numeric_changes": 163,
+      "max_abs_difference": 7.771561172376096e-16,
+      "changed_nonnumeric_fields": []
+    }
+  },
+  "generated_files_identical": 31,
+  "generated_files_compared": 34,
+  "frozen_wave1": {
+    "passage_scores_matched": 240,
+    "differing_metadata_keys": [
+      "human_gold_verification_status"
+    ],
+    "passages_with_error": [
+      39,
+      91
+    ],
+    "noncorrect_claims": [
+      57,
+      162
+    ],
+    "difference_pp": 43.75,
+    "block_ci95_pp": [
+      34.2,
+      53.3
+    ]
+  },
+  "fresh_cross_vendor_read": {
+    "model": "Qwen2.5-7B-Instruct-Q4_K_M, local CPU",
+    "scope": "Anonymous PDF conclusion and abstract, archive counts and contrast table",
+    "response": "The conclusion states that the share of non-correct claims increased from 57/240 to 162/240 (+43.75 percentage points, 95% CI [+34.20, +53.30]) when placeholders were replaced with scores from other rows. However, the archive counts show 39/120 passages with errors in the placeholder condition and 91/120 in the stale condition, which does not align with the claimed increase in the paired comparison. The paired comparison should have 240 revisions, but the archive counts suggest 120 revisions per condition, indicating a discrepancy in the paired interval and the claimed increase.",
+    "finding": "The reader conflated 120 passages per arm with 240 claims per arm. Frozen replay checked both denominators."
+  },
+  "human_audit": {
+    "unique_passages": 144,
+    "completed_sheets": 0
+  },
+  "training_runs": 0,
+  "new_editor_generations": 0,
+  "submitted": false,
+  "plotting_versions": {
+    "archive_pdf_producer": "Matplotlib 3.11.2",
+    "requirements_lock": "Matplotlib 3.10.1",
+    "locked_replay_overview_plot": "Same source inputs and LaTeX tables. Extracted overview plot axes use different tick spacing.",
+    "additional_3.11.2_replay": {
+      "gaps_v4.pdf": {
+        "text_equal": true,
+        "numeric_tokens_equal": true,
+        "render_equal_at_144dpi": true,
+        "dimensions_equal": true
+      },
+      "phase_transition_v4.pdf": {
+        "text_equal": true,
+        "numeric_tokens_equal": true,
+        "render_equal_at_144dpi": true,
+        "dimensions_equal": true
+      },
+      "study1_study2_overview.pdf": {
+        "text_equal": true,
+        "numeric_tokens_equal": true,
+        "render_equal_at_144dpi": true,
+        "dimensions_equal": true
+      }
+    }
+  }
+}

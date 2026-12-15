@@ -1,0 +1,78 @@
+{
+  "n_prompts_per_model": 180,
+  "total_prompt_utf8_bytes": 315629,
+  "token_source": "empirical_phi4_q8_llama_tokenizer",
+  "by_study": {
+    "wave1": {
+      "prompts": 60,
+      "utf8_bytes": 143870,
+      "est_input_tokens": 56860,
+      "est_output_tokens": 2897,
+      "max_output_tokens_cap": 9600
+    },
+    "study3c": {
+      "prompts": 60,
+      "utf8_bytes": 89940,
+      "est_input_tokens": 32972,
+      "est_output_tokens": 2894,
+      "max_output_tokens_cap": 9600
+    },
+    "scigen": {
+      "prompts": 60,
+      "utf8_bytes": 81819,
+      "est_input_tokens": 26656,
+      "est_output_tokens": 4588,
+      "max_output_tokens_cap": 12000
+    }
+  },
+  "hosted_estimates": {
+    "deepseek-chat": {
+      "vendor": "deepseek",
+      "model": "deepseek-chat",
+      "prompts": 180,
+      "est_input_tokens": 116488,
+      "est_output_tokens_expected": 10379,
+      "est_output_tokens_upper": 31200,
+      "price_in_per_1m_usd": 0.28,
+      "price_out_per_1m_usd": 0.42,
+      "estimated_cost_usd": 0.037,
+      "upper_bound_cost_usd": 0.0506
+    },
+    "deepseek-v4-pro": {
+      "vendor": "deepseek",
+      "model": "deepseek-v4-pro",
+      "prompts": 180,
+      "est_input_tokens": 116488,
+      "est_output_tokens_expected": 91379,
+      "est_output_tokens_upper": 193200,
+      "price_in_per_1m_usd": 0.55,
+      "price_out_per_1m_usd": 2.19,
+      "estimated_cost_usd": 0.2642,
+      "upper_bound_cost_usd": 0.4968
+    },
+    "gemini-3-flash-preview": {
+      "vendor": "gemini",
+      "model": "gemini-3-flash-preview",
+      "prompts": 180,
+      "est_input_tokens": 116488,
+      "est_output_tokens_expected": 91379,
+      "est_output_tokens_upper": 193200,
+      "price_in_per_1m_usd": 0.3,
+      "price_out_per_1m_usd": 2.5,
+      "estimated_cost_usd": 0.2634,
+      "upper_bound_cost_usd": 0.5232
+    },
+    "gemini-3.1-flash-lite": {
+      "vendor": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "prompts": 180,
+      "est_input_tokens": 116488,
+      "est_output_tokens_expected": 10379,
+      "est_output_tokens_upper": 31200,
+      "price_in_per_1m_usd": 0.1,
+      "price_out_per_1m_usd": 0.4,
+      "estimated_cost_usd": 0.0158,
+      "upper_bound_cost_usd": 0.0259
+    }
+  }
+}

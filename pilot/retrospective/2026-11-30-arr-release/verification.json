@@ -1,0 +1,72 @@
+{
+  "artifacts_sha256": {
+    "revision-study-double-blind.pdf": "921f65c1bcae30b52987405a16908f7b034bc7df0eda9e8dcb2d3e9b09570d0e",
+    "revision-study.pdf": "2ee3d5ff57adacca3fa32aa26cfa99f980981f29f51d787fa6ec80b689216f7c",
+    "reproducibility-double-blind.zip": "9fe9cd7befcbccd22b1f308ef2a1ae7e69ed318ea0f543f93eccdd01cf1e94bb",
+    "reproducibility.zip": "7f104cc64110e8993c59e9a9d71caeb60f4a45f88fcb4337603a6df7dfac42cb",
+    "overleaf-source-double-blind.zip": "dad121291d105d88b6cce0d87076895e2cbcc2b72ec024a74a99456aa34cce18",
+    "overleaf-source.zip": "30e6785b4a535b20548227b9cf11e2b5e33da068b7972c3b66d730d6c758e431"
+  },
+  "release_manifests_sha256": {
+    "release_manifest_double_blind.json": "8d47c315a709899c094cec9cb7ee8873647443c5568a2b2aaf7cb826d0eccb2e",
+    "release_manifest_preprint.json": "bf74ce4ad303f2013231d905ecef00e2ff208278af0f4d0c0e643e1c745e29ca"
+  },
+  "release_checks": {
+    "blind": "PASS release release_manifest_double_blind.json",
+    "preprint": "PASS release release_manifest_preprint.json"
+  },
+  "tag": "arr-2027-01-rc1",
+  "commit": "3c7615cdef6de13e3e76841f140681ed5a9394fc",
+  "clean_archive_verification": {
+    "overleaf_pdf_sha256": {
+      "double-blind": "921f65c1bcae30b52987405a16908f7b034bc7df0eda9e8dcb2d3e9b09570d0e",
+      "preprint": "2ee3d5ff57adacca3fa32aa26cfa99f980981f29f51d787fa6ec80b689216f7c"
+    },
+    "repro_sha256": "9fe9cd7befcbccd22b1f308ef2a1ae7e69ed318ea0f543f93eccdd01cf1e94bb",
+    "replay_commands": [
+      "postfreeze_verifiers/bespoke.py prepare",
+      "postfreeze_verifiers/replay.py",
+      "postfreeze_verifiers/verify.py",
+      "ai_replication/test_reconciliation.py",
+      "ai_replication/replay.py",
+      "study3b/test_capture.py",
+      "verify_freeze.py study3b/freeze.json study3b/review.json",
+      "study3b/experiment.py check",
+      "study3b/experiment.py analyze"
+    ],
+    "summaries_byte_identical": true
+  },
+  "core_cpu_replay": {
+    "tex_matches": 31,
+    "tex_differences": [],
+    "figure_matches_144dpi": {
+      "gaps_v4.pdf": true,
+      "phase_transition_v4.pdf": true,
+      "study1_study2_overview.pdf": true
+    },
+    "recomputed_Study1_max_abs_differences": {
+      "calibration_val-summary-v2.json": 5.551115123125783e-16,
+      "glm-cluster-robust-v2.json": 3.3306690738754696e-16,
+      "master-analysis-v2.json": 7.771561172376096e-16,
+      "sealed_heldout-summary-v2.json": 6.661338147750939e-16,
+      "train_dev-summary-v2.json": 7.771561172376096e-16
+    },
+    "tests": [
+      "Ran 97 tests in 33.940s",
+      "",
+      "OK (skipped=2)"
+    ]
+  },
+  "workspace_tests": [
+    "Ran 97 tests in 37.185s",
+    "",
+    "OK"
+  ],
+  "review_receipts_sha256": {
+    "reader-verdict.json": "4a2250eb5eaa6dfb568d58de0dd7022a94b718db021a7172ac34058b49414998",
+    "cross-family-read.json": "133099f01e853f46fbb3d710428b3615658dac8e948e1f783b154171320f8735"
+  },
+  "human_annotations": 0,
+  "paid_scale_check_run": false,
+  "submitted": false
+}

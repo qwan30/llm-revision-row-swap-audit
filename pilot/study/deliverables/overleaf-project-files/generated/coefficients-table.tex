@@ -1,0 +1,18 @@
+\begin{tabular}{llrr}
+\toprule
+Feature & Operational Definition & Train SD & V5 Weight ($\beta_j$)\\
+\midrule
+\texttt{dataset\_agreement} & Exact dataset match between claim and candidate row & 0.3455 & $+11.7245$\\
+\texttt{split\_agreement} & Exact split match (test vs.\ dev) & 0.3535 & $+11.7922$\\
+\texttt{panel\_agreement} & Claim panel matches candidate row panel & 0.3797 & $+12.0325$\\
+\texttt{method\_agreement} & Claim method matches candidate row method & 0.2945 & $+12.0496$\\
+\texttt{metric\_agreement} & Exact metric match (nDCG@10 vs.\ MRR@10) & 0.3455 & $+11.7245$\\
+\texttt{target\_scope\_anchor} & Candidate row matches full authoritative target scope (dataset, test, panel, metric, allowed method) & 0.3817 & $+12.7879$\\
+\texttt{row\_token\_coverage} & Symmetric row-token recall in claim (length-invariant) & 0.1972 & $+4.3120$\\
+\texttt{scaled\_absolute\_distance} & Scaled numeric gap $\min(1, |v_{\text{claim}} - v_{\text{row}}| / 0.1)$ & 0.3420 & $-6.5927$\\
+\texttt{number\_agreement} & Exact decimal equality between normalized claim and row score ($v_{\text{claim}} = v_{\text{row}}$) & 0.4275 & $+11.7701$\\
+\texttt{precision\_agreement} & Claim decimal places $p_{\text{claim}} \ge p_{\text{row}}$ (at least 3 decimals) & 0.2542 & $+10.4337$\\
+\midrule
+Intercept $\beta_0$ / Cutoff $\tau^*$ & Rank 10/10, L2 $C=20$, 6-fold CV margin $0.9507$, cutoff $\tau^* = 0.4616$ & -- & $-92.0815$\\
+\bottomrule
+\end{tabular}

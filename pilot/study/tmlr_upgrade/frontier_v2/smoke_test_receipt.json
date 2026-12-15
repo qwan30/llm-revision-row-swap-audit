@@ -1,0 +1,103 @@
+{
+  "utc": "2026-12-01T05:25:42.252810+00:00",
+  "smoke_prompt": "Reply with exactly: OK 0.434",
+  "deepseek": {
+    "deepseek-chat": {
+      "status": "ok",
+      "http_status": 200,
+      "endpoint": "https://api.deepseek.com/chat/completions",
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "content": "OK 0.434",
+      "has_reasoning_content": false,
+      "usage": {
+        "prompt_tokens": 13,
+        "completion_tokens": 5,
+        "total_tokens": 18,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 13
+      },
+      "latency_s": 0.437
+    },
+    "deepseek-v4-pro": {
+      "status": "ok",
+      "http_status": 200,
+      "endpoint": "https://api.deepseek.com/chat/completions",
+      "returned_model": "deepseek-v4-pro",
+      "system_fingerprint": "d400d062347a13495558bb956f2a0a0c",
+      "content": "OK 0.434",
+      "has_reasoning_content": true,
+      "usage": {
+        "prompt_tokens": 92,
+        "completion_tokens": 34,
+        "total_tokens": 126,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 28
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 92
+      },
+      "latency_s": 1.157
+    }
+  },
+  "gemini": {
+    "key_format": "vertex_express_AQ",
+    "probes": [
+      {
+        "status": "ok",
+        "http_status": 200,
+        "endpoint_kind": "generativelanguage_v1beta_header",
+        "endpoint_url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+        "requested_model": "gemini-3-flash-preview",
+        "returned_model_version": "gemini-3-flash-preview",
+        "response_id": "WVoOa9eLHIrY9tMPp_Dy2QI",
+        "content": "OK 0.434",
+        "finish_reason": "STOP",
+        "usage": {
+          "promptTokenCount": 12,
+          "candidatesTokenCount": 7,
+          "totalTokenCount": 64,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 12
+            }
+          ],
+          "thoughtsTokenCount": 45,
+          "serviceTier": "standard"
+        },
+        "latency_s": 1.39
+      },
+      {
+        "status": "ok",
+        "http_status": 200,
+        "endpoint_kind": "generativelanguage_v1beta_header",
+        "endpoint_url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+        "requested_model": "gemini-3.1-flash-lite",
+        "returned_model_version": "gemini-3.1-flash-lite",
+        "response_id": "WloOa-rmMdbf1e8P6sa7iAs",
+        "content": "OK 0.434",
+        "finish_reason": "STOP",
+        "usage": {
+          "promptTokenCount": 12,
+          "candidatesTokenCount": 7,
+          "totalTokenCount": 19,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 12
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "latency_s": 3.578
+      }
+    ]
+  }
+}

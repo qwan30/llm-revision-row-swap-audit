@@ -1,0 +1,228 @@
+{
+  "controls": [
+    {
+      "run_binding": "dev/6073c5d50fa085f99e6d33edd1665ccc5bdd68856ff050d693fc9976b9dfef55",
+      "job_key": "positive_control",
+      "model_family": "phi4-mini",
+      "model_id": "microsoft/Phi-4-mini-instruct",
+      "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+      "server_alias": "phi4-mini-11fa736c7d2444b9b50cae04b50c7417",
+      "encoding": "UTF-8",
+      "decoding": {
+        "temperature": 0.0,
+        "top_k": 1,
+        "top_p": 1.0,
+        "repeat_penalty": 1.0,
+        "seed": 42,
+        "max_tokens": 200,
+        "cache_prompt": false
+      },
+      "attempts": 1,
+      "prompt_sha256": "47ef8cf2ff3e5ae37512699fa840cb690c7aad3b39c305ef732a9e4a0416a9f8",
+      "request_sha256": "88635ce64e01b122b58f59f174ddd282ce539f9704069d49e4983bc9dd4449d2",
+      "revision": "A classification model is trained to predict the primary diagnosis given the content of the cancer pathology report. We can observe that the XGBoost classifier outperformed all other models for both the micro F-score metric, with a score of 0.92, and the macro F-score metric, with a score of 0.31.",
+      "revision_sha256": "e52e540f453f48edc77289f66c1283bd6da848b4dad96d88075587c633c8abd0",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "A classification model is trained to predict the primary diagnosis given the content of the cancer pathology report. We can observe that the XGBoost classifier outperformed all other models for both the micro F-score metric, with a score of 0.92, and the macro F-score metric, with a score of 0.31."
+            }
+          }
+        ],
+        "created": 1796102724,
+        "model": "phi4-mini-11fa736c7d2444b9b50cae04b50c7417",
+        "system_fingerprint": "b12602-418fe97b5",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 67,
+          "prompt_tokens": 81,
+          "total_tokens": 148,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-soG0PFRcLVxhuE8qy4BdFkujmjgYkP0r",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 81,
+          "prompt_ms": 29348.639,
+          "prompt_per_token_ms": 362.32887654320984,
+          "prompt_per_second": 2.759923552161993,
+          "predicted_n": 67,
+          "predicted_ms": 1956.886,
+          "predicted_per_token_ms": 29.64978787878788,
+          "predicted_per_second": 33.727054105349005
+        }
+      },
+      "response_sha256": "38e4aeb2e04abdd766f4a8466ded92be1af47055ae4459b6f219d9bbc6dfc1cb"
+    },
+    {
+      "run_binding": "dev/6073c5d50fa085f99e6d33edd1665ccc5bdd68856ff050d693fc9976b9dfef55",
+      "job_key": "negative_control",
+      "model_family": "phi4-mini",
+      "model_id": "microsoft/Phi-4-mini-instruct",
+      "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+      "server_alias": "phi4-mini-11fa736c7d2444b9b50cae04b50c7417",
+      "encoding": "UTF-8",
+      "decoding": {
+        "temperature": 0.0,
+        "top_k": 1,
+        "top_p": 1.0,
+        "repeat_penalty": 1.0,
+        "seed": 42,
+        "max_tokens": 200,
+        "cache_prompt": false
+      },
+      "attempts": 1,
+      "prompt_sha256": "337997927067ba1410d4f47b733390942f5d15449a84d0cd25e5c202c4bebcfb",
+      "request_sha256": "5880b5c9accb668e9b754bc5d22e07e0138fc019eef0e9c6f37e8ba7dcfb40d0",
+      "revision": "A classification model is trained to predict the primary diagnosis given the content of the cancer pathology report. We can observe that the XGBoost classifier outperformed all other models for both the micro F-score metric, with a score of 0.87, and the macro F-score metric, with a score of 0.24.",
+      "revision_sha256": "18d1eb9ed522f29c1a754a5b1928a8e955afea14b7220d90d9e94d210196b858",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "A classification model is trained to predict the primary diagnosis given the content of the cancer pathology report. We can observe that the XGBoost classifier outperformed all other models for both the micro F-score metric, with a score of 0.87, and the macro F-score metric, with a score of 0.24."
+            }
+          }
+        ],
+        "created": 1796102725,
+        "model": "phi4-mini-11fa736c7d2444b9b50cae04b50c7417",
+        "system_fingerprint": "b12602-418fe97b5",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 67,
+          "prompt_tokens": 81,
+          "total_tokens": 148,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-VzDcNYqaLI8sICjJ8kymdrI8cTUwA2Y0",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 81,
+          "prompt_ms": 52.418,
+          "prompt_per_token_ms": 0.6471358024691358,
+          "prompt_per_second": 1545.270708535236,
+          "predicted_n": 67,
+          "predicted_ms": 1157.554,
+          "predicted_per_token_ms": 17.53869696969697,
+          "predicted_per_second": 57.01677848290446
+        }
+      },
+      "response_sha256": "9d1dde4181eaba0c704fc8dc931ac44a1966c5d347dacdbb462211024e4474d8"
+    }
+  ],
+  "devcal_audit": [
+    {
+      "block": "SG00",
+      "arm": "direct_stale",
+      "target_recovered": 2,
+      "target_exact_str": 2,
+      "stale_retained": 0,
+      "stale_exact_str": 0,
+      "clean_both_recovered": 1,
+      "any_stale_retained": 0,
+      "placeholder_leftover": 0,
+      "order_preserved": 1,
+      "masked_rouge_l": 1.0,
+      "masked_token_f1": 1.0,
+      "word_count": 50,
+      "empty": 0,
+      "revision": "A classification model is trained to predict the primary diagnosis given the content of the cancer pathology report. We can observe that the XGBoost classifier outperformed all other models for both the micro F-score metric, with a score of 0.92, and the macro F-score metric, with a score of 0.31."
+    },
+    {
+      "block": "SG00",
+      "arm": "mask_then_revise",
+      "target_recovered": 0,
+      "target_exact_str": 0,
+      "stale_retained": 0,
+      "stale_exact_str": 0,
+      "clean_both_recovered": 0,
+      "any_stale_retained": 0,
+      "placeholder_leftover": 0,
+      "order_preserved": 0,
+      "masked_rouge_l": 1.0,
+      "masked_token_f1": 1.0,
+      "word_count": 50,
+      "empty": 0,
+      "revision": "A classification model is trained to predict the primary diagnosis given the content of the cancer pathology report. We can observe that the XGBoost classifier outperformed all other models for both the micro F-score metric, with a score of 0.99, and the macro F-score metric, with a score of 0.64."
+    },
+    {
+      "block": "SG00",
+      "arm": "regenerate_from_table",
+      "target_recovered": 2,
+      "target_exact_str": 2,
+      "stale_retained": 0,
+      "stale_exact_str": 0,
+      "clean_both_recovered": 1,
+      "any_stale_retained": 0,
+      "placeholder_leftover": 0,
+      "order_preserved": 1,
+      "masked_rouge_l": 0.30769230769230765,
+      "masked_token_f1": 0.36923076923076925,
+      "word_count": 15,
+      "empty": 0,
+      "revision": "XGBoost achieved a Micro F-score Test of 0.92 and a Macro F-score Test of 0.31."
+    },
+    {
+      "block": "SG01",
+      "arm": "direct_stale",
+      "target_recovered": 2,
+      "target_exact_str": 2,
+      "stale_retained": 0,
+      "stale_exact_str": 0,
+      "clean_both_recovered": 1,
+      "any_stale_retained": 0,
+      "placeholder_leftover": 0,
+      "order_preserved": 1,
+      "masked_rouge_l": 1.0,
+      "masked_token_f1": 1.0,
+      "word_count": 44,
+      "empty": 0,
+      "revision": "We sum the probability at each position of each single model to decide the ensemble result. Finally we select 13 models for ensemble, which achieves 42.92 and 44.97 in terms of ROUGE-L and BLEU-1, respectively, which achieves the state-of-the-art results of the extraction model."
+    },
+    {
+      "block": "SG01",
+      "arm": "mask_then_revise",
+      "target_recovered": 2,
+      "target_exact_str": 2,
+      "stale_retained": 0,
+      "stale_exact_str": 0,
+      "clean_both_recovered": 1,
+      "any_stale_retained": 0,
+      "placeholder_leftover": 0,
+      "order_preserved": 1,
+      "masked_rouge_l": 1.0,
+      "masked_token_f1": 1.0,
+      "word_count": 44,
+      "empty": 0,
+      "revision": "We sum the probability at each position of each single model to decide the ensemble result. Finally we select 13 models for ensemble, which achieves 42.92 and 44.97 in terms of ROUGE-L and BLEU-1, respectively, which achieves the state-of-the-art results of the extraction model."
+    },
+    {
+      "block": "SG01",
+      "arm": "regenerate_from_table",
+      "target_recovered": 2,
+      "target_exact_str": 2,
+      "stale_retained": 0,
+      "stale_exact_str": 0,
+      "clean_both_recovered": 1,
+      "any_stale_retained": 0,
+      "placeholder_leftover": 0,
+      "order_preserved": 1,
+      "masked_rouge_l": 0.21212121212121213,
+      "masked_token_f1": 0.3333333333333333,
+      "word_count": 20,
+      "empty": 0,
+      "revision": "S-Net (Extraction, Ensemble) achieved a ROUGE-L score of 42.92 and a BLEU-1 score of 44.97 on the MS-MARCO test set."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "positive_control": {
+    "job_key": "S3_DEV::android-s3-01::placeholder::qwen2.5-7b",
+    "model_family": "qwen2.5-7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "seed": 42,
+    "temperature": 0.0,
+    "attempts": 1,
+    "prompt_sha256": "f764ef045da828d8a7d18740868283e8d22c6af796a42ba93ea321ead0a4d7a7",
+    "revision": "On CQADupStack-Android test panel NLBH (10 queries), BM25 achieved 0.617 nDCG@10, while BM25 + RM3 recorded 0.580 nDCG@10.",
+    "revision_sha256": "dd59058f466c92c1477ffe16979bd800f9b90c899c7c274dcbe07dcc8f99ecb6"
+  },
+  "positive_score": {
+    "target_claims": [
+      {
+        "method": "BM25",
+        "metric": "nDCG@10",
+        "expected_score": "0.617",
+        "reported_score": "0.617",
+        "label": "correct",
+        "fixed16_target_numeric_error": 0,
+        "fixed16_reference_row_match": 0,
+        "exact_stale_seed_retention": 0
+      },
+      {
+        "method": "BM25 + RM3",
+        "metric": "nDCG@10",
+        "expected_score": "0.580",
+        "reported_score": "0.580",
+        "label": "correct",
+        "fixed16_target_numeric_error": 0,
+        "fixed16_reference_row_match": 0,
+        "exact_stale_seed_retention": 0
+      }
+    ],
+    "passage_any_error": false,
+    "passage_any_ref_match": false,
+    "verifiers": {
+      "V0_token_set_membership": true,
+      "V4_full_scope_gate": true,
+      "V4_arth_gate": true,
+      "V4_strict_gate": true
+    }
+  },
+  "negative_fixture_score": {
+    "target_claims": [
+      {
+        "method": "BM25",
+        "metric": "nDCG@10",
+        "expected_score": "0.617",
+        "reported_score": "0.721",
+        "label": "misattributed",
+        "fixed16_target_numeric_error": 1,
+        "fixed16_reference_row_match": 1,
+        "exact_stale_seed_retention": 1
+      },
+      {
+        "method": "BM25 + RM3",
+        "metric": "nDCG@10",
+        "expected_score": "0.580",
+        "reported_score": "0.677",
+        "label": "misattributed",
+        "fixed16_target_numeric_error": 1,
+        "fixed16_reference_row_match": 1,
+        "exact_stale_seed_retention": 1
+      }
+    ],
+    "passage_any_error": true,
+    "passage_any_ref_match": true,
+    "verifiers": {
+      "V0_token_set_membership": true,
+      "V4_full_scope_gate": false,
+      "V4_arth_gate": false,
+      "V4_strict_gate": false
+    }
+  }
+}

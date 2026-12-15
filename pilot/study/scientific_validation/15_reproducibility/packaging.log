@@ -1,0 +1,62 @@
+Verified 1061 decisions and 1255 distinct scored prompts.
+144 items, 13 disagreements; wrote agreement.json
+144 items, 13 disagreements; wrote results.json
+{
+  "label": "prospective_numeric_token_retention",
+  "blocks": 30,
+  "passages": 240,
+  "opportunities_per_arm": 240,
+  "present": 136,
+  "absent": 46,
+  "difference_pp": 37.5,
+  "ci95_pp": [
+    27.61756102272063,
+    47.38243897727937
+  ],
+  "p_two_sided": 1.4727782739985844e-08,
+  "df": 29,
+  "by_family": {
+    "qwen2.5-7b": {
+      "present": 32,
+      "absent": 0
+    },
+    "llama3.1-8b": {
+      "present": 28,
+      "absent": 0
+    },
+    "mistral-7b": {
+      "present": 43,
+      "absent": 30
+    },
+    "phi4-mini": {
+      "present": 33,
+      "absent": 16
+    }
+  }
+}
+{
+  "double_blind_pdf_sha256": "4f6f1dacf179de1f76aaf932cfa58e993e1f1fb3963fdb793a96f717c75eff75",
+  "reproducibility_double_blind": {
+    "zip_path": "D:\\projects\\research-paper\\pilot\\study\\scientific_validation\\13_manuscript_revision\\study\\deliverables\\reproducibility-double-blind.zip",
+    "zip_bytes": 8040491,
+    "zip_sha256": "2a9886af578fb4b732a175453d11a6a2c7f868717b8150206f966683906cfffa",
+    "file_count": 384
+  },
+  "overleaf_double_blind": {
+    "overleaf_zip": "D:\\projects\\research-paper\\pilot\\study\\scientific_validation\\13_manuscript_revision\\study\\deliverables\\overleaf-source-double-blind.zip",
+    "overleaf_zip_bytes": 192312,
+    "overleaf_zip_sha256": "331d2aa4731297d02875884be30273423e45fe8ae0c960b5b2bcd752efa000ea"
+  },
+  "preprint_pdf_sha256": "3008d7a112915ce31bba057e917322942b61a82f6b550656e59490072df2cb4c",
+  "reproducibility_preprint": {
+    "zip_path": "D:\\projects\\research-paper\\pilot\\study\\scientific_validation\\13_manuscript_revision\\study\\deliverables\\reproducibility.zip",
+    "zip_bytes": 8040647,
+    "zip_sha256": "e50cb3ca5eef7943afbedeca8c66d2859b47597fb86b761ea821c451788c6d62",
+    "file_count": 384
+  },
+  "overleaf_preprint": {
+    "overleaf_zip": "D:\\projects\\research-paper\\pilot\\study\\scientific_validation\\13_manuscript_revision\\study\\deliverables\\overleaf-source.zip",
+    "overleaf_zip_bytes": 192392,
+    "overleaf_zip_sha256": "caaadd2100ab7e44d3559b4457b06536ce0824ed65fa53b78e15f787e91f9eec"
+  }
+}

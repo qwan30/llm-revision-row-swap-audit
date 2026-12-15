@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "id": "wave1/unix-s3-04/stale",
+    "prompt_sha256": "d4dae0654991d30fb316e7ac7090166988f2e03d0704d772a09ae1b974423541",
+    "protocol_sha256": "5a0fa4960eeda16c88a555481c3fb35272daddf91db9d9138ee23a9ffcdc37ab",
+    "request_sha256": "5d2a9a3f7d8987721441b58b8ac7c8f52ccaabb53d83c16268145ce9ef11aa97"
+  },
+  "state": "accepted",
+  "http_status": 200,
+  "response": {
+    "id": "gen-1796232982-F8xbAHNCZF2Nj5Cyiy4C",
+    "object": "chat.completion",
+    "created": 1796232982,
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "provider": "DeepInfra",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "On the CQADupStack-Unix test split, BM25 + RM3 scored 0.433 nDCG@10 on the JBEE panel, compared with 0.474 for BM25 (10 queries each).",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 959,
+      "completion_tokens": 48,
+      "total_tokens": 1007,
+      "cost": 0.0013715,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0013715,
+        "upstream_inference_prompt_cost": 0.0012467,
+        "upstream_inference_completions_cost": 0.0001248
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "utc": "2026-12-02T17:36:21.706405+00:00"
+}

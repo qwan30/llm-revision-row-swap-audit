@@ -1,0 +1,21 @@
+candidate,task,source,status,decision
+{FRUIT}: Faithfully Reflecting Updated Information in Text,new source → revision,https://aclanthology.org/2022.naacl-main.269.pdf,RELATED_BUT_NOT_COMPARABLE,Novelty in paired fixed-draft controls only
+{T}ab{F}aith: Benchmarking and Improving Structural Faithfulness in {LLM} Table Summarization,claim-cell alignment and span repair,https://aclanthology.org/2026.surgellm-1.21.pdf,RELATED_BUT_NOT_COMPARABLE,Closest verification/repair overlap
+EditPropBench,factual edit propagation,https://arxiv.org/pdf/2605.02083,RELATED_BUT_NOT_COMPARABLE,Overlaps stale information after edit
+Beyond Fabrication,wrong-run provenance audit,https://arxiv.org/pdf/2610.38691,RELATED_BUT_NOT_COMPARABLE,Strong descriptive antecedent
+PatchWrite,constrained patch and compile,https://arxiv.org/pdf/2608.23001,RELATED_BUT_NOT_COMPARABLE,Engineering precedent for deterministic edits
+When {LLM}s Read Tables Carelessly: Measuring and Reducing Data Referencing Errors,detect table referencing errors,https://aclanthology.org/2026.acl-long.762.pdf,RELATED_BUT_NOT_COMPARABLE,Prior evidence of wrong-row errors
+{MiniCheck}: Efficient Fact-Checking of {LLMs} on Grounding Documents,document-to-claim entailment,https://aclanthology.org/2024.emnlp-main.499.pdf,COMPARABLE_AFTER_REPRODUCTION,"Transfer baseline, score recalibration matters"
+Table-Text Alignment: Explaining Claim Verification Against Tables in Scientific Papers,align claims with evidence cells,https://aclanthology.org/2025.findings-emnlp.135.pdf,RELATED_BUT_NOT_COMPARABLE,Cell attribution already studied
+Anchoring Depends on Confidence and Post-Training in Language Models,numeric prime and model confidence,https://aclanthology.org/2026.acl-short.16.pdf,RELATED_BUT_NOT_COMPARABLE,Anchoring precedes our protocol
+PaperAudit-Bench,intentional manuscript corruption,https://aclanthology.org/2026.emnlp-main.474.pdf,RELATED_BUT_NOT_COMPARABLE,Document-level audit rather than copied seed
+How Is LLM Reasoning Distracted by Irrelevant Context?,controlled irrelevant context,https://aclanthology.org/2025.emnlp-main.674.pdf,RELATED_BUT_NOT_COMPARABLE,Controlled distractor precedent
+Identifying Reliable Evaluation Metrics for Scientific Text Revision,metric alignment to human preferences,https://aclanthology.org/2025.acl-long.335.pdf,RELATED_BUT_NOT_COMPARABLE,AI scores do not guarantee semantic validity
+{SCITAB}: A Challenging Benchmark for Compositional Reasoning and Claim Verification on Scientific Tables,compositional fact verification,https://aclanthology.org/2023.emnlp-main.483.pdf,RELATED_BUT_NOT_COMPARABLE,External tables lack matched stale draft
+Localizing Anchoring Pathways in Language Models,mechanistic pathway identification,https://arxiv.org/pdf/2606.12818,RELATED_BUT_NOT_COMPARABLE,Cannot infer pathways from recurrence
+GSM-Symbolic,"vary names, numbers or clauses",https://proceedings.iclr.cc/paper_files/paper/2025/file/ec2e7a896f8250986b3907f57621ce94-Paper-Conference.pdf,RELATED_BUT_NOT_COMPARABLE,Numerical perturbation precedent
+When Verification Fails,judge shortcuts,https://proceedings.colm.cc/paper_files/paper/2026/file/cbc80272426028bd561f3889af65c704-Paper-Conference.pdf,RELATED_BUT_NOT_COMPARABLE,Weakness of semantic checking anticipated
+Do Automatic Factuality Metrics Measure Factuality?,metric-to-annotation agreement,https://papers.neurips.cc/paper_files/paper/2025/file/bebbb473262112fdd8382c37a90d224b-Paper-Conference.pdf,RELATED_BUT_NOT_COMPARABLE,Shared-label reliability threat
+Displayed row lookup,editing,unified.py,DIRECTLY_COMPARABLE,Run on identical 60 prompts
+Copy draft,editing,unified.py,DIRECTLY_COMPARABLE,Floor/control on identical prompts
+TabFact/Bespoke,verification,https://tabfact.github.io/about.html,DIRECTLY_COMPARABLE,New cross-dataset sample; matched constant classifier

@@ -1,0 +1,230 @@
+{
+  "provenance": {
+    "tokenizer": "lowercase Unicode \\w+ with Lucene 33-word English stopword list (no stemming, flat title+text)",
+    "bm25": {
+      "formulation": "exact_lucene_non_negative_idf",
+      "idf_formula": "ln(1 + (N - df + 0.5) / (df + 0.5))",
+      "k1": 1.2,
+      "b": 0.75
+    },
+    "rerankers": {
+      "BM25 + RM3": {
+        "formulation": "full_corpus_rm3_relevance_language_model",
+        "fb_docs": 10,
+        "fb_terms": 20,
+        "orig_query_weight": 0.5,
+        "transductive_batch_fitting": false
+      },
+      "BM25 + TF-IDF": {
+        "formulation": "static_corpus_unigram_tfidf_cosine_top100_reranker",
+        "candidates": 100,
+        "blend": "static_corpus_l2_tfidf_cosine_over_bm25_top100",
+        "role": "static_lexical_control"
+      }
+    },
+    "tie_breaking": "trec_eval_exact_(-score, doc_id_descending)",
+    "masking": "text_verified_id_self_match_and_exact_normalized_text_clone_masking",
+    "ndcg": "linear gain, log2(rank + 1) discount, missing corpus qrel doc_id = zero retrieved gain, ideal gain retained"
+  },
+  "datasets": [
+    {
+      "dataset": "SciFact",
+      "slug": "scifact",
+      "hf_corpus_commit": "b3b5335604bf5ee3c4447671af975ea25143d4f5",
+      "hf_qrels_commit": "2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029",
+      "sha256": {
+        "corpus.parquet": "243324b35f03d82bd6d98a5f575966876e86cad7ce16e5333a35b1b793dc4f45",
+        "queries.parquet": "1c37956c5dc8b810b60302323c24d1a9e79e26411ba8f5ad9d0888642e2a9034",
+        "qrels/test.tsv": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c"
+      },
+      "dev_qrels_sha256": null,
+      "has_real_beir_dev": false,
+      "dev_queries_scored": 0,
+      "corpus_docs": 5183,
+      "total_test_qrels_queries": 300,
+      "test_queries": 300,
+      "qrels": 339,
+      "grades": [
+        1
+      ],
+      "self_matches": 0,
+      "exact_text_clones_masked": 0,
+      "missing_qrel_docs": 0,
+      "beir_table2_bm25": 0.665,
+      "full_test_means": {
+        "BM25": 0.666375,
+        "BM25 + RM3": 0.66774,
+        "BM25 + TF-IDF": 0.631031
+      },
+      "rm3_vs_bm25_diff": 0.001365,
+      "rm3_vs_bm25_t_p": 0.8519046889198131,
+      "rm3_vs_bm25_wilcoxon_p": 0.7331876722824298
+    },
+    {
+      "dataset": "NFCorpus",
+      "slug": "nfcorpus",
+      "hf_corpus_commit": "b5026a0e96e8a7ac4f95f482a596389289d46269",
+      "hf_qrels_commit": "a451b3b26d3ae1358f259c1a3a4dd61fcea35a65",
+      "sha256": {
+        "corpus.parquet": "f2a1c0b570a5efdf23cfa36f5e573d062cc113c6e7251e22c69b323a33ea895e",
+        "queries.parquet": "edd2b878b8130fb3b5e3c4b9428ddc1e67fbd6eedf8ae099fca3b87838ba6b29",
+        "qrels/test.tsv": "f8fba6ef3d4dd9c3a242a8ba4ae38276fc3622fce7dcbae764766d564542fd2a"
+      },
+      "dev_qrels_sha256": "b1d38b5e8f78c4a5820bce2b7ec2db54911d7690dc601e76811846b211180bd8",
+      "has_real_beir_dev": true,
+      "dev_queries_scored": 324,
+      "corpus_docs": 3633,
+      "total_test_qrels_queries": 323,
+      "test_queries": 323,
+      "qrels": 12334,
+      "grades": [
+        1,
+        2
+      ],
+      "self_matches": 0,
+      "exact_text_clones_masked": 0,
+      "missing_qrel_docs": 0,
+      "beir_table2_bm25": 0.325,
+      "full_test_means": {
+        "BM25": 0.307163,
+        "BM25 + RM3": 0.325468,
+        "BM25 + TF-IDF": 0.302445
+      },
+      "rm3_vs_bm25_diff": 0.018305,
+      "rm3_vs_bm25_t_p": 0.0001245049554969537,
+      "rm3_vs_bm25_wilcoxon_p": 3.51388809981549e-05
+    },
+    {
+      "dataset": "ArguAna",
+      "slug": "arguana",
+      "hf_corpus_commit": "9bcf8fc0320c4e3860e25b8b85fa205fcdd7078f",
+      "hf_qrels_commit": "ae5468c6f1c198109a8af5f0d4dc58bd18b6fea7",
+      "sha256": {
+        "corpus.parquet": "18eedd19306ea9adbf83110d74a844dc9501a1bf084def48bfa5a8eab5600b86",
+        "queries.parquet": "6c08bf568afae82e10b5e93dcd6b589d55be1d2242c1ead8e5244608c6a1a1e7",
+        "qrels/test.tsv": "0c47b481fa8b47fb9ca5e74bc8a017bdea14518c0e4a5d21345291180b3aca76"
+      },
+      "dev_qrels_sha256": null,
+      "has_real_beir_dev": false,
+      "dev_queries_scored": 0,
+      "corpus_docs": 8674,
+      "total_test_qrels_queries": 1406,
+      "test_queries": 1406,
+      "qrels": 1406,
+      "grades": [
+        1
+      ],
+      "self_matches": 1298,
+      "exact_text_clones_masked": 108,
+      "missing_qrel_docs": 5,
+      "beir_table2_bm25": 0.315,
+      "full_test_means": {
+        "BM25": 0.476353,
+        "BM25 + RM3": 0.423603,
+        "BM25 + TF-IDF": 0.52217
+      },
+      "rm3_vs_bm25_diff": -0.052751,
+      "rm3_vs_bm25_t_p": 3.313043148938007e-27,
+      "rm3_vs_bm25_wilcoxon_p": 8.12149359412661e-28
+    },
+    {
+      "dataset": "FiQA",
+      "slug": "fiqa",
+      "hf_corpus_commit": "979c7a7cb5ccc6ca009792241fa1250b98055dd",
+      "hf_qrels_commit": "252958f2d646e22cab6d0c72dd3f0d5de6d0655a",
+      "sha256": {
+        "corpus.parquet": "b36bb07dab3bfad488190818828e749a52faf5ba391c1d51dac8b06064576f99",
+        "queries.parquet": "e9b3863724ffd538d8efff19684ef8ae495bdbddd96b35e81bdc39e3e22860d6",
+        "qrels/test.tsv": "6adc2a640dcdd22bb8b3858f89107adef2a7c3db20a63550dfa7a0f71e379e44"
+      },
+      "dev_qrels_sha256": "03b27e547cd29dc721c3b93ce8ddd70df6b2d0ce954d8ef3659d386e8cd72c11",
+      "has_real_beir_dev": true,
+      "dev_queries_scored": 500,
+      "corpus_docs": 57638,
+      "total_test_qrels_queries": 648,
+      "test_queries": 648,
+      "qrels": 1706,
+      "grades": [
+        1
+      ],
+      "self_matches": 0,
+      "exact_text_clones_masked": 0,
+      "missing_qrel_docs": 0,
+      "beir_table2_bm25": 0.236,
+      "full_test_means": {
+        "BM25": 0.238334,
+        "BM25 + RM3": 0.235355,
+        "BM25 + TF-IDF": 0.176732
+      },
+      "rm3_vs_bm25_diff": -0.002978,
+      "rm3_vs_bm25_t_p": 0.5193024165515184,
+      "rm3_vs_bm25_wilcoxon_p": 0.49751088875301364
+    },
+    {
+      "dataset": "SCIDOCS",
+      "slug": "scidocs",
+      "hf_corpus_commit": "acebceec772628c6679d76d6cff30ad517d17f4e",
+      "hf_qrels_commit": "735ea1048e37b1ebce14c6dc3d33a5edaf66d3dc",
+      "sha256": {
+        "corpus.parquet": "e1855cbf47a19e4ff1fc870674c3c441bc5a32a76ecc151851d4452a9aa43a28",
+        "queries.parquet": "f9ad7adff7d396e652789de371f69b5a3adfa8f39e1f37fff728c231e7db3202",
+        "qrels/test.tsv": "dcd3d7f77417294bb6f338537f3c28d8a5ea72b30fe6633f407fa85528767e35"
+      },
+      "dev_qrels_sha256": null,
+      "has_real_beir_dev": false,
+      "dev_queries_scored": 0,
+      "corpus_docs": 25657,
+      "total_test_qrels_queries": 1000,
+      "test_queries": 1000,
+      "qrels": 4928,
+      "grades": [
+        1
+      ],
+      "self_matches": 0,
+      "exact_text_clones_masked": 0,
+      "missing_qrel_docs": 0,
+      "beir_table2_bm25": 0.158,
+      "full_test_means": {
+        "BM25": 0.152305,
+        "BM25 + RM3": 0.157165,
+        "BM25 + TF-IDF": 0.150446
+      },
+      "rm3_vs_bm25_diff": 0.00486,
+      "rm3_vs_bm25_t_p": 0.014952244434941411,
+      "rm3_vs_bm25_wilcoxon_p": 0.017156808587834783
+    },
+    {
+      "dataset": "Quora",
+      "slug": "quora",
+      "hf_corpus_commit": "54934c6ffc800b0928b057f047315b5d1a1d71d8",
+      "hf_qrels_commit": "7906857d63e4b4d41fd16c954c929c3ff3c580d9",
+      "sha256": {
+        "corpus.parquet": "acabe3fb0a48ee43af17fbc155daf0ffae3d1089ce6a435e538e0c331d8289c5",
+        "queries.parquet": "a827cb89605e5b959b7a23454a9b1421a3aebb1a8bb94400f455ac381f1ce82b",
+        "qrels/test.tsv": "3c5b3e6bd9a26ecf67271bf0f856aa87cc4e71fa3665b32cc0ec906d7711fddb"
+      },
+      "dev_qrels_sha256": "9a53340e9703f5a529d3d1a0a573387e8255e10d656953d30df03736a859e409",
+      "has_real_beir_dev": true,
+      "dev_queries_scored": 500,
+      "corpus_docs": 522931,
+      "total_test_qrels_queries": 10000,
+      "test_queries": 1000,
+      "qrels": 1709,
+      "grades": [
+        1
+      ],
+      "self_matches": 0,
+      "exact_text_clones_masked": 15,
+      "missing_qrel_docs": 0,
+      "beir_table2_bm25": 0.789,
+      "full_test_means": {
+        "BM25": 0.704709,
+        "BM25 + RM3": 0.690823,
+        "BM25 + TF-IDF": 0.681393
+      },
+      "rm3_vs_bm25_diff": -0.013886,
+      "rm3_vs_bm25_t_p": 9.895402206323973e-05,
+      "rm3_vs_bm25_wilcoxon_p": 0.00031975583909903376
+    }
+  ]
+}

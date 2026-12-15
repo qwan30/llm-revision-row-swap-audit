@@ -1,0 +1,824 @@
+{
+  "scientific manuscript revision numerical misattribution": {
+    "arxiv": [
+      {
+        "title": "IPPOG : Bridging the gap between science education at school and modern scientific research",
+        "authors": [
+          "Barbora Bruant Gulejova"
+        ],
+        "year": 2020,
+        "abstract": "The International Particle Physics Outreach Group (IPPOG) has been making concerted and systematic efforts to present and popularise particle physics across all audiences and age groups since 1997. Today the scientific community has in IPPOG a strategic pillar in fostering long-term, sustainable support for fundamental research around the world. One of the main tools IPPOG has been offering to the scientific community, teachers and educators for almost 10 years is the Resource Database (RDB), an online platform containing a collection of high quality engaging education and outreach materials in particle physics and related sciences.",
+        "url": "http://arxiv.org/abs/2011.14743v1",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2020-11-30",
+        "source": "arxiv",
+        "doi": null,
+        "arxiv_id": "2011.14743"
+      },
+      {
+        "title": "A linear Galerkin numerical method for a quasilinear subdiffusion equation",
+        "authors": [
+          "Łukasz Płociniczak"
+        ],
+        "year": 2021,
+        "abstract": "We couple the L1 discretization for Caputo derivative in time with spectral Galerkin method in space to devise a scheme that solves quasilinear subdiffusion equations. Both the diffusivity and the source are allowed to be nonlinear functions of the solution. We prove method's stability and convergence with spectral accuracy in space. The temporal order depends on solution's regularity in time. Further, we support our results with numerical simulations that utilize parallelism for spatial discretization. Moreover, as a side result we find asymptotic exact values of error constants along with their remainders for discretizations of Caputo derivative and fractional integrals. These constants are the smallest possible which improves the previously established results from the literature.",
+        "url": "http://arxiv.org/abs/2107.10057v3",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2021-07-21",
+        "source": "arxiv",
+        "doi": "10.1016/j.apnum.2022.11.020",
+        "arxiv_id": "2107.10057"
+      },
+      {
+        "title": "Re4: Scientific Computing Agent with Rewriting, Resolution, Review and Revision",
+        "authors": [
+          "Ao Cheng",
+          "Lei Zhang",
+          "Guowei He"
+        ],
+        "year": 2025,
+        "abstract": "Large language models (LLMs) have demonstrated abilities to perform complex tasks in multiple domains, including mathematical and scientific reasoning. In this work, we construct a novel agent framework for solving representative problems in scientific computing. The proposed agent incorporates a \"rewriting-resolution-review-revision\" logical chain via three reasoning LLMs (the Consultant, Reviewer, and Programmer) in a collaborative and interactive manner. The Consultant module enables knowledge transfer to link problems to professional domain insights, thereby rewriting problem descriptions through text augmentation. The Programmer module generates and executes well-structured code to solve problems. The Reviewer module enables self-debugging and self-refinement through interactive feedback with code runtime outputs. Through the end-to-end review mechanism, the Programmer's executable code undergoes iterative revision. We comprehensively evaluate the framework on typical partial differential equations (PDEs), engineering-oriented flow past a cylinder, ill-conditioned linear systems, and data-driven physical analysis problems. Compared with a single-model approach, this collaborative framework significantly improves the bug-free code generation rate and reduces non-physical solutions, establishing a reliable framework for autonomous code generation from natural language descriptions. The review mechanism improved the average execution success (bug-free code and non-NaN solutions) rate of DeepSeek R1 from 59% to 82%, while ChatGPT 4.1-mini improved from 66% to 87% and Gemini-2.5 improved from 60% to 84%. Automatic code generation and review provide a promising workflow for scientific computing; analysis of solver-development trajectories further reveals recurring implementation difficulties in boundary treatment, array indexing, and the preservation of numerical constraints.",
+        "url": "http://arxiv.org/abs/2508.20729v3",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2025-08-28",
+        "source": "arxiv",
+        "doi": null,
+        "arxiv_id": "2508.20729"
+      },
+      {
+        "title": "A semi-discrete numerical scheme for nonlocally regularized KdV-type equations",
+        "authors": [
+          "H. A. Erbay",
+          "S. Erbay",
+          "A. Erkip"
+        ],
+        "year": 2022,
+        "abstract": "A general class of KdV-type wave equations regularized with a convolution-type nonlocality in space is considered. The class differs from the class of the nonlinear nonlocal unidirectional wave equations previously studied by the addition of a linear convolution term involving third-order derivative. To solve the Cauchy problem we propose a semi-discrete numerical method based on a uniform spatial discretization, that is an extension of a previously published work of the present authors. We prove uniform convergence of the numerical method as the mesh size goes to zero. We also prove that the localization error resulting from localization to a finite domain is significantly less than a given threshold if the finite domain is large enough. To illustrate the theoretical results, some numerical experiments are carried out for the Rosenau-KdV equation, the Rosenau-BBM-KdV equation and a convolution-type integro-differential equation. The experiments conducted for three particular choices of the kernel function confirm the error estimates that we provide.",
+        "url": "http://arxiv.org/abs/2202.01262v1",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2022-02-02",
+        "source": "arxiv",
+        "doi": "10.1016/j.apnum.2022.02.003",
+        "arxiv_id": "2202.01262"
+      }
+    ],
+    "dblp": [],
+    "open_alex": [
+      {
+        "title": "arXivEdits: Understanding the Human Revision Process in Scientific Writing",
+        "authors": [
+          "Chao Jiang",
+          "Wei Hong Xu",
+          "Samuel Stevens"
+        ],
+        "year": 2022,
+        "abstract": "Scientific publications are the primary means to communicate research discoveries, where the writing quality is of crucial importance.However, prior work studying the human editing process in this domain mainly focused on the abstract or introduction sections, resulting in an incomplete picture.In this work, we provide a complete computational framework for studying text revision in scientific writing.We first introduce ARXIVEDITS, a new annotated corpus of 751 full papers from arXiv with gold sentence alignment across their multiple versions of revision, as well as fine-grained span-level edits and their underlying intentions for 1,000 sentence pairs.It supports our datadriven analysis to unveil the common strategies practiced by researchers for revising their papers.To scale up the analysis, we also develop automatic methods to extract revision at document-, sentence-, and word-levels.A neural CRF sentence alignment model trained on our corpus achieves 93.8 F1, enabling the reliable matching of sentences between different versions.We formulate the edit extraction task as a span alignment problem, and our proposed method extracts more fine-grained and explainable edits, compared to the commonly used diff algorithm.An intention classifier trained on our dataset achieves 78.9 F1 on the finegrained intent classification task.Our data and system are released at tiny.one/arxivedits.",
+        "url": "https://doi.org/10.18653/v1/2022.emnlp-main.641",
+        "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+        "citation_count": 47,
+        "publication_date": "2022-01-01",
+        "source": "open_alex",
+        "doi": "10.18653/v1/2022.emnlp-main.641",
+        "arxiv_id": null
+      },
+      {
+        "title": "Correction: AI for scientific integrity: detecting ethical breaches, errors, and misconduct in manuscripts",
+        "authors": [
+          "Diogo Vieira da Silva Pellegrina",
+          "Mohamed Helmy"
+        ],
+        "year": 2025,
+        "abstract": "Frontiers' correction template for authors A correction refers to a change to their article that the author wishes to publish after publication. The publication of this article is subject to Frontiers' editorial approval. Instructions: ● Please read through all the templates before choosing ● Pick the most relevant text template(s) from the following page and delete all others. ● Edit the text as necessary, ensuring that the original incorrect text is included for the record, please see the below. ● Please do not use any extra formatting when editing the templates, and only modify the red text unless absolutely necessary ● Submit to Frontiers following the instructions on this page. When the original text contained incorrect information, to preserve the scientific record, please include that text when editing the below templates. For example: There was a mistake in the Funding statement, an incorrect number was used. The correct number is \"2015C03Bd051.\". The publisher apologizes for this mistake. The original version of this article has been updated. In the published article, there was a mistake in the Funding statement. The funding statement for the Key Development Project of the Department of Science and Technology was displayed as \"2015CBd051\". The correct statement is \"Key Development Project of Department of Science and Technology (2015C03Bd051).'' Missing citation Wrong In the abstract, [we mention \"industry initiatives to AI-driven papermills\"]. This has been corrected to read: [\"industry initiatives to [combat] AI-driven papermills\"] The original version of this article has been updated. [The text contained a partial sentence that should have been removed from the final draft, the phrase \"' looks better, but then again it might be due to my foreigner non-standard syntax\" placed immediately before the reference for (Jiang et al., 2024). The correct text shouldn't have it removed]. A correction has been made to the section [the Introduction, GenAI detection tools, 5th Paragraph]: \"This result, however, is counterintuitive. Non-native speakers are expected to use more loan words, construct sentences with non-standard syntax, and make more grammatical errors, traits that would typically increase perplexity, not decrease it. These features make their writing appear less natural and less similar to the LLMs' training corpus, and therefore harder to predict. A more recent and rigorous study used a larger dataset and perplexity estimations using unpublished detectors based on GPT-2 to revisit this issue (Jiang et al., 2024). It analyzed a mixed dataset of native and non-native English GRE writing assessments containing both HWT and MGT. Contrary to the earlier claims, this analysis showed that non-native texts had the highest perplexity, while MGTs consistently had much lower perplexity. Using this feature alone, the authors reported 99.9% accuracy in detecting MGTs. These conflicting findings may be explained by differences in dataset composition, detector models, or evaluation design. The earlier study might have used small or biased datasets, or misinterpreted correlations between writing style and perplexity. The later study's use of real educational writing and unpublished detectors with stricter evaluation may offer a more accurate reflection of cross-linguistic variation. This contrast highlights the need for careful consideration of language background in AI detector evaluation, and it raises important concerns about cross-linguistic generalizability and fairness in MGT detection.\" [The text mentions \"BenchGPT\" when it should be \"MGTBench\"]. A correction has been made to the section [the Introduction, GenAI detection tools, 3rd Paragraph]: \"In order to compare how different detectors were able to differentiate HWT and MGT from different LLMs (ChatGLM, Dolly, ChatGPTturbo, GPT4All, StableLM, and Claude) and across different types of corpora (academic essays, short stories, and news articles), MGTBench (He et al., 2024) created datasets of each genus containing 1,000 HWT and 1,000 MGT (from those LLMs). The study showed that all detectors are sensitive to changes in the selection of their training dataset. There is a trade-off where detectors that are robust against genre changes like ConDA (Bhattacharjee et al., 2023) (F1-score when trained with news dropped from 0.99 to 0.67 when testing essays) are poor at detecting MGT created with a model different than the one it was trained on, when trained with StableLM (Hugging Face, n.d.) the F1-score testing Claude drops to 0.00. On the other hand, detectors like DEMASQ (Kumari et al., 2023) that are robust against changes in LLM (F0-score drop from 0.92 to 0.71 when trained in ChatGPT-Turbo testing MGT from StableLM) fail when there is a change in genre (F0-score of 0.23 when trained on news and testing essays).\" Adding/removing text [The text mentions \"BenchGPT\" when it should be \"MGTBench\". On the same paragraph the text mentions F0-scores, when they should be F1-score]. A correction has been made to the section [the Introduction, GenAI detection tools, 3rd Paragraph]: \"In order to compare how different detectors were able to differentiate HWT and MGT from different LLMs (ChatGLM, Dolly, ChatGPT-turbo, GPT4All, StableLM, and Claude) and across different types of corpora (academic essays, short stories, and news articles), MGTBench (He et al., 2024) created datasets of each genus containing 1,000 HWT and 1,000 MGT (from those LLMs). The study showed that all detectors are sensitive to changes in the selection of their training dataset. There is a trade-off where detectors that are robust against genre changes like ConDA (Bhattacharjee et al., 2023) (F1-score when trained with news dropped from 0.99 to 0.67 when testing essays) are poor at detecting MGT created with a model different than the one it was trained on, when trained with StableLM (Hugging Face, n.d.) the F1-score testing Claude drops to 0.00. On the other hand, detectors like DEMASQ (Kumari et al., 2023) that are robust against changes in LLM (F1-score drop from 0.92 to 0.71 when trained in ChatGPT-Turbo testing MGT from StableLM) fail when there is a change in genre (F1-score of 0.23 when trained on news and testing essays).\"",
+        "url": "https://doi.org/10.3389/frai.2025.1699373",
+        "venue": "Frontiers in Artificial Intelligence",
+        "citation_count": 0,
+        "publication_date": "2025-11-19",
+        "source": "open_alex",
+        "doi": "10.3389/frai.2025.1699373",
+        "arxiv_id": null
+      },
+      {
+        "title": "Revision of manuscript",
+        "authors": [
+          "Manesh Chawla"
+        ],
+        "year": 2020,
+        "abstract": "",
+        "url": "https://doi.org/10.5194/nhess-2019-379-ac2",
+        "venue": "",
+        "citation_count": 0,
+        "publication_date": "2020-02-19",
+        "source": "open_alex",
+        "doi": "10.5194/nhess-2019-379-ac2",
+        "arxiv_id": null
+      },
+      {
+        "title": "Revised manuscript with marked changes",
+        "authors": [
+          "Maelle FRESNE"
+        ],
+        "year": 2020,
+        "abstract": "",
+        "url": "https://doi.org/10.5194/hess-2020-248-ac4",
+        "venue": "",
+        "citation_count": 0,
+        "publication_date": "2020-10-16",
+        "source": "open_alex",
+        "doi": "10.5194/hess-2020-248-ac4",
+        "arxiv_id": null
+      }
+    ],
+    "openreview": [],
+    "semantic_scholar": [
+      {
+        "title": "Reply on RC1",
+        "authors": [
+          "Wei-Chao Han"
+        ],
+        "year": 2022,
+        "abstract": "",
+        "url": "https://www.semanticscholar.org/paper/5071cc8c90f5125e43b172611aee13380148ee4a",
+        "venue": "",
+        "citation_count": 0,
+        "publication_date": null,
+        "source": "semantic_scholar",
+        "doi": null,
+        "arxiv_id": null
+      },
+      {
+        "title": "Reply on RC1",
+        "authors": [
+          "Wei-Chao Han"
+        ],
+        "year": 2022,
+        "abstract": "",
+        "url": "https://www.semanticscholar.org/paper/4baa9b54baf8e3b00950a84a45597b419b1b5a74",
+        "venue": "",
+        "citation_count": 0,
+        "publication_date": null,
+        "source": "semantic_scholar",
+        "doi": null,
+        "arxiv_id": null
+      },
+      {
+        "title": "Reply on RC1",
+        "authors": [
+          "Wei-Chao Han"
+        ],
+        "year": 2022,
+        "abstract": "",
+        "url": "https://www.semanticscholar.org/paper/1fb8d6f4165da9356c3ceb8b3836c6c74cbfb222",
+        "venue": "",
+        "citation_count": 0,
+        "publication_date": null,
+        "source": "semantic_scholar",
+        "doi": null,
+        "arxiv_id": null
+      },
+      {
+        "title": "Reply on RC1",
+        "authors": [
+          "Wei-Chao Han"
+        ],
+        "year": 2022,
+        "abstract": "",
+        "url": "https://www.semanticscholar.org/paper/60fb421724ba217f1a559672f39756c0ea7d8027",
+        "venue": "",
+        "citation_count": 0,
+        "publication_date": null,
+        "source": "semantic_scholar",
+        "doi": null,
+        "arxiv_id": null
+      }
+    ],
+    "crossref": [
+      {
+        "title": "Revision for manuscript",
+        "authors": [
+          "René van Westen"
+        ],
+        "year": null,
+        "abstract": "",
+        "url": "https://doi.org/10.5194/os-2020-33-ac4",
+        "venue": "",
+        "citation_count": 0,
+        "publication_date": null,
+        "source": "crossref",
+        "doi": "10.5194/os-2020-33-ac4",
+        "arxiv_id": null
+      },
+      {
+        "title": "Manuscript revision",
+        "authors": [],
+        "year": 2020,
+        "abstract": "",
+        "url": "https://doi.org/10.5194/nhess-2020-392-rc1",
+        "venue": "",
+        "citation_count": 0,
+        "publication_date": "2020-12-27",
+        "source": "crossref",
+        "doi": "10.5194/nhess-2020-392-rc1",
+        "arxiv_id": null
+      },
+      {
+        "title": "manuscript revision",
+        "authors": [],
+        "year": 2021,
+        "abstract": "",
+        "url": "https://doi.org/10.5194/nhess-2020-392-rc2",
+        "venue": "",
+        "citation_count": 0,
+        "publication_date": "2021-04-20",
+        "source": "crossref",
+        "doi": "10.5194/nhess-2020-392-rc2",
+        "arxiv_id": null
+      },
+      {
+        "title": "Revision report manuscript",
+        "authors": [],
+        "year": 2020,
+        "abstract": "",
+        "url": "https://doi.org/10.5194/soil-2020-21-rc1",
+        "venue": "",
+        "citation_count": 0,
+        "publication_date": "2020-06-21",
+        "source": "crossref",
+        "doi": "10.5194/soil-2020-21-rc1",
+        "arxiv_id": null
+      }
+    ]
+  },
+  "scientific table to text factuality provenance": {
+    "arxiv": [
+      {
+        "title": "IPPOG : Bridging the gap between science education at school and modern scientific research",
+        "authors": [
+          "Barbora Bruant Gulejova"
+        ],
+        "year": 2020,
+        "abstract": "The International Particle Physics Outreach Group (IPPOG) has been making concerted and systematic efforts to present and popularise particle physics across all audiences and age groups since 1997. Today the scientific community has in IPPOG a strategic pillar in fostering long-term, sustainable support for fundamental research around the world. One of the main tools IPPOG has been offering to the scientific community, teachers and educators for almost 10 years is the Resource Database (RDB), an online platform containing a collection of high quality engaging education and outreach materials in particle physics and related sciences.",
+        "url": "http://arxiv.org/abs/2011.14743v1",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2020-11-30",
+        "source": "arxiv",
+        "doi": null,
+        "arxiv_id": "2011.14743"
+      },
+      {
+        "title": "Nuclear mass table in deformed relativistic Hartree-Bogoliubov theory in continuum, II: Even-$Z$ nuclei",
+        "authors": [
+          "DRHBc Mass Table Collaboration",
+          "Peng Guo",
+          "Xiaojie Cao",
+          "Kangmin Chen",
+          "Zhihui Chen",
+          "Myung-Ki Cheoun",
+          "Yong-Beom Choi",
+          "Pak Chung Lam",
+          "Wenmin Deng",
+          "Jianmin Dong",
+          "Pengxiang Du",
+          "Xiaokai Du",
+          "Kangda Duan",
+          "Xiaohua Fan",
+          "Wei Gao",
+          "Lisheng Geng",
+          "Eunja Ha",
+          "Xiao-Tao He",
+          "Jinniu Hu",
+          "Jingke Huang",
+          "Kun Huang",
+          "Yanan Huang",
+          "Zidan Huang",
+          "Kim Da Hyung",
+          "Hoi Yat Chan",
+          "Xiaofei Jiang",
+          "Seonghyun Kim",
+          "Youngman Kim",
+          "Chang-Hwan Lee",
+          "Jenny Lee",
+          "Jian Li",
+          "Minglong Li",
+          "Zhipan Li",
+          "Zhengzheng Li",
+          "Zhanjiang Lian",
+          "Haozhao Liang",
+          "Lang Liu",
+          "Xiao Lu",
+          "Zhi-Rui Liu",
+          "Jie Meng",
+          "Ziyan Meng",
+          "Myeong-Hwan Mun",
+          "Yifei Niu",
+          "Zhongming Niu",
+          "Cong Pan",
+          "Jing Peng",
+          "Xiaoying Qu",
+          "Panagiota Papakonstantinou",
+          "Tianshuai Shang",
+          "Xinle Shang",
+          "Caiwan Shen",
+          "Guofang Shen",
+          "Tingting Sun",
+          "Xiang-Xiang Sun",
+          "Sibo Wang",
+          "Tianyu Wang",
+          "Yiran Wang",
+          "Yuanyuan Wang",
+          "Jiawei Wu",
+          "Liang Wu",
+          "Xinhui Wu",
+          "Xuewei Xia",
+          "Huihui Xie",
+          "Jiangming Yao",
+          "Ip Kwan Yau Ip",
+          "To Chung Yiu",
+          "Jianghan Yu",
+          "Yangyang Yu",
+          "Kaiyuan Zhang",
+          "Shijie Zhang",
+          "Shuangquan Zhang",
+          "Wei Zhang",
+          "Xiaoyan Zhang",
+          "Yanxin Zhang",
+          "Ying Zhang",
+          "Yingxun Zhang",
+          "Zhenhua Zhang",
+          "Qiang Zhao",
+          "Yingchun Zhao",
+          "Ruyou Zheng",
+          "Chang Zhou",
+          "Shan-Gui Zhou",
+          "Lianjian Zou"
+        ],
+        "year": 2024,
+        "abstract": "The mass table in the deformed relativistic Hartree-Bogoliubov theory in continuum (DRHBc) with the PC-PK1 density functional has been established for even-$Z$ nuclei with $8\\le Z\\le120$, extended from the previous work for even-even nuclei [Zhang $\\it{et.~al.}$ (DRHBc Mass Table Collaboration), At. Data Nucl. Data Tables 144, 101488 (2022)]. The calculated binding energies, two-nucleon and one-neutron separation energies, root-mean-square (rms) radii of neutron, proton, matter, and charge distributions, quadrupole deformations, and neutron and proton Fermi surfaces are tabulated and compared with available experimental data. A total of 4829 even-$Z$ nuclei are predicted to be bound, with an rms deviation of 1.477 MeV from the 1244 mass data. Good agreement with the available experimental odd-even mass differences, $α$ decay energies, and charge radii is also achieved. The description accuracy for nuclear masses and nucleon separation energies as well as the prediction for drip lines is compared with the results obtained from other relativistic and nonrelativistic density functional. The comparison shows that the DRHBc theory with PC-PK1 provides an excellent microscopic description for the masses of even-$Z$ nuclei. The systematics of the nucleon separation energies, odd-even mass differences, pairing energies, two-nucleon gaps, $α$ decay energies, rms radii, quadrupole deformations, potential energy curves, neutron density distributions, and neutron mean-field potentials are discussed.",
+        "url": "http://arxiv.org/abs/2402.02935v4",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2024-02-05",
+        "source": "arxiv",
+        "doi": "10.1016/j.adt.2024.101661",
+        "arxiv_id": "2402.02935"
+      },
+      {
+        "title": "Evaluation of Provenance Serialisations for Astronomical Provenance",
+        "authors": [
+          "Michael A. C. Johnson",
+          "Marcus Paradies",
+          "Hans-Rainer Klöckner",
+          "Albina Muzafarova",
+          "Kristen Lackeos",
+          "David J. Champion",
+          "Marta Dembska",
+          "Sirko Schindler"
+        ],
+        "year": 2024,
+        "abstract": "Provenance data from astronomical pipelines are instrumental in establishing trust and reproducibility in the data processing and products. In addition, astronomers can query their provenance to answer questions routed in areas such as anomaly detection, recommendation, and prediction. The next generation of astronomical survey telescopes such as the Vera Rubin Observatory or Square Kilometre Array, are capable of producing peta to exabyte scale data, thereby amplifying the importance of even small improvements to the efficiency of provenance storage or querying. In order to determine how astronomers should store and query their provenance data, this paper reports on a comparison between the turtle and JSON provenance serialisations. The triple store Apache Jena Fuseki and the graph database system Neo4j were selected as representative database management systems (DBMS) for turtle and JSON, respectively. Simulated provenance data was uploaded to and queried over each DBMS and the metrics measured for comparison were the accuracy and timing of the queries as well as the data upload times. It was found that both serialisations are competent for this purpose, and both have similar query accuracy. The turtle provenance was found to be more efficient at storing and uploading the data. Regarding queries, for small datasets ($<$5MB) and simple information retrieval queries, the turtle serialisation was also found to be more efficient. However, queries for JSON serialised provenance were found to be more efficient for more complex queries which involved matching patterns across the DBMS, this effect scaled with the size of the queried provenance.",
+        "url": "http://arxiv.org/abs/2407.14290v1",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2024-07-19",
+        "source": "arxiv",
+        "doi": null,
+        "arxiv_id": "2407.14290"
+      },
+      {
+        "title": "How Does Response Length Affect Long-Form Factuality",
+        "authors": [
+          "James Xu Zhao",
+          "Jimmy Z. J. Liu",
+          "Bryan Hooi",
+          "See-Kiong Ng"
+        ],
+        "year": 2025,
+        "abstract": "Large language models (LLMs) are widely used for long-form text generation. However, factual errors in the responses would undermine their reliability. Despite growing attention to LLM factuality, the effect of response length on factuality remains underexplored. In this work, we systematically investigate this relationship by first introducing an automatic and bi-level long-form factuality evaluation framework, which achieves high agreement with human annotations while being cost-effective. Using this framework, we conduct controlled experiments and find that longer responses exhibit lower factual precision, confirming the presence of length bias. To explain this phenomenon, we empirically examine three hypotheses: error propagation, long context, and facts exhaustion. Our results reveal that facts exhaustion, where the model gradually exhausts more reliable knowledge, is the primary cause of factual degradation, rather than the other two hypotheses.",
+        "url": "http://arxiv.org/abs/2505.23295v1",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2025-05-29",
+        "source": "arxiv",
+        "doi": null,
+        "arxiv_id": "2505.23295"
+      }
+    ],
+    "dblp": [],
+    "open_alex": [
+      {
+        "title": "FEVEROUS: Fact Extraction and VERification Over Unstructured and Structured information",
+        "authors": [
+          "Rami Aly",
+          "Zhijiang Guo",
+          "Michael Schlichtkrull",
+          "James Thorne",
+          "Andreas Vlachos",
+          "Christos Christodoulopoulos",
+          "Oana Cocarascu",
+          "Arpit Mittal"
+        ],
+        "year": 2021,
+        "abstract": "Fact verification has attracted a lot of attention in the machine learning and natural language processing communities, as it is one of the key methods for detecting misinformation. Existing large-scale benchmarks for this task have focused mostly on textual sources, i.e. unstructured information, and thus ignored the wealth of information available in structured formats, such as tables. In this paper we introduce a novel dataset and benchmark, Fact Extraction and VERification Over Unstructured and Structured information (FEVEROUS), which consists of 87,026 verified claims. Each claim is annotated with evidence in the form of sentences and/or cells from tables in Wikipedia, as well as a label indicating whether this evidence supports, refutes, or does not provide enough information to reach a verdict. Furthermore, we detail our efforts to track and minimize the biases present in the dataset and could be exploited by models, e.g. being able to predict the label without using evidence. Finally, we develop a baseline for verifying claims against text and tables which predicts both the correct evidence and verdict for 18% of the claims.",
+        "url": "https://doi.org/10.48550/arxiv.2106.05707",
+        "venue": "Research Portal (King's College London)",
+        "citation_count": 169,
+        "publication_date": "2021-06-10",
+        "source": "open_alex",
+        "doi": "10.48550/arxiv.2106.05707",
+        "arxiv_id": null
+      },
+      {
+        "title": "SemEval-2021 Task 9: Fact Verification and Evidence Finding for Tabular Data in Scientific Documents (SEM-TAB-FACTS)",
+        "authors": [
+          "Nancy X. R. Wang",
+          "Diwakar Mahajan",
+          "Marina Danilevsky",
+          "Sara Rosenthal"
+        ],
+        "year": 2021,
+        "abstract": "Understanding tables is an important and relevant task that involves understanding table structure as well as being able to compare and contrast information within cells.In this paper, we address this challenge by presenting a new dataset and tasks that addresses this goal in a shared task in SemEval 2020 Task 9: Fact Verification and Evidence Finding for Tabular Data in Scientific Documents (SEM-TAB-FACTS).Our dataset contains 981 manuallygenerated tables and an auto-generated dataset of 1980 tables providing over 180K statement and over 16M evidence annotations.SEM-TAB-FACTS featured two sub-tasks.In subtask A, the goal was to determine if a statement is supported, refuted or unknown in relation to a table.In sub-task B, the focus was on identifying the specific cells of a table that provide evidence for the statement.69 teams signed up to participate in the task with 19 successful submissions to subtask A and 12 successful submissions to subtask B. We present our results and main findings from the competition.",
+        "url": "https://doi.org/10.18653/v1/2021.semeval-1.39",
+        "venue": "International Workshop on Semantic Evaluation (SemEval)",
+        "citation_count": 88,
+        "publication_date": "2021-01-01",
+        "source": "open_alex",
+        "doi": "10.18653/v1/2021.semeval-1.39",
+        "arxiv_id": null
+      },
+      {
+        "title": "Table-based Fact Verification With Salience-aware Learning",
+        "authors": [
+          "Fei Wang",
+          "Kexuan Sun",
+          "Jay Pujara",
+          "Pedro A. Szekely",
+          "Muhao Chen"
+        ],
+        "year": 2021,
+        "abstract": "Tables provide valuable knowledge that can be used to verify textual statements.While a number of works have considered table-based fact verification, direct alignments of tabular data with tokens in textual statements are rarely available.Moreover, training a generalized fact verification model requires abundant labeled training data.In this paper, we propose a novel system to address these problems.Inspired by counterfactual causality, our system identifies token-level salience in the statement with probing-based salience estimation.Salience estimation allows enhanced learning of fact verification from two perspectives.From one perspective, our system conducts masked salient token prediction to enhance the model for alignment and reasoning between the table and the statement.From the other perspective, our system applies salienceaware data augmentation to generate a more diverse set of training instances by replacing non-salient terms.Experimental results on TabFact show the effective improvement by the proposed salience-aware learning techniques, leading to the new SOTA performance on the benchmark.1",
+        "url": "https://doi.org/10.18653/v1/2021.findings-emnlp.338",
+        "venue": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+        "citation_count": 18,
+        "publication_date": "2021-01-01",
+        "source": "open_alex",
+        "doi": "10.18653/v1/2021.findings-emnlp.338",
+        "arxiv_id": null
+      },
+      {
+        "title": "Logic-level Evidence Retrieval and Graph-based Verification Network for Table-based Fact Verification",
+        "authors": [
+          "Qi Shi",
+          "Yu Zhang",
+          "Qingyu Yin",
+          "Ting Liu"
+        ],
+        "year": 2021,
+        "abstract": "Table-based fact verification task aims to verify whether the given statement is supported by the given semi-structured table.Symbolic reasoning with logical operations plays a crucial role in this task.Existing methods leverage programs that contain rich logical information to enhance the verification process.However, due to the lack of fully supervised signals in the program generation process, spurious programs can be derived and employed, which leads to the inability of the model to catch helpful logical operations.To address the aforementioned problems, in this work, we formulate the tablebased fact verification task as an evidence retrieval and reasoning framework, proposing the Logic-level Evidence Retrieval and Graphbased Verification network (LERGV).Specifically, we first retrieve logic-level program-like evidence from the given table and statement as supplementary evidence for the table.After that, we construct a logic-level graph to capture the logical relations between entities and functions in the retrieved evidence, and design a graph-based verification network to perform logic-level graph-based reasoning based on the constructed graph to classify the final entailment relation.Experimental results on the large-scale benchmark TABFACT show the effectiveness of the proposed approach 1 .",
+        "url": "https://doi.org/10.18653/v1/2021.emnlp-main.16",
+        "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+        "citation_count": 25,
+        "publication_date": "2021-01-01",
+        "source": "open_alex",
+        "doi": "10.18653/v1/2021.emnlp-main.16",
+        "arxiv_id": null
+      }
+    ],
+    "openreview": [],
+    "semantic_scholar": [
+      {
+        "title": "SciTables : A Dataset and Evaluation Framework for Complex Table-to-Text Generation",
+        "authors": [
+          "Mehrnoush Alizade",
+          "Teng-Rui Kong",
+          "Suman Kalyan Maity"
+        ],
+        "year": 2026,
+        "abstract": "\n Generating coherent and factually grounded text from structured data is a core challenge in natural language generation, with applications in scientific communication, medical documentation, and automated reporting. Existing datasets primarily focus on open-domain or simplified table formats, limiting progress in more complex, high-stakes domains. We present\n SciTables\n , a new dataset and evaluation framework for scientific table-to-text generation, addressing the gap in existing resources that focus largely on open-domain or simplified tables. Our dataset is constructed from Computer Science papers on arXiv (2017–2023) and features complex tables rich in numeric, symbolic, and mathematical content paired with naturally occurring textual descriptions. We develop a scalable, semi-automated pipeline to extract, clean, and align tables with their associated text, preserving domain-specific language while minimizing annotation cost. The resulting benchmark poses realistic challenges for current models and supports evaluation beyond semantic similarity, including factual accuracy, relevance, and multiple forms of reasoning. We conduct extensive experiments with state-of-the-art generation models and show that while current models achieve strong semantic alignment with reference descriptions, they struggle with higher-order reasoning, aggregation, and factual grounding as table complexity increases. Our work provides a realistic and scalable benchmark for advancing faithful, informative, and reasoning-aware table-to-text generation in scientific domains.\n",
+        "url": "https://www.semanticscholar.org/paper/4566c8e9863e24c58fb493d90758d489132457c2",
+        "venue": "Proceedings of the VLDB Endowment",
+        "citation_count": 0,
+        "publication_date": "2026-07-01",
+        "source": "semantic_scholar",
+        "doi": "10.14778/3836663.3836697",
+        "arxiv_id": null
+      },
+      {
+        "title": "Towards Verifiable Text Generation with Symbolic References",
+        "authors": [
+          "Lucas Torroba Hennigen",
+          "Shannon Zejiang Shen",
+          "Aniruddha Nrusimha",
+          "Bernd Gapp",
+          "D. Sontag",
+          "Yoon Kim"
+        ],
+        "year": 2023,
+        "abstract": "LLMs are vulnerable to hallucinations, and thus their outputs generally require laborious human verification for high-stakes applications. To this end, we propose symbolically grounded generation (SymGen) as a simple approach for enabling easier manual validation of an LLM's output. SymGen prompts an LLM to interleave its regular output text with explicit symbolic references to fields present in some conditioning data (e.g., a table in JSON format). The references can be used to display the provenance of different spans of text in the generation, reducing the effort required for manual verification. Across a range of data-to-text and question-answering experiments, we find that LLMs are able to directly output text that makes use of accurate symbolic references while maintaining fluency and factuality. In a human study we further find that such annotations can streamline human verification of machine-generated text. Our code will be available at http://symgen.github.io.",
+        "url": "https://www.semanticscholar.org/paper/722aa3bb6e426afc40f05c42a2fc0623adb51af9",
+        "venue": "arXiv.org",
+        "citation_count": 27,
+        "publication_date": "2023-11-15",
+        "source": "semantic_scholar",
+        "doi": "10.48550/arXiv.2311.09188",
+        "arxiv_id": "2311.09188"
+      },
+      {
+        "title": "Prompt Engineering for Cohesive and Factually Reliable Neural Text Generation: a 2025–2026 Structured Review with Gherkin-Inspired Prompt Design",
+        "authors": [
+          "Emil K. Berkheyev",
+          "Gleb Yu. Guskov"
+        ],
+        "year": 2026,
+        "abstract": "LLMs often read fluently yet still fail on factuality and coherence across sections. We survey 2025–2026 work on prompt- and decoding-level fixes: chain-of-thought, retrieval-augmented generation, selfconsistency, and self-verification. We treat BehaviorDriven Development (BDD) and Gherkin scenarios as a concrete pattern for structured pipelines. We then specify a Gherkin-style prompt contract (Given–When–Then) for scientific drafts with grounding, uncertainty flags, and citation rules. A worked audit derives Pf, Rf, HR, CS, CGS, and QCE in closed form and ties them to the aggregate tables below.",
+        "url": "https://www.semanticscholar.org/paper/62d7f0607540c80243f859ece5c80102c16d2163",
+        "venue": "2026 VII International Conference on Neural Networks and Neurotechnologies (NeuroNT)",
+        "citation_count": 0,
+        "publication_date": "2026-06-01",
+        "source": "semantic_scholar",
+        "doi": "10.1109/NeuroNT71829.2026.11651386",
+        "arxiv_id": null
+      },
+      {
+        "title": "PROMETHEUS: Automating Deep Causal Research Integrating Text, Data and Models",
+        "authors": [
+          "S. Mahadevan"
+        ],
+        "year": 2026,
+        "abstract": "Large language models can extract local causal claims from text, but those claims become more useful when organized as persistent, navigable world models rather than as flat summaries. We introduce PROMETHEUS, a framework that turns retrieved literature, filings, reviews, reports, agent traces, source data, code, simulations, and scientific models into causal atlases: sheaf-like families of local causal predictive-state models over an explicit cover of a research substrate. Each local region contains causal episodes, structured claim tables, predictive tests, support statistics, and provenance; restriction maps compare overlapping regions; gluing diagnostics expose agreement, drift, contradiction, and underdetermination. The resulting Topos World Model is not a single universal graph. It is a research instrument for navigating what a corpus says, where it says it, how strongly it is supported, and where local claims fail to assemble into a coherent global view. Three literature-atlas case studies -- ocean-temperature impacts on marine populations, GLP-1 weight-loss evidence, and resveratrol/red-wine health-benefit claims -- illustrate deep causal research from text with explicit locality, evidence, persistent state, and gluing tension. Four grounded-counterfactual case studies -- a Nature Climate Change microplastics forcing paper, an Indus Valley hydrology paper with VIC-derived figure data and model code, the canonical Sachs protein-signaling study with single-cell perturbation data, and a Nature singing-mouse study with MAPseq projection matrices -- show a stronger mode: when a paper ships source data, simulation outputs, or code, PROMETHEUS can evaluate a counterfactual against that scientific substrate and then rebuild the sheaf world model around the",
+        "url": "https://www.semanticscholar.org/paper/d7442e0d6651e1dadb20bab8eba30bbb34c8a6fb",
+        "venue": "arXiv.org",
+        "citation_count": 3,
+        "publication_date": "2026-05-13",
+        "source": "semantic_scholar",
+        "doi": "10.48550/arXiv.2605.12835",
+        "arxiv_id": "2605.12835"
+      }
+    ],
+    "crossref": [
+      {
+        "title": "Improving Text Simplification with Factuality Error Detection",
+        "authors": [
+          "Yuan Ma",
+          "Sandaru Seneviratne",
+          "Elena Daskalaki"
+        ],
+        "year": 2022,
+        "abstract": "",
+        "url": "https://doi.org/10.18653/v1/2022.tsar-1.16",
+        "venue": "Proceedings of the Workshop on Text Simplification, Accessibility, and Readability (TSAR-2022)",
+        "citation_count": 4,
+        "publication_date": "2022",
+        "source": "crossref",
+        "doi": "10.18653/v1/2022.tsar-1.16",
+        "arxiv_id": null
+      },
+      {
+        "title": "Towards Reliable Evaluation of Factuality in Long-Form Text Generated by LLMs",
+        "authors": [
+          "That Pham",
+          "Tung Le",
+          "Huy Tien Nguyen"
+        ],
+        "year": 2026,
+        "abstract": "",
+        "url": "https://doi.org/10.1016/j.procs.2026.09.252",
+        "venue": "Procedia Computer Science",
+        "citation_count": 0,
+        "publication_date": "2026",
+        "source": "crossref",
+        "doi": "10.1016/j.procs.2026.09.252",
+        "arxiv_id": null
+      },
+      {
+        "title": "VeriScore: Evaluating the factuality of verifiable claims in long-form text generation",
+        "authors": [
+          "Yixiao Song",
+          "Yekyung Kim",
+          "Mohit Iyyer"
+        ],
+        "year": 2024,
+        "abstract": "",
+        "url": "https://doi.org/10.18653/v1/2024.findings-emnlp.552",
+        "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024",
+        "citation_count": 18,
+        "publication_date": "2024",
+        "source": "crossref",
+        "doi": "10.18653/v1/2024.findings-emnlp.552",
+        "arxiv_id": null
+      },
+      {
+        "title": "THE FACTUALITY OF FOOTBALL TELEVISION REPORTS FROM A TEXT-CENTRED PERSPECTIVE",
+        "authors": [
+          "Pavlo STRUHANETS"
+        ],
+        "year": 2025,
+        "abstract": "<jats:p>The article characterizes the factuality of football reporting from a text-centred perspective. It is noted that the facts in the text are explained by means of text structures built on the basis of focal and background factums. The system of factual text indicators which convey information about the progress of the game, the organizers and participants of the football match, the place of the event, the time, the status of the match, the stage of the tournament, etc. was analysed.</jats:p>",
+        "url": "https://doi.org/10.52846/aucssflingv.v46i1-2.155",
+        "venue": "Annals of the University of Craiova. Series Philology. Linguistics",
+        "citation_count": 0,
+        "publication_date": "2025-02-18",
+        "source": "crossref",
+        "doi": "10.52846/aucssflingv.v46i1-2.155",
+        "arxiv_id": null
+      }
+    ]
+  },
+  "factual manuscript editing result evidence locks": {
+    "arxiv": [
+      {
+        "title": "EditPropBench: Measuring Factual Edit Propagation in Scientific Manuscripts",
+        "authors": [
+          "Garvin Kruthof"
+        ],
+        "year": 2026,
+        "abstract": "Local factual edits in scientific manuscripts often create non-local revision obligations. If a dataset changes from 215 to 80 documents, claims such as 'medium-scale' or 'a few hundred items' may also become stale, even though they do not repeat the edited number. In an audit of recent arXiv cs.CL benchmark and dataset papers, we find fact-dependent qualitative claims in 37.2% of papers, suggesting that this dependency pattern is common in the target genre. We introduce EditPropBench, a benchmark for measuring whether LLM editors propagate factual edits through dependent manuscript claims. Each item contains an ML/NLP-style synthetic manuscript, a targeted edit, and a controlled fact graph with sentence-level labels for direct targets, required downstream updates, and unrelated text that should remain unchanged. We summarize cascade success with Edit-Ripple Adherence (ERA), the fraction of required downstream updates correctly revised, and validate the metric with adversarial probes and stress-test variants. On the hardest cases, where dependent claims use implicit or free-form wording rather than repeating the edited value, five LLM editing systems span ERA 0.148-0.705. Even the strongest misses roughly 30% of required cascade updates. This advantage persists in a mixed evaluation that includes easy cases solvable by deterministic substitution. EditPropBench shows that current LLM editors can repair many implicit consequences of factual edits, but reliable scientific revision still requires cascade-aware checking.",
+        "url": "http://arxiv.org/abs/2605.02083v2",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2026-05-03",
+        "source": "arxiv",
+        "doi": null,
+        "arxiv_id": "2605.02083"
+      },
+      {
+        "title": "Locating and Editing Factual Associations in GPT",
+        "authors": [
+          "Kevin Meng",
+          "David Bau",
+          "Alex Andonian",
+          "Yonatan Belinkov"
+        ],
+        "year": 2022,
+        "abstract": "We analyze the storage and recall of factual associations in autoregressive transformer language models, finding evidence that these associations correspond to localized, directly-editable computations. We first develop a causal intervention for identifying neuron activations that are decisive in a model's factual predictions. This reveals a distinct set of steps in middle-layer feed-forward modules that mediate factual predictions while processing subject tokens. To test our hypothesis that these computations correspond to factual association recall, we modify feed-forward weights to update specific factual associations using Rank-One Model Editing (ROME). We find that ROME is effective on a standard zero-shot relation extraction (zsRE) model-editing task, comparable to existing methods. To perform a more sensitive evaluation, we also evaluate ROME on a new dataset of counterfactual assertions, on which it simultaneously maintains both specificity and generalization, whereas other methods sacrifice one or another. Our results confirm an important role for mid-layer feed-forward modules in storing factual associations and suggest that direct manipulation of computational mechanisms may be a feasible approach for model editing. The code, dataset, visualizations, and an interactive demo notebook are available at https://rome.baulab.info/",
+        "url": "http://arxiv.org/abs/2202.05262v5",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2022-02-10",
+        "source": "arxiv",
+        "doi": null,
+        "arxiv_id": "2202.05262"
+      },
+      {
+        "title": "Can Factual Opinions Be Edited (Manipulated) in Large Language Models?",
+        "authors": [
+          "Yuanpu Cao",
+          "Ziyi Yin",
+          "Fenglong Ma",
+          "Jinghui Chen"
+        ],
+        "year": 2026,
+        "abstract": "Large Language Models (LLMs) are increasingly integrated into various domains, making knowledge editing techniques crucial yet potentially hazardous. Current editing methods primarily target atomic facts, overlooking the significant risks associated with manipulating factual opinions, e.g., documented stances of public figures on societal issues. Such manipulation could reshape public images, influence elections, and alter societal views. To systematically assess this threat, we introduce the Factual Opinion Editing with Evidence (FOE) benchmark, which encompasses 261 public figures, 19 issue categories, and 2,178 complete opinion records. Our evaluations demonstrate that current editing techniques struggle significantly with factual opinions, often achieving only superficial changes while failing to preserve consistency between the edited opinion and the supporting evidence generated by the model. To address this limitation, we further propose a simple yet effective Self-Generated Evidence-Aligned method that achieves opinion-evidence alignment without relying on explicit instructions. Together, our benchmark and method provide a foundation for understanding the emerging security implications of factual opinion editing in LLMs.",
+        "url": "http://arxiv.org/abs/2606.03096v2",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2026-06-02",
+        "source": "arxiv",
+        "doi": null,
+        "arxiv_id": "2606.03096"
+      },
+      {
+        "title": "FreeMask: Rethinking the Importance of Attention Masks for Zero-Shot Video Editing",
+        "authors": [
+          "Lingling Cai",
+          "Kang Zhao",
+          "Hangjie Yuan",
+          "Yingya Zhang",
+          "Shiwei Zhang",
+          "Kejie Huang"
+        ],
+        "year": 2024,
+        "abstract": "Text-to-video diffusion models have made remarkable advancements. Driven by their ability to generate temporally coherent videos, research on zero-shot video editing using these fundamental models has expanded rapidly. To enhance editing quality, structural controls are frequently employed in video editing. Among these techniques, cross-attention mask control stands out for its effectiveness and efficiency. However, when cross-attention masks are naively applied to video editing, they can introduce artifacts such as blurring and flickering. Our experiments uncover a critical factor overlooked in previous video editing research: cross-attention masks are not consistently clear but vary with model structure and denoising timestep. To address this issue, we propose the metric Mask Matching Cost (MMC) that quantifies this variability and propose FreeMask, a method for selecting optimal masks tailored to specific video editing tasks. Using MMC-selected masks, we further improve the masked fusion mechanism within comprehensive attention features, e.g., temp, cross, and self-attention modules. Our approach can be seamlessly integrated into existing zero-shot video editing frameworks with better performance, requiring no control assistance or parameter fine-tuning but enabling adaptive decoupling of unedited semantic layouts with mask precision control. Extensive experiments demonstrate that FreeMask achieves superior semantic fidelity, temporal consistency, and editing quality compared to state-of-the-art methods.",
+        "url": "http://arxiv.org/abs/2409.20500v1",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2024-09-30",
+        "source": "arxiv",
+        "doi": null,
+        "arxiv_id": "2409.20500"
+      }
+    ],
+    "dblp": [],
+    "open_alex": [
+      {
+        "title": "Editing authenticity in the manuscript text",
+        "authors": [
+          "Geoffrey Turnovsky"
+        ],
+        "year": 2026,
+        "abstract": "",
+        "url": "https://doi.org/10.5040/9781350406803.0008",
+        "venue": "Bloomsbury Publishing Plc eBooks",
+        "citation_count": 0,
+        "publication_date": "2026-01-01",
+        "source": "open_alex",
+        "doi": "10.5040/9781350406803.0008",
+        "arxiv_id": null
+      },
+      {
+        "title": "Results and Conclusions",
+        "authors": [],
+        "year": 2024,
+        "abstract": "",
+        "url": "https://doi.org/10.2307/jj.15507130.13",
+        "venue": "Lockwood Press eBooks",
+        "citation_count": 0,
+        "publication_date": "2024-04-15",
+        "source": "open_alex",
+        "doi": "10.2307/jj.15507130.13",
+        "arxiv_id": null
+      },
+      {
+        "title": "Alteración de evidencias y elementos de prueba",
+        "authors": [],
+        "year": 2023,
+        "abstract": "",
+        "url": "https://doi.org/10.2307/jj.11786250.24",
+        "venue": "J.M. Bosch Editor eBooks",
+        "citation_count": 0,
+        "publication_date": "2023-11-17",
+        "source": "open_alex",
+        "doi": "10.2307/jj.11786250.24",
+        "arxiv_id": null
+      },
+      {
+        "title": "Clean Up: The Copyediting Process",
+        "authors": [
+          "Kate Messner"
+        ],
+        "year": 2023,
+        "abstract": "In the real world, the editing process involves so much more than checking spelling and punctuation. Nonfiction authors depend on copyeditors to check their facts and search for inconsistencies. Authors do a great deal of fact checking and editing on their own before a book makes it to the copyeditor, but that editor still plays an essential role. Sometimes, it takes a new set of eyes to catch mistakes that a writer who is so close to the product might miss. Students often discover an error in their note taking through this process, and many come to understand that “hearing it somewhere” is not a reliable source for nonfiction writing.",
+        "url": "https://doi.org/10.4324/9781032682259-14",
+        "venue": "Routledge eBooks",
+        "citation_count": 0,
+        "publication_date": "2023-10-05",
+        "source": "open_alex",
+        "doi": "10.4324/9781032682259-14",
+        "arxiv_id": null
+      }
+    ],
+    "openreview": [],
+    "semantic_scholar": [],
+    "crossref": [
+      {
+        "title": "Opportunities to Develop Your Evidence",
+        "authors": [],
+        "year": 2025,
+        "abstract": "",
+        "url": "https://doi.org/10.2307/jj.25291748.10",
+        "venue": "Make Your Manuscript Work",
+        "citation_count": 0,
+        "publication_date": "2025-08-05",
+        "source": "crossref",
+        "doi": "10.2307/jj.25291748.10",
+        "arxiv_id": null
+      },
+      {
+        "title": "5 Opportunities to Develop Your Evidence",
+        "authors": [],
+        "year": 2025,
+        "abstract": "",
+        "url": "https://doi.org/10.1515/9780691257488-006",
+        "venue": "Make Your Manuscript Work",
+        "citation_count": 0,
+        "publication_date": "2025-12-31",
+        "source": "crossref",
+        "doi": "10.1515/9780691257488-006",
+        "arxiv_id": null
+      },
+      {
+        "title": "Revised manuscript file without editing tracks highlighted in red",
+        "authors": [
+          "Xiuhui Zhang"
+        ],
+        "year": 2024,
+        "abstract": "",
+        "url": "https://doi.org/10.5194/egusphere-2023-2084-ac7",
+        "venue": "",
+        "citation_count": 0,
+        "publication_date": "2024-01-04",
+        "source": "crossref",
+        "doi": "10.5194/egusphere-2023-2084-ac7",
+        "arxiv_id": null
+      },
+      {
+        "title": "Revised manuscript file with editing tracks highlighted in red",
+        "authors": [
+          "Xiuhui Zhang"
+        ],
+        "year": 2024,
+        "abstract": "",
+        "url": "https://doi.org/10.5194/egusphere-2023-2084-ac6",
+        "venue": "",
+        "citation_count": 0,
+        "publication_date": "2024-01-04",
+        "source": "crossref",
+        "doi": "10.5194/egusphere-2023-2084-ac6",
+        "arxiv_id": null
+      }
+    ]
+  }
+}

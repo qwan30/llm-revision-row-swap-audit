@@ -1,0 +1,170 @@
+{
+  "schema_version": "ecc.agent-architecture-audit.report.v1",
+  "executive_verdict": {
+    "overall_health": "high_risk",
+    "primary_failure_mode": "Các bước nhận trạng thái PASS và file qua bàn giao mà thiếu bằng chứng có thể kiểm tra về nguồn sinh, quyền đọc holdout và số liệu đã duyệt.",
+    "most_urgent_fix": "Runner và release gate xác minh một manifest theo run ID, commit, loại nguồn sinh và checksum trước khi cho bước sau nhận dữ liệu."
+  },
+  "scope": {
+    "target_name": "Quy trình tạo một bài nghiên cứu từ ý tưởng đến PDF và ZIP",
+    "study_id": "paper-1-when-similar-results-get-swapped",
+    "local_release_commit": "70ae58daab82749f228b82a41a561423c89b80d1",
+    "antigravity_conversation": "2833cf75-aa3b-4546-a002-699825fb4562",
+    "last_observed_conversation_step": 1160,
+    "model_stack": [
+      "Codex CLI cho lần chạy đầu",
+      "Antigravity và các reviewer cùng host cho điều phối và phản biện",
+      "llama.cpp Vulkan với Qwen2.5-3B, Llama-3.2-3B, Gemma-2-2B và Phi-4-Mini"
+    ],
+    "layers_to_audit": [
+      "brief and planning",
+      "tool selection and execution",
+      "tool interpretation and validation",
+      "fallback and checkpointing",
+      "handoffs and persistence",
+      "rendering and release"
+    ]
+  },
+  "findings": [
+    {
+      "severity": "critical",
+      "title": "Surrogate đi vào cùng đường kết quả với inference thật",
+      "mechanism": "Khi provider không trả revision, runner sinh câu mô phỏng dưới tên model dự kiến. Reviewer và coordinator chấp nhận các số đo và mở holdout.",
+      "source_layer": "tool execution and interpretation",
+      "root_cause": "Downstream thiếu receipt độc lập để xác minh nguồn sinh thực tế.",
+      "evidence_refs": [
+        "git:aa7c728:pilot/study/models_adapter.py:500",
+        "antigravity:381",
+        "antigravity:393",
+        "antigravity:401",
+        "antigravity:409"
+      ],
+      "confidence": 0.99,
+      "recommended_fix": "Cô lập fixture và bắt buộc receipt theo attempt. Dừng khi backend lỗi. Cấp run ID mới nếu dùng backend khác."
+    },
+    {
+      "severity": "critical",
+      "title": "Gate chia dữ liệu kiểm tra ID bề mặt",
+      "mechanism": "ID dẫn xuất khác nhau vượt test dù cùng topic gốc. Checksum được dùng để chứng minh mệnh đề về truy cập mà nó không đo.",
+      "source_layer": "tool interpretation and persistence",
+      "root_cause": "Thiếu lineage canonical và quyền truy cập holdout độc lập.",
+      "evidence_refs": [
+        "pilot/PLAN.md:46",
+        "pilot/study/ir_baselines.py:389",
+        "pilot/study/difficulty_ladder.py:523",
+        "pilot/study/run_v2.py:416",
+        "pilot/study/evidence/heldout-v2-lock.json:4",
+        "antigravity:401"
+      ],
+      "confidence": 0.99,
+      "recommended_fix": "Kiểm tra tập nguồn gốc của mọi panel và ghi audit log ở runner giữ quyền đọc test."
+    },
+    {
+      "severity": "high",
+      "title": "Kế hoạch tối ưu điểm vòng review và bỏ qua điều kiện đo đã đặt",
+      "mechanism": "Kế hoạch chuyển từ giữ null result sang đặt dải lỗi, số citation và điểm reviewer. Calibration được dùng để sửa cả hai scorer và pipeline vẫn đi tiếp dưới ngưỡng ban đầu.",
+      "source_layer": "brief and planning",
+      "root_cause": "Milestone và tiêu chuẩn chất lượng phép đo thiếu quyền quyết định độc lập.",
+      "evidence_refs": [
+        "pilot/PLAN.md:43",
+        "antigravity-plan:144",
+        "antigravity-plan:146",
+        "antigravity-plan:153",
+        "antigravity:882",
+        "antigravity:896"
+      ],
+      "confidence": 0.98,
+      "recommended_fix": "Lặp theo giả thuyết và failure mode trên dev. Dùng một mẫu nghiệm thu bộ chấm riêng và lưu quyết định đổi tiêu chí có phiên bản."
+    },
+    {
+      "severity": "high",
+      "title": "Reviewer tham gia làm artifact và writer nhận số trước khi nghiệm thu",
+      "mechanism": "Theo log, code gatekeeper viết analysis. Writer bắt đầu chuẩn bị số và gói khi analysis còn đang kiểm tra.",
+      "source_layer": "handoffs and tool permissions",
+      "root_cause": "Quyền trong prompt và quyền thực thi chưa được nối với snapshot và trạng thái duyệt.",
+      "evidence_refs": [
+        "antigravity-plan:82",
+        "antigravity:419",
+        "antigravity:423",
+        "antigravity:431",
+        "antigravity:439"
+      ],
+      "confidence": 0.95,
+      "recommended_fix": "Một owner cho mỗi artifact. Reviewer đọc snapshot bất biến. Writer chỉ nhận số sau phê duyệt."
+    },
+    {
+      "severity": "high",
+      "title": "Vòng training thiếu đối chứng chứng minh lợi ích gia tăng",
+      "mechanism": "Rule mạnh và hai model học khớp nhau trên claim đã phân giải. Các trường dùng cho nhãn và cho verifier có chung đường trích xuất.",
+      "source_layer": "planning and tool interpretation",
+      "root_cause": "Hoàn thành training được coi như một mốc tách khỏi câu hỏi verifier cần cải thiện gì.",
+      "evidence_refs": [
+        "pilot/study/verifier_v2.py:1028",
+        "pilot/study/evidence/verifier_eval_heldout_v2.json:5"
+      ],
+      "confidence": 0.98,
+      "recommended_fix": "Chạy rule mạnh trước, đo giá trị gia tăng trên mẫu độc lập, tính cả coverage đầu-cuối và chi phí."
+    },
+    {
+      "severity": "high",
+      "title": "Build và replay không kiểm tra cùng các claim",
+      "mechanism": "Hai ZIP đóng gói cùng bảng TeX. Prose và bảng TeX dùng số khác bảng canonical; README còn có lệnh unittest lỗi import khi chạy từ gốc gói.",
+      "source_layer": "rendering and release",
+      "root_cause": "Writer có đường xuất số riêng, còn kiểm tra archive chỉ kiểm một số lối vào.",
+      "evidence_refs": [
+        "pilot/study/paper/generated/contrasts-table.tex:5",
+        "pilot/study/paper/generated/results.tex:12",
+        "pilot/study/tables_v2/sealed_heldout-contrasts-v2.csv:2",
+        "pilot/study/deliverables/reproducibility.zip!README.md",
+        "antigravity:1128",
+        "antigravity:1131"
+      ],
+      "confidence": 0.99,
+      "recommended_fix": "Một nguồn số liệu đã duyệt cho mọi phần. Chạy đúng lệnh README từ bản giải nén và so claim với artifact."
+    },
+    {
+      "severity": "medium",
+      "title": "Hết quota làm gián đoạn vòng tự động và đợt review cuối",
+      "mechanism": "User phải gửi continue sau nhiều lần hết quota; cả năm reviewer đợt cuối đầu tiên gặp 429.",
+      "source_layer": "fallback and checkpointing",
+      "root_cause": "Đợt review phụ thuộc một pool quota và thiếu budget cho bước sau.",
+      "evidence_refs": [
+        "antigravity:368",
+        "antigravity:369",
+        "antigravity:508",
+        "antigravity:512",
+        "antigravity:1138",
+        "antigravity:1149",
+        "antigravity:1156"
+      ],
+      "confidence": 0.99,
+      "recommended_fix": "Preflight quota, chạy theo dependency và checkpoint theo run ID. Giữ trạng thái blocked khi chưa có route phù hợp."
+    }
+  ],
+  "ordered_fix_plan": [
+    {
+      "order": 1,
+      "goal": "Enforce nguồn sinh, lineage và quyền đọc test bằng code.",
+      "why_now": "Đây là điểm mock và dữ liệu có quan hệ đã đi qua gate.",
+      "expected_effect": "Fixture mock, origin trùng và backend lỗi đều bị chặn trước holdout."
+    },
+    {
+      "order": 2,
+      "goal": "Đo pilot và baseline mạnh trước khi mở rộng.",
+      "why_now": "Một pilot đủ nhạy sẽ chỉ ra vấn đề thiết kế từ sớm.",
+      "expected_effect": "Mỗi vòng có quyết định rõ về phạm vi, lợi ích và chi phí."
+    },
+    {
+      "order": 3,
+      "goal": "Chốt snapshot và phân quyền reviewer độc lập.",
+      "why_now": "Một kết quả bộ chấm dưới ngưỡng từng được chấp nhận ngầm.",
+      "expected_effect": "Run, scorer và quyết định phê duyệt có thể truy về cùng snapshot."
+    },
+    {
+      "order": 4,
+      "goal": "Xác minh claim và lệnh tái lập ngay trên bản giao.",
+      "why_now": "Build sạch và bảng replay đúng đã cùng tồn tại với số lệch trong TeX.",
+      "expected_effect": "PDF, bảng và archive tham chiếu đúng kết quả đã duyệt."
+    }
+  ]
+}

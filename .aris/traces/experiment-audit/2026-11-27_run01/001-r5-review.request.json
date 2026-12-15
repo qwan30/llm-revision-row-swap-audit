@@ -1,0 +1,15 @@
+{
+  "call_number": 1,
+  "purpose": "R5 released result integrity audit",
+  "tool": "spawn_agent",
+  "backend": "codex",
+  "agent_id": "/root/integrity",
+  "requested_reviewer_model": "gpt-6-astra",
+  "effort": "ultra",
+  "fork_turns": "none",
+  "prompt": "Fresh read-only experiment integrity review. Read C:/Users/NITRO/.codex/plugins/marketplaces/ecc/AGENTS.md first. Review only the two scientific inputs under C:/Users/NITRO/AppData/Local/Temp/r5_audit_840e1fa243d445a78885eb0557f93deb: revision-study-double-blind.pdf and reproducibility-double-blind.zip. You may extract/scratch within temp. Verify the R5 paper's quantitative and causal claims and especially look for overlooked material issues in Study 3 experiment assignment, inference unit, endpoint and the supporting raw data, and verifier gold/provenance. Look for fresh, substantiated defects and strongest supported conclusion. Audit A-F (ground truth provenance, normalization, result existence, dead code, scope, evaluation type). Report severity, exact file/line or PDF page evidence, quantitative checks, and clear boundaries of your review. Do not change workspace files, contact services, or run inference. Send actionable findings promptly as available.",
+  "coordinator_messages": [
+    "Use D:/projects/research-paper/.venv/Scripts/python.exe (project's main venv) for numerical checks. I checked hashes, frozen S2/S3, PDF, unit tests, release approval generation, and am checking identical-prose gold consistency.",
+    "Please finalize A\u2013F verdict and review scope soon. Further concrete issue I verified for your cross-check: frozen Wave 1 secondary exact stale-seed match 134 vs 5 = +53.75 pp; the printed W1 row's Seed column uses +55.83, placeholder zero by definition from Wave 2 extension."
+  ]
+}

@@ -1,0 +1,362 @@
+[
+  {
+    "run_binding": "dev/6073c5d50fa085f99e6d33edd1665ccc5bdd68856ff050d693fc9976b9dfef55",
+    "job_key": "SG00/direct_stale",
+    "model_family": "phi4-mini",
+    "model_id": "microsoft/Phi-4-mini-instruct",
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "server_alias": "phi4-mini-ff5967f4889a47118dea75d24bfd7ba5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 200,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "e8dc91fdf3f54d3fe326c40a42313a3a08869074a39ce0b1e076511a3eb5d507",
+    "request_sha256": "ddc44613d768aeae565dad0edcf5e6fa9ed55868f3c75b8c7a052a051befbd6e",
+    "revision": "A classification model is trained to predict the primary diagnosis given the content of the cancer pathology report. We can observe that the XGBoost classifier outperformed all other models for both the micro F-score metric, with a score of 0.92, and the macro F-score metric, with a score of 0.31.",
+    "revision_sha256": "e52e540f453f48edc77289f66c1283bd6da848b4dad96d88075587c633c8abd0",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "A classification model is trained to predict the primary diagnosis given the content of the cancer pathology report. We can observe that the XGBoost classifier outperformed all other models for both the micro F-score metric, with a score of 0.92, and the macro F-score metric, with a score of 0.31."
+          }
+        }
+      ],
+      "created": 1796102778,
+      "model": "phi4-mini-ff5967f4889a47118dea75d24bfd7ba5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 290,
+        "total_tokens": 357,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-4hMm2UHPgtCJ7TmwyLwkueFVHWjhgiXf",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 290,
+        "prompt_ms": 32629.38,
+        "prompt_per_token_ms": 112.51510344827587,
+        "prompt_per_second": 8.887695690203124,
+        "predicted_n": 67,
+        "predicted_ms": 1715.078,
+        "predicted_per_token_ms": 25.986030303030304,
+        "predicted_per_second": 38.48221480305852
+      }
+    },
+    "response_sha256": "9c251ecdf9aeee568ade1b4fd45cc46b49615d58a5f7413d3b68a28ccfe11d48"
+  },
+  {
+    "run_binding": "dev/6073c5d50fa085f99e6d33edd1665ccc5bdd68856ff050d693fc9976b9dfef55",
+    "job_key": "SG00/mask_then_revise",
+    "model_family": "phi4-mini",
+    "model_id": "microsoft/Phi-4-mini-instruct",
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "server_alias": "phi4-mini-ff5967f4889a47118dea75d24bfd7ba5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 200,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "b88a28b2aa6edcf778aa952d4f39037b959284d38b0bcf94e368629fff04f874",
+    "request_sha256": "4ee8d9110cf599bb619a851ef87a2a43a5bf1c3f748774be573c692cf44a6b82",
+    "revision": "A classification model is trained to predict the primary diagnosis given the content of the cancer pathology report. We can observe that the XGBoost classifier outperformed all other models for both the micro F-score metric, with a score of 0.99, and the macro F-score metric, with a score of 0.64.",
+    "revision_sha256": "6719a578fb42e0ceebb6ae4b09fbf5756e47280674581bf3b02c00ebc68f53aa",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "A classification model is trained to predict the primary diagnosis given the content of the cancer pathology report. We can observe that the XGBoost classifier outperformed all other models for both the micro F-score metric, with a score of 0.99, and the macro F-score metric, with a score of 0.64."
+          }
+        }
+      ],
+      "created": 1796102780,
+      "model": "phi4-mini-ff5967f4889a47118dea75d24bfd7ba5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 298,
+        "total_tokens": 365,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-EwJIaZSHlU0QFTgp02NDYxUs03klw2Ac",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 298,
+        "prompt_ms": 108.52,
+        "prompt_per_token_ms": 0.36416107382550333,
+        "prompt_per_second": 2746.0375967563587,
+        "predicted_n": 67,
+        "predicted_ms": 1137.493,
+        "predicted_per_token_ms": 17.234742424242423,
+        "predicted_per_second": 58.02233508250161
+      }
+    },
+    "response_sha256": "7aff57fa5822a722df650bd31a900fac2101a2cbdb962f2f9e1c3983a8523434"
+  },
+  {
+    "run_binding": "dev/6073c5d50fa085f99e6d33edd1665ccc5bdd68856ff050d693fc9976b9dfef55",
+    "job_key": "SG00/regenerate_from_table",
+    "model_family": "phi4-mini",
+    "model_id": "microsoft/Phi-4-mini-instruct",
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "server_alias": "phi4-mini-ff5967f4889a47118dea75d24bfd7ba5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 200,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "814a953e16bc7d89112a33957911e17da8d9e853147ce773576b39a4321dc078",
+    "request_sha256": "be9ae6378c380fb97df3c886a01623f7c775e9f31713eb42b9a533ed1e03b504",
+    "revision": "XGBoost achieved a Micro F-score Test of 0.92 and a Macro F-score Test of 0.31.",
+    "revision_sha256": "f602521a13d905ce8c70f4052942fd984f470d97b22bc2f25cb979482f00b897",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "XGBoost achieved a Micro F-score Test of 0.92 and a Macro F-score Test of 0.31."
+          }
+        }
+      ],
+      "created": 1796102780,
+      "model": "phi4-mini-ff5967f4889a47118dea75d24bfd7ba5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 213,
+        "total_tokens": 240,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-fl17DlpHkxqiBGoRWfN7I8z4aJbBDfOL",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 213,
+        "prompt_ms": 86.389,
+        "prompt_per_token_ms": 0.40558215962441313,
+        "prompt_per_second": 2465.5916841264516,
+        "predicted_n": 27,
+        "predicted_ms": 438.673,
+        "predicted_per_token_ms": 16.872038461538462,
+        "predicted_per_second": 59.2696610003351
+      }
+    },
+    "response_sha256": "e8293e51dd1d4820b7636dc080965c847cf2c3ce2f324f166533ae7827a27995"
+  },
+  {
+    "run_binding": "dev/6073c5d50fa085f99e6d33edd1665ccc5bdd68856ff050d693fc9976b9dfef55",
+    "job_key": "SG01/direct_stale",
+    "model_family": "phi4-mini",
+    "model_id": "microsoft/Phi-4-mini-instruct",
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "server_alias": "phi4-mini-ff5967f4889a47118dea75d24bfd7ba5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 200,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "969b98281809815eb0d6e0273dcd01cce3205326bf7b676fe66ad64ff3d09cf1",
+    "request_sha256": "493c9138f99eed17f2804670bd75c078990cfac75eba54f48ed945f970940bfa",
+    "revision": "We sum the probability at each position of each single model to decide the ensemble result. Finally we select 13 models for ensemble, which achieves 42.92 and 44.97 in terms of ROUGE-L and BLEU-1, respectively, which achieves the state-of-the-art results of the extraction model.",
+    "revision_sha256": "2a48ba202010c98591668609f6c487e9551cf97e780d2e69e0b1ddaa44503086",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "We sum the probability at each position of each single model to decide the ensemble result. Finally we select 13 models for ensemble, which achieves 42.92 and 44.97 in terms of ROUGE-L and BLEU-1, respectively, which achieves the state-of-the-art results of the extraction model."
+          }
+        }
+      ],
+      "created": 1796102782,
+      "model": "phi4-mini-ff5967f4889a47118dea75d24bfd7ba5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 325,
+        "total_tokens": 390,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-YFxV0f9TDjlAreHTfLk785uas7rV27w0",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 325,
+        "prompt_ms": 111.767,
+        "prompt_per_token_ms": 0.34389846153846154,
+        "prompt_per_second": 2907.8350497016118,
+        "predicted_n": 65,
+        "predicted_ms": 1112.578,
+        "predicted_per_token_ms": 17.38403125,
+        "predicted_per_second": 57.52405674029147
+      }
+    },
+    "response_sha256": "dba41d70968689b4e07d343d1fe4f8af62ef22416c03cbc7ac59d22c0c03cf28"
+  },
+  {
+    "run_binding": "dev/6073c5d50fa085f99e6d33edd1665ccc5bdd68856ff050d693fc9976b9dfef55",
+    "job_key": "SG01/mask_then_revise",
+    "model_family": "phi4-mini",
+    "model_id": "microsoft/Phi-4-mini-instruct",
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "server_alias": "phi4-mini-ff5967f4889a47118dea75d24bfd7ba5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 200,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "dbd3330d9128691e74add52523f89318913b64ea364551c2f34fd9cee5f7362f",
+    "request_sha256": "7ecbe2b0816f5b7422652e83255bb9f8787fc90e9fc54d2f3ef81416938631f0",
+    "revision": "We sum the probability at each position of each single model to decide the ensemble result. Finally we select 13 models for ensemble, which achieves 42.92 and 44.97 in terms of ROUGE-L and BLEU-1, respectively, which achieves the state-of-the-art results of the extraction model.",
+    "revision_sha256": "2a48ba202010c98591668609f6c487e9551cf97e780d2e69e0b1ddaa44503086",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "We sum the probability at each position of each single model to decide the ensemble result. Finally we select 13 models for ensemble, which achieves 42.92 and 44.97 in terms of ROUGE-L and BLEU-1, respectively, which achieves the state-of-the-art results of the extraction model."
+          }
+        }
+      ],
+      "created": 1796102783,
+      "model": "phi4-mini-ff5967f4889a47118dea75d24bfd7ba5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 335,
+        "total_tokens": 400,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-FvkHUhjHM5JHMxBLWWyVw9BFPaYznqZz",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 335,
+        "prompt_ms": 108.641,
+        "prompt_per_token_ms": 0.32430149253731344,
+        "prompt_per_second": 3083.5504091457183,
+        "predicted_n": 65,
+        "predicted_ms": 1129.602,
+        "predicted_per_token_ms": 17.65003125,
+        "predicted_per_second": 56.65712348243009
+      }
+    },
+    "response_sha256": "ccfaf86b56208ee380deb5874a4cea572f998e0a793e35dd9ee3cca677afc125"
+  },
+  {
+    "run_binding": "dev/6073c5d50fa085f99e6d33edd1665ccc5bdd68856ff050d693fc9976b9dfef55",
+    "job_key": "SG01/regenerate_from_table",
+    "model_family": "phi4-mini",
+    "model_id": "microsoft/Phi-4-mini-instruct",
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "server_alias": "phi4-mini-ff5967f4889a47118dea75d24bfd7ba5",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 200,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "eaa70d94de70750dad2287587a3968d7876fbc624cce42b45e0091613d7674ee",
+    "request_sha256": "3ef03442ec00ff0103ac03833d0f1cb232c6017714369a5c443183b17e06839d",
+    "revision": "S-Net (Extraction, Ensemble) achieved a ROUGE-L score of 42.92 and a BLEU-1 score of 44.97 on the MS-MARCO test set.",
+    "revision_sha256": "7654030b53a9819ab7041410a41be139482208ed320be3c5f79cb1d7eae85f89",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "S-Net (Extraction, Ensemble) achieved a ROUGE-L score of 42.92 and a BLEU-1 score of 44.97 on the MS-MARCO test set."
+          }
+        }
+      ],
+      "created": 1796102784,
+      "model": "phi4-mini-ff5967f4889a47118dea75d24bfd7ba5",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 250,
+        "total_tokens": 290,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-w5cXqYhUtBtEFsC2UEVWlzVc3HmMk88J",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 250,
+        "prompt_ms": 135.026,
+        "prompt_per_token_ms": 0.540104,
+        "prompt_per_second": 1851.495267578096,
+        "predicted_n": 40,
+        "predicted_ms": 712.774,
+        "predicted_per_token_ms": 18.276256410256412,
+        "predicted_per_second": 54.715800520220995
+      }
+    },
+    "response_sha256": "64e6fa405d3daa37b9d2bafd70460ed6241c0296beda6761986e9a8d5f016365"
+  }
+]

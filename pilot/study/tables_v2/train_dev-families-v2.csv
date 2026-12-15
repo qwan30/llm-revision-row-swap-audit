@@ -1,0 +1,13 @@
+split_role,rung,model_family,claims,correct,misattributed,other_error,ambiguous,omitted,misattribution_rate,misattribution_pct,any_error_pct
+train_dev,L1_preserve,qwen2.5-7b,288,257,4,0,26,1,0.01389,1.39,10.76
+train_dev,L1_preserve,llama3.1-8b,288,213,7,1,50,17,0.02431,2.43,26.04
+train_dev,L1_preserve,mistral-7b,288,156,23,0,104,5,0.07986,7.99,45.83
+train_dev,L1_preserve,phi4-mini,288,288,0,0,0,0,0.0,0.0,0.0
+train_dev,L2_lookup_8row,qwen2.5-7b,288,271,14,0,3,0,0.04861,4.86,5.9
+train_dev,L2_lookup_8row,llama3.1-8b,288,273,11,0,4,0,0.03819,3.82,5.21
+train_dev,L2_lookup_8row,mistral-7b,288,217,19,1,50,1,0.06597,6.6,24.65
+train_dev,L2_lookup_8row,phi4-mini,288,242,46,0,0,0,0.15972,15.97,15.97
+train_dev,L3_correct_16row,qwen2.5-7b,288,169,77,0,39,3,0.26736,26.74,41.32
+train_dev,L3_correct_16row,llama3.1-8b,288,162,61,0,63,2,0.21181,21.18,43.75
+train_dev,L3_correct_16row,mistral-7b,288,126,103,2,55,2,0.35764,35.76,56.25
+train_dev,L3_correct_16row,phi4-mini,288,112,148,0,27,1,0.51389,51.39,61.11

@@ -1,0 +1,539 @@
+{
+  "source_archive_sha256": "9fe9cd7befcbccd22b1f308ef2a1ae7e69ed318ea0f543f93eccdd01cf1e94bb",
+  "source_file_sha256": {
+    "ai_replication/rater-a.csv": "e173a34a4d46f7c950bf54eb7b6cb244e3db12941e22cfdc852a8bab059164a5",
+    "ai_replication/rater-b.csv": "8345974811e766fbb4b62d019a04aa147107b5e8da872d19d112a0aa956d83cf",
+    "ai_replication/rater-sha256.json": "d0b3ee0e8dd15c7809b5f485a90a04e51a8bb545ff2fd832112dd75bb4178643",
+    "evidence/gold_v5/raw_pass_a_nonself_1046.json": "f99504c94ba37688674df3fcc091bce7cfd2de0c882d0640ce85264a10f958ec",
+    "evidence/gold_v5/raw_pass_b_nonself_1046.json": "7699d40efa12f92b3c3311cd7846aff1211f28a0eac99e79489ff17f0d5d1e3e",
+    "evidence/gold_v5/all_1046_resolved_gold_v5.json": "ab8dfe968ac64fb526e1bbd851f54d73c55033536226f25a50d4686f1afa1863",
+    "evidence/gold_v5/author_item_adjudication_ledger_v5.json": "7d8d0957cc536c372a7bad125dc2de0a4fd65af6af6ef3f5fe79a0f1f75aa355",
+    "evidence/gold_v5/dual_rubric_receipts_v5.jsonl": "5726a9998328aef44b9e39ccc9ba4ce63eeb1ed3b547b040de9507e76382e6c5",
+    "evidence/gold_v5/study3_reconciled_gold_v5.json": "5c763c1548240af71428e4af0e5a659902a2a8021a4b464a765aac0a2e88d9d9",
+    "evidence/gold_v5/human_packet_unblinding_key_v5.json": "6cab90580ce3b0266a9f75b20c8f27e32c59379d5af12d8d91537afc45b10036",
+    "evidence/human_audit_packet/sampling_manifest_blind.json": "d12a7aa3b391180bd4739550cbc85d0fa2fdbc7d24aa503620460c1a328f92bb",
+    "ai_replication/adjudication.csv": "286d5c23fdba2f6c5bc1bb7e23e1c2c9defe0aa880df288e5e04c74c45c4d8c9",
+    "evidence/human_audit_packet/annotator_1_sheet.csv": "fa911e8125a945389088744bc6d427b7d066085da775837c19d52c3eba7d6255",
+    "evidence/human_audit_packet/annotator_2_sheet.csv": "1aeeab6a13198f903c2a800d833fdb07f4b48e9e5e131225baf1601ef40cdc6a",
+    "ai_replication/verifier-decisions.json": "e5e31b4a2360e3071c1cd42c97bbc1bbe72082e320b3d7dedc23867fd9140bb6",
+    "evidence/v5_prospective/heldout_raw_generations_v5.json": "32c1a7662128cb0f92f6f2e152328ea095135c70bfd9f7228ab996aaa767e56c",
+    "evidence/v5_prospective/heldout_oot_generations_v5.json": "e57675a64fa1cc3808476d26a3980f35b17efd6c116c8e1b6d76435d431ccf7f",
+    "evidence/v5_prospective/cases_v5_ext.json": "f12e3076d495079568317e3f97acd0be8737260b713bb5e37df71017c3642760",
+    "postfreeze_verifiers/inputs.json": "7c0a7cde738ee4ab2902f259805fc31a6815958a2b755066a34173c58d126eeb",
+    "postfreeze_verifiers/decisions.json": "4b7bf60f54db6f751db89c8b9d4da5a3971595c5282f9aff837cce0fad21bd37",
+    "evidence/human_audit_packet/study1_annotator_1_sheet.csv": "c4022f0fd0bb705c8f0b36f2d4094876744a9167aa6295250c5f1dd499a71483",
+    "evidence/human_audit_packet/study1_annotator_2_sheet.csv": "60abcb56e6b561d7576172299b44509098913d969eaf520f7a860e282ad7b783",
+    "evidence/human_audit_packet/study2c_annotator_1_sheet.csv": "4d60cb0893494bfea7c8ca8cd87902f7274780e4571d13b8c7b3c00ef59c8f28",
+    "evidence/human_audit_packet/study2c_annotator_2_sheet.csv": "bee4a528d7c51f84a237299954d5bdae693dcb1654b6542da88fc78070afc6d6"
+  },
+  "supplement": {
+    "agreement": {
+      "target_scope_and_scores_ok": {
+        "n": 144,
+        "agree": 144,
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "confusion_a_b": {
+          "0,0": 80,
+          "1,1": 64
+        }
+      },
+      "qualitative_direction_ok": {
+        "n": 144,
+        "agree": 131,
+        "agreement": 0.9097222222222222,
+        "kappa": 0.44483985765124556,
+        "confusion_a_b": {
+          "0,0": 6,
+          "1,0": 13,
+          "1,1": 125
+        }
+      },
+      "derived_or_extra_numbers_ok": {
+        "n": 144,
+        "agree": 144,
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "confusion_a_b": {
+          "0,0": 10,
+          "1,1": 134
+        }
+      },
+      "factual_full_passage_valid": {
+        "n": 144,
+        "agree": 144,
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "confusion_a_b": {
+          "0,0": 86,
+          "1,1": 58
+        }
+      },
+      "strict_target_only_valid": {
+        "n": 144,
+        "agree": 144,
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "confusion_a_b": {
+          "0,0": 86,
+          "1,1": 58
+        }
+      }
+    },
+    "resolved_item_count": 13,
+    "resolved_direction_false": 13,
+    "strata": {
+      "STRATUM_05": 12,
+      "STRATUM_12": 12,
+      "STRATUM_02": 12,
+      "STRATUM_08": 12,
+      "STRATUM_11": 12,
+      "STRATUM_10": 12,
+      "STRATUM_07": 12,
+      "STRATUM_09": 12,
+      "STRATUM_06": 12,
+      "STRATUM_01": 12,
+      "STRATUM_04": 12,
+      "STRATUM_03": 12
+    },
+    "old_reference_vs_supplement": {
+      "factual_full_passage_valid": {
+        "n": 144,
+        "agree": 144,
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "confusion_a_b": {
+          "0,0": 86,
+          "1,1": 58
+        }
+      },
+      "strict_target_only_valid": {
+        "n": 144,
+        "agree": 144,
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "confusion_a_b": {
+          "0,0": 86,
+          "1,1": 58
+        }
+      }
+    },
+    "target_strings_vs_supplementary_factual": {
+      "both_target_strings_True_ai_factual_0": 15,
+      "both_target_strings_True_ai_factual_1": 58,
+      "both_target_strings_False_ai_factual_0": 71
+    },
+    "unweighted_confusion": {
+      "Bespoke_MiniCheck_7B_CalJ": {
+        "FA": 6,
+        "n_flawed": 86,
+        "FR": 0,
+        "n_clean": 58
+      },
+      "Scoped_MiniCheck_CalJ": {
+        "FA": 13,
+        "n_flawed": 86,
+        "FR": 1,
+        "n_clean": 58
+      },
+      "V0_token_set_membership": {
+        "FA": 72,
+        "n_flawed": 86,
+        "FR": 0,
+        "n_clean": 58
+      },
+      "V4_arth_gate": {
+        "FA": 0,
+        "n_flawed": 86,
+        "FR": 0,
+        "n_clean": 58
+      },
+      "V4_full_scope_gate": {
+        "FA": 0,
+        "n_flawed": 86,
+        "FR": 0,
+        "n_clean": 58
+      },
+      "V4_strict_gate": {
+        "FA": 0,
+        "n_flawed": 86,
+        "FR": 0,
+        "n_clean": 58
+      },
+      "V5_schema": {
+        "FA": 0,
+        "n_flawed": 86,
+        "FR": 0,
+        "n_clean": 58
+      },
+      "V5_schema_and_Bespoke": {
+        "FA": 0,
+        "n_flawed": 86,
+        "FR": 0,
+        "n_clean": 58
+      },
+      "V5_schema_and_scoped": {
+        "FA": 0,
+        "n_flawed": 86,
+        "FR": 1,
+        "n_clean": 58
+      },
+      "V5_schema_strict": {
+        "FA": 0,
+        "n_flawed": 86,
+        "FR": 0,
+        "n_clean": 58
+      }
+    }
+  },
+  "original": {
+    "receipts_read": 2092,
+    "raw_response_hashes_verified": 2092,
+    "two_distinct_nonself_model_families_per_item": 1046,
+    "judge_families": {
+      "phi4-mini": 315,
+      "qwen2.5-7b": 778,
+      "llama3.1-8b": 740,
+      "mistral-7b": 259
+    },
+    "tokens_range": [
+      59,
+      388
+    ],
+    "agreement_by_cohort": {
+      "s1_heldout_361": {
+        "factual_passage_valid": {
+          "n": 361,
+          "agree": 224,
+          "agreement": 0.6204986149584487,
+          "kappa": 0.10275575551967489,
+          "confusion_a_b": {
+            "0,0": 36,
+            "0,1": 96,
+            "1,0": 41,
+            "1,1": 188
+          }
+        },
+        "strict_passage_valid": {
+          "n": 361,
+          "agree": 190,
+          "agreement": 0.5263157894736842,
+          "kappa": 0.06105407255304586,
+          "confusion_a_b": {
+            "0,0": 55,
+            "0,1": 129,
+            "1,0": 42,
+            "1,1": 135
+          }
+        }
+      },
+      "s2c_heldout_192": {
+        "factual_passage_valid": {
+          "n": 192,
+          "agree": 177,
+          "agreement": 0.921875,
+          "kappa": 0.17525773195876287,
+          "confusion_a_b": {
+            "0,0": 2,
+            "0,1": 4,
+            "1,0": 11,
+            "1,1": 175
+          }
+        },
+        "strict_passage_valid": {
+          "n": 192,
+          "agree": 154,
+          "agreement": 0.8020833333333334,
+          "kappa": 0.12643678160919541,
+          "confusion_a_b": {
+            "0,0": 6,
+            "0,1": 18,
+            "1,0": 20,
+            "1,1": 148
+          }
+        }
+      },
+      "s3_heldout_360": {
+        "factual_passage_valid": {
+          "n": 360,
+          "agree": 259,
+          "agreement": 0.7194444444444444,
+          "kappa": 0.3803680981595092,
+          "confusion_a_b": {
+            "0,0": 73,
+            "0,1": 39,
+            "1,0": 62,
+            "1,1": 186
+          }
+        },
+        "strict_passage_valid": {
+          "n": 360,
+          "agree": 253,
+          "agreement": 0.7027777777777777,
+          "kappa": 0.36984687868080096,
+          "confusion_a_b": {
+            "0,0": 83,
+            "0,1": 46,
+            "1,0": 61,
+            "1,1": 170
+          }
+        }
+      },
+      "val120_133": {
+        "factual_passage_valid": {
+          "n": 133,
+          "agree": 88,
+          "agreement": 0.6616541353383458,
+          "kappa": 0.21774931381518756,
+          "confusion_a_b": {
+            "0,0": 17,
+            "0,1": 34,
+            "1,0": 11,
+            "1,1": 71
+          }
+        },
+        "strict_passage_valid": {
+          "n": 133,
+          "agree": 82,
+          "agreement": 0.6165413533834586,
+          "kappa": 0.21827820675348622,
+          "confusion_a_b": {
+            "0,0": 23,
+            "0,1": 41,
+            "1,0": 10,
+            "1,1": 59
+          }
+        }
+      }
+    },
+    "sources_of_labels": {
+      "author_table_adjudication_missing_target_score": 193,
+      "unanimous_nonself_dual_llm_consensus": 341,
+      "author_table_adjudication_on_nonself_disagreement": 400,
+      "author_table_adjudication_unanimous_audit": 112
+    },
+    "adjudicated_item_ids": 705,
+    "unanimous_factual_vote_reversals": 274,
+    "retained_consensus_involving_phi": 129
+  },
+  "all_blank_human_sheets": {
+    "study/evidence/human_audit_packet/annotator_1_sheet.csv": {
+      "rows": 144,
+      "nonblank_grades": 0
+    },
+    "study/evidence/human_audit_packet/annotator_2_sheet.csv": {
+      "rows": 144,
+      "nonblank_grades": 0
+    },
+    "study/evidence/human_audit_packet/study1_annotator_1_sheet.csv": {
+      "rows": 96,
+      "nonblank_grades": 0
+    },
+    "study/evidence/human_audit_packet/study1_annotator_2_sheet.csv": {
+      "rows": 96,
+      "nonblank_grades": 0
+    },
+    "study/evidence/human_audit_packet/study2c_annotator_1_sheet.csv": {
+      "rows": 96,
+      "nonblank_grades": 0
+    },
+    "study/evidence/human_audit_packet/study2c_annotator_2_sheet.csv": {
+      "rows": 96,
+      "nonblank_grades": 0
+    }
+  },
+  "verifier_counts_against_original_or_challenge_labels": {
+    "S1-inspected": {
+      "schema": {
+        "fa": 1,
+        "fr": 12,
+        "n_flawed": 60,
+        "n_clean": 20
+      },
+      "scoped": {
+        "fa": 6,
+        "fr": 13,
+        "n_flawed": 60,
+        "n_clean": 20
+      },
+      "bespoke": {
+        "fa": 11,
+        "fr": 12,
+        "n_flawed": 60,
+        "n_clean": 20
+      },
+      "schema_scoped": {
+        "fa": 1,
+        "fr": 16,
+        "n_flawed": 60,
+        "n_clean": 20
+      },
+      "schema_bespoke": {
+        "fa": 1,
+        "fr": 17,
+        "n_flawed": 60,
+        "n_clean": 20
+      }
+    },
+    "S1-unseen": {
+      "schema": {
+        "fa": 3,
+        "fr": 13,
+        "n_flawed": 147,
+        "n_clean": 134
+      },
+      "scoped": {
+        "fa": 58,
+        "fr": 34,
+        "n_flawed": 147,
+        "n_clean": 134
+      },
+      "bespoke": {
+        "fa": 40,
+        "fr": 38,
+        "n_flawed": 147,
+        "n_clean": 134
+      },
+      "schema_scoped": {
+        "fa": 0,
+        "fr": 39,
+        "n_flawed": 147,
+        "n_clean": 134
+      },
+      "schema_bespoke": {
+        "fa": 1,
+        "fr": 44,
+        "n_flawed": 147,
+        "n_clean": 134
+      }
+    },
+    "S2C": {
+      "schema": {
+        "fa": 2,
+        "fr": 6,
+        "n_flawed": 78,
+        "n_clean": 114
+      },
+      "scoped": {
+        "fa": 13,
+        "fr": 21,
+        "n_flawed": 78,
+        "n_clean": 114
+      },
+      "bespoke": {
+        "fa": 4,
+        "fr": 36,
+        "n_flawed": 78,
+        "n_clean": 114
+      },
+      "schema_scoped": {
+        "fa": 0,
+        "fr": 23,
+        "n_flawed": 78,
+        "n_clean": 114
+      },
+      "schema_bespoke": {
+        "fa": 0,
+        "fr": 40,
+        "n_flawed": 78,
+        "n_clean": 114
+      }
+    },
+    "S3": {
+      "schema": {
+        "fa": 0,
+        "fr": 1,
+        "n_flawed": 206,
+        "n_clean": 154
+      },
+      "scoped": {
+        "fa": 27,
+        "fr": 2,
+        "n_flawed": 206,
+        "n_clean": 154
+      },
+      "bespoke": {
+        "fa": 10,
+        "fr": 4,
+        "n_flawed": 206,
+        "n_clean": 154
+      },
+      "schema_scoped": {
+        "fa": 0,
+        "fr": 3,
+        "n_flawed": 206,
+        "n_clean": 154
+      },
+      "schema_bespoke": {
+        "fa": 0,
+        "fr": 5,
+        "n_flawed": 206,
+        "n_clean": 154
+      }
+    },
+    "challenge": {
+      "schema": {
+        "fa": 12,
+        "fr": 0,
+        "n_flawed": 14,
+        "n_clean": 1
+      },
+      "scoped": {
+        "fa": 1,
+        "fr": 0,
+        "n_flawed": 14,
+        "n_clean": 1
+      },
+      "bespoke": {
+        "fa": 0,
+        "fr": 0,
+        "n_flawed": 14,
+        "n_clean": 1
+      },
+      "schema_scoped": {
+        "fa": 1,
+        "fr": 0,
+        "n_flawed": 14,
+        "n_clean": 1
+      },
+      "schema_bespoke": {
+        "fa": 0,
+        "fr": 0,
+        "n_flawed": 14,
+        "n_clean": 1
+      }
+    },
+    "val120": {
+      "schema": {
+        "fa": 1,
+        "fr": 4,
+        "n_flawed": 68,
+        "n_clean": 65
+      },
+      "scoped": {
+        "fa": 22,
+        "fr": 16,
+        "n_flawed": 68,
+        "n_clean": 65
+      },
+      "bespoke": {
+        "fa": 14,
+        "fr": 17,
+        "n_flawed": 68,
+        "n_clean": 65
+      },
+      "schema_scoped": {
+        "fa": 1,
+        "fr": 17,
+        "n_flawed": 68,
+        "n_clean": 65
+      },
+      "schema_bespoke": {
+        "fa": 1,
+        "fr": 19,
+        "n_flawed": 68,
+        "n_clean": 65
+      }
+    }
+  }
+}

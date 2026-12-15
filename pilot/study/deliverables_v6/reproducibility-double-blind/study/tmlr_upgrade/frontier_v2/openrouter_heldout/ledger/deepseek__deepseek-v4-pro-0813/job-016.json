@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "id": "wave1/android-s3-03/stale",
+    "prompt_sha256": "1278e8f50cb10d338fef6315975d95089188ce46f990218e6b0d63824ff03faa",
+    "protocol_sha256": "5a0fa4960eeda16c88a555481c3fb35272daddf91db9d9138ee23a9ffcdc37ab",
+    "request_sha256": "4248c4e1b00569a8fa72190f909ad16e31510fa78e1e923947c7ddf78d3b8eb6"
+  },
+  "state": "accepted",
+  "http_status": 200,
+  "response": {
+    "id": "gen-1796210598-8HkE1bq1mtV6HnP1wGUZ",
+    "object": "chat.completion",
+    "created": 1796210598,
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "provider": "DeepInfra",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "For the CQADupStack-Android test split, panel ZQRM (10 queries), BM25 achieved 0.298 nDCG@10, while BM25 + RM3 recorded 0.289 nDCG@10.",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 981,
+      "completion_tokens": 51,
+      "total_tokens": 1032,
+      "cost": 0.0014079,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0014079,
+        "upstream_inference_prompt_cost": 0.0012753,
+        "upstream_inference_completions_cost": 0.0001326
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "utc": "2026-12-02T11:23:18.032194+00:00"
+}

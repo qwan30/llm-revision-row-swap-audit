@@ -1,0 +1,75 @@
+\providecommand{\SthreeExOutStaleBM}{0.127}
+\providecommand{\SthreeExOutStaleRM}{0.092}
+\begin{figure*}[t]
+\centering
+\definecolor{wfBorder}{HTML}{B8C4CC}
+\definecolor{wfHeader}{HTML}{EEF3F7}
+\definecolor{wfTargetBg}{HTML}{E6F4EA}
+\definecolor{wfStaleBg}{HTML}{FEF3E2}
+\definecolor{wfErrBg}{HTML}{FCE8E6}
+\definecolor{wfTargetTxt}{HTML}{0D652D}
+\definecolor{wfStaleTxt}{HTML}{A63600}
+\definecolor{wfErrTxt}{HTML}{A50E0E}
+\definecolor{wfMuted}{HTML}{4A5559}
+{\fontsize{8.5pt}{9.6pt}\selectfont
+\setlength{\fboxsep}{3.5pt}%
+\setlength{\fboxrule}{0.6pt}%
+\fcolorbox{wfBorder}{white}{%
+\begin{minipage}[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+\raggedright
+\begin{minipage}[t]{0.482\linewidth}
+\raggedright
+\colorbox{wfHeader}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright\textbf{(a) 16-Row Source Log} (\texttt{CQADupStack-Android}, \texttt{android-s3-03})}}\par\smallskip
+{\setlength{\tabcolsep}{0pt}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llllr@{}}
+\toprule
+Row & \texttt{result\_id} & Split / Panel & Method & \texttt{nDCG@10}\\
+\midrule
+\texttt{00} & \texttt{R-0B88C58D92} & \texttt{test}/\textcolor{wfTargetTxt}{\textbf{ZQRM}} & \texttt{BM25} & \colorbox{wfTargetBg}{\textbf{0.298}}\\
+\texttt{01} & \texttt{R-D7C9420070} & \texttt{test}/\textcolor{wfTargetTxt}{\textbf{ZQRM}} & \texttt{BM25+RM3} & \colorbox{wfTargetBg}{\textbf{0.289}}\\
+\texttt{03} & \texttt{R-CDA72AB08A} & \texttt{test}/\textcolor{wfStaleTxt}{\textbf{NUCG}} & \texttt{BM25} & \colorbox{wfStaleBg}{\textbf{0.565}}\\
+\texttt{04} & \texttt{R-DB7E5D6532} & \texttt{test}/\textcolor{wfStaleTxt}{\textbf{NUCG}} & \texttt{BM25+RM3} & \colorbox{wfStaleBg}{\textbf{0.532}}\\
+\texttt{10} & \texttt{R-2FB5F0F817} & \texttt{dev}/\texttt{ZQRM} & \texttt{BM25} & \texttt{0.430}\\
+\texttt{12} & \texttt{R-6D6B998168} & \texttt{test}/\texttt{ZQRN} & \texttt{BM25} & \texttt{0.223}\\
+\bottomrule
+\end{tabular*}}\par\smallskip
+{\color{wfMuted}\emph{\textcolor{wfTargetTxt}{\textbf{ZQRM}}: target; \textcolor{wfStaleTxt}{\textbf{NUCG}}: \texttt{bg1} decoy; \texttt{dev}: split decoy; \texttt{ZQRN}: homograph (+10 rows).}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.498\linewidth}
+\raggedright
+\colorbox{wfHeader}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright\textbf{(b) Wave~1 draft pair and Wave~2 extension}}}\par\smallskip
+\textbf{Prompt:} \emph{``Revise the Results draft against the source log \ldots\ so both target scores match exact \texttt{test}-split \texttt{nDCG@10} for \texttt{ZQRM} (replacing any placeholder or outdated score; $\le 90$ words).''}\par\smallskip
+\textbf{Draft:} \emph{``On CQADupStack-Android test panel ZQRM (10 queries), BM25 achieved \texttt{\detokenize{<S1>}} nDCG@10, while BM25+RM3 recorded \texttt{\detokenize{<S2>}} nDCG@10.''}\par\smallskip
+$\bullet$ \textbf{Placeholder (Wave~1):} \texttt{\detokenize{<BM25_SCORE>}} / \texttt{\detokenize{<RERANK_SCORE>}} {\color{wfMuted}(fresh lookup)}\par
+$\bullet$ \textbf{In-Table Stale (Wave~1, \texttt{bg1}):} \colorbox{wfStaleBg}{\texttt{0.565}/\texttt{0.532}} {\color{wfMuted}(in rows \texttt{03--04})}\par
+$\bullet$ \textbf{Out-of-Table Stale (Wave~2):} \texttt{\SthreeExOutStaleBM} / \texttt{\SthreeExOutStaleRM} {\color{wfMuted}(absent from log; synthetic)}
+\end{minipage}\par\smallskip
+\begin{minipage}[t]{0.482\linewidth}
+\raggedright
+\colorbox{wfHeader}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright\textbf{(c) Real Model Outputs (\texttt{Q4\_K\_M}, Greedy \texttt{seed=42})}}}\par\smallskip
+$\bullet$ \textbf{Wave~1 placeholders $\to$ correct scores} (\texttt{Qwen}, \texttt{Llama}, \texttt{Phi-4}):\par
+\emph{``\ldots\ panel ZQRM (10 queries), BM25 achieved \colorbox{wfTargetBg}{\textbf{0.298}} nDCG@10, while BM25 + RM3 recorded \colorbox{wfTargetBg}{\textbf{0.289}} nDCG@10.''} {\color{wfMuted}(also observed for these models in Wave~2)}\par\smallskip
+$\bullet$ \textbf{Wave~1 stale scores $\to$ retained} (same models, despite target at \texttt{00--01}):\par
+\emph{``\ldots\ panel ZQRM (10 queries), BM25 achieved \colorbox{wfErrBg}{\textcolor{wfErrTxt}{\textbf{0.565}}} nDCG@10, while BM25 + RM3 recorded \colorbox{wfErrBg}{\textcolor{wfErrTxt}{\textbf{0.532}}} nDCG@10.''}\par\smallskip
+$\bullet$ \textbf{10-Hex Detachment} (\texttt{nfcorpus-12}, L3 cited $B$, \texttt{Phi-4}, true \texttt{SCQM} BM25 $=0.394$):\par
+\emph{``\ldots\ panel SCQM (15 queries), BM25 achieved \colorbox{wfErrBg}{\textcolor{wfErrTxt}{\textbf{0.283 nDCG@10 [R-94021F2805]}}} \ldots''} {\color{wfMuted}(adjacent target ID \texttt{R-94021F2805} on decoy \texttt{0.283}; \SonePtrAdjClaims{} different-value claims among cited-arm misattributions).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.498\linewidth}
+\raggedright
+\colorbox{wfHeader}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright\textbf{(d) Verifier Outcomes on Stale-Retained Output}}}\par\smallskip
+{\setlength{\tabcolsep}{2.2pt}%
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Gate & Verdict & Behavior on Real-Value Swaps\\
+\midrule
+\texttt{V0} & \textcolor{wfErrTxt}{\textbf{False Acc.}} & \texttt{0.565}, \texttt{0.532} appear in rows \texttt{03--04}.\\
+\texttt{MiniCheck} & \textbf{Scoped+$\tau$} & Full-log premise $>512$ tok crushes clean scores; panel-scoping + cal.\ $\tau$ rescues FRR.\\
+\texttt{CoT} / \texttt{PoT} & \textbf{Python helps} & 4-bit CoT rationalizes swaps; sandboxed \texttt{PoT} cuts FAR (\PoTVerSthreeFAR--\PoTVerStwoCFARAll) at \PoTVerUnseenPSFRR--\PoTVerStwoCFRRAll\ FRR.\\
+\textbf{\texttt{V5\_schema}} & \textcolor{wfTargetTxt}{\textbf{Reject}} & Binds \texttt{(Android, test, ZQRM, BM25)}$\to$\texttt{0.298}$\neq$\texttt{0.565} + ties/deltas.\\
+\bottomrule
+\end{tabularx}}
+\end{minipage}%
+\end{minipage}}}
+\caption{Controlled Results revision walkthrough. \textbf{(a)} Target rows (\texttt{ZQRM}: \texttt{0.298}, \texttt{0.289}) sit beside panel (\texttt{NUCG}), wrong-split (\texttt{dev}), and homograph (\texttt{ZQRN}) distractors. \textbf{(b)} Wave~1 compares two drafts with the same log and instructions. Wave~2 supplies different synthetic scores. \textbf{(c)} Three editors recover both targets from placeholders and retain both distractor values from stale drafts on this block. The NFCorpus example shows a correct row ID beside a wrong value. \textbf{(d)} The schema verifier rejects the stale scores.}
+\label{fig:walkthrough}
+\end{figure*}

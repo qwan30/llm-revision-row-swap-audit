@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "id": "study3c/E02/absent",
+    "prompt_sha256": "67adeb45b988207a9f455bd74233dc0226601ad477cfb8903dca588b5145f3ed",
+    "protocol_sha256": "5a0fa4960eeda16c88a555481c3fb35272daddf91db9d9138ee23a9ffcdc37ab",
+    "request_sha256": "7e75e42a2221d4bb41692fdb319d6a74643cd92fc91e42cbfd3c45cebec44b0d"
+  },
+  "state": "accepted",
+  "http_status": 200,
+  "response": {
+    "id": "gen-1796263901-jXvuSVeiHPJ3688dLGCK",
+    "object": "chat.completion",
+    "created": 1796263901,
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "provider": "DeepInfra",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "On CQADupStack-English test panel B7D5A5 (3 queries), BM25 + RM3 outperformed BM25, achieving 0.377 nDCG@10 versus 0.333 nDCG@10.",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 555,
+      "completion_tokens": 51,
+      "total_tokens": 606,
+      "cost": 0.0008541,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008541,
+        "upstream_inference_prompt_cost": 0.0007215,
+        "upstream_inference_completions_cost": 0.0001326
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "utc": "2026-12-03T02:11:42.319322+00:00"
+}

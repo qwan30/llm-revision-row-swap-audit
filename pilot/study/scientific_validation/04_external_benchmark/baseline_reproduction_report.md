@@ -1,0 +1,5 @@
+# Baselines actually run
+
+unified.py reconstitutes 60 unique prompts and checks their digests against all 240 original generation requests. For each prompt a lookup editor extracts the panel alias from the visible draft and substitutes the two displayed target-row cells, while a copy editor returns the supplied draft. On 60 opportunities per arm, lookup retains zero seeds and copy retains all 60. These are task-specific adaptations. Verifier replay rejoins 360 frozen items to all five recorded method decisions. No learned verifier tuning or re-generation is involved in that replay.
+
+The TabFact run used actual local Bespoke Q4 weights with the published prompt format and prior IR cutoff, not the original authors' precision or original training/inference setup. One-token logits, token lengths, input file hashes and scores are preserved. Two color controls passed, then all 48 selected statements fit the context and were scored. No external software repository was executed. Published full-benchmark systems were not rerun. Their task definitions, training and test sets differ.

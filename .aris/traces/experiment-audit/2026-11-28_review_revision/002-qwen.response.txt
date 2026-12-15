@@ -1,0 +1,35 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12602-418fe97b5
+model      : D:/projects/research-paper/local_llm/models/Qwen2.5-7B-Instruct-Q4_K_M.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Review these revised anonymous paper passages against these extracted supplementary records. In at most 85 words assess whether masking, claim vs passage counts, cross-wave attribution and verifier limits are stated appropriately. Identify any specific overclaim.
+
+five-way agreement between the parser and a cross-family 7B/8B judge was κ=0.833 (Cohen, 1960; Landis and Koch, 1977). We stripped explicit row IDs before judging. Across 1,728 passages, a separate text classi- fier still predicted wh ... (truncated)
+The paper adequately states masking, claim vs. passage counts, cross-wave attribution, and verifier limits. Five-way agreement is reported as κ=0.833. The study used 5-fold GroupKFold for masking. The paper correctly mentions the number of passages with non-correct claims in Study 2. Cross-wave attribution is described, and the verifier limits are noted. No specific overclaim is identified.
+
+[ Prompt: 393.0 t/s | Generation: 21.3 t/s ]
+
+
+Exiting...

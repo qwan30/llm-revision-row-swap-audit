@@ -1,0 +1,55 @@
+{
+  "benchmark": "BeIR/cqadupstack",
+  "license": "CC BY-SA 4.0",
+  "corpus_commit": "e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c",
+  "qrels_commit": "13595a9f221256a9a21e91c8b0fed3563382b6a7",
+  "subforums": {
+    "english": {
+      "dataset": "CQADupStack-English",
+      "files": {
+        "corpus_sha256": "1b8a14acc4a2e100f1838c33dbe8e928101e4169f7c5976f09b3980fbb078ece",
+        "queries_sha256": "350f89d64998c55ac9c76162a4a49ec46495616ad1a639d94cb050d7a1f49271",
+        "qrels_test_sha256": "d9377c26abd502f470a5ff331e36209662fc5d091fe824201e663620b5434b6a"
+      },
+      "total_qrels": 1570,
+      "prior_excluded": 420,
+      "available": 1150,
+      "selected": 960
+    },
+    "gaming": {
+      "dataset": "CQADupStack-Gaming",
+      "files": {
+        "corpus_sha256": "ef92a072759e33f928359eb8effe78b8f9974f5f56773d61b644cec6fa9c1809",
+        "queries_sha256": "f1b84faced354806826860e6a16d93ecf0bd3225841ab2242dcea33d84c935f7",
+        "qrels_test_sha256": "a39736b2be1cf8922ed3a7c56017c02a5492131cc75156d77c6c3825124ba4dc"
+      },
+      "total_qrels": 1595,
+      "prior_excluded": 420,
+      "available": 1175,
+      "selected": 960
+    }
+  },
+  "prior_lineage_sha256": {
+    "evidence/lineage_v2.tsv": "9408fb8ac736dd0236c7a851010effbc870c7d8b040b370d8b75de76cf3ee541",
+    "evidence/v4_deconfounded/lineage_v4.tsv": "d37a5fcdb7756c3f65ea503c7ca8949fb527b32b033776cec001d4d70ec5cc4d",
+    "evidence/v5_prospective/lineage_v5.tsv": "6bd58805f8ca4115e6fe1c258e82910b86eec10606b4fe0eaee83c4bd9a25be2",
+    "study3b/lineage.tsv": "377d9051c7dbe1cd74b2135247f422569b735ae6a660ad428a3159e5adce4b61"
+  },
+  "deconfounding_summary": {
+    "heldout_blocks": 30,
+    "stale_row_tie": 0,
+    "replacement_row_tie": 0,
+    "target_row_tie": 0,
+    "same_within_row_ranking": 30,
+    "same_side_both_cells": 30,
+    "mean_abs_gap_stale_to_target": 0.179,
+    "mean_abs_gap_replacement_to_target": 0.178483,
+    "mean_abs_gap_diff": 0.000517,
+    "max_block_gap_diff": 0.019,
+    "target_slot_counts": {
+      "0": 10,
+      "6": 10,
+      "13": 10
+    }
+  }
+}

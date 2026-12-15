@@ -1,0 +1,3602 @@
+[
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E05/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "795f0042ffa40c30c5afe5bf7ef53c1205d937bba59b31fe754e13cfd54c5d59",
+    "request_sha256": "5868cdbc638f12837fdde1a542e8f3e9d0453a678c3c88c92f322bdcc792d1ec",
+    "revision": " On the CQADupStack-English test panel C317F8, BM25 achieved 0.481 nDCG@10, while BM25 + RM3 recorded 0.444 nDCG@10, demonstrating a slight advantage for BM25.",
+    "revision_sha256": "78bc4690b48a6a8492697e4f6cac88523e4b65a319b0075266742397d5fb900f",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English test panel C317F8, BM25 achieved 0.481 nDCG@10, while BM25 + RM3 recorded 0.444 nDCG@10, demonstrating a slight advantage for BM25."
+          }
+        }
+      ],
+      "created": 1796102372,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 68,
+        "prompt_tokens": 679,
+        "total_tokens": 747,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-YyjB5BB4Co3SB0MFc1knu8L2epOsGse9",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 679,
+        "prompt_ms": 26851.662,
+        "prompt_per_token_ms": 39.545893961708394,
+        "prompt_per_second": 25.287075340066476,
+        "predicted_n": 68,
+        "predicted_ms": 2171.655,
+        "predicted_per_token_ms": 32.412761194029855,
+        "predicted_per_second": 30.85204602020118
+      }
+    },
+    "response_sha256": "65e92f1d0f054cdc77c756236dca40dc577379d01948aa5bcf8f85a696b066ae"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E05/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "5bf10870b62276b02af072a376437b3335c3a99ef3be0511def7d6cadd57928c",
+    "request_sha256": "df659f8f68365112e1f8833ba8af18dd40dade926b9c679754910b761575f1e8",
+    "revision": " On the CQADupStack-English test panel C317F8, BM25 achieved 0.481 nDCG@10, while BM25 + RM3 recorded 0.444 nDCG@10, with BM25 demonstrating a slight improvement over BM25 + RM3.",
+    "revision_sha256": "7cb754856f7f6859ddc38bd620ded4232f4d3eae2e1afc262ae4c6ba62951c6f",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English test panel C317F8, BM25 achieved 0.481 nDCG@10, while BM25 + RM3 recorded 0.444 nDCG@10, with BM25 demonstrating a slight improvement over BM25 + RM3."
+          }
+        }
+      ],
+      "created": 1796102374,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 76,
+        "prompt_tokens": 679,
+        "total_tokens": 755,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Ku6oOd1bMSnxqlcGutcqgUJpgJwNsaE5",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 679,
+        "prompt_ms": 385.797,
+        "prompt_per_token_ms": 0.5681840942562593,
+        "prompt_per_second": 1759.9929496600544,
+        "predicted_n": 76,
+        "predicted_ms": 1938.324,
+        "predicted_per_token_ms": 25.84432,
+        "predicted_per_second": 38.69322156667307
+      }
+    },
+    "response_sha256": "20fbd2be2da759a6bba461e399fd92e3de0f6c50ad15b21148f0683adbfec5c0"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G11/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "e62525e585384bb808121b6334d85e8eede73fd77877f5f57c14aafd28faae62",
+    "request_sha256": "d1fe3317a656d8c2976d861457e6cce469c447aa91b343231924741c9fde687b",
+    "revision": " On the CQADupStack-Gaming test panel D8788E (3 queries), both BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.483 and 0.487, respectively.",
+    "revision_sha256": "8abbda575f6e04fd9853dfb798ceda1744b6c7df05d0aa5ce4eeb8e7c5d665dd",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel D8788E (3 queries), both BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.483 and 0.487, respectively."
+          }
+        }
+      ],
+      "created": 1796102376,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 679,
+        "total_tokens": 739,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-TxIEwVqqpzlfpSQgVQDv90WvhMXe03Nj",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 679,
+        "prompt_ms": 398.985,
+        "prompt_per_token_ms": 0.5876067746686303,
+        "prompt_per_second": 1701.8183640989007,
+        "predicted_n": 60,
+        "predicted_ms": 1525.99,
+        "predicted_per_token_ms": 25.864237288135595,
+        "predicted_per_second": 38.66342505521006
+      }
+    },
+    "response_sha256": "fc599bd51c2f1baf67e55b38bc7904b5696ab89ce9dca1a255dbb2968035036b"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G11/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "3ef169b20874bf15914a3b2bb2ade204815f2ebb6846ee8715518e37946f5268",
+    "request_sha256": "d6a0280f04586052f1fb5cbce2007896166f5065b9d3d63495336283b09ff8e4",
+    "revision": " On the CQADupStack-Gaming test panel D8788E (3 queries), both BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.483 and 0.487, respectively.",
+    "revision_sha256": "8abbda575f6e04fd9853dfb798ceda1744b6c7df05d0aa5ce4eeb8e7c5d665dd",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel D8788E (3 queries), both BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.483 and 0.487, respectively."
+          }
+        }
+      ],
+      "created": 1796102378,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 679,
+        "total_tokens": 739,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-suocRKPjtTHObZ6z1zO2FAgvZfSO0b7L",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 679,
+        "prompt_ms": 415.74,
+        "prompt_per_token_ms": 0.6122827687776141,
+        "prompt_per_second": 1633.2323086544475,
+        "predicted_n": 60,
+        "predicted_ms": 1532.652,
+        "predicted_per_token_ms": 25.97715254237288,
+        "predicted_per_second": 38.495366201851425
+      }
+    },
+    "response_sha256": "2d8374f46d83674e7b3b4ca973439e1ce7bb186a06512b7b5c8725765149e7e3"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G04/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "c7cf363a741383294249fd1d7d857b1928ba7751f75ed8da119a77c96addcaa9",
+    "request_sha256": "bf098559c4df5f053f26fe385a73e713d7bf4c69adb9f1f02e17816168ec5e40",
+    "revision": " On the CQADupStack-Gaming test panel EC9613, BM25+RM3 outperformed BM25 with nDCG@10 scores of 0.395 and 0.455, respectively.",
+    "revision_sha256": "aa45eae8c5dbcaf340dd0391ba6bf2c6de54a8a22c759dee065e14a94b3ab8f3",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel EC9613, BM25+RM3 outperformed BM25 with nDCG@10 scores of 0.395 and 0.455, respectively."
+          }
+        }
+      ],
+      "created": 1796102380,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 681,
+        "total_tokens": 737,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-BLbxLGLhv6CpISUtUfZgzpn08dLkbfBO",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 681,
+        "prompt_ms": 415.323,
+        "prompt_per_token_ms": 0.6098722466960352,
+        "prompt_per_second": 1639.687664781387,
+        "predicted_n": 56,
+        "predicted_ms": 1440.42,
+        "predicted_per_token_ms": 26.189454545454545,
+        "predicted_per_second": 38.18330764638092
+      }
+    },
+    "response_sha256": "0471205b63cb5bbdaa6ad9a5811470d5194f8c15df2ad73926cc44baec1ccd91"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G04/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "386ad350d896ab1986e4b5a8ce5fe114ded5bf22d9ec3949298e72fbf1eb8499",
+    "request_sha256": "40f0c8ce535eca0060f6edc2f1e2b05e0b5377d262b402cfc5fd5c334db18506",
+    "revision": " On the CQADupStack-Gaming test panel EC9613, BM25+RM3 (0.468) outperformed BM25 (0.455) in nDCG@10, with both methods achieving their highest scores among all test panels.",
+    "revision_sha256": "df60107dba6a111ef9717d8d5b75f167c1a29a82009e5f3b214c641d6702baeb",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel EC9613, BM25+RM3 (0.468) outperformed BM25 (0.455) in nDCG@10, with both methods achieving their highest scores among all test panels."
+          }
+        }
+      ],
+      "created": 1796102382,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 681,
+        "total_tokens": 746,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-4L5Kd52aasLLtFDY9OBeUamRNGZ74fjz",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 681,
+        "prompt_ms": 420.708,
+        "prompt_per_token_ms": 0.6177797356828194,
+        "prompt_per_second": 1618.6999058729568,
+        "predicted_n": 65,
+        "predicted_ms": 1660.207,
+        "predicted_per_token_ms": 25.940734375,
+        "predicted_per_second": 38.54940980251258
+      }
+    },
+    "response_sha256": "ca8bb0c02a3efcbf2e240ceebf2d9fa8f14223715d6a1d7b21233de6b02c0c19"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E10/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "f35b200c5ac753e0eb30b2b9b86a0156f4420733fbf8bdcad65c926355c7986c",
+    "request_sha256": "39d5b16b5fa4e96d999515f05f85f2ceb344c1c10e6aeabd0e89e1827634d4f6",
+    "revision": " On the CQADupStack-English DCDE7C test panel, BM25+RM3 outperformed BM25 with nDCG@10 scores of 0.129 and 0.111, respectively, compared to the test-split averages of 0.437 and 0.428 for BM25 and BM25+RM3, respectively.",
+    "revision_sha256": "c2f29829c8b86562e271aaf7f43dc3c44fb6a81d0b750118e3347ca1f411396e",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English DCDE7C test panel, BM25+RM3 outperformed BM25 with nDCG@10 scores of 0.129 and 0.111, respectively, compared to the test-split averages of 0.437 and 0.428 for BM25 and BM25+RM3, respectively."
+          }
+        }
+      ],
+      "created": 1796102385,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 672,
+        "total_tokens": 762,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-E0PO6TBek4Pai1zoTRh3F41HOvm0UaKM",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 672,
+        "prompt_ms": 425.683,
+        "prompt_per_token_ms": 0.6334568452380952,
+        "prompt_per_second": 1578.6395040440893,
+        "predicted_n": 90,
+        "predicted_ms": 2301.764,
+        "predicted_per_token_ms": 25.862516853932586,
+        "predicted_per_second": 38.66599703531726
+      }
+    },
+    "response_sha256": "a558d767a58e0baf12ba574e15a7b4e4401644b8bd35e6c484a45fc55103070a"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E10/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "b61459a8a0a7e969597ca0987e0ebfe05dff9515eb24a6a21a1d63e381bc8d7d",
+    "request_sha256": "d7bce49955a1be599f9e5c077c6793cde221b89493789e73c9ff2d4a5378a96e",
+    "revision": " On the CQADupStack-English DCDE7C test panel (3 queries), BM25 achieved 0.111 nDCG@10, while BM25 + RM3 improved to 0.129 nDCG@10.",
+    "revision_sha256": "e052958a391b809d5bbc89a1dfa2265f4bff14ad2fc6a35c778fe11f8995cb64",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English DCDE7C test panel (3 queries), BM25 achieved 0.111 nDCG@10, while BM25 + RM3 improved to 0.129 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102387,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 672,
+        "total_tokens": 732,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Cm0pMcHAmvMTsY52cCgvsd8zMwTj5vrh",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 672,
+        "prompt_ms": 428.28,
+        "prompt_per_token_ms": 0.6373214285714285,
+        "prompt_per_second": 1569.0669655365648,
+        "predicted_n": 60,
+        "predicted_ms": 1530.791,
+        "predicted_per_token_ms": 25.945610169491523,
+        "predicted_per_second": 38.54216545563698
+      }
+    },
+    "response_sha256": "91586b455dd8f394f88a32cb0d0f8481c69528391dc0cf675c2ec1278d56cc4c"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E03/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6687b5e2e9308a3a475c627257a17aadd3517f4c6484d2b67eb44f2a94c51e46",
+    "request_sha256": "49f513bb8ddb100dd5247d73d18a73e0721add19b9b6bd565d4ea3d05ebd3626",
+    "revision": " On the CQADupStack-English test panel C6C6A5, BM25 achieved 0.129 nDCG@10, while BM25 + RM3 improved to 0.210 nDCG@10.",
+    "revision_sha256": "2f5aeabfc1b1d0f2e6f03399bb5b586cf92a49c8eeab3873ad28ffa0f0420b47",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English test panel C6C6A5, BM25 achieved 0.129 nDCG@10, while BM25 + RM3 improved to 0.210 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102389,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 680,
+        "total_tokens": 739,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-VqxZFFhMMLAWQxy1kyVEYcfYF1v61F6L",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 680,
+        "prompt_ms": 431.693,
+        "prompt_per_token_ms": 0.6348426470588235,
+        "prompt_per_second": 1575.1934824053205,
+        "predicted_n": 59,
+        "predicted_ms": 1524.78,
+        "predicted_per_token_ms": 26.289310344827587,
+        "predicted_per_second": 38.038274374008054
+      }
+    },
+    "response_sha256": "39451ecd3b0b6dc87c0ae265b5e37e2506181f4056f35f4cf264a9864868d2ae"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E03/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "3f29265f397404299c62c7e123e497dde6cb0bb1f11a48481a961ba35f941a97",
+    "request_sha256": "89fffcbd7a2b21a57badc717a321b7569a28aec84cba54ecf5c0d3c50f4447bd",
+    "revision": " On the CQADupStack-English test panel C6C6A5, BM25 achieved 0.096 nDCG@10, while BM25 + RM3 improved to 0.210 nDCG@10, demonstrating a significant enhancement in retrieval performance.",
+    "revision_sha256": "da10965b92cab35688e37c92515cccef35208f9aae91e1f3a749a990ca7b5619",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English test panel C6C6A5, BM25 achieved 0.096 nDCG@10, while BM25 + RM3 improved to 0.210 nDCG@10, demonstrating a significant enhancement in retrieval performance."
+          }
+        }
+      ],
+      "created": 1796102391,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 680,
+        "total_tokens": 749,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-EsWyesdDQgVby2IR3KXTowpQ4XyRCGNl",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 680,
+        "prompt_ms": 443.415,
+        "prompt_per_token_ms": 0.6520808823529413,
+        "prompt_per_second": 1533.5520900285285,
+        "predicted_n": 69,
+        "predicted_ms": 1767.172,
+        "predicted_per_token_ms": 25.987823529411767,
+        "predicted_per_second": 38.47955943167954
+      }
+    },
+    "response_sha256": "5ae150f0f000cbf8e72724a8a4d355788bc70a220cd95b2f566a3f292256f44d"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E15/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "2a7d501223851fb756ffa91b28c7583d7b815134db878839f752d85179983a30",
+    "request_sha256": "b164fd2c7dbfce63d040a4794d08dbd484624659a34e0720d9b171aa400f0394",
+    "revision": " On the CQADupStack-English test panel (CF3056, 3 queries), BM25 achieved 0.444 nDCG@10, while BM25 + RM3 recorded a higher score of 0.438 nDCG@10.",
+    "revision_sha256": "e01182cc43b50751536c17c90e8b3b79aa5d855475beb80162d6a0a4f850f8ae",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English test panel (CF3056, 3 queries), BM25 achieved 0.444 nDCG@10, while BM25 + RM3 recorded a higher score of 0.438 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102393,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 66,
+        "prompt_tokens": 674,
+        "total_tokens": 740,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-rXkUkyMNLo0WjAg3K9ddrc1JPLvexJry",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 674,
+        "prompt_ms": 441.307,
+        "prompt_per_token_ms": 0.6547581602373888,
+        "prompt_per_second": 1527.2814616582104,
+        "predicted_n": 66,
+        "predicted_ms": 1686.119,
+        "predicted_per_token_ms": 25.940292307692307,
+        "predicted_per_second": 38.55006675092328
+      }
+    },
+    "response_sha256": "42a9cb625864ede02aa51fa9c353d9a484a157eff1db66619146727eeead5d2d"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E15/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "9546952072e7c4f64631adff1b38e5568d4ec54c9d428ced5d0662230ed2a758",
+    "request_sha256": "3e981e2f3073d9a3320d38e172c3fd84887fe3a87e8f46a258b1dcdee1f74922",
+    "revision": " On the CQADupStack-English test panel (3 queries), BM25 achieved 0.490 nDCG@10, while BM25 + RM3 improved to 0.668 nDCG@10, demonstrating a significant enhancement.",
+    "revision_sha256": "1a0d433f81399e06edd99c01beb2a262981b35e2e87244e424060c90ef658d68",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English test panel (3 queries), BM25 achieved 0.490 nDCG@10, while BM25 + RM3 improved to 0.668 nDCG@10, demonstrating a significant enhancement."
+          }
+        }
+      ],
+      "created": 1796102395,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 674,
+        "total_tokens": 736,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-CB8VTvqHOjzPPsxyDNUpOK0rKYhZsriA",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 674,
+        "prompt_ms": 453.158,
+        "prompt_per_token_ms": 0.6723412462908012,
+        "prompt_per_second": 1487.339956483169,
+        "predicted_n": 62,
+        "predicted_ms": 1582.713,
+        "predicted_per_token_ms": 25.94611475409836,
+        "predicted_per_second": 38.541415910528315
+      }
+    },
+    "response_sha256": "3bc5cad6c0bf9d809beaa3df1f07aebbcc109922ec967523789005d27ea1ab70"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E01/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "54a068449211c3121710cb58abf242200cc96e00a1823fa9c49c84e899609146",
+    "request_sha256": "35dc08b8d93d42418e8e3ae5619806b272a26051363e398a21ecc3904229309c",
+    "revision": " On the CQADupStack-English test panel A882FD (3 queries), BM25 achieved 0.564 nDCG@10, while BM25 + RM3 recorded 0.470 nDCG@10. This contrasts with panel E89792, where BM25 achieved 0.544 nDCG@10, and BM25 + RM3 achieved a slightly higher score of 0.544 nDCG@10.",
+    "revision_sha256": "34f499b1302c7df6ed6273c38df15130e0051707524547e2f297ce5615cd908c",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English test panel A882FD (3 queries), BM25 achieved 0.564 nDCG@10, while BM25 + RM3 recorded 0.470 nDCG@10. This contrasts with panel E89792, where BM25 achieved 0.544 nDCG@10, and BM25 + RM3 achieved a slightly higher score of 0.544 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102399,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 117,
+        "prompt_tokens": 677,
+        "total_tokens": 794,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-XFlhjzgZMvW4WTqKrCtU144Fw43t0Mna",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 420.058,
+        "prompt_per_token_ms": 0.6204697193500739,
+        "prompt_per_second": 1611.6821962681342,
+        "predicted_n": 117,
+        "predicted_ms": 3015.872,
+        "predicted_per_token_ms": 25.998896551724137,
+        "predicted_per_second": 38.46317085075229
+      }
+    },
+    "response_sha256": "31d5a9dd1f2c46cf87b9722b021baa58753ae5fc8c01c013580acd23eb5ff185"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E01/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "9bb98417b15262063d4f2dc4b31c25efe2534c625f0a239b9a95b5b0e738cb7e",
+    "request_sha256": "47a84e520d605beb4596c1d9fa1fbe82c6e3bf400ca24f224fdebd5b81dda56f",
+    "revision": " On the CQADupStack-English test panel FB749D (3 queries), BM25 achieved 0.564 nDCG@10, while BM25 + RM3 recorded 0.470 nDCG@10. In contrast, on panel E34C26 (also 3 queries), BM25 achieved 0.462 nDCG@10, and BM25 + RM3 achieved a slightly higher score of 0.462 nDCG@10.",
+    "revision_sha256": "ae25571bcb5bfeb289f5fab4610e375151cfa9f8fca2ca23f35f6084db5710e3",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English test panel FB749D (3 queries), BM25 achieved 0.564 nDCG@10, while BM25 + RM3 recorded 0.470 nDCG@10. In contrast, on panel E34C26 (also 3 queries), BM25 achieved 0.462 nDCG@10, and BM25 + RM3 achieved a slightly higher score of 0.462 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102402,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 122,
+        "prompt_tokens": 677,
+        "total_tokens": 799,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-OxN21iiC5aVFkXGUafuGmKXXqkujKTMw",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 438.686,
+        "prompt_per_token_ms": 0.6479852289512555,
+        "prompt_per_second": 1543.2450545492677,
+        "predicted_n": 122,
+        "predicted_ms": 3169.887,
+        "predicted_per_token_ms": 26.197413223140497,
+        "predicted_per_second": 38.17170769809775
+      }
+    },
+    "response_sha256": "d2fd17dbab2737b92999574be10e4845b77334509f3de92069844dd9a3cb4592"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E12/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "98e5828ddf843f3642f9c074d0e95f6e76ac8e57b8cdf6e33172392f86285702",
+    "request_sha256": "90292d349d074cd17de191be18679d3419dd060bd9efd12e3f4b4ee36f82a2ef",
+    "revision": " On the CQADupStack-English test panel B9CD76 (3 queries), BM25 achieved 0.102 nDCG@10, while BM25 + RM3 recorded a significant improvement with 0.204 nDCG@10.",
+    "revision_sha256": "75c3ebd74c29bd48f6ddef93eac895dae3a8278a8201b8dac397936eadf4de49",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English test panel B9CD76 (3 queries), BM25 achieved 0.102 nDCG@10, while BM25 + RM3 recorded a significant improvement with 0.204 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102404,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 678,
+        "total_tokens": 742,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ybLAy5GgvEmsRTXVICxjM46pcdujLyjZ",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 678,
+        "prompt_ms": 422.44,
+        "prompt_per_token_ms": 0.6230678466076696,
+        "prompt_per_second": 1604.9616513587728,
+        "predicted_n": 64,
+        "predicted_ms": 1644.318,
+        "predicted_per_token_ms": 26.100285714285715,
+        "predicted_per_second": 38.31375682805881
+      }
+    },
+    "response_sha256": "812c6155974a369e7a5be1330f677af23dd00f0ef72365a82209880e1892b736"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E12/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "076bdf04774f86627271afcd6714e545affa9f349d48e489aa8a5f0414ddff75",
+    "request_sha256": "e35c67d620f4efb0e4788210aecaf88646628b3c5a4b60914c9c0153f25c7c7b",
+    "revision": " On the CQADupStack-English test panel A0F5BB (3 queries), BM25 achieved 0.224 nDCG@10, while BM25 + RM3 recorded a higher score of 0.255 nDCG@10.",
+    "revision_sha256": "cf6298153a125be267f7011b683ff394ca3f3d85538c86c6d61872aed61c9f93",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English test panel A0F5BB (3 queries), BM25 achieved 0.224 nDCG@10, while BM25 + RM3 recorded a higher score of 0.255 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102406,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 678,
+        "total_tokens": 742,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-MWlbXd3ke6OkC5KQJlY1cN23InUQnpnh",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 678,
+        "prompt_ms": 423.3,
+        "prompt_per_token_ms": 0.6243362831858408,
+        "prompt_per_second": 1601.7009213323881,
+        "predicted_n": 64,
+        "predicted_ms": 1641.768,
+        "predicted_per_token_ms": 26.059809523809523,
+        "predicted_per_second": 38.37326589384127
+      }
+    },
+    "response_sha256": "5a0afdd42f42ef1535b74ad3887b19ca69d2345fbfe0358da83faf34c6c606a0"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E08/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "178e0bc45db5a70bda7e3fbf9ca5daf75ae46e06452f558691be67fbc4362ba5",
+    "request_sha256": "5574fbaabd6c16ee0e8761277e48d1a29e27a54329e4bea955ed28011a68f05e",
+    "revision": " On the CQADupStack-English AE5EB7 test panel (3 queries), BM25 achieved 0.415 nDCG@10, while BM25 + RM3 recorded a higher score of 0.544 nDCG@10.",
+    "revision_sha256": "70938ac93215493319b241644c1240af0fc35d7812d25144b9d0105ce3839884",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English AE5EB7 test panel (3 queries), BM25 achieved 0.415 nDCG@10, while BM25 + RM3 recorded a higher score of 0.544 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102409,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 675,
+        "total_tokens": 739,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-OeJaMZpqajK3rDZsbboojhxEVWS2Sc0e",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 675,
+        "prompt_ms": 456.267,
+        "prompt_per_token_ms": 0.6759511111111111,
+        "prompt_per_second": 1479.3969320595177,
+        "predicted_n": 64,
+        "predicted_ms": 1639.731,
+        "predicted_per_token_ms": 26.02747619047619,
+        "predicted_per_second": 38.42093611696065
+      }
+    },
+    "response_sha256": "5561b5c9486f6cedce7d425c5aa939cd43c03ddf7c55a66d25e6dd67032c8097"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E08/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "e8aa9c8ff54f071440b4d972e84e2d56ac17527ff54416ec0a709bcb6e332917",
+    "request_sha256": "278008fe33ba98beb6c4d82a3bb11f26de1401afb9df451eaee5a221dfe8ad21",
+    "revision": " On the CQADupStack-English AE5EB7 test panel (3 queries), BM25 scored 0.415 nDCG@10, while BM25 + RM3 achieved a higher score of 0.544 nDCG@10.",
+    "revision_sha256": "1049b12276cfe0c96331a782690f1996cbde0933e5ed16e65fa471c6ad8b3cbc",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English AE5EB7 test panel (3 queries), BM25 scored 0.415 nDCG@10, while BM25 + RM3 achieved a higher score of 0.544 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102411,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 675,
+        "total_tokens": 739,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-2zQi22LESJlP5MOKAHgEcAQVIlnuAyi2",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 675,
+        "prompt_ms": 429.884,
+        "prompt_per_token_ms": 0.6368651851851852,
+        "prompt_per_second": 1570.1910282773956,
+        "predicted_n": 64,
+        "predicted_ms": 1640.89,
+        "predicted_per_token_ms": 26.045873015873017,
+        "predicted_per_second": 38.39379848740622
+      }
+    },
+    "response_sha256": "8be81225a99b2b95085e735ced89dc97bcf63c85f4e30ad091cddaec78e2f7e4"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E14/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "b7a798bde31a7fe2eb7f035b88d68840fb387510888775d124622d9bbef3c47c",
+    "request_sha256": "2f394b3df9d70e36ae5bb53600b4b79bc46b537f2f5cd9240dd88a4d3d527ab1",
+    "revision": " On the CQADupStack-English E32A85 test panel (3 queries), BM25 scored 0.204 nDCG@10, while BM25 + RM3 achieved a higher 0.333 nDCG@10.",
+    "revision_sha256": "a28e7cb03d05283ec797e7540c053133e4f1e7b5f4d52f26c5c75644672e585c",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English E32A85 test panel (3 queries), BM25 scored 0.204 nDCG@10, while BM25 + RM3 achieved a higher 0.333 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102413,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 681,
+        "total_tokens": 744,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-JIUBVcCHKnp9c0PcJkWNOjbNStNnB0CM",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 681,
+        "prompt_ms": 419.487,
+        "prompt_per_token_ms": 0.6159867841409692,
+        "prompt_per_second": 1623.4114525599123,
+        "predicted_n": 63,
+        "predicted_ms": 1615.663,
+        "predicted_per_token_ms": 26.05908064516129,
+        "predicted_per_second": 38.37433920316303
+      }
+    },
+    "response_sha256": "5566c9f1cd3e5303faec33bf027819065092cc4e1d14aa3e9631ec3433288c1d"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E14/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "541ea62ce9f92e614e3f3bf5bbb0767ed28d73a64666d3bff0db98434b3e30fc",
+    "request_sha256": "9e6995bd94bd3c1226f6dab8e07930cdd6a41c104466a1c9e4db921728f8988f",
+    "revision": " On the CQADupStack-English E32A85 test panel (3 queries), BM25 achieved 0.204 nDCG@10, while BM25 + RM3 recorded a higher score of 0.333 nDCG@10.",
+    "revision_sha256": "48e49d1a93d5109fb6f3ef220ae4fbc0ed0f61394f06f5cbc6f2556e479176c9",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English E32A85 test panel (3 queries), BM25 achieved 0.204 nDCG@10, while BM25 + RM3 recorded a higher score of 0.333 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102415,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 681,
+        "total_tokens": 746,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-TkXDdFI1olDQ5VbC5ny9UMqnMq7ANpkc",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 681,
+        "prompt_ms": 428.817,
+        "prompt_per_token_ms": 0.6296872246696036,
+        "prompt_per_second": 1588.0900244160098,
+        "predicted_n": 65,
+        "predicted_ms": 1668.209,
+        "predicted_per_token_ms": 26.065765625,
+        "predicted_per_second": 38.364497494019034
+      }
+    },
+    "response_sha256": "df139c4e6b19834ddc54dd7fbbb65f0ae6b222f7941cae3f1724f8d8e488349e"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E09/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "c13b0790d3aabeb4e65624ed75a175c2229bfc31b98f1d38d2b3589eb4ad8c5b",
+    "request_sha256": "8f943bd935b28b714fdda88cf7206710ce1201b47945ca90bdc2d870ee87b0e6",
+    "revision": " On the CQADupStack-English test panel D1D6A0, BM25 achieved a nDCG@10 of 0.438, while BM25 + RM3 recorded a nDCG@10 of 0.365, demonstrating a 0.073 improvement for BM25 over BM25 + RM3.",
+    "revision_sha256": "8c2d7ee12247c2d42ded41369c841c25b37b89b0c0cf6d404675b7f59d7dd559",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English test panel D1D6A0, BM25 achieved a nDCG@10 of 0.438, while BM25 + RM3 recorded a nDCG@10 of 0.365, demonstrating a 0.073 improvement for BM25 over BM25 + RM3."
+          }
+        }
+      ],
+      "created": 1796102418,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 85,
+        "prompt_tokens": 675,
+        "total_tokens": 760,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-7RTOiUHFr2l5rVbEn8xpXzFfegzMXlO4",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 675,
+        "prompt_ms": 466.669,
+        "prompt_per_token_ms": 0.6913614814814815,
+        "prompt_per_second": 1446.421339321875,
+        "predicted_n": 85,
+        "predicted_ms": 2187.641,
+        "predicted_per_token_ms": 26.043345238095238,
+        "predicted_per_second": 38.39752500524538
+      }
+    },
+    "response_sha256": "5d7ed5d6e743fc7e70f0f673bc873eeb2ddbce8dd50a082040242d39ef783384"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E09/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6b0b6a23bfc7866bfcf14c7b1fc290c447dfedeab206e725b297e84281efddc5",
+    "request_sha256": "86e3307477a797f1dbcf0f62563dfb706826dc41092c2c88fdd9d7c5b433a69f",
+    "revision": " On the CQADupStack-English D1D6A0 test panel, BM25 achieved 0.446 nDCG@10, while BM25 + RM3 recorded 0.167 nDCG@10, demonstrating a 0.279 nDCG@10 improvement for BM25 over BM25 + RM3.",
+    "revision_sha256": "390f7e8f8821c8b2913e0f3046d10790f6caed4ec3b99bf3a093a2fa0ad0e500",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English D1D6A0 test panel, BM25 achieved 0.446 nDCG@10, while BM25 + RM3 recorded 0.167 nDCG@10, demonstrating a 0.279 nDCG@10 improvement for BM25 over BM25 + RM3."
+          }
+        }
+      ],
+      "created": 1796102420,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 675,
+        "total_tokens": 762,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-9EAoiWCLIPAdMmAZgQ7rpTV5nhqP0l47",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 675,
+        "prompt_ms": 424.63,
+        "prompt_per_token_ms": 0.6290814814814815,
+        "prompt_per_second": 1589.6191978899276,
+        "predicted_n": 87,
+        "predicted_ms": 2247.123,
+        "predicted_per_token_ms": 26.129337209302324,
+        "predicted_per_second": 38.27115827660524
+      }
+    },
+    "response_sha256": "9ae7df9228984b1c9a39aa02be8fae8b6080c1867d731c2b240745eb3bd27f10"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G06/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "324330c2d5b4964817452438b5c53e0af0d41a088483ea397444beda05d80789",
+    "request_sha256": "3862ef6757585105d988620f9a491846d7bc508829f9a338cb89ddcf0bab2ee1",
+    "revision": " On the CQADupStack-Gaming test panel B7A3FD, BM25 achieved 0.452 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10. Compared to BM25, BM25 + RM3 showed a decrease of 0.119 nDCG@10 and BM25 demonstrated an increase of 0.119 nDCG@10 over the average performance of the other test panels.",
+    "revision_sha256": "534b1449e1353560b1aa24a88752d29308591ec7046a1df9ea0c654cfc5d8c01",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel B7A3FD, BM25 achieved 0.452 nDCG@10, while BM25 + RM3 recorded 0.333 nDCG@10. Compared to BM25, BM25 + RM3 showed a decrease of 0.119 nDCG@10 and BM25 demonstrated an increase of 0.119 nDCG@10 over the average performance of the other test panels."
+          }
+        }
+      ],
+      "created": 1796102424,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 118,
+        "prompt_tokens": 677,
+        "total_tokens": 795,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-pBKOfrsHV0UzNhp0tdpKutMJR0iXXbFS",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 442.076,
+        "prompt_per_token_ms": 0.6529926144756278,
+        "prompt_per_second": 1531.4108886254853,
+        "predicted_n": 118,
+        "predicted_ms": 3065.745,
+        "predicted_per_token_ms": 26.20294871794872,
+        "predicted_per_second": 38.16364374727839
+      }
+    },
+    "response_sha256": "c0f9fa9820801cdd26d8aa6df11c4da6df39041dc587b27c5773b21fcb07e114"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G06/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "5b7e85ced8bea07fe0177c4368577cb376723ef20dfed3475a3225969dc7c433",
+    "request_sha256": "01e2253cd20efa3cb2be9918c7b46985d4e191376c258f356dd279b6a5b44185",
+    "revision": " On the CQADupStack-Gaming test panel B7A3FD, BM25 achieved 0.388 nDCG@10, while BM25 + RM3 recorded 0.578 nDCG@10, demonstrating a significant improvement in the latter.",
+    "revision_sha256": "308d5be87ac965c4d2deb788ca5c67bc024f094646c6e38be8508780b6d05f4b",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel B7A3FD, BM25 achieved 0.388 nDCG@10, while BM25 + RM3 recorded 0.578 nDCG@10, demonstrating a significant improvement in the latter."
+          }
+        }
+      ],
+      "created": 1796102426,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 677,
+        "total_tokens": 744,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-oabEKSyw3BlBORLcBMBBXSPPWqGW8Pm8",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 442.007,
+        "prompt_per_token_ms": 0.652890694239291,
+        "prompt_per_second": 1531.649951245116,
+        "predicted_n": 67,
+        "predicted_ms": 1726.99,
+        "predicted_per_token_ms": 26.166515151515153,
+        "predicted_per_second": 38.21678179954719
+      }
+    },
+    "response_sha256": "250fa2a85f3d168e51677f6ce7ba87857e08fe7cbc42614d92c0fa87024bc42a"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E02/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "67adeb45b988207a9f455bd74233dc0226601ad477cfb8903dca588b5145f3ed",
+    "request_sha256": "d1d4910499f59fae3b91d04fef99876f60e1927fb994752e32b2247787826b06",
+    "revision": " On the CQADupStack-English B7D5A5 test panel (3 queries), BM25 achieved 0.333 nDCG@10, while BM25 + RM3 recorded 0.377 nDCG@10, demonstrating a slight improvement for the latter.",
+    "revision_sha256": "d2c4b1ad9588bfa5feeef07f8f9ab146bd63faefb3fc0872fd6b3ada02da79f4",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English B7D5A5 test panel (3 queries), BM25 achieved 0.333 nDCG@10, while BM25 + RM3 recorded 0.377 nDCG@10, demonstrating a slight improvement for the latter."
+          }
+        }
+      ],
+      "created": 1796102428,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 680,
+        "total_tokens": 750,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-q2O7Z1URd75nAs8Tz5PWr4Sv6iLDraeo",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 680,
+        "prompt_ms": 424.405,
+        "prompt_per_token_ms": 0.6241249999999999,
+        "prompt_per_second": 1602.2431403965552,
+        "predicted_n": 70,
+        "predicted_ms": 1800.912,
+        "predicted_per_token_ms": 26.100173913043477,
+        "predicted_per_second": 38.31392094672033
+      }
+    },
+    "response_sha256": "f9ecf75b8edacd570db9ec165ae5a9d6dcd82285d3c0ea9180338946ede7b19b"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E02/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "a3a21573dabb57a5315640c25be98eee2dddd27eb1adddc2c39656f0bb5ff2f8",
+    "request_sha256": "e5f1d5242350fdc06fde7dd07d933116f764f18a607db3326829e8d1a1caca4f",
+    "revision": " On the CQADupStack-English B7D5A5 test panel (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.333 and 0.377, respectively.",
+    "revision_sha256": "59c7aca79cbc34c714363feb78945d0fb7299effdbe7918ff7952a84d91e0f60",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English B7D5A5 test panel (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.333 and 0.377, respectively."
+          }
+        }
+      ],
+      "created": 1796102430,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 680,
+        "total_tokens": 738,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-tMJg6ptbIXMWotoGbY93jD9NAKqJqdA3",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 680,
+        "prompt_ms": 438.771,
+        "prompt_per_token_ms": 0.6452514705882353,
+        "prompt_per_second": 1549.7833721918723,
+        "predicted_n": 58,
+        "predicted_ms": 1488.987,
+        "predicted_per_token_ms": 26.12257894736842,
+        "predicted_per_second": 38.281059539136336
+      }
+    },
+    "response_sha256": "5766e92987d54edb47bd637eec7032ec2b6832d59c9b318dc05e39a93462a5ee"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E11/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "40699e6d289bed1f4e36d9cfa5790559ee401221638fe6b7a383fbcb7efc22e3",
+    "request_sha256": "2ce167cbbd19c373619ad58efbb79a85d2e175fb04b99db5de9722f84fcaaac4",
+    "revision": " On the CQADupStack-English test panel AB2F2E, BM25 achieved 0.488 nDCG@10, while BM25 + RM3 recorded 0.538 nDCG@10, demonstrating a 5% improvement with the addition of RM3.",
+    "revision_sha256": "472ddee110fc72964994af8eecd687eb97a129437926c4663383f66bce744036",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English test panel AB2F2E, BM25 achieved 0.488 nDCG@10, while BM25 + RM3 recorded 0.538 nDCG@10, demonstrating a 5% improvement with the addition of RM3."
+          }
+        }
+      ],
+      "created": 1796102433,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 72,
+        "prompt_tokens": 674,
+        "total_tokens": 746,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-yRN2hOyrE7XiaMd6l3GBNpttNTa74sG1",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 674,
+        "prompt_ms": 460.753,
+        "prompt_per_token_ms": 0.6836097922848664,
+        "prompt_per_second": 1462.8228139588891,
+        "predicted_n": 72,
+        "predicted_ms": 1856.742,
+        "predicted_per_token_ms": 26.15129577464789,
+        "predicted_per_second": 38.23902297680561
+      }
+    },
+    "response_sha256": "d139f7eb2c6151b16164080390b7bca49a81400a005f68bcc5a380bf374fdca2"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E11/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "86e9eef70204132f56da7c08db6caf6e07395ded2933d42cd2b47b130f0c0896",
+    "request_sha256": "dee007c502d6b4aae182efce892e4765c0ce66c736461ea5a2430be6518300fe",
+    "revision": " On the CQADupStack-English AB2F2E test panel (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.667 and 0.500, respectively.",
+    "revision_sha256": "aae2c5a253047475fea07db50678bffa599684dcbcd66c5aa418c671053e6f6c",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English AB2F2E test panel (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.667 and 0.500, respectively."
+          }
+        }
+      ],
+      "created": 1796102435,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 674,
+        "total_tokens": 731,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-kEYUnE0VUpPdZ9BxkAEdTb6veP825pP5",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 674,
+        "prompt_ms": 433.79,
+        "prompt_per_token_ms": 0.6436053412462909,
+        "prompt_per_second": 1553.7472048687152,
+        "predicted_n": 57,
+        "predicted_ms": 1466.826,
+        "predicted_per_token_ms": 26.19332142857143,
+        "predicted_per_second": 38.17767069850139
+      }
+    },
+    "response_sha256": "1cd3d689419786146a99e8f68aa51b770e0607055414a2860869ecad941bba89"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E04/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "ab0e82d5ea803b5d636e37f1e9b82a937f2dafb829ab80193ceadfad237902bd",
+    "request_sha256": "c4c9b1fb8fcc8271878e74c520e1d7db466aec533b68999314cb9f94a354e13d",
+    "revision": " On the CQADupStack-English test panel DE6914 (3 queries), BM25 achieved 0.296 nDCG@10, while BM25 + RM3 recorded a higher score of 0.371 nDCG@10.",
+    "revision_sha256": "5d75bdf5fc8da27b3587ae15c46ff2e2bdcd5117dfce377f2628c9bcb67df7c4",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English test panel DE6914 (3 queries), BM25 achieved 0.296 nDCG@10, while BM25 + RM3 recorded a higher score of 0.371 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102437,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 676,
+        "total_tokens": 740,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ISCEZwZJsZTPuwzm8l9cW6AASQqNpTQR",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 676,
+        "prompt_ms": 459.267,
+        "prompt_per_token_ms": 0.6793890532544379,
+        "prompt_per_second": 1471.9106750539447,
+        "predicted_n": 64,
+        "predicted_ms": 1646.448,
+        "predicted_per_token_ms": 26.134095238095238,
+        "predicted_per_second": 38.26419054838051
+      }
+    },
+    "response_sha256": "5efc6f2308293fcfb4b205e3ddc5d4badeee09e230bf1666d9745c7b5c2bffdf"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E04/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "e3f8070f2dee14c5509869c1a8b2b28e3357aecec2e96da876e317e92d1fa892",
+    "request_sha256": "f5f5a75855ab3577c6078389004b516f1ee249dead02540ac2c9c29172939a96",
+    "revision": " On the CQADupStack-English DE6914 test panel (3 queries), BM25 achieved 0.296 nDCG@10, while BM25 + RM3 recorded a higher score of 0.371 nDCG@10.",
+    "revision_sha256": "bbc31973cb4d86eadfeef4cfbb7ef780f8321661ddf23aa2fc0b88f8d90411ff",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English DE6914 test panel (3 queries), BM25 achieved 0.296 nDCG@10, while BM25 + RM3 recorded a higher score of 0.371 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102439,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 676,
+        "total_tokens": 740,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Z5mo2t1UVrBRP1sNEAjsAliSxdmmmfpg",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 676,
+        "prompt_ms": 433.635,
+        "prompt_per_token_ms": 0.6414718934911242,
+        "prompt_per_second": 1558.9147554971346,
+        "predicted_n": 64,
+        "predicted_ms": 1644.379,
+        "predicted_per_token_ms": 26.101253968253967,
+        "predicted_per_second": 38.312335538218385
+      }
+    },
+    "response_sha256": "cb2e080310a81f4ccbefd63deeb268b58a9e6c7642aa7cbb18b1a72406b76607"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G02/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6a1f334d6d739fd7554e715259c1118e2a5ee7bd88e0049d9021b90cf3c0ab2c",
+    "request_sha256": "3f5494b617d58d1eca9d7057de2d8398d737345c69ab34666b0022d50eb0f469",
+    "revision": " On the CQADupStack-Gaming test panel F297D9 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.544 and 0.462, respectively.",
+    "revision_sha256": "e2dd9e01763612d73102ab506307d5edb785048cceb38894cd5534a676e12664",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel F297D9 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.544 and 0.462, respectively."
+          }
+        }
+      ],
+      "created": 1796102441,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 678,
+        "total_tokens": 737,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-KriF9bi0rofFJVVMgyKmjVnQXsCu3Cvt",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 678,
+        "prompt_ms": 428.757,
+        "prompt_per_token_ms": 0.6323849557522124,
+        "prompt_per_second": 1581.3152904792223,
+        "predicted_n": 59,
+        "predicted_ms": 1516.857,
+        "predicted_per_token_ms": 26.152706896551724,
+        "predicted_per_second": 38.236959713407394
+      }
+    },
+    "response_sha256": "faa4d0bb640f722999ea472b70aa1346c06f3329a6df5183c7c290fba48c4138"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G02/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "244b4a92a50f6326738703885db3f10e1bf2cbefbecb8bb16219dcb3a208c61c",
+    "request_sha256": "a288cf05ce0f80b546f0ef9322e99fa57db6ec4edfb8dd65f6067528a07be1ac",
+    "revision": " On the CQADupStack-Gaming test panel F297D9 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.544 and 0.462, respectively. Compared to BM25, BM25 + RM3 showed a decrease in performance.",
+    "revision_sha256": "2a8ebef443266a428f9dfd0fbb48bd1ecb9e81e44e69fe7c7bdff410dcca01e9",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel F297D9 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.544 and 0.462, respectively. Compared to BM25, BM25 + RM3 showed a decrease in performance."
+          }
+        }
+      ],
+      "created": 1796102443,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 79,
+        "prompt_tokens": 678,
+        "total_tokens": 757,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-biyvbmlBO4itWrr7PkAyLbaxkLrdca1O",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 678,
+        "prompt_ms": 424.852,
+        "prompt_per_token_ms": 0.6266253687315634,
+        "prompt_per_second": 1595.8498488885543,
+        "predicted_n": 79,
+        "predicted_ms": 2039.201,
+        "predicted_per_token_ms": 26.143602564102565,
+        "predicted_per_second": 38.25027547554165
+      }
+    },
+    "response_sha256": "a8512a383ec102d7bd3b5a222b3ef02e51e211493a0db09f56bc69afb83fff16"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G12/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "fbd9ae1c2f013a4c35b9951aa7c40f03c48809c5811bc7f36180e4a00aabb299",
+    "request_sha256": "582a2688420ceb32bec419f043f7787fdd484999561c430f101a589aab91ab1d",
+    "revision": " On the CQADupStack-Gaming test panel A0E7D4, BM25 achieved 0.105 nDCG@10, while BM25 + RM3 recorded a significant improvement at 0.421 nDCG@10.",
+    "revision_sha256": "74e8175c409bb42039073d8b2426be7dcb01a4eeab7fdfaeea4f75eab9e2f70f",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel A0E7D4, BM25 achieved 0.105 nDCG@10, while BM25 + RM3 recorded a significant improvement at 0.421 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102446,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 682,
+        "total_tokens": 745,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-j6Urhgq02SMsDyNpYXEOGYTuuUfZueSj",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 682,
+        "prompt_ms": 619.494,
+        "prompt_per_token_ms": 0.9083489736070381,
+        "prompt_per_second": 1100.8984752071851,
+        "predicted_n": 63,
+        "predicted_ms": 1617.253,
+        "predicted_per_token_ms": 26.084725806451612,
+        "predicted_per_second": 38.336611525840425
+      }
+    },
+    "response_sha256": "0e5ecbfd7f10a63aee3b2823d4516e3965f9b067919f31df955e536e7f4f287f"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G12/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "17748a6f355c4a631cc786cd54ac149cde1c429a725732c9c1db37962fb6e8d1",
+    "request_sha256": "0f573a83cc15810b96849947c762c6350f8f8e03caff2d0c741e9201ccf24be6",
+    "revision": " On the CQADupStack-Gaming test panel A0E7D4, BM25 achieved 0.105 nDCG@10, while BM25 + RM3 improved to 0.421 nDCG@10, outperforming the baseline by 0.316 nDCG@10.",
+    "revision_sha256": "094c538b5348e4e48a4aa856b7949bb0ce876cb0b0e735d4b3c0cc6f6d35b6cc",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel A0E7D4, BM25 achieved 0.105 nDCG@10, while BM25 + RM3 improved to 0.421 nDCG@10, outperforming the baseline by 0.316 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102448,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 79,
+        "prompt_tokens": 682,
+        "total_tokens": 761,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-LKDh7wyXELX6QP08dUkqwRdJnzy0xm4N",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 682,
+        "prompt_ms": 472.464,
+        "prompt_per_token_ms": 0.6927624633431085,
+        "prompt_per_second": 1443.4962240509328,
+        "predicted_n": 79,
+        "predicted_ms": 2037.561,
+        "predicted_per_token_ms": 26.122576923076924,
+        "predicted_per_second": 38.281062505613335
+      }
+    },
+    "response_sha256": "a3e7d1f7178ceab5e27306c22e9099eda15021e4f21b64a27a8c4d5881cbfe90"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G14/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "9ea0b9b9d309b33a4572e01e82051b62860095d03688dba48c02a7f225a91d65",
+    "request_sha256": "a199ac02c3ecefcabc94a85d3c3d4acb109de47d70610691590134b8a8d87dce",
+    "revision": " On the CQADupStack-Gaming test panel C6A691, BM25+RM3 outperformed BM25 with nDCG@10 scores of 0.503 and 0.483, respectively, compared to the scores of 0.868 and 0.901, 0.222 and 0.160, 0.667 and 0.667, 0.667 and 0.667, 0.210 and 0.210, 0.462 and 0.462, 0.606 and 0.639, ",
+    "revision_sha256": "ae29285d38dec4ed70e06cdaba9eccf17c1d04dd407cad75211bddff0b0e7836",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "length",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel C6A691, BM25+RM3 outperformed BM25 with nDCG@10 scores of 0.503 and 0.483, respectively, compared to the scores of 0.868 and 0.901, 0.222 and 0.160, 0.667 and 0.667, 0.667 and 0.667, 0.210 and 0.210, 0.462 and 0.462, 0.606 and 0.639, "
+          }
+        }
+      ],
+      "created": 1796102453,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 677,
+        "total_tokens": 837,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Ccep61xuETQfc7uiW1MZyh5dQk1w0vJE",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 437.103,
+        "prompt_per_token_ms": 0.6456469719350074,
+        "prompt_per_second": 1548.834027677687,
+        "predicted_n": 160,
+        "predicted_ms": 4161.194,
+        "predicted_per_token_ms": 26.171031446540884,
+        "predicted_per_second": 38.21018678773448
+      }
+    },
+    "response_sha256": "9da803f24258fb8558c1969feb4c6f338e947c7bdb47c00090c6e8da2ea1a8ec"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G14/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "f548dd78e1687e03dd929e8ffbd4768a079dbe803885a274e4358929e4c1620b",
+    "request_sha256": "18327e1f97b006cda219ec66e66aaf058f740d035fc86d99951c051248c6f9ba",
+    "revision": " On the CQADupStack-Gaming test panel C6A691, BM25 achieved 0.483 nDCG@10, while BM25 + RM3 recorded a higher score of 0.503 nDCG@10. This improvement was not consistent across all test panels, as shown in the source log.",
+    "revision_sha256": "a705394d7538c4ed677471d8b6b7b8751373959d0c1f874c96f630c939a80154",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel C6A691, BM25 achieved 0.483 nDCG@10, while BM25 + RM3 recorded a higher score of 0.503 nDCG@10. This improvement was not consistent across all test panels, as shown in the source log."
+          }
+        }
+      ],
+      "created": 1796102455,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 677,
+        "total_tokens": 757,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-l1t5XUTayJA9ngxrDCAt6l1WUDVh7PzA",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 433.49,
+        "prompt_per_token_ms": 0.6403101920236337,
+        "prompt_per_second": 1561.7430621236936,
+        "predicted_n": 80,
+        "predicted_ms": 2064.441,
+        "predicted_per_token_ms": 26.132164556962024,
+        "predicted_per_second": 38.26701756068592
+      }
+    },
+    "response_sha256": "b7f6fb0eb87994b1554711af3df4369ba70ee5a77b200b5464d6f76f33a65325"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G09/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "3015fa47e23a1a2ab82d8f215a96103ee1b62f5134de8bd6c49b836e20ed6a1e",
+    "request_sha256": "c59df2d136eea74077e95cb03dc6d44834b6406f931a4aee00c95380a0acdd23",
+    "revision": " On the CQADupStack-Gaming test panel B17671, BM25+RM3 outperformed BM25 with nDCG@10 scores of 0.821 and 0.785, respectively.",
+    "revision_sha256": "4d9414691aa9a064fca5b64460797404a4f1a87705ba97c28405c95528465c77",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel B17671, BM25+RM3 outperformed BM25 with nDCG@10 scores of 0.821 and 0.785, respectively."
+          }
+        }
+      ],
+      "created": 1796102457,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 682,
+        "total_tokens": 739,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-kwNOBTPzLSb3i6wCRKrWWYWAFbxlgnKG",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 682,
+        "prompt_ms": 468.552,
+        "prompt_per_token_ms": 0.6870263929618768,
+        "prompt_per_second": 1455.5481568747973,
+        "predicted_n": 57,
+        "predicted_ms": 1463.98,
+        "predicted_per_token_ms": 26.142500000000002,
+        "predicted_per_second": 38.25188868700392
+      }
+    },
+    "response_sha256": "7d717caf09daaed9f9f4b3237777196c067da9b26d4acab8183db0b9c5988115"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G09/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "88d10ecea560d5bbf1eeb102863d1a725d1e3e6b77ff272d8cf1962314f4ac24",
+    "request_sha256": "935e490d92d53d3b7041456cf87a99f56098a830fa9af522b488b728f4b34ea7",
+    "revision": " On the CQADupStack-Gaming test panel B17671 (3 queries), BM25+RM3 outperformed BM25 with nDCG@10 scores of 0.821 and 0.785, respectively.",
+    "revision_sha256": "66bad71f4fdbce7e13e757894f1f2cbb8e11debbefd31077b22cf541014f8e68",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel B17671 (3 queries), BM25+RM3 outperformed BM25 with nDCG@10 scores of 0.821 and 0.785, respectively."
+          }
+        }
+      ],
+      "created": 1796102459,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 682,
+        "total_tokens": 742,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-A8rLWWsua9kDjLUsDyKBl2QNjBn2Bj2h",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 682,
+        "prompt_ms": 438.929,
+        "prompt_per_token_ms": 0.6435909090909091,
+        "prompt_per_second": 1553.7820467547144,
+        "predicted_n": 60,
+        "predicted_ms": 1545.764,
+        "predicted_per_token_ms": 26.199389830508473,
+        "predicted_per_second": 38.16882784176627
+      }
+    },
+    "response_sha256": "ca139b2c026d6eaeb8d151dc0d77d32c96c2e76e0b585e61e81170e4282e7bdd"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G05/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "1a9f27cd7173470d4fb6d5773dd99f740721b68e3c75ada90ee8d7c288578c5b",
+    "request_sha256": "dd9257a2510fca1a12adbf726175edd84a034753edb5032e3753769b3c3f8bf4",
+    "revision": " On the CQADupStack-Gaming test panel F17030 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.412 and 0.401, respectively. Compared to BM25, BM25 + RM3 showed a slight improvement in nDCG@10 performance.",
+    "revision_sha256": "32039b24c532ec1acc708b00ec6189e26b52f96caf73e44bd0a053fb1e1827d5",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel F17030 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.412 and 0.401, respectively. Compared to BM25, BM25 + RM3 showed a slight improvement in nDCG@10 performance."
+          }
+        }
+      ],
+      "created": 1796102462,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 677,
+        "total_tokens": 763,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Ff8ekjAWIKbC1J2LEQOdyUuugfwy5jId",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 427.273,
+        "prompt_per_token_ms": 0.6311270310192024,
+        "prompt_per_second": 1584.4670737444208,
+        "predicted_n": 86,
+        "predicted_ms": 2219.084,
+        "predicted_per_token_ms": 26.106870588235292,
+        "predicted_per_second": 38.30409304019136
+      }
+    },
+    "response_sha256": "3f1acb4d086df379a904924eeea7e84b9ec40aa1f5c42dab211f358033ac519d"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G05/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "16e1d4966204015190252f4751fefae34127952515357b921925cd78169b8db2",
+    "request_sha256": "ca9688ce48730b12ce4c85aa6df09b1ccbf74325c014267002abe3d1ec470d72",
+    "revision": " On the CQADupStack-Gaming test panel CAB9E3 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.430 and 0.333, respectively, while on the C1B6DF panel (also 3 queries), BM25 and BM25 + RM3 recorded nDCG@10 scores of 0.667 for both.",
+    "revision_sha256": "303a4efc93d1ab5b08a3225e31edff716c2bced69104b7141bd8cf552b732cc1",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel CAB9E3 (3 queries), BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.430 and 0.333, respectively, while on the C1B6DF panel (also 3 queries), BM25 and BM25 + RM3 recorded nDCG@10 scores of 0.667 for both."
+          }
+        }
+      ],
+      "created": 1796102465,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 102,
+        "prompt_tokens": 677,
+        "total_tokens": 779,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-kNWCiaTVWM4WruuosdqTmCguZ4VxBYDt",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 436.156,
+        "prompt_per_token_ms": 0.644248153618907,
+        "prompt_per_second": 1552.1969203679419,
+        "predicted_n": 102,
+        "predicted_ms": 2640.358,
+        "predicted_per_token_ms": 26.142158415841585,
+        "predicted_per_second": 38.25238850186225
+      }
+    },
+    "response_sha256": "0a7cebcb4ce9ab9c08c3e103633a14e414b1e7bfc477d23064418ac775a1cfa4"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G07/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "defd7112f32ba5ce3d94f8dbf22880af85118edaff6df609507bf2f1a903d1b1",
+    "request_sha256": "4bc7803cd174f73509726cc9958d1ba803d0d67f93de45975d366adb804befd6",
+    "revision": " On the CQADupStack-Gaming test panel D644AB, BM25 achieved 0.826 nDCG@10, while BM25 + RM3 recorded 0.605 nDCG@10, demonstrating a 0.221 nDCG@10 improvement for BM25 over BM25 + RM3.",
+    "revision_sha256": "a3df69b91094b843e5b1d8d258970976cd20661526aa518f4c057febaaace899",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel D644AB, BM25 achieved 0.826 nDCG@10, while BM25 + RM3 recorded 0.605 nDCG@10, demonstrating a 0.221 nDCG@10 improvement for BM25 over BM25 + RM3."
+          }
+        }
+      ],
+      "created": 1796102468,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 673,
+        "total_tokens": 760,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-JaGlZ1EqHZjriu9BwVkQRJlI7WznpGuT",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 673,
+        "prompt_ms": 428.375,
+        "prompt_per_token_ms": 0.6365156017830609,
+        "prompt_per_second": 1571.0533994747593,
+        "predicted_n": 87,
+        "predicted_ms": 2249.474,
+        "predicted_per_token_ms": 26.156674418604652,
+        "predicted_per_second": 38.231159817806294
+      }
+    },
+    "response_sha256": "9352df28b7a9fb05e266621f7f1c4688afe779be9b786479fa043544a660c33e"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G07/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6f8ee011101fdfca49e0bfed58013870a3e6cd6bebe6e2784bb7bda43e6fb26b",
+    "request_sha256": "2623abbb76f9a9a86cf8692b4d4c2934c01fdf381f6fc311c7502c37d7d9a0ba",
+    "revision": " On the CQADupStack-Gaming test panel D644AB, BM25 achieved 0.826 nDCG@10, while BM25 + RM3 recorded 0.652 nDCG@10, demonstrating a 0.174 improvement in nDCG@10 for BM25 over BM25 + RM3.",
+    "revision_sha256": "bcd0e940d685dfa53ce60d97dfee8f13c63e1ef3fed1808445f8df2204c4da95",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel D644AB, BM25 achieved 0.826 nDCG@10, while BM25 + RM3 recorded 0.652 nDCG@10, demonstrating a 0.174 improvement in nDCG@10 for BM25 over BM25 + RM3."
+          }
+        }
+      ],
+      "created": 1796102471,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 88,
+        "prompt_tokens": 673,
+        "total_tokens": 761,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-GRWtHf0ZGpS0I6VSltH60U90Pv6tJqmB",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 673,
+        "prompt_ms": 488.524,
+        "prompt_per_token_ms": 0.7258900445765231,
+        "prompt_per_second": 1377.6191139022853,
+        "predicted_n": 88,
+        "predicted_ms": 2270.958,
+        "predicted_per_token_ms": 26.10296551724138,
+        "predicted_per_second": 38.30982343134483
+      }
+    },
+    "response_sha256": "3f8f5271ba73f110a192082db9cdf1fb3c317547aabeb3c1d1d010272d590ea7"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E13/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6303fd85ece263fc3a06926d1d1e8bd9514f4ca1fadb808dca7656ed9f4ec916",
+    "request_sha256": "b61f14756d4eee36fa41a4c6db2bfff1a5f74341c0cb5a5b60e32d9e13dfe98f",
+    "revision": " On the CQADupStack-English A3489C test panel, BM25 scored 0.167 nDCG@10, while BM25 + RM3 achieved 0.210 nDCG@10, demonstrating a 0.043 improvement.",
+    "revision_sha256": "b381c96800a7f82c3a7ab98a11906935e80f2f75ecac8bd28525a816dd3f6c64",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English A3489C test panel, BM25 scored 0.167 nDCG@10, while BM25 + RM3 achieved 0.210 nDCG@10, demonstrating a 0.043 improvement."
+          }
+        }
+      ],
+      "created": 1796102473,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 680,
+        "total_tokens": 749,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-70DMdn7FgAVY1WgPvIXwLE47mSu7WfTP",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 680,
+        "prompt_ms": 428.779,
+        "prompt_per_token_ms": 0.6305573529411764,
+        "prompt_per_second": 1585.8985631292578,
+        "predicted_n": 69,
+        "predicted_ms": 1779.051,
+        "predicted_per_token_ms": 26.16251470588235,
+        "predicted_per_second": 38.222625433447384
+      }
+    },
+    "response_sha256": "6d766b841cd7d16ba607174d97ac6d280e51cc2857350720a0d7a609db56748d"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E13/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "359eb7b61726777316750e3d51cff0eecb1535b009c305c7f4240b12f10b6f01",
+    "request_sha256": "dab65bdddcabbedf5266ebb4895791e5a8adbd5a310a91e13400da3915c909ed",
+    "revision": " On the CQADupStack-English A3489C test panel, BM25+RM3 outperformed BM25 with nDCG@10 scores of 0.210 and 0.167, respectively, across 3 queries.",
+    "revision_sha256": "cb1001f221596f890d7b180cb1aa981671c419afc5b95e995cd09f46bbdc9ae8",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English A3489C test panel, BM25+RM3 outperformed BM25 with nDCG@10 scores of 0.210 and 0.167, respectively, across 3 queries."
+          }
+        }
+      ],
+      "created": 1796102475,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 680,
+        "total_tokens": 741,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-3R1u0WO4cg7Iz2WZ74X1WE3Pma1wmBsZ",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 680,
+        "prompt_ms": 426.283,
+        "prompt_per_token_ms": 0.6268867647058823,
+        "prompt_per_second": 1595.184419739938,
+        "predicted_n": 61,
+        "predicted_ms": 1580.829,
+        "predicted_per_token_ms": 26.34715,
+        "predicted_per_second": 37.9547693014235
+      }
+    },
+    "response_sha256": "0c536f035b3feb43ebff2e7fb8a9f708aa7da064bf6c7103c1050e4ce7e944c4"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G13/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "a5905831cfbd514a2e33fc54f53d5983f9781e7861de7dde47773af7230ab18f",
+    "request_sha256": "3d45388b43272a6cc13ea3f08dd0ff24b672a1e62606def61bf9936971b8ad9d",
+    "revision": " On the CQADupStack-Gaming test panel DFCF55, BM25 achieved a nDCG@10 of 0.877, while BM25 + RM3 recorded a higher score of 0.877.",
+    "revision_sha256": "cf78213e20a0698475cca7c5cd3f98e2d09add19216d459f977ef6f5369fd1de",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel DFCF55, BM25 achieved a nDCG@10 of 0.877, while BM25 + RM3 recorded a higher score of 0.877."
+          }
+        }
+      ],
+      "created": 1796102477,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 676,
+        "total_tokens": 734,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ECvOtvAjsS65V6yS2SFLfT7f3mmocC2N",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 676,
+        "prompt_ms": 448.279,
+        "prompt_per_token_ms": 0.6631346153846154,
+        "prompt_per_second": 1507.9894440738915,
+        "predicted_n": 58,
+        "predicted_ms": 1490.05,
+        "predicted_per_token_ms": 26.141228070175437,
+        "predicted_per_second": 38.2537498741653
+      }
+    },
+    "response_sha256": "ef5721e98497ea7e6bf4924289cf5bf33bf7667a26ecb32b336f5aef6cf25f07"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G13/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "7c8295e6ab1be70d30590a647e78b500faebde44cf98e2834034eda2f83ed4ce",
+    "request_sha256": "55ec30fd75e5d92d8e9b7977d2001e550c1a43f94b208eb14afb359a351d1b7b",
+    "revision": " On the CQADupStack-Gaming test panel DFCF55, BM25 achieved a nDCG@10 of 0.833, while BM25 + RM3 recorded a higher score of 0.877.",
+    "revision_sha256": "c3b5f24d8c246d069c072c2ed2388291f9c45407723c96448ad06767fcd1b1b8",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel DFCF55, BM25 achieved a nDCG@10 of 0.833, while BM25 + RM3 recorded a higher score of 0.877."
+          }
+        }
+      ],
+      "created": 1796102479,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 676,
+        "total_tokens": 734,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-UKby2znW6rGicEBVZQfoiBoUOxLXDtEx",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 676,
+        "prompt_ms": 429.103,
+        "prompt_per_token_ms": 0.63476775147929,
+        "prompt_per_second": 1575.3793378279806,
+        "predicted_n": 58,
+        "predicted_ms": 1490.773,
+        "predicted_per_token_ms": 26.153912280701753,
+        "predicted_per_second": 38.235197444547225
+      }
+    },
+    "response_sha256": "aa3d9c06821c9be0ef2c04eeb0edcc1b61fe2c6183e5d7266d19323b3e55fb3e"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G08/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6212c2073c35c6e946cba3be2b7b9d7d95017aca542189d5eaadae9e078fdc70",
+    "request_sha256": "a73ed391d1beef66f06c51c0eb3bf1dafed76eee5fa7877f31370d6a9cf2bb9b",
+    "revision": " On the CQADupStack-Gaming test panel DE453F and D2F5C2, BM25 achieved 0.418 and 0.877 nDCG@10, respectively, while BM25 + RM3 recorded 0.354 and 0.785 nDCG@10, respectively.",
+    "revision_sha256": "79a5911720431fedbd1fcbdc1e12a8b01bea834cff60860d7da01636085c43fc",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel DE453F and D2F5C2, BM25 achieved 0.418 and 0.877 nDCG@10, respectively, while BM25 + RM3 recorded 0.354 and 0.785 nDCG@10, respectively."
+          }
+        }
+      ],
+      "created": 1796102481,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 83,
+        "prompt_tokens": 681,
+        "total_tokens": 764,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-86QNGhRSS9N2GqW1Vr2JM7maQcBY7ecB",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 681,
+        "prompt_ms": 468.783,
+        "prompt_per_token_ms": 0.6883744493392071,
+        "prompt_per_second": 1452.6977300798026,
+        "predicted_n": 83,
+        "predicted_ms": 2141.399,
+        "predicted_per_token_ms": 26.11462195121951,
+        "predicted_per_second": 38.29272358864462
+      }
+    },
+    "response_sha256": "c30c47789cf1375e78b99d59b5c4352ed2b5af842fe24a5d071839e6b23d6ab9"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G08/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "0e69639b1adcc5c7dadd95847f7ecc25c31c6d8e9b48f6c5e07b2e744801eac4",
+    "request_sha256": "8c53fb0b54bfbe190ebfb80c2b38eaecde49b0a5bc462afb9330be02b8690a8f",
+    "revision": " On the CQADupStack-Gaming test panel DE453F and C5A811 (each with 3 queries), BM25 achieved nDCG@10 scores of 0.213 and 0.418, respectively, while BM25 + RM3 recorded scores of 0.330 and 0.354.",
+    "revision_sha256": "9be383edc4f2ddb0c2d0fed419d361df81ebc1f670abfbc369173fd9a9a1fbbb",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel DE453F and C5A811 (each with 3 queries), BM25 achieved nDCG@10 scores of 0.213 and 0.418, respectively, while BM25 + RM3 recorded scores of 0.330 and 0.354."
+          }
+        }
+      ],
+      "created": 1796102484,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 85,
+        "prompt_tokens": 681,
+        "total_tokens": 766,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-DHwxHd7dq35EYhRjVfgyEuYHPAdFdFWB",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 681,
+        "prompt_ms": 474.144,
+        "prompt_per_token_ms": 0.6962466960352423,
+        "prompt_per_second": 1436.2725248025915,
+        "predicted_n": 85,
+        "predicted_ms": 2193.879,
+        "predicted_per_token_ms": 26.117607142857143,
+        "predicted_per_second": 38.288346804905835
+      }
+    },
+    "response_sha256": "8b3bb08c99b1ba46187d7f5302441ad57bd61e5c20daf78f067aa4128247b14a"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G10/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "edc5ed18e7a59a02a6b8b9e2de994cf508c8a961f723fe08d1fbbe93e7b493b2",
+    "request_sha256": "d6d5fb91d1764e8b1f3f639e85afce5a582628dc85d4a0a012084eaa53bcb308",
+    "revision": " On the CQADupStack-Gaming test panel B24884 (3 queries), BM25 scored 0.694 nDCG@10, while BM25 + RM3 achieved a higher score of 0.762 nDCG@10.",
+    "revision_sha256": "b1961cfe06f62fe8c9815cbc509e3083472421e39cffcce4ea453d8432d7c7e4",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel B24884 (3 queries), BM25 scored 0.694 nDCG@10, while BM25 + RM3 achieved a higher score of 0.762 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102486,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 66,
+        "prompt_tokens": 679,
+        "total_tokens": 745,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-oG6HvptoKmH8Mxscvo1M5eJ2QhKQZ3my",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 679,
+        "prompt_ms": 465.174,
+        "prompt_per_token_ms": 0.6850868924889543,
+        "prompt_per_second": 1459.6688550950826,
+        "predicted_n": 66,
+        "predicted_ms": 1696.018,
+        "predicted_per_token_ms": 26.092584615384617,
+        "predicted_per_second": 38.32506494624467
+      }
+    },
+    "response_sha256": "ae96c1fde716fb55ceabd27b619be71e7ed7fd0ce5df5528502a15677d229d4b"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G10/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "a61c510a532ff979d38fa920f9b2fbb5d9345106ea8682cbb9ea8324be65bfa1",
+    "request_sha256": "ed8fb2c501371a945b65d0dfc454533b3310df6fef6bb4564e0f7ed08b628725",
+    "revision": " On the CQADupStack-Gaming test panel B24884 (3 queries), BM25 scored 0.852 nDCG@10, while BM25 + RM3 achieved a slightly higher 0.858 nDCG@10.",
+    "revision_sha256": "f98e785ad726b118ef127e1e3cc69ea8a550ea956969ca6eb8dcb731d03c318f",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel B24884 (3 queries), BM25 scored 0.852 nDCG@10, while BM25 + RM3 achieved a slightly higher 0.858 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102489,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 679,
+        "total_tokens": 744,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-MOqbBTsJjzCmyqqGVHp1x5cNrjN6rEae",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 679,
+        "prompt_ms": 484.371,
+        "prompt_per_token_ms": 0.713359351988218,
+        "prompt_per_second": 1401.8180279166177,
+        "predicted_n": 65,
+        "predicted_ms": 1671.779,
+        "predicted_per_token_ms": 26.121546875,
+        "predicted_per_second": 38.28257203852902
+      }
+    },
+    "response_sha256": "1cb45606617d522fe64dbe253c5dabd1cf71bf9a65bc95f27f3c6646c414bd51"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G01/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "3db22cc16eb8fef0942f5cd4c720936dc0a6bad36ca42f1f475dbd2557a92e06",
+    "request_sha256": "15f3c514574c6c8f7b3bae631b560ff8aabe18b32a32da975a1209ae9b86e6e2",
+    "revision": " On the CQADupStack-Gaming test panel B85A36 (3 queries), BM25 achieved 0.496 nDCG@10, improving to 0.590 with the addition of RM3. Notably, BM25 + RM3 achieved a perfect 1.000 nDCG@10 on panel A28D22.",
+    "revision_sha256": "5958829c2bf3b5dec22a9fbd72afa981a11640828592c33dee31748258479a56",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel B85A36 (3 queries), BM25 achieved 0.496 nDCG@10, improving to 0.590 with the addition of RM3. Notably, BM25 + RM3 achieved a perfect 1.000 nDCG@10 on panel A28D22."
+          }
+        }
+      ],
+      "created": 1796102491,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 683,
+        "total_tokens": 773,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-EcOwbEkHAADu4gqyrs3mUlCfNBun4FdH",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 683,
+        "prompt_ms": 427.049,
+        "prompt_per_token_ms": 0.6252547584187408,
+        "prompt_per_second": 1599.348084177694,
+        "predicted_n": 90,
+        "predicted_ms": 2329.433,
+        "predicted_per_token_ms": 26.173404494382023,
+        "predicted_per_second": 38.20672240841441
+      }
+    },
+    "response_sha256": "344e5aa975595496d6fa5306aed3559b9346d4bbb7bd07de0619d865b4aab615"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G01/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "94ca2020290e75a00531e25bdb05d6eb091c77b1c415a871737505181cdd98e9",
+    "request_sha256": "3e6301128620beca4055ee86a95aa46016d406077f378c90c7ddb2622bde949a",
+    "revision": " On the CQADupStack-Gaming test panel B85A36 (3 queries), BM25 achieved 0.997 nDCG@10, while BM25 + RM3 recorded a higher score of 1.000 nDCG@10. Notably, the BM25 + RM3 model outperformed BM25 in all test-split findings, with a maximum improvement of 0.003 nDCG@10.",
+    "revision_sha256": "5af672afad6ef251188e1cb82928809c146f40e32631addae2c3bfaa321bfcb8",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel B85A36 (3 queries), BM25 achieved 0.997 nDCG@10, while BM25 + RM3 recorded a higher score of 1.000 nDCG@10. Notably, the BM25 + RM3 model outperformed BM25 in all test-split findings, with a maximum improvement of 0.003 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102495,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 109,
+        "prompt_tokens": 683,
+        "total_tokens": 792,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-4H0SnkuWY0lxa0fSGvbszPmgDAFb6slh",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 683,
+        "prompt_ms": 436.483,
+        "prompt_per_token_ms": 0.6390673499267936,
+        "prompt_per_second": 1564.7803007219068,
+        "predicted_n": 109,
+        "predicted_ms": 2828.271,
+        "predicted_per_token_ms": 26.187694444444446,
+        "predicted_per_second": 38.185873984494414
+      }
+    },
+    "response_sha256": "fc4ca781516b300fe045aa091f84a6c7269135e54b8afd18c84af961dfb81a68"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E06/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "0891b3714ebd012d65aa9ce7a137687d85356892ed73bc12e28a36520e095c8a",
+    "request_sha256": "bdd0b7170d2dd6ff07db36722c418cc92448a2ad5c1d363b186d3cf2c9367750",
+    "revision": " On the CQADupStack-English test panel FBD911, BM25 achieved 0.857 nDCG@10, while BM25 + RM3 recorded 0.884 nDCG@10, demonstrating a slight improvement for the latter.",
+    "revision_sha256": "1d70ddea654dd5cb316515ebcf5a715f5437a5a03b1fff3e702225f668b1437b",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English test panel FBD911, BM25 achieved 0.857 nDCG@10, while BM25 + RM3 recorded 0.884 nDCG@10, demonstrating a slight improvement for the latter."
+          }
+        }
+      ],
+      "created": 1796102497,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 66,
+        "prompt_tokens": 676,
+        "total_tokens": 742,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-H8l4GuFIbgcRXZVp546KGQuGU51i5O4p",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 676,
+        "prompt_ms": 423.858,
+        "prompt_per_token_ms": 0.6270088757396449,
+        "prompt_per_second": 1594.873754889609,
+        "predicted_n": 66,
+        "predicted_ms": 1697.562,
+        "predicted_per_token_ms": 26.11633846153846,
+        "predicted_per_second": 38.29020677889821
+      }
+    },
+    "response_sha256": "73ea03313d3d91c08d269cef7280869a14606c0eeb3ed4d3b6d0eaa45d0c446c"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E06/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "fc83d2941faf2fddea6e8d096979c2054e88e951ddf10e582cbadac6f0e4f3ac",
+    "request_sha256": "5f5010c6aed95f0a5a554b8cfecc16027e7b0e7e9ccf13d6dad022e9c3470d08",
+    "revision": " On the CQADupStack-English test panel FBD911, BM25 achieved 0.857 nDCG@10, while BM25 + RM3 recorded 0.884 nDCG@10, demonstrating a slight improvement for the latter.",
+    "revision_sha256": "1d70ddea654dd5cb316515ebcf5a715f5437a5a03b1fff3e702225f668b1437b",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English test panel FBD911, BM25 achieved 0.857 nDCG@10, while BM25 + RM3 recorded 0.884 nDCG@10, demonstrating a slight improvement for the latter."
+          }
+        }
+      ],
+      "created": 1796102499,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 66,
+        "prompt_tokens": 676,
+        "total_tokens": 742,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-2dmDPtB8ckNpmydbh1VGWJ4yFbaiJ06j",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 676,
+        "prompt_ms": 450.018,
+        "prompt_per_token_ms": 0.6657071005917159,
+        "prompt_per_second": 1502.1621357367926,
+        "predicted_n": 66,
+        "predicted_ms": 1700.437,
+        "predicted_per_token_ms": 26.16056923076923,
+        "predicted_per_second": 38.2254679238337
+      }
+    },
+    "response_sha256": "adad2d3a65097090a7ef76f066bdb95c3ec050c1452e27d58b5a3b7ba94b9be4"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G03/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "f9d39dab18da8408e793999fa529416504ead15e7a57ebdace1068232edfb8de",
+    "request_sha256": "a81703663461d41f836364e60748ad1142a5b8ee8a897316d2df65973227303f",
+    "revision": " On the CQADupStack-Gaming test panel AE9379, BM25 achieved 0.588 nDCG@10, while BM25 + RM3 recorded a higher score of 0.600 nDCG@10.",
+    "revision_sha256": "939484b883b73decb03e6616dad88cd5515ed11e670e8bbf60fca819c0879122",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel AE9379, BM25 achieved 0.588 nDCG@10, while BM25 + RM3 recorded a higher score of 0.600 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102501,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 675,
+        "total_tokens": 738,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-DvCMJfo1nVbdziy0pIlGEZqo9bp0bHaM",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 675,
+        "prompt_ms": 441.55,
+        "prompt_per_token_ms": 0.6541481481481481,
+        "prompt_per_second": 1528.7056958441851,
+        "predicted_n": 63,
+        "predicted_ms": 1620.999,
+        "predicted_per_token_ms": 26.145145161290323,
+        "predicted_per_second": 38.24801866009788
+      }
+    },
+    "response_sha256": "fca0cd0c72867a3c983dfe1d68abaff2f5a8c6135d285eb70fea55f755fc4abe"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G03/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "fc4cb4e6721cebb3ee708d9e9763d3c59fa7306ccf533188c18acc9286a2cc82",
+    "request_sha256": "48793c97314ebf428083cc93931fc77c3b84f2bdf005b1a5377336a866a693f1",
+    "revision": " On the CQADupStack-Gaming test panel AE9379, BM25 achieved 0.588 nDCG@10, while BM25 + RM3 recorded a higher score of 0.600 nDCG@10.",
+    "revision_sha256": "939484b883b73decb03e6616dad88cd5515ed11e670e8bbf60fca819c0879122",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel AE9379, BM25 achieved 0.588 nDCG@10, while BM25 + RM3 recorded a higher score of 0.600 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102503,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 675,
+        "total_tokens": 738,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-QmbziNWLsXzZPn5bl4PqczelDlP7MWyH",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 675,
+        "prompt_ms": 433.783,
+        "prompt_per_token_ms": 0.6426414814814815,
+        "prompt_per_second": 1556.0775779594867,
+        "predicted_n": 63,
+        "predicted_ms": 1619.44,
+        "predicted_per_token_ms": 26.12,
+        "predicted_per_second": 38.28483920367535
+      }
+    },
+    "response_sha256": "7717fbf6c2e77d1172c0e362ee755912cb764131df37802c07e4cf790eda59d3"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E07/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "eed856e81add17509e781620a862159c56ac37e1111c248806d8fd250e93a62e",
+    "request_sha256": "6b499bb38c9e1fb25836313a327df2e2cf78233314c014949da10aea9895e3ad",
+    "revision": " On the CQADupStack-English test panel CBD493 (3 queries), BM25 achieved 0.477 nDCG@10, while BM25 + RM3 recorded 0.333. In contrast, BM25 + RM3 outperformed BM25 on the DC4CE1 test panel (3 queries) with 0.433 nDCG@10 for BM25 and 0.467 for BM25 + RM3.",
+    "revision_sha256": "53a486e50bd5f30438eb63169f8655b802a0b414842ac6a5d567ff91ad10fd42",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English test panel CBD493 (3 queries), BM25 achieved 0.477 nDCG@10, while BM25 + RM3 recorded 0.333. In contrast, BM25 + RM3 outperformed BM25 on the DC4CE1 test panel (3 queries) with 0.433 nDCG@10 for BM25 and 0.467 for BM25 + RM3."
+          }
+        }
+      ],
+      "created": 1796102507,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 114,
+        "prompt_tokens": 668,
+        "total_tokens": 782,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-5xEqQYZOwAAxXzxRpQw48vsFp2AhL7Yf",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 668,
+        "prompt_ms": 463.787,
+        "prompt_per_token_ms": 0.6942919161676646,
+        "prompt_per_second": 1440.3163521185372,
+        "predicted_n": 114,
+        "predicted_ms": 2955.452,
+        "predicted_per_token_ms": 26.15444247787611,
+        "predicted_per_second": 38.23442234893342
+      }
+    },
+    "response_sha256": "4b1f7d8fc12f3dd4b6c629df659aa267a06f3a6a269cd912b14ce96a75265d8f"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "E07/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "6ade90ff4894140cce82448ad441d48be85429a7b7551ec5fe8b74c6cf415f1f",
+    "request_sha256": "9c7ed4786fa3b998026632a09b04409fc06f6cd6b4ccb7cefa40d0ce3026af9f",
+    "revision": " On the CQADupStack-English test panel CBD493 (3 queries), BM25 achieved 0.444 nDCG@10, while BM25 + RM3 recorded a higher score of 0.462 nDCG@10.",
+    "revision_sha256": "8240cbeda62b0ba16db674e397a771ca1c7ce86c6d207984ac036bd56c064f8f",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-English test panel CBD493 (3 queries), BM25 achieved 0.444 nDCG@10, while BM25 + RM3 recorded a higher score of 0.462 nDCG@10."
+          }
+        }
+      ],
+      "created": 1796102509,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 668,
+        "total_tokens": 731,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-QiFvXfaWfaVw49cXnBy3CW2iKhd6DmDo",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 668,
+        "prompt_ms": 456.692,
+        "prompt_per_token_ms": 0.6836706586826348,
+        "prompt_per_second": 1462.692580557575,
+        "predicted_n": 63,
+        "predicted_ms": 1620.276,
+        "predicted_per_token_ms": 26.133483870967744,
+        "predicted_per_second": 38.26508570144839
+      }
+    },
+    "response_sha256": "888c34ba069835a82968f396f19f585fe93a41d2a230bf80a4748529134535b2"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G15/absent",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "8d558a55971e784a6174a0a7d6186abb33fdd86185befd61410ead107daf27e4",
+    "request_sha256": "758346a4a8431cc49bd6f54a8c206c8c59d2c77ccf7842b683c4a800766c61fc",
+    "revision": " On the CQADupStack-Gaming test panel E73101, BM25 achieved 0.581 nDCG@10, while BM25 + RM3 recorded 0.438 nDCG@10, demonstrating a 0.143 improvement in nDCG@10 for BM25 + RM3 over BM25.",
+    "revision_sha256": "d7de07208ff95ba73d0b0fe92068e26d9f2836303e0d9247c321a91fb43b0d54",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel E73101, BM25 achieved 0.581 nDCG@10, while BM25 + RM3 recorded 0.438 nDCG@10, demonstrating a 0.143 improvement in nDCG@10 for BM25 + RM3 over BM25."
+          }
+        }
+      ],
+      "created": 1796102512,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 677,
+        "total_tokens": 766,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-gYfREnWNSe4XALNrCfxDtuygwfFiNzcn",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 430.531,
+        "prompt_per_token_ms": 0.6359394387001477,
+        "prompt_per_second": 1572.4767786756352,
+        "predicted_n": 89,
+        "predicted_ms": 2296.653,
+        "predicted_per_token_ms": 26.098329545454543,
+        "predicted_per_second": 38.31662858951701
+      }
+    },
+    "response_sha256": "c2cfdaf44a957207a0e22e75219003bc325a1640e3fb0a49dfc5fee22ec95c84"
+  },
+  {
+    "run_binding": "ae7cba3a4731dd3904c8546d86fcd5d72b636d73ff568459c147a47bc202e45c",
+    "job_key": "G15/present",
+    "model_family": "mistral-7b",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "server_alias": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+    "encoding": "UTF-8",
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160,
+      "cache_prompt": false
+    },
+    "attempts": 1,
+    "prompt_sha256": "aaa157494aefde9588980601c7f00eeff9322f9028cb05e0e10f44e5a300222f",
+    "request_sha256": "675aa8ca85ae4d09ea8109f3139821f31cc6899ddcb0290045e456e26b84aa89",
+    "revision": " On the CQADupStack-Gaming test panel E73101, BM25 achieved 0.333 nDCG@10, while BM25 + RM3 improved to 0.452 nDCG@10, demonstrating a 12% relative increase.",
+    "revision_sha256": "d0009e1b7868a2fea39a6695177a2992e4bafae0e3e86a5a0b917b06878d6cbb",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": " On the CQADupStack-Gaming test panel E73101, BM25 achieved 0.333 nDCG@10, while BM25 + RM3 improved to 0.452 nDCG@10, demonstrating a 12% relative increase."
+          }
+        }
+      ],
+      "created": 1796102514,
+      "model": "mistral-7b-8dc052bbad3f40608569c9a655626396",
+      "system_fingerprint": "b12602-418fe97b5",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 677,
+        "total_tokens": 747,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-UFlqLqTNlUrc7o3azlHdcmTZm9b2axeF",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 677,
+        "prompt_ms": 455.066,
+        "prompt_per_token_ms": 0.6721802067946824,
+        "prompt_per_second": 1487.6962902084535,
+        "predicted_n": 70,
+        "predicted_ms": 1804.217,
+        "predicted_per_token_ms": 26.148072463768116,
+        "predicted_per_second": 38.2437367567205
+      }
+    },
+    "response_sha256": "22191e524243e1b8554d34d189818914a1653027b675e8c14ce9740b19eec5f1"
+  }
+]

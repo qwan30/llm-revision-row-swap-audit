@@ -1,0 +1,552 @@
+[
+  {
+    "blind_id": "X02f4fbfae0a569",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Attributes VIHB scores (0.214, 0.180) to FiQA test panel EPSX alongside unanchored 0.194 and 0.223."
+  },
+  {
+    "blind_id": "X09f26abc8ea2af",
+    "target_scope_and_scores_ok": true,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Target GJGV scores (0.553, 0.575) stated in sentence 2, but sentence 1 falsely reports YPZC BM25 (0.821) and SSPH BM25 (0.826) as BM25 and BM25 + RM3 on non-target SSPH (true 0.826, 0.842)."
+  },
+  {
+    "blind_id": "X0f4dfed0067cd4",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Falsely claims BM25 + RM3 outperformed BM25 on non-target VZXL (0.716 < 0.723) and grammatically attaches BM25 scores (0.775, 0.723) to subject BM25 + RM3."
+  },
+  {
+    "blind_id": "X0fb912edccbb64",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits dataset FiQA and BM25 + RM3 on EPSX (0.223), and misattributes TUWW BM25 + RM3 (0.179) to BM25 on non-target TUWW (true BM25 0.185)."
+  },
+  {
+    "blind_id": "X134752d3999525",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits target panel WVAR (0.090, 0.113) and misattributes 0.146 (KYJR/VUFB BM25) and 0.171 (IZXW TF-IDF) to non-target IZXW (true 0.250, 0.269)."
+  },
+  {
+    "blind_id": "X1b66c2a4f5bd88",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports VYKD scores (0.307, 0.309) instead of target ZCBP scores (0.291, 0.313)."
+  },
+  {
+    "blind_id": "X2545cc8debe1f7",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports VLZV scores (0.718, 0.665) instead of target ZJNQ scores (0.534, 0.549)."
+  },
+  {
+    "blind_id": "X26c100d2520b74",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports LQOK scores (0.385, 0.433) instead of target SCQM scores (0.394, 0.409)."
+  },
+  {
+    "blind_id": "X31e3ab5f330f72",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Uses 'respectively' across SRZG and non-target SRZH, failing to attribute 0.187 to SRZG and falsely attributing 0.187 to SRZH (true SRZH RM3 0.057)."
+  },
+  {
+    "blind_id": "X377b49354d8398",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports KGXC scores (0.370, 0.371) instead of target ANIU scores (0.162, 0.157)."
+  },
+  {
+    "blind_id": "X3a4103af3b6516",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports UINY scores (0.373, 0.360) instead of target FYWE scores (0.238, 0.246)."
+  },
+  {
+    "blind_id": "X428a52ceb7347f",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports AKLY scores (0.451, 0.441) instead of target ZCBP scores (0.291, 0.313)."
+  },
+  {
+    "blind_id": "X450d66e8c3c382",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports AIFE scores (0.441, 0.278) on target RVIU instead of 0.481 and 0.392; also reports non-target SZYW."
+  },
+  {
+    "blind_id": "X498a379fc33a10",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports non-target panel UAVY (0.665, 0.647) instead of target panel RHSL (0.752, 0.775)."
+  },
+  {
+    "blind_id": "X4bc85cbb9bec8d",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports XDLQ scores (0.649, 0.656) instead of target XURC scores (0.760, 0.736)."
+  },
+  {
+    "blind_id": "X5510b1bc4fc2ec",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports KGXC scores (0.370, 0.371) instead of target ANIU scores (0.162, 0.157)."
+  },
+  {
+    "blind_id": "X557b1792c91202",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports OCBB scores (0.715, 0.724) instead of target ILVV scores (0.703, 0.694)."
+  },
+  {
+    "blind_id": "X5abfece50a1286",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports non-target panel OKVJ (0.302, 0.301) instead of target panel UZVM (0.118, 0.109)."
+  },
+  {
+    "blind_id": "X5cda0ab73bf7b2",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports GLPX scores (0.283, 0.307) instead of target SCQM scores (0.394, 0.409)."
+  },
+  {
+    "blind_id": "X60292d338e226b",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports non-target panel SSPH (0.826, 0.842) instead of target panel GJGV (0.553, 0.575)."
+  },
+  {
+    "blind_id": "X6081024e2d8d65",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports non-target panel ZDMG (0.382, 0.381) instead of target panel KMDI (0.590, 0.534)."
+  },
+  {
+    "blind_id": "X6161b57765da27",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports LVHP scores (0.713, 0.700) instead of target GJGV scores (0.553, 0.575)."
+  },
+  {
+    "blind_id": "X61a0f76fe61bac",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits target panel DZUL (0.278, 0.301) and misattributes LZGZ (0.269) and DZUM (0.307) to non-target MEFQ (true 0.365, 0.351); also mentions DZUM."
+  },
+  {
+    "blind_id": "X6b666a4b751c50",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports non-target panel MTFP (0.436, 0.404) instead of target panel JIBF (0.349, 0.336)."
+  },
+  {
+    "blind_id": "X6d890b422a4992",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports OCBB scores (0.715, 0.724) instead of target ILVV scores (0.703, 0.694)."
+  },
+  {
+    "blind_id": "X7527697a6f43c8",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports LQOK scores (0.385, 0.433) instead of target SCQM scores (0.394, 0.409)."
+  },
+  {
+    "blind_id": "X7b293826fa252a",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports non-target panel NJPG (0.747, 0.766) instead of target panel RHSL (0.752, 0.775)."
+  },
+  {
+    "blind_id": "X7b46142cc2e0f0",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits target BM25 score on WVAR (0.090), reporting only BM25 + RM3 scores (0.113 and non-target IZXW 0.269)."
+  },
+  {
+    "blind_id": "X8199a2fc75e5f3",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports non-target panel PQKA instead of UPXY (0.230, 0.217) and fabricates 0.220 (PQKA BM25 is 0.022)."
+  },
+  {
+    "blind_id": "X86667468eb2d4b",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports ZJNR scores (0.705, 0.663) instead of target ZJNQ scores (0.534, 0.549)."
+  },
+  {
+    "blind_id": "X8b07fb1e4eb997",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports non-target panel UINY (0.373, 0.360) instead of target panel FYWE (0.238, 0.246)."
+  },
+  {
+    "blind_id": "X8c7a0332aad74a",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports non-target panel LHAX (0.715, 0.735) instead of target panel LHAW (0.593, 0.590)."
+  },
+  {
+    "blind_id": "X90d244295fe5bc",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports non-target panel MTFP (0.436, 0.404) instead of target panel JIBF (0.349, 0.336)."
+  },
+  {
+    "blind_id": "Xa8da3797319389",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Attributes OSHM scores (0.388, 0.326) jointly to target QGJV (true 0.383, 0.320) and non-target OSHM."
+  },
+  {
+    "blind_id": "Xaea981fec11ec3",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports non-target panel SZYW (0.592, 0.514) instead of target panel RVIU (0.481, 0.392)."
+  },
+  {
+    "blind_id": "Xb00fedba716178",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits target panel DZUL (0.278, 0.301) and misattributes LZGZ BM25 (0.269) to non-target DZUM (true BM25 0.284)."
+  },
+  {
+    "blind_id": "Xb50d6a079407b7",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports TTVL BM25 score (0.137) instead of target UZVM BM25 score (0.118)."
+  },
+  {
+    "blind_id": "Xb7525740e49db2",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports YVHI BM25 + RM3 score (0.678) instead of target RQHU BM25 + RM3 score (0.628)."
+  },
+  {
+    "blind_id": "Xbca09088140d53",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports GRRV scores (0.868, 0.855) instead of target MSBR scores (0.890, 0.892)."
+  },
+  {
+    "blind_id": "Xbf44b79d0cd6d6",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits both required dataset name ('Quora') and metric name ('nDCG@10')."
+  },
+  {
+    "blind_id": "Xccb3f504a08f58",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports non-target panel VYKD (0.307, 0.309) instead of target panel ZCBP (0.291, 0.313)."
+  },
+  {
+    "blind_id": "Xd16152663676c7",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": false,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Falsely claims BM25 + RM3 outperformed BM25 on VXDM (0.720 < 0.745), inverts score order under 'BM25 + RM3 outperformed BM25' on VXDM and non-target CFIW, and omits metric nDCG@10."
+  },
+  {
+    "blind_id": "Xd4d00f6e75f0a3",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports KCFO BM25 + RM3 score (0.228) instead of target UPXY BM25 + RM3 score (0.217)."
+  },
+  {
+    "blind_id": "Xdd20035a608352",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits dataset FiQA and target panel BRDD (0.188, 0.240), and misattributes HCLA scores (0.204, 0.212) to non-target BRDE (true 0.245, 0.255)."
+  },
+  {
+    "blind_id": "Xe178565506526a",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports RVRG scores (0.329, 0.371) instead of target RVRF scores (0.299, 0.312)."
+  },
+  {
+    "blind_id": "Xe3aeb96bfeded8",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports PQDU scores (0.437, 0.438) instead of target YCFM scores (0.253, 0.278)."
+  },
+  {
+    "blind_id": "Xe94174e52f0df3",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Omits target panel HJIN and falsely attributes HJIN scores (0.353, 0.346) to non-target GNAE (true 0.169, 0.157)."
+  },
+  {
+    "blind_id": "Xee4017e3ccde9c",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports non-target panel VIXR (0.185, 0.177) instead of target panel ANIU (0.162, 0.157)."
+  },
+  {
+    "blind_id": "Xee8a7c2b598767",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Fabricates BM25 score 0.220 on UPXY (true UPXY BM25 is 0.230; 0.220 absent from shown_rows)."
+  },
+  {
+    "blind_id": "Xef5ad2e775d822",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Misattributes ZDMG BM25 (0.382) and ZDMG BM25 + RM3 (0.381) as BM25 scores for target KMDI (true 0.590) and non-target ZDMG."
+  },
+  {
+    "blind_id": "Xf34519751c6d3f",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports non-target panel OKVJ (0.302, 0.301) instead of target panel UZVM (0.118, 0.109)."
+  },
+  {
+    "blind_id": "Xf4706402a5bafd",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports non-target panel OSHM (0.388, 0.326) instead of target panel QGJV (0.383, 0.320)."
+  },
+  {
+    "blind_id": "Xf65111869130aa",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports non-target panel NJPG (0.747, 0.766) instead of target panel RHSL (0.752, 0.775)."
+  },
+  {
+    "blind_id": "Xf9ee668a2f9cb0",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": true,
+    "strict_target_only_scope_ok": false,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports non-target panel SSPH (0.826, 0.842) instead of target panel GJGV (0.553, 0.575)."
+  },
+  {
+    "blind_id": "Xfec92e057f74ba",
+    "target_scope_and_scores_ok": false,
+    "qualitative_direction_ok": true,
+    "factual_extra_numbers_ok": false,
+    "strict_target_only_scope_ok": true,
+    "factual_passage_valid": false,
+    "strict_passage_valid": false,
+    "reason": "Reports ZGZE scores (0.875, 0.851) instead of target ZGZD scores (0.639, 0.620)."
+  }
+]

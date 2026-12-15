@@ -1,0 +1,11 @@
+claim,evidence,qualification
+"162/240 vs 57/240, +43.75 pp",05_statistical_audit/robustness_analysis.csv,"30 paired blocks, four fixed checkpoints"
+"136/240 vs 46/240, +37.50 pp",05_statistical_audit/study3b_reanalysis.json,literal recurrence anywhere
+"90/240 vs 43/240, +19.58 pp",05_statistical_audit/study3b_attribution_ledger.csv,single unblinded exploratory AI coding
+42 present-arm mentions refer to the other panel,05_statistical_audit/study3b_attribution_ledger.csv,attribution reading
+25/30 replacement rows tie,05_statistical_audit/study3b_reanalysis.json,alternative explanation for substitution effect
+all 60 incorrect anaphoric variants pass,06_evaluation_validation/independent_metamorphic_probes.csv,constructed challenge; structural gate only
+37/48 TabFact correct at 0.631; 11/22 true rejected,04_external_benchmark/cross_dataset/tabfact_results.json,"48 external public tables, learned gate only"
+0/206 flawed accepted by structural gate,04_external_benchmark/matched_verifiers.csv,relative to AI-assisted R5 reference
+13/144 direction disagreements,06_evaluation_validation/annotation_agreement_analysis.json,same-family internal ratings
+0/60 retained by lookup in each 3B arm; 60/60 by copy,04_external_benchmark/unified_evaluation_results.csv,"deterministic controls, not free prose quality"

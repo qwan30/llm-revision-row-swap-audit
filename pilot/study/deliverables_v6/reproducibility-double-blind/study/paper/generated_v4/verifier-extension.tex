@@ -1,0 +1,12 @@
+\paragraph{Post-freeze verifier extension.}
+We evaluated a Q4\_K\_M conversion of Bespoke-MiniCheck-7B~\citep{tang2024minicheck} on the same scoped documents and decontextualized sentences as MiniCheck-DeBERTa. Passage support was the lowest sentence score. Using only the 133 calibration passages gave thresholds of 0.631 for Bespoke and 0.234 for scoped DeBERTa. Each conjunction accepts when both the base schema gate and the corresponding learned verifier accept. The reference labels are the original AI-assisted labels. The table gives unweighted counts of false accepts and false rejects, in that order. The archive also reports post-stratified rates for unseen S1.
+\begin{center}\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}\toprule Verifier & S1 & S2C & S3\\\midrule
+Schema & 3/13 & 2/6 & 0/1\\
+Scoped MiniCheck & 58/34 & 13/21 & 27/2\\
+Schema + scoped & 0/39 & 0/23 & 0/3\\
+Bespoke 7B & 40/38 & 4/36 & 10/4\\
+Schema + Bespoke & 1/44 & 0/40 & 0/5\\
+\midrule Flawed / clean & 147/134 & 78/114 & 206/154\\\bottomrule
+\end{tabular}\end{center}
+Of the 12 false mutations accepted by the schema gate, its conjunction with scoped DeBERTa rejected 11 and its conjunction with Bespoke rejected 12. Both conjunctions accepted the unmodified passage. Both rejected the two tracked-predicate controls.

@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "id": "wave1/unix-s3-06/placeholder",
+    "prompt_sha256": "a5165e2a2a97656fcc55cc93d7785273c06c9e3fa7200b106dbecf41a8ae6b61",
+    "protocol_sha256": "5a0fa4960eeda16c88a555481c3fb35272daddf91db9d9138ee23a9ffcdc37ab",
+    "request_sha256": "01d8f03846bf2b697c6492ec4b55a81baa6efcc392fe69f064cf6edacff80572"
+  },
+  "state": "accepted",
+  "http_status": 200,
+  "response": {
+    "id": "gen-1796210572-dLSLeiocVIsG7lXBSniX",
+    "object": "chat.completion",
+    "created": 1796210572,
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "provider": "DeepInfra",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "On the CQADupStack-Unix test split, panel XTAT (10 queries), BM25 outperformed BM25 + RM3, achieving 0.202 nDCG@10 versus 0.189 nDCG@10.",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 973,
+      "completion_tokens": 52,
+      "total_tokens": 1025,
+      "cost": 0.0014001,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0014001,
+        "upstream_inference_prompt_cost": 0.0012649,
+        "upstream_inference_completions_cost": 0.0001352
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "utc": "2026-12-02T11:22:58.726209+00:00"
+}

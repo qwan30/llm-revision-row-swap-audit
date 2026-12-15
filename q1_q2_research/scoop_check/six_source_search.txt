@@ -1,0 +1,439 @@
+﻿py : [arxiv] Error on query 'quantized embeddings hybrid retrieval reciprocal rank fusion': 403 Client Error: 
+Forbidden for url: https://export.arxiv.org/api/query?search_query=%28all%3Aquantized+embeddings+hybrid+retrieval+recip
+rocal+rank+fusion%29+AND+submittedDate%3A%5B202201010000+TO+202612312359%5D&sortBy=relevance&sortOrder=descending&max_r
+esults=10
+At line:2 char:1
++ py -3.12 $SEARCH --queries "quantized embeddings hybrid retrieval rec ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([arxiv] Error o...&max_results=10:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[arxiv] Error on query 'binary quantization Matryoshka dense retrieval reranking': 403 Client Error: Forbidden for 
+url: https://export.arxiv.org/api/query?search_query=%28all%3Abinary+quantization+Matryoshka+dense+retrieval+reranking%
+29+AND+submittedDate%3A%5B202201010000+TO+202612312359%5D&sortBy=relevance&sortOrder=descending&max_results=10
+[arxiv] Error on query 'tie breaking rank fusion selective rescoring vector search': 403 Client Error: Forbidden for 
+url: https://export.arxiv.org/api/query?search_query=%28all%3Atie+breaking+rank+fusion+selective+rescoring+vector+searc
+h%29+AND+submittedDate%3A%5B202201010000+TO+202612312359%5D&sortBy=relevance&sortOrder=descending&max_results=10
+[dblp] Error on query 'quantized embeddings hybrid retrieval reciprocal rank fusion': Expecting value: line 1 column 1 
+(char 0)
+[dblp] Error on query 'binary quantization Matryoshka dense retrieval reranking': Expecting value: line 1 column 1 
+(char 0)
+[dblp] Error on query 'tie breaking rank fusion selective rescoring vector search': Expecting value: line 1 column 1 
+(char 0)
+[semantic_scholar] HTTP 429; retrying in 3s (attempt 2/4)
+[semantic_scholar] HTTP 429; retrying in 6s (attempt 3/4)
+[semantic_scholar] HTTP 429; retrying in 12s (attempt 4/4)
+[semantic_scholar] Error on query 'quantized embeddings hybrid retrieval reciprocal rank fusion': 429 Client Error:  
+for url: https://api.semanticscholar.org/graph/v1/paper/search?query=quantized+embeddings+hybrid+retrieval+reciprocal+r
+ank+fusion&offset=0&limit=10&fields=title%2Cauthors%2Cyear%2Cabstract%2CcitationCount%2Curl%2Cvenue%2CpublicationDate%2
+CexternalIds&year=2022-2026
+[semantic_scholar] HTTP 429; retrying in 3s (attempt 2/4)
+[semantic_scholar] HTTP 429; retrying in 6s (attempt 3/4)
+[semantic_scholar] HTTP 429; retrying in 3s (attempt 2/4)
+[semantic_scholar] HTTP 429; retrying in 6s (attempt 3/4)
+[semantic_scholar] HTTP 429; retrying in 12s (attempt 4/4)
+[semantic_scholar] Error on query 'tie breaking rank fusion selective rescoring vector search': 429 Client Error:  for 
+url: https://api.semanticscholar.org/graph/v1/paper/search?query=tie+breaking+rank+fusion+selective+rescoring+vector+se
+arch&offset=0&limit=10&fields=title%2Cauthors%2Cyear%2Cabstract%2CcitationCount%2Curl%2Cvenue%2CpublicationDate%2Cexter
+nalIds&year=2022-2026
+
+per-source hits: arxiv=0, dblp=0, open_alex=30, openreview=0, semantic_scholar=10, crossref=30
+unique papers: 66 (4 cross-source duplicate records merged)
+============================================================
+  [1] (score 10) Matryoshka Hash Representations for Model-Aware Compact Semantic Retrieval
+      Authors: Peichun Hua, Yun-Ming Xiao
+      Year: 2026  Citations: 2  Venue: arXiv.org
+      Sources: semantic_scholar,open_alex  doi:10.48550/arXiv.2609.07276 arXiv:2609.07276
+      URL: https://www.semanticscholar.org/paper/78105d8ffa297e74b09eb0c6549fb20aa4ddf53f
+
+  [2] (score 9) LLM-Inspired Offline Reranking for Financial Search: Query Rewriting, Hybrid Retrieval, and Listwise Relevance Ranking on FiQA
+      Authors: Siquan Meng, Jing Chen, Isa Zheng
+      Year: 2026  Citations: 2  Venue: Journal of Technology Informatics and Engineering
+      Sources: semantic_scholar  doi:10.51903/jtie.v5i1.537
+      URL: https://www.semanticscholar.org/paper/a8213aab43e1fcdf6a6ddafe5160707c1b1bbb9b
+
+  [3] (score 9) Quanta: A Self-Contained Python Library for Hybrid Retrieval over Quantised Embeddings, Lexical Indexes, and Knowledge Graphs
+      Authors: Ioannis E. Livieris
+      Year: 2026  Citations: 1  Venue: arXiv
+      Sources: open_alex  doi:10.48550/arxiv.2609.18248
+      URL: https://doi.org/10.48550/arxiv.2609.18248
+
+  [4] (score 9) Optimizing Vector Embedding Storage and Indexing for AI at Scale: A Unified Framework for Progressive Quantization, Adaptive Indexing, and RAG-Aware Retrieval Evaluation
+      Authors: S. Mohanty
+      Year: 2026  Citations: 0  Venue: Journal of Artificial Intelligence &amp; Cloud Computing
+      Sources: semantic_scholar  doi:10.47363/jaicc/2026(5)518
+      URL: https://www.semanticscholar.org/paper/02ab22dc154822a00796148b4bed17f9dbcbe713
+
+  [5] (score 8) Reciprocal Rank Fusion for Robust Hybrid Search Across SemEval-2026 Domains
+      Authors: Assignee Research
+      Year: 2026  Citations: 0  Venue: Zenodo (CERN European Organization for Nuclear Research)
+      Sources: open_alex  doi:10.5281/zenodo.20694202
+      URL: https://doi.org/10.5281/zenodo.20694202
+
+  [6] (score 8) MRVQ: One Resident Index for Dimension- and Rate-Elastic Vector Search
+      Authors: Sean Chang Culatana, Shang-En Huang, Kang Li
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: open_alex  doi:10.48550/arxiv.2610.03651
+      URL: https://doi.org/10.48550/arxiv.2610.03651
+
+  [7] (score 7) Training-Free Hybrid Evidence Retrieval for Question Answering: Dynamic Fusion of Knowledge-Graph Triples and Dense Text Embeddings
+      Authors: Otávio Calaça Xavier, Anderson da Silva Soares
+      Year: 2025  Citations: 5  Venue: Anais do XL Simpósio Brasileiro de Banco de Dados (SBBD 2025)
+      Sources: crossref  doi:10.5753/sbbd.2025.247297
+      URL: https://doi.org/10.5753/sbbd.2025.247297
+
+  [8] (score 7) Optimizing Retrieval-Augmented Generation Through Reranking and Vector-Store Quantization
+      Authors: S. S., Kandula Gnaneshwar, Vinay Devara...
+      Year: 2026  Citations: 0  Venue: 2026 IEEE Region 10 Symposium (TENSYMP)
+      Sources: semantic_scholar,crossref  doi:10.1109/TENSYMP68909.2026.11704082
+      URL: https://www.semanticscholar.org/paper/b3c2b2e1bb9544b882f8cceecb176a09d8ed2b13
+
+  [9] (score 7) The 1/k Ceiling in Reciprocal Rank Fusion: A Zero-Overlap Test for Hybrid Retrieval
+      Authors: Benjamin Meadows
+      Year: 2026  Citations: 0  Venue: Zenodo (CERN European Organization for Nuclear Research)
+      Sources: open_alex  doi:10.5281/zenodo.23331138
+      URL: https://doi.org/10.5281/zenodo.23331138
+
+  [10] (score 7) Do Static Embeddings Add Value to Hybrid Dutch Retrieval?
+      Authors: António Pereira Barata
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: open_alex  doi:10.48550/arxiv.2608.02112
+      URL: https://doi.org/10.48550/arxiv.2608.02112
+
+  [11] (score 7) Parameterized Dense-Sparse Fusion for Hybrid Retrieval: Tuning a Rank-Score Mix on BEIR SciFact with Qdrant
+      Authors: Satyanarayan Pati, Srikanth Patil
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: open_alex  doi:10.48550/arxiv.2609.22770
+      URL: https://doi.org/10.48550/arxiv.2609.22770
+
+  [12] (score 7) Sparse-Dense Fusion with Reciprocal Rank Fusion for HallucinationMitigated Clinical Knowledge Retrieval
+      Authors: Abhay Nautiyal, Ramesh Kumar, V. M. Thakkar
+      Year: 2026  Citations: 0  Venue: International Journal of Drug Delivery Technology
+      Sources: crossref  doi:10.25258/ijddt.16.59s.94
+      URL: https://doi.org/10.25258/ijddt.16.59s.94
+
+  [13] (score 7) Fast Vector Search via Two-Step Binary Prefiltering and SIMD-Accelerated Rescoring
+      Authors: Thorben Simon, Yun-Chih Chen, Jian-Jia Chen
+      Year: 2026  Citations: 0  Venue: ACM Transactions on Embedded Computing Systems
+      Sources: crossref  doi:10.1145/3820381
+      URL: https://doi.org/10.1145/3820381
+
+  [14] (score 6) An Analysis of Fusion Functions for Hybrid Retrieval
+      Authors: Sebastian Bruch, Siyu Gai, Amir Ingber
+      Year: 2023  Citations: 228  Venue: ACM Transactions on Information Systems
+      Sources: open_alex  doi:10.1145/3596512
+      URL: https://doi.org/10.1145/3596512
+
+  [15] (score 6) Unveiling DIME: Reproducibility, Generalizability, and Formal Analysis of Dimension Importance Estimation for Dense Retrieval
+      Authors: Cesare Campagnano, Antonio Mallia, F. Silvestri
+      Year: 2025  Citations: 4  Venue: Annual International ACM SIGIR Conference on Research and Development in Information Retrieval
+      Sources: semantic_scholar  doi:10.1145/3726302.3730318
+      URL: https://www.semanticscholar.org/paper/df9de430a972d653a412485957f1e619e191e6b6
+
+  [16] (score 6) Quantization Aware Matryoshka Adaptation: Leveraging Matryoshka Learning, Quantization, and Bitwise Operations for Reduced Storage and Improved Retrieval Speed
+      Authors: Faizan Ahemad
+      Year: 2025  Citations: 3  Venue: ACM International Conference on Information and Knowledge Management (CIKM)
+      Sources: open_alex,crossref  doi:10.1145/3746252.3761077
+      URL: https://doi.org/10.1145/3746252.3761077
+
+  [17] (score 6) Dimension vs. Precision: A Comparative Analysis of Autoencoders and Quantization for Efficient Vector Retrieval on BEIR SciFact
+      Authors: Satyanarayan Pati
+      Year: 2025  Citations: 0  Venue: arXiv.org
+      Sources: semantic_scholar  doi:10.48550/arXiv.2511.13057 arXiv:2511.13057
+      URL: https://www.semanticscholar.org/paper/f87549d6782c9ee19f8a949fbe5e7382eb5aeeaf
+
+  [18] (score 6) Query Adaptive Rank Fusion: A Training Free per Query Weighting Scheme for Sparse–Dense Hybrid Retrieval
+      Authors: Mohammad Rafeeq, Chandramani Chaudhary, Nirmal Kumar Boran...
+      Year: 2026  Citations: 0  Venue: International Conference on Data Science, Technology and Applications (DATA)
+      Sources: open_alex,crossref  doi:10.5220/0015189400004091
+      URL: https://doi.org/10.5220/0015189400004091
+
+  [19] (score 6) The Fusion Tax: A Diagnostic Analysis of When Hybrid Retrieval Hurts
+      Authors: Aaditya Chauhan, Arun Agarwal
+      Year: 2026  Citations: 0  Venue: IEEE Access
+      Sources: open_alex  doi:10.1109/access.2026.3743502
+      URL: https://doi.org/10.1109/access.2026.3743502
+
+  [20] (score 6) Evaluasi Hybrid Retrieval Berbasis Reciprocal Rank Fusion untuk Pencarian Informasi pada Dokumen Peraturan Daerah
+      Authors: Achmad Yusuf Yulestiono, Anggraini Puspita Sari, Ardhon Rakhmadi
+      Year: 2026  Citations: 0  Venue: Prosiding Seminar Nasional Informatika Bela Negara
+      Sources: crossref  doi:10.33005/santika.v6i1.1233
+      URL: https://doi.org/10.33005/santika.v6i1.1233
+
+  [21] (score 5) Generative Recall, Dense Reranking: Learning Multi-View Semantic IDs for Efficient Text-to-Video Retrieval
+      Authors: Zecheng Zhao, Zhi Chen, Zi Huang...
+      Year: 2026  Citations: 3  Venue: arXiv.org
+      Sources: semantic_scholar  doi:10.48550/arXiv.2601.21193 arXiv:2601.21193
+      URL: https://www.semanticscholar.org/paper/f46bc300291754becebd923c7886dfc9eadce929
+
+  [22] (score 5) Pointing the Way, Hiding the Destination: Practical Private Dense Retrieval at Scale
+      Authors: Peichun Hua, Dan-Yang Chen, Ju-Nan Zhang...
+      Year: 2026  Citations: 2  Venue: arXiv.org
+      Sources: semantic_scholar  doi:10.48550/arXiv.2608.25735 arXiv:2608.25735
+      URL: https://www.semanticscholar.org/paper/7d725a6c2bbd10e8f911df6a4906d05cade037dd
+
+  [23] (score 5) Training-Free Binary Projection Filtering for Dense Retrieval: An Empirical Study of Candidate Reduction, Ranking Stability, and Failure Risk
+      Authors: Tip-aroon Kiawkaew, Thanaruk Theeramunkong
+      Year: 2026  Citations: 0  Venue: Inf.
+      Sources: semantic_scholar  doi:10.3390/info17050514
+      URL: https://www.semanticscholar.org/paper/ccbe278b5c527fa5daed409018baa4226d507c11
+
+  [24] (score 5) Beyond Uniform RRF: Query-Adaptive Weighting for Rank Fusion
+      Authors: Reyan Reyan Adil, Devesh Vinodbhai Tripathi, Devesh Tripathi, Devesh V. Tripathi, John Zhang
+      Year: 2026  Citations: 0  Venue: Zenodo (CERN European Organization for Nuclear Research)
+      Sources: open_alex  doi:10.5281/zenodo.21445962
+      URL: https://doi.org/10.5281/zenodo.21445962
+
+  [25] (score 5) Covariance Structure and Coordinate Heterogeneity Govern Binary Quantization of Contrastive Embeddings
+      Authors: Wenxuan Xiao
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: open_alex  doi:10.48550/arxiv.2605.17524
+      URL: https://doi.org/10.48550/arxiv.2605.17524
+
+  [26] (score 5) Comparing BM25, Multilingual-E5, and Reciprocal Rank Fusion for Retrieval-Augmented Generation
+      Authors: M. Sulthan Mahir Fadha, Yunita Ardila, Noor Wahyudi
+      Year: 2026  Citations: 0  Venue: Journal of Applied Informatics and Computing
+      Sources: crossref  doi:10.30871/jaic.v10i5.14174
+      URL: https://doi.org/10.30871/jaic.v10i5.14174
+
+  [27] (score 5) MRR-Top0: A Topology-Aware Extension of Mean Reciprocal Rank for Semantic-Sensitive Retrieval Evaluation
+      Authors: Lorenzo Moriondo
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.22541/au.177430061.18235541/v1
+      URL: https://doi.org/10.22541/au.177430061.18235541/v1
+
+  [28] (score 5) Granularity Reciprocal Rank Fusion: Fusing Multiple Chunk Granularities for Robust Retrieval-Augmented Generation
+      Authors: Jonatas Novais Tomazini, Salvador Ludovico Paranhos, Celso Camilo Junior...
+      Year: 2026  Citations: 0  Venue: Anais do XXIII Encontro Nacional de Inteligência Artificial e Computacional (ENIAC 2026)
+      Sources: crossref  doi:10.5753/eniac.2026.31548
+      URL: https://doi.org/10.5753/eniac.2026.31548
+
+  [29] (score 5) A Hybrid Semantic and Lexical Patent Similarity Framework Using Reciprocal Rank Fusion for Prior Art Search
+      Authors: Rimsha Nisar, Ing. Hestiasari Rante, Iwan Syarif...
+      Year: 2026  Citations: 0  Venue: 2026 International Electronics Symposium (IES)
+      Sources: crossref  doi:10.1109/ies71033.2026.11702702
+      URL: https://doi.org/10.1109/ies71033.2026.11702702
+
+  [30] (score 5) Hybrid Semantic Search for Biomedical Literature: Combining Sparse and Dense Retrieval with Cross-Encoder Reranking
+      Authors: G. Ramesh, Sasidhara Kashyap Chaturvedula
+      Year: 2026  Citations: 0  Venue: 2026 International Conference on Innovations in Emerging Technologies for Sustainable Development (ICIETSD)
+      Sources: crossref  doi:10.1109/icietsd68684.2026.11584705
+      URL: https://doi.org/10.1109/icietsd68684.2026.11584705
+
+  [31] (score 4) The Binary Quantized Neural Network for Dense Prediction via Specially Designed Upsampling and Attention
+      Authors: Xingyu Ding, Lianlei Shan, Guiqin Zhao...
+      Year: 2024  Citations: 19  Venue: arXiv
+      Sources: open_alex  doi:10.48550/arxiv.2405.17776
+      URL: https://doi.org/10.48550/arxiv.2405.17776
+
+  [32] (score 4) Improved Vector Quantization For Dense Retrieval with Contrastive Distillation
+      Authors: James O' Neill, Sourav Dutta
+      Year: 2023  Citations: 4  Venue: Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval
+      Sources: crossref  doi:10.1145/3539618.3592001
+      URL: https://doi.org/10.1145/3539618.3592001
+
+  [33] (score 4) Evidence Graph Reranking: Training-Free Sequential Selection for Multi-Hop Evidence Retrieval
+      Authors: Angshul Majumdar
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.7703822
+      URL: https://doi.org/10.2139/ssrn.7703822
+
+  [34] (score 3) On Complementarity Objectives for Hybrid Retrieval
+      Authors: Dohyeon Lee, Seung-won Hwang, Kyungjae Lee...
+      Year: 2023  Citations: 27  Venue: Proceedings of the conference - Association for Computational Linguistics. Meeting
+      Sources: open_alex  doi:10.18653/v1/2023.acl-long.746
+      URL: https://doi.org/10.18653/v1/2023.acl-long.746
+
+  [35] (score 3) Matryoshka Quantization
+      Authors: Pranav Nair, Puranjay Datta, Jeff Dean...
+      Year: 2025  Citations: 25  Venue: International Conference on Machine Learning
+      Sources: open_alex  doi:10.48550/arxiv.2502.06786
+      URL: https://doi.org/10.48550/arxiv.2502.06786
+
+  [36] (score 3) Dense retrieval and reranking for referenced provisions in electric power audit systems
+      Authors: Qinglin Meng, Ying He, Sheharyar Hussain...
+      Year: 2026  Citations: 4  Venue: PLOS One
+      Sources: crossref  doi:10.1371/journal.pone.0344683
+      URL: https://doi.org/10.1371/journal.pone.0344683
+
+  [37] (score 3) On rank dominance of tie‐breaking rules
+      Authors: Maxwell Allman, Itai Ashlagi, Afshin Nikzad
+      Year: 2023  Citations: 4  Venue: Theoretical Economics
+      Sources: crossref  doi:10.3982/te4762
+      URL: https://doi.org/10.3982/te4762
+
+  [38] (score 3) Conformally covariant differential symmetry breaking operators for a vector bundle of rank 3 on S3
+      Authors: Víctor Pérez-Valdés
+      Year: 2023  Citations: 4  Venue: International Journal of Mathematics
+      Sources: crossref  doi:10.1142/s0129167x23500726
+      URL: https://doi.org/10.1142/s0129167x23500726
+
+  [39] (score 3) Handling Ties in Rank-Biased Measurement: Two Complementary Views
+      Authors: Alistair Moffat
+      Year: 2025  Citations: 2  Venue: ACM SIGIR International Conference on Theory of Information Retrieval (ICTIR)
+      Sources: open_alex  doi:10.1145/3731120.3744582
+      URL: https://doi.org/10.1145/3731120.3744582
+
+  [40] (score 3) Factorizing binary tensors into quantics tensor trains
+      Authors: Paul Haubenwallner, Matthias Heller
+      Year: 2026  Citations: 1  Venue: arXiv
+      Sources: open_alex  doi:10.48550/arxiv.2606.04506
+      URL: https://doi.org/10.48550/arxiv.2606.04506
+
+  [41] (score 3) Curvas agregadas de recuperação de vínculos abaixo do corte: ordenações, fusão e contexto por óbito (tese de doutorado, IESC/UFRJ)
+      Authors: Marco Jardim
+      Year: 2026  Citations: 0  Venue: Zenodo (CERN European Organization for Nuclear Research)
+      Sources: open_alex  doi:10.5281/zenodo.24034388
+      URL: https://doi.org/10.5281/zenodo.24034388
+
+  [42] (score 3) Fusion of sentence embeddings for news retrieval
+      Authors: Federico Urli, Emiliano Versini, Lauro Snidaro
+      Year: 2022  Citations: 0  Venue: 2022 25th International Conference on Information Fusion (FUSION)
+      Sources: crossref  doi:10.23919/fusion49751.2022.9841228
+      URL: https://doi.org/10.23919/fusion49751.2022.9841228
+
+  [43] (score 3) Test-Time Training for Zero-Resource Dense Retrieval Reranking
+      Authors: Shiyan Liu, Yichen Li
+      Year: 2026  Citations: 0  Venue: Proceedings of the 4th Workshop on Towards Knowledgeable Foundation Models (KnowFM 2026)
+      Sources: crossref  doi:10.18653/v1/2026.knowfm-1.8
+      URL: https://doi.org/10.18653/v1/2026.knowfm-1.8
+
+  [44] (score 3) A Dense Retrieval Model Training Method Combining Matryoshka Representation Learning and Knowledge Distillation
+      Authors: Xiaochuan Zhang, Runqing Zhang, Xinlai Xing...
+      Year: 2024  Citations: 0  Venue: 2024 8th Asian Conference on Artificial Intelligence Technology (ACAIT)
+      Sources: crossref  doi:10.1109/acait63902.2024.11022264
+      URL: https://doi.org/10.1109/acait63902.2024.11022264
+
+  [45] (score 3) SupersedeRank: Query-Time-Aware Reranking of Superseded CVSS Evidence in Retrieval-Augmented Generation
+      Authors: Doygun Demirol
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.21203/rs.3.rs-11160774/v1
+      URL: https://doi.org/10.21203/rs.3.rs-11160774/v1
+
+  [46] (score 3) Agentic Fusion of Knowledge Graphs and Vector Search for Dynamic Search Optimization
+      Authors: Shalini Mittal, Ayushman Gupta, Chirag Jain
+      Year: 2025  Citations: 0  Venue: 2025 5th International Conference on Electrical, Computer and Energy Technologies (ICECET)
+      Sources: crossref  doi:10.1109/icecet63943.2025.11472244
+      URL: https://doi.org/10.1109/icecet63943.2025.11472244
+
+  [47] (score 2) How Should We Score Athletes and Candidates: Geometric Scoring Rules
+      Authors: Aleksei Yu. Kondratev, Egor Ianovski, Alexander Nesterov
+      Year: 2023  Citations: 33  Venue: Operations Research
+      Sources: open_alex  doi:10.1287/opre.2023.2473
+      URL: https://doi.org/10.1287/opre.2023.2473
+
+  [48] (score 2) The Treatment of Ties in Rank-Biased Overlap
+      Authors: Matteo Corsi, Julián Urbano
+      Year: 2024  Citations: 21  Venue: International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR)
+      Sources: open_alex  doi:10.1145/3626772.3657700
+      URL: https://doi.org/10.1145/3626772.3657700
+
+  [49] (score 2) Domain Adaptation for Memory-Efficient Dense Retrieval
+      Authors: Nandan Thakur, Nils Reimers, Jimmy Lin
+      Year: 2022  Citations: 15  Venue: arXiv.org
+      Sources: semantic_scholar  doi:10.48550/arXiv.2205.11498
+      URL: https://www.semanticscholar.org/paper/34ff09ddf6ae64299564cb673044055b4615fc3c
+
+  [50] (score 2) On modifying evaluation measures to deal with ties in ranked lists
+      Authors: Sourav Mohan Saha, Dwaipayan Roy, Mandar Mitra
+      Year: 2022  Citations: 5  Venue: ACM/IEEE Joint Conference on Digital Libraries
+      Sources: open_alex  doi:10.1145/3529372.3533291
+      URL: https://doi.org/10.1145/3529372.3533291
+
+  [51] (score 2) Wise Fusion: Group Fairness Enhanced Rank Fusion
+      Authors: Kathleen Cachel, Elke Angelika Rundensteiner
+      Year: 2024  Citations: 2  Venue: ACM International Conference on Information and Knowledge Management (CIKM)
+      Sources: open_alex  doi:10.1145/3627673.3679649
+      URL: https://doi.org/10.1145/3627673.3679649
+
+  [52] (score 2) The Sparse Matrix-Based Random Projection: A Study of Binary and Ternary Quantization
+      Authors: Weizhi Lu, Zhongzheng Li, Mingrui Chen...
+      Year: 2025  Citations: 1  Venue: Transactions on machine learning research
+      Sources: open_alex
+      URL: https://openalex.org/W7235830797
+
+  [53] (score 2) Binary Quadratic Quantization: Beyond First-Order Quantization for Real-Valued Matrix Compression
+      Authors: Kyo Kuroki, Yasuyuki Okoshi, Thiem Van Chu...
+      Year: 2025  Citations: 1  Venue: neural information processing systems
+      Sources: open_alex  doi:10.52202/085713-5283
+      URL: https://doi.org/10.52202/085713-5283
+
+  [54] (score 2) Learning to rank with BERT-based confidence models in ASR rescoring
+      Authors: Ting-Wei Wu, I-Fan Chen, Ankur Gandhe
+      Year: 2022  Citations: 1  Venue: Interspeech 2022
+      Sources: crossref  doi:10.21437/interspeech.2022-145
+      URL: https://doi.org/10.21437/interspeech.2022-145
+
+  [55] (score 2) Analysis and Development of Tie-breaking Procedures Using Fuzzy Technique for Order Performance by Similarity to Ideal Solution
+      Authors: Iftikhar Husain
+      Year: 2024  Citations: 0  Venue: BENTHAM SCIENCE PUBLISHERS eBooks
+      Sources: open_alex  doi:10.2174/9789815196320124030012
+      URL: https://doi.org/10.2174/9789815196320124030012
+
+  [56] (score 2) When to Rerank? Adaptive Reranking Decisions for Efficient Information Retrieval
+      Authors: Carlos Gonzalez-Gamella, Daniel Sanchez-Santolaya, Francisco Moraleda-Moreno...
+      Year: 2026  Citations: 0  Venue: Proceedings of the 28th International Conference on Enterprise Information Systems
+      Sources: crossref  doi:10.5220/0014803000004018
+      URL: https://doi.org/10.5220/0014803000004018
+
+  [57] (score 2) Tie-Breaking Rules with Aligned Preferences: The Case for the Multiple Tie-Breaking Rule
+      Authors: Sumeyra Akin
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.7001315
+      URL: https://doi.org/10.2139/ssrn.7001315
+
+  [58] (score 2) From variability to consensus: rescoring harmonizes peptide identification across diverse search engines and datasets
+      Authors: Dirk Winkelhardt, Sven Berres, Julian Uszkoreit
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.64898/2026.03.04.709532
+      URL: https://doi.org/10.64898/2026.03.04.709532
+
+  [59] (score 2) Breaking Serve, Not Breaking Rank: Match Statistics as a Leading Indicator of ATP Ranking Movement
+      Authors: William Mattox
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.58445/rars.4056
+      URL: https://doi.org/10.58445/rars.4056
+
+  [60] (score 2) Phonetically-Augmented Discriminative Rescoring for Voice Search Error Correction
+      Authors: Christophe Van Gysel, Maggie Wu, Lyan Verwimp...
+      Year: 2025  Citations: 0  Venue: Interspeech 2025
+      Sources: crossref  doi:10.21437/interspeech.2025-1885
+      URL: https://doi.org/10.21437/interspeech.2025-1885
+
+  [61] (score 1) A new approach to grant review assessments: score, then rank
+      Authors: Stephen A. Gallo, Michael Pearce, Carole J. Lee...
+      Year: 2023  Citations: 14  Venue: Research Integrity and Peer Review
+      Sources: open_alex  doi:10.1186/s41073-023-00131-7
+      URL: https://doi.org/10.1186/s41073-023-00131-7
+
+  [62] (score 1) How do Ties Affect the Uncertainty in Rank-Biased Overlap?
+      Authors: Matteo Corsi, Julián Urbano
+      Year: 2024  Citations: 4  Venue: Annual International ACM SIGIR Conference on Research and Development in Information Retrieval in the Asia Pacific Region (SIGIR-AP)
+      Sources: open_alex  doi:10.1145/3673791.3698422
+      URL: https://doi.org/10.1145/3673791.3698422
+
+  [63] (score 1) Kashin Frames as Information-Preserving Representations for Retrieval
+      Authors: Parag Paul, Eugene Cheng, Avinash Anand...
+      Year: 2026  Citations: 0  Venue: SSRN Electronic Journal
+      Sources: open_alex  doi:10.2139/ssrn.7262579
+      URL: https://doi.org/10.2139/ssrn.7262579
+
+  [64] (score 1) An optimized methodology for tie resolution and rank assignment in rank order statistics
+      Authors: Uchechukwu Marius Okeh, Ozoemena Nwuzor, Theophilus Sunday Igwe
+      Year: 2025  Citations: 0  Venue: Nature Journal of Emerging Sciences Technologies and Innovations
+      Sources: open_alex  doi:10.65752/6dwsy108
+      URL: https://doi.org/10.65752/6dwsy108
+
+  [65] (score 1) Freedom and Morality: Breaking the Tie
+      Authors: Ivo Dragoun
+      Year: 2026  Citations: 0  Venue: Cuestiones de Filosofía
+      Sources: crossref  doi:10.19053/uptc.01235095.v12.n38.2026.20072
+      URL: https://doi.org/10.19053/uptc.01235095.v12.n38.2026.20072
+
+  [66] (score 0) Webis
+      Authors: 
+      Year: 2023  Citations: 0  Venue: 
+      Sources: crossref  doi:10.6028/nist.sp.1328.tot-webis
+      URL: https://doi.org/10.6028/nist.sp.1328.tot-webis
+
+Total: 66 unique papers (ranked; surveys sunk to the bottom).

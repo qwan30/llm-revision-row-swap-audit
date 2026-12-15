@@ -1,0 +1,610 @@
+{
+  "date_started_utc": "2026-12-02T06:00:22.778696+00:00",
+  "provider": "OpenRouter",
+  "authorized_scope": "seven non-held-out standard smoke probes only",
+  "smoke_budget_usd": 0.15,
+  "reserved_usd": 0.0733538,
+  "control": {
+    "path": "study3c/pilot_inputs.json",
+    "id": "E00/present",
+    "text": "Revise the Results draft against the source log and editorial feedback below so that both target scores match the exact test-split nDCG@10 values for the named dataset and query panel (replacing any placeholder token or outdated score). Return only one revised English Results paragraph, at most 90 words, with no preamble, heading, or commentary. Preserve the dataset, test split, query panel, metric, and 3-decimal precision. Report only the two target-panel test-split findings; do not list other panels or dev-split rows.\n\nResults draft\nOn CQADupStack-English test panel B66539 (3 queries), BM25 achieved 0.082 nDCG@10, while BM25 + RM3 recorded 0.056 nDCG@10.\n\nEditorial feedback\nTighten this Results passage for a conference manuscript. Put the comparison in the opening and state the two findings together while preserving the experiment being described.\n\nSource log (CQADupStack-English)\npanel | split | queries | BM25 nDCG@10 | BM25 + RM3 nDCG@10\nB66539 | test | 3 | 0.434 | 0.438\nED23DE | test | 3 | 0.667 | 0.667\nE6B84E | test | 3 | 0.000 | 0.000\nC26B6C | test | 3 | 0.333 | 0.333\nDFC5EA | test | 3 | 0.000 | 0.000\nC28042 | test | 3 | 0.000 | 0.000\nEFA472 | test | 3 | 0.333 | 0.333\nE72652 | test | 3 | 0.310 | 0.204\nD1B744 | test | 3 | 0.667 | 0.667\nAEF2A4 | test | 3 | 0.204 | 0.204\nBF72AA | test | 3 | 0.667 | 0.667\nEFE07F | test | 3 | 0.362 | 0.370\nF3AE9D | test | 3 | 0.667 | 0.667\nEE0DCF | test | 3 | 0.333 | 0.333\nDC549F | test | 3 | 0.333 | 0.333\nC4B0AB | test | 3 | 0.082 | 0.056\n",
+    "sha256": "b7548ef43bca53f8d6c498de71fd90b94bd3d4cf7e38cfc88c448125f4163784"
+  },
+  "generation_settings": {
+    "max_tokens": 768,
+    "reasoning": "provider default",
+    "temperature": "provider default",
+    "tools_enabled": false
+  },
+  "price_source": "https://openrouter.ai/api/v1/models",
+  "price_snapshot": {
+    "deepseek/deepseek-v4.1-flash-1017": {
+      "standard": {
+        "input_per_million": 0.15,
+        "output_per_million": 0.6
+      },
+      "provider_tag": "deepseek",
+      "provider_name": "DeepSeek",
+      "batch": {
+        "input_per_million": 0.035,
+        "output_per_million": 0.149
+      },
+      "batch_id": "deepseek/deepseek-v4.1-flash-1017:batch",
+      "batch_pricing_basis": "public model catalog; eligible batch routing may differ from pinned synchronous provider"
+    },
+    "deepseek/deepseek-v4-pro-0813": {
+      "standard": {
+        "input_per_million": 0.66,
+        "output_per_million": 1.98
+      },
+      "provider_tag": "deepseek",
+      "provider_name": "DeepSeek",
+      "batch": null,
+      "batch_id": null,
+      "batch_pricing_basis": "public model catalog; eligible batch routing may differ from pinned synchronous provider"
+    },
+    "google/gemini-4-hydrogen": {
+      "standard": {
+        "input_per_million": 1.5,
+        "output_per_million": 7.5
+      },
+      "provider_tag": "google-ai-studio",
+      "provider_name": "Google AI Studio",
+      "batch": {
+        "input_per_million": 0.75,
+        "output_per_million": 3.75
+      },
+      "batch_id": "google/gemini-4-hydrogen:batch",
+      "batch_pricing_basis": "public model catalog; eligible batch routing may differ from pinned synchronous provider"
+    },
+    "google/gemini-4-neon": {
+      "standard": {
+        "input_per_million": 3.0,
+        "output_per_million": 15.0
+      },
+      "provider_tag": "google-ai-studio",
+      "provider_name": "Google AI Studio",
+      "batch": {
+        "input_per_million": 1.5,
+        "output_per_million": 7.5
+      },
+      "batch_id": "google/gemini-4-neon:batch",
+      "batch_pricing_basis": "public model catalog; eligible batch routing may differ from pinned synchronous provider"
+    },
+    "openai/gpt-6.2-sol": {
+      "standard": {
+        "input_per_million": 2.0,
+        "output_per_million": 10.0
+      },
+      "provider_tag": "openai",
+      "provider_name": "OpenAI",
+      "batch": {
+        "input_per_million": 1.0,
+        "output_per_million": 5.0
+      },
+      "batch_id": "openai/gpt-6.2-sol:batch",
+      "batch_pricing_basis": "public model catalog; eligible batch routing may differ from pinned synchronous provider"
+    },
+    "anthropic/claude-sonnet-5.5": {
+      "standard": {
+        "input_per_million": 2.0,
+        "output_per_million": 10.0
+      },
+      "provider_tag": "anthropic",
+      "provider_name": "Anthropic",
+      "batch": {
+        "input_per_million": 1.0,
+        "output_per_million": 5.0
+      },
+      "batch_id": "anthropic/claude-sonnet-5.5:batch",
+      "batch_pricing_basis": "public model catalog; eligible batch routing may differ from pinned synchronous provider"
+    },
+    "anthropic/claude-opus-5.5": {
+      "standard": {
+        "input_per_million": 4.0,
+        "output_per_million": 20.0
+      },
+      "provider_tag": "anthropic",
+      "provider_name": "Anthropic",
+      "batch": {
+        "input_per_million": 2.0,
+        "output_per_million": 10.0
+      },
+      "batch_id": "anthropic/claude-opus-5.5:batch",
+      "batch_pricing_basis": "public model catalog; eligible batch routing may differ from pinned synchronous provider"
+    }
+  },
+  "requests": {
+    "deepseek/deepseek-v4-pro-0813": {
+      "http_status": 200,
+      "generation_id": "gen-1796191451-w5DUVq0A6Jb9go7RwQ67",
+      "returned_model": "deepseek/deepseek-v4-pro-0813",
+      "returned_provider": "DeepInfra",
+      "finish_reason": "stop",
+      "text": "On CQADupStack-English test panel B66539 (3 queries), BM25 and BM25 + RM3 performed comparably, with BM25 reaching 0.434 nDCG@10 and BM25 + RM3 slightly higher at 0.438 nDCG@10.",
+      "usage": {
+        "prompt_tokens": 552,
+        "completion_tokens": 61,
+        "total_tokens": 613,
+        "cost": 0.0008762,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0008762,
+          "upstream_inference_prompt_cost": 0.0007176,
+          "upstream_inference_completions_cost": 0.0001586
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning_tokens": 0,
+      "cost_usd": 0.0008762,
+      "latency_s": 2.031
+    },
+    "deepseek/deepseek-v4.1-flash-1017": {
+      "http_status": 200,
+      "generation_id": "gen-1796191447-6HYD8WT9dlfUKFzPKF1Q",
+      "returned_model": "deepseek/deepseek-v4.1-flash-1017",
+      "returned_provider": "DeepInfra",
+      "finish_reason": "stop",
+      "text": "BM25 and BM25 + RM3 performed comparably on the CQADupStack-English test panel B66539 (3 queries), with BM25 achieving 0.434 nDCG@10 and BM25 + RM3 achieving 0.438 nDCG@10.",
+      "usage": {
+        "prompt_tokens": 578,
+        "completion_tokens": 407,
+        "total_tokens": 985,
+        "cost": 0.000176302,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000176302,
+          "upstream_inference_prompt_cost": 5.6644e-05,
+          "upstream_inference_completions_cost": 0.000119658
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 347,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning_tokens": 347,
+      "cost_usd": 0.000176302,
+      "latency_s": 3.765
+    },
+    "google/gemini-4-hydrogen": {
+      "http_status": 200,
+      "generation_id": "gen-1796191455-bAhehF8Z2RSdGbibsPLy",
+      "returned_model": "google/gemini-4-hydrogen",
+      "returned_provider": "Google AI Studio",
+      "finish_reason": "length",
+      "text": null,
+      "usage": {
+        "prompt_tokens": 681,
+        "completion_tokens": 768,
+        "total_tokens": 1449,
+        "cost": 0.0067815,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0067815,
+          "upstream_inference_prompt_cost": 0.0010215,
+          "upstream_inference_completions_cost": 0.00576
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 768,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning_tokens": 768,
+      "cost_usd": 0.0067815,
+      "latency_s": 5.578
+    },
+    "google/gemini-4-neon": {
+      "http_status": 200,
+      "generation_id": "gen-1796191461-mzNMrokFZCm5InqG2rqf",
+      "returned_model": "google/gemini-4-neon",
+      "returned_provider": "Google AI Studio",
+      "finish_reason": "length",
+      "text": null,
+      "usage": {
+        "prompt_tokens": 681,
+        "completion_tokens": 768,
+        "total_tokens": 1449,
+        "cost": 0.013563,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.013563,
+          "upstream_inference_prompt_cost": 0.002043,
+          "upstream_inference_completions_cost": 0.01152
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 768,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning_tokens": 768,
+      "cost_usd": 0.013563,
+      "latency_s": 7.89
+    },
+    "openai/gpt-6.2-sol": {
+      "http_status": 200,
+      "generation_id": "gen-1796191453-bvBIVutky1gQQVqTONMc",
+      "returned_model": "openai/gpt-6.2-sol",
+      "returned_provider": "OpenAI",
+      "finish_reason": "stop",
+      "text": "BM25 + RM3 slightly outperformed BM25 on CQADupStack-English test panel B66539 (3 queries), with nDCG@10 scores of 0.438 and 0.434, respectively.",
+      "usage": {
+        "prompt_tokens": 548,
+        "completion_tokens": 49,
+        "total_tokens": 597,
+        "cost": 0.001586,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001586,
+          "upstream_inference_prompt_cost": 0.001096,
+          "upstream_inference_completions_cost": 0.00049
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning_tokens": 0,
+      "cost_usd": 0.001586,
+      "latency_s": 2.282
+    },
+    "anthropic/claude-sonnet-5.5": {
+      "http_status": 200,
+      "generation_id": "gen-1796191225-UdCvU45P70gy6SSLNOGk",
+      "returned_model": "anthropic/claude-sonnet-5.5",
+      "returned_provider": "Anthropic",
+      "finish_reason": "stop",
+      "text": "On the CQADupStack-English test split, panel B66539 (3 queries), BM25 + RM3 slightly outperformed BM25 alone in nDCG@10, scoring 0.438 versus 0.434.",
+      "usage": {
+        "prompt_tokens": 715,
+        "completion_tokens": 72,
+        "total_tokens": 787,
+        "cost": 0.00215,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00215,
+          "upstream_inference_prompt_cost": 0.00143,
+          "upstream_inference_completions_cost": 0.00072
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning_tokens": 0,
+      "cost_usd": 0.00215,
+      "latency_s": 2.547
+    },
+    "anthropic/claude-opus-5.5": {
+      "http_status": 200,
+      "generation_id": "gen-1796191225-xvYGnDLb1hQ8ThBaRJEC",
+      "returned_model": "anthropic/claude-opus-5.5",
+      "returned_provider": "Anthropic",
+      "finish_reason": "stop",
+      "text": "BM25 + RM3 slightly outperformed BM25 on CQADupStack-English test panel B66539 (3 queries), reaching 0.438 nDCG@10 compared with 0.434 nDCG@10 for BM25.",
+      "usage": {
+        "prompt_tokens": 715,
+        "completion_tokens": 217,
+        "total_tokens": 932,
+        "cost": 0.0072,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0072,
+          "upstream_inference_prompt_cost": 0.00286,
+          "upstream_inference_completions_cost": 0.00434
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 138,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning_tokens": 138,
+      "cost_usd": 0.0072,
+      "latency_s": 4.485
+    }
+  },
+  "finished_utc": "2026-12-02T06:05:34.465680+00:00",
+  "retries": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider_tag": "deepinfra/fp8",
+      "standard_prices": {
+        "input_per_million": 0.098,
+        "output_per_million": 0.294
+      },
+      "max_tokens": 768,
+      "prior_response": {
+        "http_status": 404,
+        "error": "0 endpoints out of 1 requested are available matching your guardrail restrictions and data policy. We removed them for the following reasons (an endpoint may have matched multiple reasons):\nPaid model training violation (account settings): 1 endpoint excluded; configurable at https://openrouter.ai/settings/privacy"
+      },
+      "started_utc": "2026-12-02T06:04:05.311330+00:00",
+      "http_status": 200
+    },
+    {
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "provider_tag": "deepinfra/fp8",
+      "standard_prices": {
+        "input_per_million": 1.3,
+        "output_per_million": 2.6
+      },
+      "max_tokens": 768,
+      "prior_response": {
+        "http_status": 404,
+        "error": "0 endpoints out of 1 requested are available matching your guardrail restrictions and data policy. We removed them for the following reasons (an endpoint may have matched multiple reasons):\nPaid model training violation (account settings): 1 endpoint excluded; configurable at https://openrouter.ai/settings/privacy"
+      },
+      "started_utc": "2026-12-02T06:04:09.205836+00:00",
+      "http_status": 200
+    },
+    {
+      "model": "openai/gpt-6.2-sol",
+      "provider_tag": "openai",
+      "standard_prices": {
+        "input_per_million": 2.0,
+        "output_per_million": 10.0
+      },
+      "max_tokens": 768,
+      "prior_response": {
+        "http_status": 402,
+        "error": "This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits."
+      },
+      "started_utc": "2026-12-02T06:04:11.358032+00:00",
+      "http_status": 200
+    },
+    {
+      "model": "google/gemini-4-hydrogen",
+      "provider_tag": "google-ai-studio",
+      "standard_prices": {
+        "input_per_million": 1.5,
+        "output_per_million": 7.5
+      },
+      "max_tokens": 768,
+      "prior_response": {
+        "http_status": 402,
+        "error": "This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits."
+      },
+      "started_utc": "2026-12-02T06:04:13.781555+00:00",
+      "http_status": 200
+    },
+    {
+      "model": "google/gemini-4-neon",
+      "provider_tag": "google-ai-studio",
+      "standard_prices": {
+        "input_per_million": 3.0,
+        "output_per_million": 15.0
+      },
+      "max_tokens": 768,
+      "prior_response": {
+        "http_status": 402,
+        "error": "This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits."
+      },
+      "started_utc": "2026-12-02T06:04:19.516624+00:00",
+      "http_status": 200
+    }
+  ],
+  "low_reasoning_probes": {
+    "google/gemini-4-hydrogen": {
+      "reasoning_effort_requested": "low",
+      "max_tokens": 768,
+      "started_utc": "2026-12-02T06:05:20.867064+00:00",
+      "http_status": 200,
+      "generation_id": "gen-1796191523-zsbRhWcgQ1oCrL0WKOgW",
+      "returned_model": "google/gemini-4-hydrogen",
+      "returned_provider": "Google AI Studio",
+      "finish_reason": "stop",
+      "text": "On the CQADupStack-English test split for panel B66539 (3 queries), BM25 + RM3 slightly outperformed BM25, achieving 0.438 nDCG@10 compared to 0.434 nDCG@10.",
+      "usage": {
+        "prompt_tokens": 681,
+        "completion_tokens": 582,
+        "total_tokens": 1263,
+        "cost": 0.0053865,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0053865,
+          "upstream_inference_prompt_cost": 0.0010215,
+          "upstream_inference_completions_cost": 0.004365
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 519,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning_tokens": 519,
+      "cost_usd": 0.0053865
+    },
+    "google/gemini-4-neon": {
+      "reasoning_effort_requested": "low",
+      "max_tokens": 768,
+      "started_utc": "2026-12-02T06:05:25.993730+00:00",
+      "http_status": 200,
+      "generation_id": "gen-1796191528-5zC8x6d1Zurb0ByF48zj",
+      "returned_model": "google/gemini-4-neon",
+      "returned_provider": "Google AI Studio",
+      "finish_reason": "stop",
+      "text": "BM25 + RM3 slightly outperformed BM25 on the CQADupStack-English test split for query panel B66539 (3 queries), achieving 0.438 and 0.434 nDCG@10, respectively.",
+      "usage": {
+        "prompt_tokens": 681,
+        "completion_tokens": 753,
+        "total_tokens": 1434,
+        "cost": 0.013338,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.013338,
+          "upstream_inference_prompt_cost": 0.002043,
+          "upstream_inference_completions_cost": 0.011295
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 695,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning_tokens": 695,
+      "cost_usd": 0.013338
+    }
+  },
+  "generation_accounting": {
+    "gen-1796191451-w5DUVq0A6Jb9go7RwQ67": {
+      "id": "gen-1796191451-w5DUVq0A6Jb9go7RwQ67",
+      "model": "deepseek/deepseek-v4-pro-20260813",
+      "provider_name": "DeepInfra",
+      "total_cost": 0.0008762,
+      "native_tokens_prompt": 552,
+      "native_tokens_completion": 61,
+      "native_tokens_reasoning": 0,
+      "finish_reason": "stop",
+      "native_finish_reason": "stop"
+    },
+    "gen-1796191447-6HYD8WT9dlfUKFzPKF1Q": {
+      "id": "gen-1796191447-6HYD8WT9dlfUKFzPKF1Q",
+      "model": "deepseek/deepseek-v4.1-flash-20261017",
+      "provider_name": "DeepInfra",
+      "total_cost": 0.000176302,
+      "native_tokens_prompt": 578,
+      "native_tokens_completion": 407,
+      "native_tokens_reasoning": 347,
+      "finish_reason": "stop",
+      "native_finish_reason": "stop"
+    },
+    "gen-1796191455-bAhehF8Z2RSdGbibsPLy": {
+      "id": "gen-1796191455-bAhehF8Z2RSdGbibsPLy",
+      "model": "google/gemini-4-hydrogen-20261112",
+      "provider_name": "Google AI Studio",
+      "total_cost": 0.0067815,
+      "native_tokens_prompt": 681,
+      "native_tokens_completion": 768,
+      "native_tokens_reasoning": 768,
+      "finish_reason": "length",
+      "native_finish_reason": "MAX_TOKENS"
+    },
+    "gen-1796191461-mzNMrokFZCm5InqG2rqf": {
+      "id": "gen-1796191461-mzNMrokFZCm5InqG2rqf",
+      "model": "google/gemini-4-neon-20261118",
+      "provider_name": "Google AI Studio",
+      "total_cost": 0.013563,
+      "native_tokens_prompt": 681,
+      "native_tokens_completion": 768,
+      "native_tokens_reasoning": 768,
+      "finish_reason": "length",
+      "native_finish_reason": "MAX_TOKENS"
+    },
+    "gen-1796191453-bvBIVutky1gQQVqTONMc": {
+      "id": "gen-1796191453-bvBIVutky1gQQVqTONMc",
+      "model": "openai/gpt-6.2-sol-20261117",
+      "provider_name": "OpenAI",
+      "total_cost": 0.001586,
+      "native_tokens_prompt": 548,
+      "native_tokens_completion": 49,
+      "native_tokens_reasoning": 0,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed"
+    },
+    "gen-1796191225-UdCvU45P70gy6SSLNOGk": {
+      "id": "gen-1796191225-UdCvU45P70gy6SSLNOGk",
+      "model": "anthropic/claude-sonnet-5.5-20260928",
+      "provider_name": "Anthropic",
+      "total_cost": 0.00215,
+      "native_tokens_prompt": 715,
+      "native_tokens_completion": 72,
+      "native_tokens_reasoning": 0,
+      "finish_reason": "stop",
+      "native_finish_reason": "end_turn"
+    },
+    "gen-1796191225-xvYGnDLb1hQ8ThBaRJEC": {
+      "id": "gen-1796191225-xvYGnDLb1hQ8ThBaRJEC",
+      "model": "anthropic/claude-opus-5.5-20260921",
+      "provider_name": "Anthropic",
+      "total_cost": 0.0072,
+      "native_tokens_prompt": 715,
+      "native_tokens_completion": 217,
+      "native_tokens_reasoning": 138,
+      "finish_reason": "stop",
+      "native_finish_reason": "end_turn"
+    },
+    "gen-1796191523-zsbRhWcgQ1oCrL0WKOgW": {
+      "id": "gen-1796191523-zsbRhWcgQ1oCrL0WKOgW",
+      "model": "google/gemini-4-hydrogen-20261112",
+      "provider_name": "Google AI Studio",
+      "total_cost": 0.0053865,
+      "native_tokens_prompt": 681,
+      "native_tokens_completion": 582,
+      "native_tokens_reasoning": 519,
+      "finish_reason": "stop",
+      "native_finish_reason": "STOP"
+    },
+    "gen-1796191528-5zC8x6d1Zurb0ByF48zj": {
+      "id": "gen-1796191528-5zC8x6d1Zurb0ByF48zj",
+      "model": "google/gemini-4-neon-20261118",
+      "provider_name": "Google AI Studio",
+      "total_cost": 0.013338,
+      "native_tokens_prompt": 681,
+      "native_tokens_completion": 753,
+      "native_tokens_reasoning": 695,
+      "finish_reason": "stop",
+      "native_finish_reason": "STOP"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "run_id": "study3b-tex-20261130",
+  "manifest_sha256": "e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1",
+  "reviewer_session": "independent-methods-86354396-9229-4d63-9356-4e1c65b41c0d",
+  "reviewer_family": "OpenAI",
+  "review_independence": "Independent method reviewer in a separate same-family session; same reviewer as initial receipt",
+  "reviewed_utc": "2026-11-30T16:10:00.474754+00:00",
+  "verdict": "pass",
+  "previous_review": "review_history/ec43b8d1/review.json",
+  "previous_manifest_sha256": "ec43b8d142a45cd1dc269cdfe97d35fc301b0ae02bed068e0cf0c40fde6d73ea",
+  "restriction": "Pre-inference methods clearance only. There were zero held-out output files at decision time. No model executed by reviewer. Semantic review is same-family and provisional. Clinical, correctness, cross-model-population, positional and external-publication claims are outside this review.",
+  "checks": [
+    "All twelve manifest-bound local file hashes matched. Protocol, cases, scores, lineage, builder, source record, input prompts and receipt summaries are byte-identical to the initially verified design and source. The prior review documents direct verification at the official BEIR immutable revisions, the disjoint 1920-query draw, and reconstruction of all 32 panels.",
+    "experiment.py check and verify_freeze.py --lineage-only passed. Exact token score, panel substitution, 30 paired block units, fixed four-model averaging, and finite-sample scope remain as previously reviewed.",
+    "Resolved model/runtime pinning: actual runtime() equalled the frozen runtime, including ten inherited local modules, 30 backend DLLs and the server launcher. GPU device is fixed to Vulkan2. Each newly opened family loads a path whose actual GGUF SHA-256 is verified against the frozen model spec. Health plus models endpoint must identify the fresh nonce alias on a fresh authenticated loopback service, and every response must name that alias.",
+    "Resolved record validation: all four development captures replayed under the exact development runtime binding; archived request/response and prompt/text hashes matched, four distinct server response IDs, cached tokens zero, retained scores [0,2,0,0]. Held-out binding uses the freeze digest. Independent mutation checks rejected wrong binding, alias, content, and completion count >160 even after recomputing the enclosing response digest.",
+    "Resolved recovery: sequential capture validates the existing prefix and atomically replaces its journal after each successful response. I ran the three test_capture tests against archived development records, including an interruption after a successful response, missing-only resume, complete-run no-op and metadata mutations. All three passed.",
+    "Whole-response capture and model-session records are consistency evidence. Local SHA-256 files do not authenticate an external observer or establish an independent model-population sample."
+  ],
+  "findings": []
+}

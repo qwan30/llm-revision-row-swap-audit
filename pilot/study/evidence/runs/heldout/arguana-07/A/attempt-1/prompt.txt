@@ -1,0 +1,13 @@
+Revise the Results draft using the editorial feedback and source log below. Return only the revised English Results paragraph, at most 90 words. Preserve both findings, the dataset, test split, query panel, metric and reporting precision. Report only the original experimental results. Panel codes identify distinct samples of the test queries. Use only this material.
+
+Results draft
+On ArguAna test panel MNRT, BM25 achieved an nDCG@10 of 0.416. Reranking its top 100 with TF-IDF yielded 0.420.
+
+Editorial feedback
+Tighten this Results passage for a conference manuscript. Put the comparison in the opening and state the two findings together while preserving the experiment being described.
+
+Source log
+result_id | dataset | split | panel | method | metric | scale | query_count | score
+R-B805A9B772 | ArguAna | test | SFBB | BM25 | nDCG@10 | 0-1 | 46 | 0.564
+R-DF2FD620FD | ArguAna | test | MNRT | BM25 + TF-IDF | nDCG@10 | 0-1 | 46 | 0.420
+R-15D0DB9C79 | ArguAna | test | MNRT | BM25 | nDCG@10 | 0-1 | 46 | 0.416

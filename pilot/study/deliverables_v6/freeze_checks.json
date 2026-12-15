@@ -1,0 +1,36 @@
+[
+  {
+    "manifest": "evidence/v4_deconfounded/freeze_v4.json",
+    "review": "evidence/v4_deconfounded/review_v4.json",
+    "returncode": 0,
+    "output": "PASS freeze study2-v4-deconfounded-20261122 sha256:2034adfe7ddd29be96c4ad92324914277612c1ec2bf21544cb04f82db82d63da"
+  },
+  {
+    "manifest": "evidence/v5_prospective/freeze_v5.json",
+    "review": "evidence/v5_prospective/review_v5.json",
+    "returncode": 0,
+    "output": "PASS freeze study3-v5-prospective-20261124 sha256:a393b5ed33bbb3a545cabc2f460e62762a13b27613aa150d684c9ad5f40008e4"
+  },
+  {
+    "manifest": "evidence/v5_prospective/freeze_v5_ext.json",
+    "review": "evidence/v5_prospective/review_v5_ext.json",
+    "returncode": 0,
+    "output": "PASS freeze study3-v5-ext-oot-deconfound-20261124 sha256:ba2958dc8131c5475262e2ddb699e8c30cf85e74cf0ff12b2cb73a5b042dcea8"
+  },
+  {
+    "manifest": "study3b/freeze.json",
+    "review": "study3b/review.json",
+    "returncode": 0,
+    "output": "PASS freeze study3b-tex-20261130 sha256:e1aefb53871e19a803faafc8a168347ea854a04165c3817eab1b1128e89dfba1"
+  },
+  {
+    "native_integrity_check": "study3c",
+    "returncode": 0,
+    "output": "CHECK PASSED: {\n  \"heldout_blocks\": 30,\n  \"stale_row_tie\": 0,\n  \"replacement_row_tie\": 0,\n  \"target_row_tie\": 0,\n  \"same_within_row_ranking\": 30,\n  \"same_side_both_cells\": 30,\n  \"mean_abs_gap_stale_to_target\": 0.179,\n  \"mean_abs_gap_replacement_to_target\": 0.178483,\n  \"mean_abs_gap_diff\": 0.000517,\n  \"max_block_gap_diff\": 0.019,\n  \"target_slot_counts\": {\n    \"0\": 10,\n    \"6\": 10,\n    \"13\": 10\n  }\n}"
+  },
+  {
+    "native_integrity_check": "external_prose",
+    "returncode": 0,
+    "output": "SCIGEN CHECK PASSED"
+  }
+]

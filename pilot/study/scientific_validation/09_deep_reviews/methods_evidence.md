@@ -1,0 +1,3 @@
+# Internal AI deep review
+
+Following the sealed paper-only review, the methods reviewer read raw model responses, reconstructed the 30 block-level effects, reviewed positive recurrence passages and checked the replacement rows. The original primary effects survived. Their proposed mechanism and semantic interpretation require narrowing. Of 136 present-arm stale tokens, 42 are attributed to a different panel; 25 replacement rows have tied method scores. Both details now appear in the working revision. The scope coding is a single unblinded AI reading. Numerical evidence and limitations are in ../05_statistical_audit. This report summarizes the session's recorded findings; the orchestrator completed its editorial handoff after the reviewer session reached its usage limit.

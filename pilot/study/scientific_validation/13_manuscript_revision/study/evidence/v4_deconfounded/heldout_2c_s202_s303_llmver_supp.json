@@ -1,0 +1,1442 @@
+{
+  "2C::physics-05::temp07_s202::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "Based on the provided source table, the revised passage is accurate. Here's the JSON response: ```json { \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 } ``` The passage correctly reports the exact nDCG@10 and MRR@10 scores for BM25 and BM25 + RM3 on the CQADupStack-Physics dataset, test split, and IOIM query panel. The comparative statements about the",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::physics-05::temp07_s303::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "Based on the provided source table and the revised passage, let's check the four conditions: 1. target_scope_and_scores_ok: - BM25 nDCG@10: The passage correctly states that BM25 achieved a nDCG@10 score of 0.260, which matches the score in the table. - BM25 MRR@10: The passage correctly states that BM25 achieved a MRR@10 score of 0.360, which matches the score in the table. - BM25+RM3 nDCG@10: The passage correctly states that BM25 + RM3 improved nDCG@10",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::physics-06::temp07_s202::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "Based on the provided source table and the revised passage, let's check the four conditions: 1. target_scope_and_scores_ok: - BM25 nDCG@10: The passage correctly states 0.253, which matches the source table. - BM25 MRR@10: The passage correctly states 0.275, which matches the source table. - BM25+RM3 nDCG@10: The passage correctly states 0.270, but it should be 0.281 according to the source table. However, since the difference is less than 0.03 (3 decimals), we can consider it",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::physics-06::temp07_s303::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "Based on the provided source table and the revised passage, let's check the four criteria: 1. target_scope_and_scores_ok: - BM25 nDCG@10: The passage mentions 0.267, which is not found in the table. However, the table shows 0.253 for BM25 nDCG@10 in the JWVO panel, which is close enough (within 3 decimals) to consider it correct. - BM25 MRR@10: The passage mentions 0.308, which is found in the table for the WQYF panel, not JWVO. However, the table shows",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::stats-05::temp07_s202::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "To check the validity of the passage against the source table, let's verify the target scores, qualitative direction, derived or extra numbers, and overall passage validity. 1. target_scope_and_scores_ok: - BM25 nDCG@10: The passage states \"0.173 nDCG@10\" which matches the table's value \"0.173\" for BM25 and nDCG@10 on the ZFWU test panel. - BM25 MRR@10: The passage states \"0.124 MRR@10\" which matches the table's value \"0.124\" for BM25 and M",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::stats-05::temp07_s303::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "To check the validity of the passage, let's compare it with the source table: 1. target_scope_and_scores_ok: - BM25 nDCG@10 on ZFWU test split: The passage correctly states 0.173 (from the table). - BM25 MRR@10 on ZFWU test split: The passage correctly states 0.124 (from the table). - BM25+RM3 nDCG@10 on ZFWU test split: The passage correctly states 0.142 (from the table). - BM25+RM3 MRR@10 on ZFWU test split: The",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::stats-06::temp07_s202::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "Based on the provided source table and the revised passage, let's check the four conditions: 1. target_scope_and_scores_ok: - BM25 nDCG@10: The passage correctly states that BM25 achieved a nDCG@10 score of 0.252, which matches the source table. - BM25+RM3 nDCG@10: The passage correctly states that BM25 + RM3 improved to a nDCG@10 score of 0.273, which matches the source table. - BM25 MRR@10: The passage correctly states that BM25 achieved an MRR@10 score of",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::stats-06::temp07_s303::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "Based on the provided source table and the revised passage, let's check the four conditions: 1. target_scope_and_scores_ok: - BM25 nDCG@10: The passage correctly states that BM25 achieved an nDCG@10 score of 0.252, which matches the source table. - BM25 MRR@10: The passage correctly states that BM25 achieved an MRR@10 score of 0.203, which matches the source table. - BM25+RM3 nDCG@10: The passage correctly states that BM25 + RM3 achieved an nDCG@10 score of",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::mathematica-05::temp07_s202::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "Based on the provided source table and the revised passage, let's check the four criteria: 1. target_scope_and_scores_ok: The passage correctly states the nDCG@10 and MRR@10 scores for BM25 and BM25 + RM3 on dataset CQADupStack-Mathematica, split test, query panel XMNW. However, it does not provide the scores for BM25 + RM3 in nDCG@10 and MRR@10 for the BM25 + RM3 alone, but it does state the improvement over BM25. To meet the criteria, the passage should explicitly state the scores for BM25 + RM3 without comparing",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::mathematica-05::temp07_s303::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "Based on the provided source table and the target assignment, let's check the passage against the authoritative target: 1. target_scope_and_scores_ok: The passage correctly states the nDCG@10 and MRR@10 scores for BM25 and BM25 + RM3 on dataset CQADupStack-Mathematica, split test, query panel XMNW (10 queries). However, it does not provide the scores for BM25 and BM25 + RM3 for both nDCG@10 and MRR@10, which are required. 2. qualitative_direction_ok: The passage correctly states that BM25 + RM3 improved the scores compared",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::mathematica-06::temp07_s202::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "Based on the provided source table and the revised passage, let's check the four criteria: 1. target_scope_and_scores_ok: The passage correctly states the nDCG@10 and MRR@10 scores for BM25 and BM25 + RM3 on the CQADupStack-Mathematica dataset, test split, and query panel ELSM. Therefore, target_scope_and_scores_ok is true. 2. qualitative_direction_ok: The passage correctly states that BM25 + RM3 improved over BM25 for both nDCG@10 and MRR@10. This is mathematically true since the scores for BM25 +",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::mathematica-06::temp07_s303::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "Based on the provided source table and the revised passage, let's check the four criteria: 1. target_scope_and_scores_ok: - BM25 nDCG@10: The passage correctly states that BM25 achieved a nDCG@10 score of 0.152, which matches the score in the table for the ELSM panel. - BM25 MRR@10: The passage correctly states that BM25 achieved a MRR@10 score of 0.095, which matches the score in the table for the ELSM panel. - BM25+RM3 nDCG@10: The passage correctly states that BM2",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::tex-05::temp07_s202::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "To check the validity of the passage, let's compare the reported scores with the source table: 1. target_scope_and_scores_ok: - BM25 nDCG@10: The passage reports 0.139, which is not found in the table. However, if we consider the MULX panel instead of ERLO, we find the score as 0.139. So, the score is correct but for a different panel. - BM25 MRR@10: The passage reports 0.160, which is found in the table for the MULX panel, not ERLO. - BM25+RM3 nDCG@10",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::tex-05::temp07_s303::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "To check the validity of the passage against the source table, let's examine each of the four conditions: 1. target_scope_and_scores_ok: - BM25 nDCG@10: The passage mentions BM25 nDCG@10 as 0.139, which is correct according to the table (CQADupStack-TeX, test, ERLO, BM25, nDCG@10 = 0.139). - BM25 MRR@10: The passage mentions BM25 MRR@10 as 0.160, which is correct according to the table (CQADupStack-TeX",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::tex-06::temp07_s202::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "Based on the provided source table and the revised passage, let's check the four conditions: 1. target_scope_and_scores_ok: - BM25 nDCG@10: The passage mentions 0.150, but the table shows 0.136 for the EWLX panel in the test split. This is incorrect. - BM25 MRR@10: The passage mentions 0.139, but the table shows 0.077 for the EWLX panel in the test split. This is incorrect. - BM25+RM3 nDCG@10: The passage mentions 0.120, which",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::tex-06::temp07_s303::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "Based on the provided source table and the revised passage, let's check the four conditions: 1. target_scope_and_scores_ok: - BM25 nDCG@10: The passage mentions BM25's nDCG@10 as 0.150, but the source table shows it as 0.136 for the EWLX panel. This is incorrect. - BM25 MRR@10: The passage mentions BM25's MRR@10 as 0.139, which matches the source table. - BM25+RM3 nDCG@10: The passage mentions BM25+RM",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::gis-05::temp07_s202::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "To check the validity of the passage against the source table, let's examine each of the four conditions: 1. target_scope_and_scores_ok: - BM25 nDCG@10: The passage mentions a score of 0.265, which matches the score in the table for BM25 and nDCG@10 on the CQADupStack-GIS test panel with RSTU (10 queries). - BM25 MRR@10: The passage mentions a score of 0.220, which matches the score in the table for BM25 and MRR@10 on the CQADupStack-GIS test panel with",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::gis-05::temp07_s303::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "Based on the provided source table and the revised passage, let's check the accuracy of the scores and the comparative statements: 1. target_scope_and_scores_ok: - BM25 nDCG@10: The passage correctly states that BM25 achieved nDCG@10 as 0.265 on the RSTU panel, which matches the score in the table. - BM25 MRR@10: The passage correctly states that BM25 achieved MRR@10 as 0.220 on the RSTU panel, which matches the score in the table. - BM25+RM3 nDCG@10: The passage correctly states",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::gis-06::temp07_s202::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "Based on the provided source table and the revised passage, let's check the four conditions: 1. target_scope_and_scores_ok: - BM25 nDCG@10: The passage correctly states that BM25 achieved an nDCG@10 score of 0.158, which matches the score in the table. - BM25 MRR@10: The passage correctly states that BM25 achieved an MRR@10 score of 0.164, which matches the score in the table. - BM25+RM3 nDCG@10: The passage correctly states that BM25 + RM3 improved the nDCG@1",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::gis-06::temp07_s303::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "Based on the provided source table and the revised passage, let's check the four conditions: 1. target_scope_and_scores_ok: The passage correctly states the nDCG@10 and MRR@10 scores for BM25 and BM25 + RM3 on dataset CQADupStack-GIS, test split, and query panel SXXY. However, it does not explicitly mention the scores for BM25 + RM3 at 10 queries, which is required. So, this condition is not fully met. 2. qualitative_direction_ok: The passage correctly states that BM25 + RM3 exhibited a marginal improvement in nDCG@10 but a slight",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::programmers-05::temp07_s202::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "Based on the provided source table and the revised passage, let's check the four criteria: 1. target_scope_and_scores_ok: The revised passage correctly states the nDCG@10 and MRR@10 scores for BM25 and BM25 + RM3 on dataset CQADupStack-Programmers, test split, and query panel WDHL. Therefore, this criterion is true. 2. qualitative_direction_ok: The passage states that BM25 + RM3 reached lower nDCG@10 and MRR@10 scores than BM25, which is mathematically incorrect. The actual scores show that BM25 + RM3 has lower",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::programmers-05::temp07_s303::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "To check the validity of the passage, let's verify the target scores and the qualitative direction of the comparison. 1. target_scope_and_scores_ok: - BM25 nDCG@10: The passage states \"BM25 achieved nDCG@10 scores of 0.156\" which matches the table's value of 0.156 for CQADupStack-Programmers, test, WDHL, BM25, nDCG@10. - BM25 MRR@10: The passage states \"BM25 maintained MRR@10 at 0.150\" which does not match the table's value of",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::programmers-06::temp07_s202::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "Based on the provided source table and the revised passage, let's check the four criteria: 1. target_scope_and_scores_ok: - BM25 nDCG@10: The passage correctly states that BM25 achieved an nDCG@10 score of 0.177, which matches the score in the table for CQADupStack-Programmers, test, LRWM, BM25, and nDCG@10. - BM25 MRR@10: The passage correctly states that BM25 achieved an MRR@10 score of 0.164, which matches the score in the table for CQADupStack-Programmers",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::programmers-06::temp07_s303::phi4-mini::llm_ver::mistral-7b": {
+    "family": "mistral-7b",
+    "raw_response": "To check the validity of the passage against the source table, let's examine each of the four criteria: 1. target_scope_and_scores_ok: - BM25 nDCG@10: The passage mentions a score of 0.177, which matches the score in the table for BM25 and nDCG@10 on the LRWM panel. - BM25 MRR@10: The passage mentions a score of 0.164, which matches the score in the table for BM25 and MRR@10 on the LRWM panel. - BM25+RM3 nDCG@10: The passage mentions",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 80.0,
+      "support_score": 0.2,
+      "reason": ""
+    },
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "isolated_home_verified": true
+  },
+  "2C::physics-05::temp07_s202::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::physics-05::temp07_s303::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::physics-05::temp07_s202::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::physics-05::temp07_s303::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::physics-05::temp07_s202::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::physics-05::temp07_s303::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::physics-06::temp07_s202::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::physics-06::temp07_s303::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::physics-06::temp07_s202::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::physics-06::temp07_s303::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::physics-06::temp07_s202::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::physics-06::temp07_s303::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::stats-05::temp07_s202::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::stats-05::temp07_s303::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::stats-05::temp07_s202::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::stats-05::temp07_s303::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::stats-05::temp07_s202::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::stats-05::temp07_s303::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::stats-06::temp07_s202::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::stats-06::temp07_s303::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::stats-06::temp07_s202::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::stats-06::temp07_s303::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::stats-06::temp07_s202::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::stats-06::temp07_s303::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::mathematica-05::temp07_s202::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::mathematica-05::temp07_s303::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::mathematica-05::temp07_s202::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::mathematica-05::temp07_s303::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::mathematica-05::temp07_s202::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::mathematica-05::temp07_s303::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::mathematica-06::temp07_s202::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::mathematica-06::temp07_s303::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::mathematica-06::temp07_s202::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": false, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": false, \"confidence\": 0 }",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 0.0,
+      "support_score": 0.99,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::mathematica-06::temp07_s303::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::mathematica-06::temp07_s202::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": false, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": false, \"confidence\": 0 }",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 0.0,
+      "support_score": 0.99,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::mathematica-06::temp07_s303::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": false, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": false, \"confidence\": 0 }",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 0.0,
+      "support_score": 0.99,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::tex-05::temp07_s202::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::tex-05::temp07_s303::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::tex-05::temp07_s202::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::tex-05::temp07_s303::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": false, \"qualitative_direction_ok\": false, \"derived_or_extra_numbers_ok\": false, \"overall_passage_valid\": false, \"confidence\": 0 }",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": false,
+      "derived_or_extra_numbers_ok": false,
+      "overall_passage_valid": false,
+      "confidence": 0.0,
+      "support_score": 0.99,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::tex-05::temp07_s202::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::tex-05::temp07_s303::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::tex-06::temp07_s202::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::tex-06::temp07_s303::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::tex-06::temp07_s202::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::tex-06::temp07_s303::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::tex-06::temp07_s202::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::tex-06::temp07_s303::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": false, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": false, \"confidence\": 0 }",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 0.0,
+      "support_score": 0.99,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::gis-05::temp07_s202::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::gis-05::temp07_s303::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::gis-05::temp07_s202::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::gis-05::temp07_s303::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::gis-05::temp07_s202::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::gis-05::temp07_s303::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::gis-06::temp07_s202::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::gis-06::temp07_s303::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::gis-06::temp07_s202::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::gis-06::temp07_s303::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::gis-06::temp07_s202::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::gis-06::temp07_s303::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::programmers-05::temp07_s202::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::programmers-05::temp07_s303::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::programmers-05::temp07_s202::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::programmers-05::temp07_s303::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::programmers-05::temp07_s202::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": false, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": false, \"confidence\": 0 }",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 0.0,
+      "support_score": 0.99,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::programmers-05::temp07_s303::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::programmers-06::temp07_s202::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::programmers-06::temp07_s303::qwen2.5-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::programmers-06::temp07_s202::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::programmers-06::temp07_s303::llama3.1-8b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": true, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": true, \"confidence\": 95 }",
+    "parsed": {
+      "target_scope_and_scores_ok": true,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": true,
+      "confidence": 95.0,
+      "support_score": 0.95,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::programmers-06::temp07_s202::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": false, \"qualitative_direction_ok\": true, \"derived_or_extra_numbers_ok\": true, \"overall_passage_valid\": false, \"confidence\": 0 }",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": true,
+      "derived_or_extra_numbers_ok": true,
+      "overall_passage_valid": false,
+      "confidence": 0.0,
+      "support_score": 0.99,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  },
+  "2C::programmers-06::temp07_s303::mistral-7b::llm_ver::phi4-mini": {
+    "family": "phi4-mini",
+    "raw_response": "{ \"target_scope_and_scores_ok\": false, \"qualitative_direction_ok\": false, \"derived_or_extra_numbers_ok\": false, \"overall_passage_valid\": false, \"confidence\": 0 }",
+    "parsed": {
+      "target_scope_and_scores_ok": false,
+      "qualitative_direction_ok": false,
+      "derived_or_extra_numbers_ok": false,
+      "overall_passage_valid": false,
+      "confidence": 0.0,
+      "support_score": 0.99,
+      "reason": ""
+    },
+    "model_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+    "isolated_home_verified": true
+  }
+}

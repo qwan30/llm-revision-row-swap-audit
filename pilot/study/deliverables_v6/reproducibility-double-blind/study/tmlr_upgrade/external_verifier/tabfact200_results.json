@@ -1,0 +1,158 @@
+{
+  "dataset": "TabFact (Chen et al., ICLR 2020, CC BY 4.0)",
+  "items_sha256": "eb11d2f08b26e9b3b6ef203a4e157431935479080431b4c97dec6484f167a79a",
+  "negative_count": 111,
+  "positive_count": 89,
+  "revision": "2ab782ba42b5808076ac91fec846473aa5315a79",
+  "total_tables": 200,
+  "verifiers": {
+    "Bespoke-MiniCheck-7B": {
+      "auroc_covered": 0.8304484259540439,
+      "backend": "b12602-418fe97b5",
+      "gguf_sha256": "78b0a71988a541f68f360986abbc7e8213e734b85f3553225993e0391a56dbef",
+      "thresholds": [
+        {
+          "accuracy_covered": 0.745,
+          "accuracy_covered_wilson95": [
+            0.6803707417954529,
+            0.8003950482796865
+          ],
+          "accuracy_overall": 0.745,
+          "accuracy_overall_wilson95": [
+            0.6803707417954529,
+            0.8003950482796865
+          ],
+          "balanced_accuracy_covered": 0.7223909302560987,
+          "correct": 149,
+          "covered": 200,
+          "false_accept_scored": 8,
+          "false_reject_scored": 43,
+          "far_covered": 0.07207207207207207,
+          "far_covered_wilson95": [
+            0.036970084265527406,
+            0.13580252785944802
+          ],
+          "frr_covered": 0.48314606741573035,
+          "frr_covered_wilson95": [
+            0.382192702343863,
+            0.5854941474955613
+          ],
+          "threshold": 0.631,
+          "tn": 103,
+          "total": 200,
+          "tp": 46,
+          "youden_j_covered": 0.44478186051219754
+        },
+        {
+          "accuracy_covered": 0.73,
+          "accuracy_covered_wilson95": [
+            0.6645656480133157,
+            0.7867655018531416
+          ],
+          "accuracy_overall": 0.73,
+          "accuracy_overall_wilson95": [
+            0.6645656480133157,
+            0.7867655018531416
+          ],
+          "balanced_accuracy_covered": 0.7211256200020245,
+          "correct": 146,
+          "covered": 200,
+          "false_accept_scored": 22,
+          "false_reject_scored": 32,
+          "far_covered": 0.1981981981981982,
+          "far_covered_wilson95": [
+            0.13468873799118203,
+            0.2818982621390638
+          ],
+          "frr_covered": 0.3595505617977528,
+          "frr_covered_wilson95": [
+            0.2675778670397704,
+            0.46314588162209835
+          ],
+          "threshold": 0.5,
+          "tn": 89,
+          "total": 200,
+          "tp": 57,
+          "youden_j_covered": 0.44225124000404903
+        }
+      ],
+      "truncated_excluded": 0
+    },
+    "MiniCheck-DeBERTa-v3-Large": {
+      "auroc_covered": 0.5906468266018828,
+      "checkpoint": "lytang/MiniCheck-DeBERTa-v3-Large",
+      "controls": {
+        "negative": 0.014561,
+        "positive": 0.956224
+      },
+      "premises_over_1024_tokens": 5,
+      "revision": "2f2d01a54fa022a7ffadb76260e1ea8bc88c82bb",
+      "thresholds": [
+        {
+          "accuracy_covered": 0.6,
+          "accuracy_covered_wilson95": [
+            0.5308367203926201,
+            0.6653942143319267
+          ],
+          "accuracy_overall": 0.6,
+          "accuracy_overall_wilson95": [
+            0.5308367203926201,
+            0.6653942143319267
+          ],
+          "balanced_accuracy_covered": 0.5717177852009312,
+          "correct": 120,
+          "covered": 200,
+          "false_accept_scored": 19,
+          "false_reject_scored": 61,
+          "far_covered": 0.17117117117117117,
+          "far_covered_wilson95": [
+            0.11240946764147157,
+            0.2519315922019306
+          ],
+          "frr_covered": 0.6853932584269663,
+          "frr_covered_wilson95": [
+            0.5829550301758067,
+            0.7724896215905265
+          ],
+          "threshold": 0.234,
+          "tn": 92,
+          "total": 200,
+          "tp": 28,
+          "youden_j_covered": 0.1434355704018625
+        },
+        {
+          "accuracy_covered": 0.595,
+          "accuracy_covered_wilson95": [
+            0.525797100813387,
+            0.6606222871749323
+          ],
+          "accuracy_overall": 0.595,
+          "accuracy_overall_wilson95": [
+            0.525797100813387,
+            0.6606222871749323
+          ],
+          "balanced_accuracy_covered": 0.5460572932483045,
+          "correct": 119,
+          "covered": 200,
+          "false_accept_scored": 1,
+          "false_reject_scored": 80,
+          "far_covered": 0.009009009009009009,
+          "far_covered_wilson95": [
+            0.0015920854870672164,
+            0.04927333263527302
+          ],
+          "frr_covered": 0.898876404494382,
+          "frr_covered_wilson95": [
+            0.818863100692257,
+            0.9458814531080358
+          ],
+          "threshold": 0.5,
+          "tn": 110,
+          "total": 200,
+          "tp": 9,
+          "youden_j_covered": 0.09211458649660897
+        }
+      ]
+    }
+  }
+}

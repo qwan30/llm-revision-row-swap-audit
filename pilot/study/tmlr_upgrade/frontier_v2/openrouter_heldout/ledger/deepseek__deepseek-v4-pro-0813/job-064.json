@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "id": "study3c/G02/absent",
+    "prompt_sha256": "244b4a92a50f6326738703885db3f10e1bf2cbefbecb8bb16219dcb3a208c61c",
+    "protocol_sha256": "5a0fa4960eeda16c88a555481c3fb35272daddf91db9d9138ee23a9ffcdc37ab",
+    "request_sha256": "ae19a5665fd29c5a9a25c21ce73b941608dc22c177297313770cf409af042a7f"
+  },
+  "state": "accepted",
+  "http_status": 200,
+  "response": {
+    "id": "gen-1796263459-y3sdGdlmtcKPFSCFv5Aq",
+    "object": "chat.completion",
+    "created": 1796263459,
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "provider": "DeepInfra",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "On CQADupStack-Gaming test panel F297D9 (3 queries), BM25 + RM3 outperformed BM25, achieving 0.483 nDCG@10 compared to 0.321 nDCG@10.",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 561,
+      "completion_tokens": 51,
+      "total_tokens": 612,
+      "cost": 0.0008619,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008619,
+        "upstream_inference_prompt_cost": 0.0007293,
+        "upstream_inference_completions_cost": 0.0001326
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "utc": "2026-12-03T02:04:19.613069+00:00"
+}

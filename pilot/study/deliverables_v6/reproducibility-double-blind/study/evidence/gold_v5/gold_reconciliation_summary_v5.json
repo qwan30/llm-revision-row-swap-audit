@@ -1,0 +1,80 @@
+{
+  "summary_id": "gold_reconciliation_summary_v5",
+  "provenance": "author_supervised_dual_llm_adjudicated_gold",
+  "ai_assisted": true,
+  "verifier_in_tiebreak": false,
+  "strictly_nonself_judges": true,
+  "programmatic_verifier_override_used": false,
+  "total_items_audited": 1046,
+  "author_adjudicated_items_count": 705,
+  "unanimous_nonself_consensus_items_count": 341,
+  "total_sha256_receipts": 2092,
+  "truncated_receipts_count": 0,
+  "judge_models": {
+    "llama3.1-8b": {
+      "model_family": "llama3.1-8b",
+      "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "gguf_file": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+      "gguf_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c"
+    },
+    "qwen2.5-7b": {
+      "model_family": "qwen2.5-7b",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "gguf_file": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+      "gguf_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423"
+    },
+    "mistral-7b": {
+      "model_family": "mistral-7b",
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "gguf_file": "Mistral-7B-Instruct-v0.3-Q4_K_M.gguf",
+      "gguf_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6"
+    },
+    "phi4-mini": {
+      "model_family": "phi4-mini",
+      "model_id": "microsoft/Phi-4-mini-instruct",
+      "gguf_file": "microsoft_Phi-4-mini-instruct-Q4_K_M.gguf",
+      "gguf_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2"
+    }
+  },
+  "val120": {
+    "n": 133,
+    "overall_kappa": 0.2177,
+    "cohen_kappa": 0.2177,
+    "strict_kappa": 0.2183,
+    "reconciled_gold_file": "evidence/gold_v5/val120_133_reconciled_gold_v5.json"
+  },
+  "study1": {
+    "n_complete_frame": 361,
+    "n_primary_unseen": 281,
+    "n_quarantined_inspected_h2": 80,
+    "overall_kappa": 0.1028,
+    "cohen_kappa": 0.1028,
+    "strict_kappa": 0.0611,
+    "unseen_281_kappa": 0.105,
+    "qwen55_supp_kappa": 0.0541,
+    "qwen55_cloned_reasons": 0,
+    "reconciled_gold_file": "evidence/gold_v5/study1_361_reconciled_gold_v5.json",
+    "quarantine_ledger_file": "evidence/gold_v5/dev_inspected_ids.json"
+  },
+  "study2c": {
+    "n_all_seeds": 192,
+    "n_orig_2seeds": 96,
+    "overall_kappa": 0.1753,
+    "cohen_kappa": 0.1753,
+    "strict_kappa": 0.1264,
+    "orig_96_kappa": 0.3333,
+    "reconciled_gold_file": "evidence/gold_v5/study2c_192_reconciled_gold_v5.json"
+  },
+  "study3": {
+    "n_3arm_census": 360,
+    "n_2arm_orig": 240,
+    "overall_kappa": 0.3804,
+    "cohen_kappa": 0.3804,
+    "strict_kappa": 0.3698,
+    "orig_240_kappa": 0.2313,
+    "disagreements_360": 116,
+    "consensus_overrides_360": 75,
+    "cloned_reasons": 0,
+    "reconciled_gold_file": "evidence/gold_v5/study3_reconciled_gold_v5.json"
+  }
+}

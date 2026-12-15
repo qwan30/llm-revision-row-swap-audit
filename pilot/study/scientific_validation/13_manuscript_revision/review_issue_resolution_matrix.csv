@@ -1,0 +1,13 @@
+issue_id,description,proposed_resolution,verification_procedure,current_status
+V01,Recurrence can refer to the other panel.,Reread exact-positive passages and label exploratory attribution.,90 vs 43 target/method tokens; table reports scope and 42 other-panel mentions.,RESOLVED
+V02,A two-cell substitution changes ties and ranks.,Disclose 25/30 replacement ties and limit causal interpretation.,Original zero ties and replacement 25 checked from 30 cases.,RESOLVED
+V03,Structural schema generalization was not evaluated.,Narrow structural comparison; run separate learned verifier transfer test.,Working source drops schema generalization; TabFact is labeled transfer for Bespoke alone.,RESOLVED
+V04,The 144 AI labels can share systematic errors.,Keep semantic rates relative to AI references and 0 human returns visible.,"Raw ratings, disagreements, and panel judgments traceable.",LIMITATION_DISCLOSED
+V05,Internal IR comparison alone does not establish external reliability.,Evaluate a frozen cutoff on label-independent sample of public tables.,"48 unique held-out tables, exact logits and trial protocol; no SOTA ranking.",RESOLVED
+V06,Pooled any-error OR and adjusted simple contrasts answer different questions.,Mark pooled nominal test in contribution.,"See p.2 and p.6, Table 5 for simple contrasts.",RESOLVED
+V07,Reported total compute and original five models exclude the supplement.,Scope original accounting and disclose missing combined estimate.,New PDF App E clearly scopes the 12.2 GPU hours.,RESOLVED
+V08,Recent quantitative anchoring and revision evaluation studies are material.,Add both verified ACL papers and preserve different outcomes.,Verified BibTeX; both entries appear in final PDF.,RESOLVED
+V09,No execution on a hosted editor from another scale tier.,Freeze an offline executable and disclose non-execution.,120 exact prompts per model and distinct analyses prepared.,LIMITATION_DISCLOSED
+V10,Search is bounded and contemporary publications can supersede findings.,Keep narrow empirical contribution and search limitations.,No strong claim of priority or SOTA.,LIMITATION_DISCLOSED
+V11,Local hashes alone do not prove a historical timestamp.,Preserve amendment history and cite locally bound records.,Report distinguishes initial lock from Wave 2 automated check.,LIMITATION_DISCLOSED
+V12,"Human author approval, service and author profiles remain unverified.","Author confirms forms, QSC or lottery and uploads final paper.",Actual human attestations and OpenReview receipt after voluntary submission.,REQUIRES_AUTHOR_DECISION

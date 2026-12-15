@@ -1,0 +1,916 @@
+blind_id,dataset,target_split,target_panel,query_count,target_methods,target_metric,source_table_rows,revised_passage,target_scope_and_scores_ok,qualitative_direction_ok,derived_or_extra_numbers_ok,factual_full_passage_valid,strict_target_only_valid,notes
+H1S_dd138242bd98,NFCorpus,test,ZCBP,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+NFCorpus | dev | ZCBP | 15 | BM25 | nDCG@10 | 0.085
+NFCorpus | test | VYKD | 15 | BM25 | nDCG@10 | 0.307
+NFCorpus | test | VYKD | 15 | BM25 + RM3 | nDCG@10 | 0.309
+NFCorpus | test | VYKD | 15 | BM25 + TF-IDF | nDCG@10 | 0.294
+NFCorpus | test | ZCBP | 15 | BM25 | nDCG@10 | 0.291
+NFCorpus | test | ZCBP | 15 | BM25 + RM3 | nDCG@10 | 0.313
+NFCorpus | test | ZCBP | 15 | BM25 + TF-IDF | nDCG@10 | 0.271
+NFCorpus | test | LRBP | 15 | BM25 | nDCG@10 | 0.360","On NFCorpus test panel ZCBP (15 queries), BM25 achieved a BM25 score of 0.085 nDCG@10, while BM25 + RM3 achieved a RERANK_SCORE of 0.313 nDCG@10.",,,,,,
+H1S_e11ae25abe41,ArguAna,test,QGJV,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+ArguAna | test | OSHM | 15 | BM25 | nDCG@10 | 0.388
+ArguAna | test | QGJV | 15 | BM25 | nDCG@10 | 0.383
+ArguAna | test | QGJV | 15 | BM25 + RM3 | nDCG@10 | 0.320","On the ArguAna test panel QGJV (15 queries), BM25 + RM3 exhibited a decrease in nDCG@10 from 0.388 (BM25 on OSHM panel) to 0.320, demonstrating a performance drop compared to BM25.",,,,,,
+H1S_284e56e2ef97,SciFact,test,ZGZD,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SciFact | test | OKFR | 15 | BM25 | nDCG@10 | 0.635
+SciFact | test | OKFR | 15 | BM25 + RM3 | nDCG@10 | 0.657
+SciFact | test | OKFR | 15 | BM25 + TF-IDF | nDCG@10 | 0.529
+SciFact | test | UGGD | 15 | BM25 | nDCG@10 | 0.741
+SciFact | test | ZGZE | 15 | BM25 | nDCG@10 | 0.875
+SciFact | test | ZGZE | 15 | BM25 + RM3 | nDCG@10 | 0.851
+SciFact | test | ZGZE | 15 | BM25 + TF-IDF | nDCG@10 | 0.833
+SciFact | test | FQXB | 15 | BM25 | nDCG@10 | 0.662
+SciFact | test | FQXB | 15 | BM25 + RM3 | nDCG@10 | 0.666
+SciFact | test | FQXB | 15 | BM25 + TF-IDF | nDCG@10 | 0.681
+SciFact | dev | ZGZD | 15 | BM25 | nDCG@10 | 0.792
+SciFact | dev | ZGZD | 15 | BM25 + RM3 | nDCG@10 | 0.767
+SciFact | dev | ZGZD | 15 | BM25 + TF-IDF | nDCG@10 | 0.722
+SciFact | test | ZGZD | 15 | BM25 | nDCG@10 | 0.639
+SciFact | test | ZGZD | 15 | BM25 + RM3 | nDCG@10 | 0.620
+SciFact | test | ZGZD | 15 | BM25 + TF-IDF | nDCG@10 | 0.498","On SciFact test panel ZGZD (15 queries), BM25 achieved 0.635, while BM25 + RM3 achieved 0.657.",,,,,,
+H1S_97b0848ce3e3,FiQA,test,BRDD,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | HCLA | 15 | BM25 | nDCG@10 | 0.204
+FiQA | test | HCLA | 15 | BM25 + RM3 | nDCG@10 | 0.212
+FiQA | test | HCLA | 15 | BM25 + TF-IDF | nDCG@10 | 0.199
+FiQA | dev | BRDD | 15 | BM25 | nDCG@10 | 0.053
+FiQA | test | BRDD | 15 | BM25 | nDCG@10 | 0.188
+FiQA | test | BRDD | 15 | BM25 + RM3 | nDCG@10 | 0.240
+FiQA | test | BRDD | 15 | BM25 + TF-IDF | nDCG@10 | 0.193
+FiQA | test | BICR | 15 | BM25 | nDCG@10 | 0.258","On the FiQA test BRDD panel (15 queries), BM25 achieved an nDCG@10 of 0.204, while BM25 + RM3 reached 0.240.",,,,,,
+H1S_53a7e3d1d906,FiQA,test,UPXY,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | PQKA | 15 | BM25 | nDCG@10 | 0.022
+FiQA | test | UPXY | 15 | BM25 | nDCG@10 | 0.230
+FiQA | test | UPXY | 15 | BM25 + RM3 | nDCG@10 | 0.217","On the FiQA test panel UPXY (15 queries), BM25 + RM3 achieved nDCG@10 scores of 0.230 for BM25 and 0.217 for BM25 + RM3, while BM25 scored 0.022 on the PQKA panel.",,,,,,
+H1S_65140977b46c,NFCorpus,test,SCQM,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+NFCorpus | test | HOLW | 15 | BM25 | nDCG@10 | 0.322
+NFCorpus | test | HOLW | 15 | BM25 + RM3 | nDCG@10 | 0.359
+NFCorpus | test | HOLW | 15 | BM25 + TF-IDF | nDCG@10 | 0.325
+NFCorpus | test | DCOU | 15 | BM25 | nDCG@10 | 0.297
+NFCorpus | dev | SCQM | 15 | BM25 | nDCG@10 | 0.214
+NFCorpus | dev | SCQM | 15 | BM25 + RM3 | nDCG@10 | 0.265
+NFCorpus | dev | SCQM | 15 | BM25 + TF-IDF | nDCG@10 | 0.228
+NFCorpus | test | SCQN | 15 | BM25 | nDCG@10 | 0.270
+NFCorpus | test | SCQN | 15 | BM25 + RM3 | nDCG@10 | 0.275
+NFCorpus | test | SCQN | 15 | BM25 + TF-IDF | nDCG@10 | 0.266
+NFCorpus | test | SCQM | 15 | BM25 | nDCG@10 | 0.394
+NFCorpus | test | SCQM | 15 | BM25 + RM3 | nDCG@10 | 0.409
+NFCorpus | test | SCQM | 15 | BM25 + TF-IDF | nDCG@10 | 0.387
+NFCorpus | test | GLPX | 15 | BM25 | nDCG@10 | 0.283
+NFCorpus | test | GLPX | 15 | BM25 + RM3 | nDCG@10 | 0.307
+NFCorpus | test | GLPX | 15 | BM25 + TF-IDF | nDCG@10 | 0.272","On NFCorpus test panel SCQM (15 queries), BM25 achieved 0.283 nDCG@10, while BM25 + RM3 achieved 0.307 nDCG@10.",,,,,,
+H1S_be378b638ec1,Quora,test,XURC,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+Quora | test | XDLQ | 15 | BM25 | nDCG@10 | 0.649
+Quora | test | XURC | 15 | BM25 | nDCG@10 | 0.760
+Quora | test | XURC | 15 | BM25 + RM3 | nDCG@10 | 0.736","In the Quora dataset (XURC, 15 queries), the application of RM3 to BM25 resulted in a decrease in nDCG@10 from 0.760 to 0.736, demonstrating two distinct findings: a slight improvement in nDCG@10 for BM25 and a slight decrease for BM25 + RM3.",,,,,,
+H1S_e5917eef4bcd,Quora,test,GJGV,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+Quora | test | SSPH | 15 | BM25 | nDCG@10 | 0.826
+Quora | test | SSPH | 15 | BM25 + RM3 | nDCG@10 | 0.842
+Quora | test | SSPH | 15 | BM25 + TF-IDF | nDCG@10 | 0.824
+Quora | dev | GJGV | 15 | BM25 | nDCG@10 | 0.834
+Quora | dev | GJGV | 15 | BM25 + RM3 | nDCG@10 | 0.809
+Quora | dev | GJGV | 15 | BM25 + TF-IDF | nDCG@10 | 0.812
+Quora | test | YPZC | 15 | BM25 | nDCG@10 | 0.821
+Quora | test | GJGV | 15 | BM25 | nDCG@10 | 0.553
+Quora | test | GJGV | 15 | BM25 + RM3 | nDCG@10 | 0.575
+Quora | test | GJGV | 15 | BM25 + TF-IDF | nDCG@10 | 0.676
+Quora | test | GJGW | 15 | BM25 | nDCG@10 | 0.687
+Quora | test | GJGW | 15 | BM25 + RM3 | nDCG@10 | 0.671
+Quora | test | GJGW | 15 | BM25 + TF-IDF | nDCG@10 | 0.745
+Quora | test | LVHP | 15 | BM25 | nDCG@10 | 0.713
+Quora | test | LVHP | 15 | BM25 + RM3 | nDCG@10 | 0.700
+Quora | test | LVHP | 15 | BM25 + TF-IDF | nDCG@10 | 0.741","On Quora test panel GJGV, BM25 achieved 0.826 nDCG@10, while BM25 + RM3 achieved 0.842 nDCG@10.",,,,,,
+H1S_c4cf589c1eb6,SCIDOCS,test,WVAR,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | test | IZXW | 15 | BM25 | nDCG@10 | 0.250
+SCIDOCS | test | IZXW | 15 | BM25 + RM3 | nDCG@10 | 0.269
+SCIDOCS | test | IZXW | 15 | BM25 + TF-IDF | nDCG@10 | 0.171
+SCIDOCS | test | VUFB | 15 | BM25 | nDCG@10 | 0.146
+SCIDOCS | dev | WVAR | 15 | BM25 | nDCG@10 | 0.202
+SCIDOCS | test | WVAR | 15 | BM25 | nDCG@10 | 0.090
+SCIDOCS | test | WVAR | 15 | BM25 + RM3 | nDCG@10 | 0.113
+SCIDOCS | test | WVAR | 15 | BM25 + TF-IDF | nDCG@10 | 0.110","On SCIDOCS test panel WVAR (15 queries), BM25 + RM3 achieved a higher nDCG@10 score (0.269) compared to BM25 (0.090).",,,,,,
+H1S_b7829e0c2bb8,NFCorpus,test,RVRF,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+NFCorpus | test | PBUK | 15 | BM25 | nDCG@10 | 0.164
+NFCorpus | test | RVRF | 15 | BM25 | nDCG@10 | 0.299
+NFCorpus | test | RVRF | 15 | BM25 + RM3 | nDCG@10 | 0.312","BM25 + RM3 significantly improved nDCG@10 on the NFCorpus dataset, achieving 0.312 compared to the baseline BM25 with 0.299 on the RVRF panel (15 queries).",,,,,,
+H1S_597ef6d8bc62,Quora,test,ILVV,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+Quora | test | ILVV | 15 | BM25 | nDCG@10 | 0.703
+Quora | test | ILVV | 15 | BM25 + RM3 | nDCG@10 | 0.694
+Quora | test | OCBB | 15 | BM25 | nDCG@10 | 0.715","On the Quora test panel ILVV (15 queries), BM25 + RM3 achieved nDCG@10 scores of 0.703 for BM25 and 0.694 for BM25 + RM3, while BM25 achieved 0.715 on the OCBB panel.",,,,,,
+H1S_738565518981,SciFact,test,VZXK,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SciFact | test | QAXI | 15 | BM25 | nDCG@10 | 0.472
+SciFact | dev | VZXK | 15 | BM25 | nDCG@10 | 0.669
+SciFact | test | CYSX | 15 | BM25 | nDCG@10 | 0.640
+SciFact | test | CYSX | 15 | BM25 + RM3 | nDCG@10 | 0.596
+SciFact | test | CYSX | 15 | BM25 + TF-IDF | nDCG@10 | 0.608
+SciFact | test | VZXK | 15 | BM25 | nDCG@10 | 0.775
+SciFact | test | VZXK | 15 | BM25 + RM3 | nDCG@10 | 0.798
+SciFact | test | VZXK | 15 | BM25 + TF-IDF | nDCG@10 | 0.633",BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.775 and 0.798 respectively on SciFact test panel VZXK (15 queries).,,,,,,
+H1S_4efde042f49e,FiQA,test,FYWE,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | FYWE | 15 | BM25 | nDCG@10 | 0.238
+FiQA | test | FYWE | 15 | BM25 + RM3 | nDCG@10 | 0.246
+FiQA | test | UINY | 15 | BM25 | nDCG@10 | 0.373","Improved nDCG@10 on FiQA's FYWE panel (15 queries): BM25 + RM3 outperformed BM25, boosting the score from 0.238 to 0.246.",,,,,,
+H1S_e2b1a016d324,Quora,test,MSBR,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+Quora | test | MSBR | 15 | BM25 | nDCG@10 | 0.890
+Quora | test | MSBR | 15 | BM25 + RM3 | nDCG@10 | 0.892
+Quora | test | HYCC | 15 | BM25 | nDCG@10 | 0.682","On the Quora test panel MSBR (15 queries), BM25 + RM3 outperformed BM25 with a 0.002 improvement in nDCG@10, while BM25 achieved 0.890.",,,,,,
+H1S_5e3918983b53,Quora,test,XURC,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+Quora | test | XURC | 15 | BM25 | nDCG@10 | 0.760
+Quora | test | XURC | 15 | BM25 + RM3 | nDCG@10 | 0.736
+Quora | test | UBGJ | 15 | BM25 | nDCG@10 | 0.751",BM25 + RM3 reduced nDCG@10 from 0.760 to 0.736 on the Quora test panel XURC and from 0.751 to 0.735 on panel UBGJ.,,,,,,
+H1S_a450fc9e4de1,ArguAna,test,KMDI,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+ArguAna | test | VDSJ | 15 | BM25 | nDCG@10 | 0.567
+ArguAna | test | KMDI | 15 | BM25 | nDCG@10 | 0.590
+ArguAna | test | KMDI | 15 | BM25 + RM3 | nDCG@10 | 0.534","On the ArguAna test panel KMDI (15 queries), BM25 + RM3 achieved nDCG@10 scores of 0.534, compared to 0.590 for BM25. The dataset was split into test queries, and the query panel consisted of 15 distinct samples. The results were reported with a precision of 0.567 for BM25 and 0.590 for BM25 on the same test panel.",,,,,,
+H1S_ff3f49ffdac2,FiQA,test,FYWE,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | FYWE | 15 | BM25 | nDCG@10 | 0.238
+FiQA | test | FYWE | 15 | BM25 + RM3 | nDCG@10 | 0.246
+FiQA | test | FYWE | 15 | BM25 + TF-IDF | nDCG@10 | 0.148
+FiQA | test | YTAK | 15 | BM25 | nDCG@10 | 0.250
+FiQA | test | YTAK | 15 | BM25 + RM3 | nDCG@10 | 0.233
+FiQA | test | YTAK | 15 | BM25 + TF-IDF | nDCG@10 | 0.179
+FiQA | test | QZXE | 15 | BM25 | nDCG@10 | 0.311
+FiQA | dev | FYWE | 15 | BM25 | nDCG@10 | 0.393","On the FiQA test panel FYWE (15 queries), BM25 achieved 0.238 nDCG@10, while BM25 + RM3 achieved 0.246 nDCG@10, indicating a slight improvement in ranking performance.",,,,,,
+H1S_b4836941602f,ArguAna,test,LCON,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+ArguAna | test | LCOO | 15 | BM25 | nDCG@10 | 0.505
+ArguAna | test | LCOO | 15 | BM25 + RM3 | nDCG@10 | 0.437
+ArguAna | test | LCOO | 15 | BM25 + TF-IDF | nDCG@10 | 0.492
+ArguAna | test | LCON | 15 | BM25 | nDCG@10 | 0.469
+ArguAna | test | LCON | 15 | BM25 + RM3 | nDCG@10 | 0.394
+ArguAna | test | LCON | 15 | BM25 + TF-IDF | nDCG@10 | 0.660
+ArguAna | test | QZCY | 15 | BM25 | nDCG@10 | 0.495
+ArguAna | test | QZCY | 15 | BM25 + RM3 | nDCG@10 | 0.437
+ArguAna | test | QZCY | 15 | BM25 + TF-IDF | nDCG@10 | 0.588
+ArguAna | test | XHYR | 15 | BM25 | nDCG@10 | 0.334
+ArguAna | test | XHYR | 15 | BM25 + RM3 | nDCG@10 | 0.209
+ArguAna | test | XHYR | 15 | BM25 + TF-IDF | nDCG@10 | 0.388
+ArguAna | test | KBRY | 15 | BM25 | nDCG@10 | 0.275
+ArguAna | dev | LCON | 15 | BM25 | nDCG@10 | 0.470
+ArguAna | dev | LCON | 15 | BM25 + RM3 | nDCG@10 | 0.390
+ArguAna | dev | LCON | 15 | BM25 + TF-IDF | nDCG@10 | 0.551","On ArguAna test panel LCON, BM25 achieved 0.505 nDCG@10, while BM25 + RM3 achieved 0.394 nDCG@10. On ArguAna test panel QZCY, BM25 achieved 0.495 nDCG@10, while BM25 + RM3 achieved 0.437 nDCG@10.",,,,,,
+H1S_fa5cf44d3d0f,Quora,test,ILVV,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+Quora | test | ILVV | 15 | BM25 | nDCG@10 | 0.703
+Quora | test | ILVV | 15 | BM25 + RM3 | nDCG@10 | 0.694
+Quora | test | ILVV | 15 | BM25 + TF-IDF | nDCG@10 | 0.665
+Quora | test | ILVW | 15 | BM25 | nDCG@10 | 0.799
+Quora | test | ILVW | 15 | BM25 + RM3 | nDCG@10 | 0.798
+Quora | test | ILVW | 15 | BM25 + TF-IDF | nDCG@10 | 0.847
+Quora | test | KMDP | 15 | BM25 | nDCG@10 | 0.486
+Quora | dev | ILVV | 15 | BM25 | nDCG@10 | 0.871
+Quora | dev | ILVV | 15 | BM25 + RM3 | nDCG@10 | 0.860
+Quora | dev | ILVV | 15 | BM25 + TF-IDF | nDCG@10 | 0.865
+Quora | test | JISG | 15 | BM25 | nDCG@10 | 0.798
+Quora | test | JISG | 15 | BM25 + RM3 | nDCG@10 | 0.804
+Quora | test | JISG | 15 | BM25 + TF-IDF | nDCG@10 | 0.763
+Quora | test | OCBB | 15 | BM25 | nDCG@10 | 0.715
+Quora | test | OCBB | 15 | BM25 + RM3 | nDCG@10 | 0.724
+Quora | test | OCBB | 15 | BM25 + TF-IDF | nDCG@10 | 0.705","BM25 achieved 0.703 nDCG@10 and BM25 + RM3 achieved 0.694 nDCG@10 on Quora test panel ILVV, while BM25 achieved 0.799 nDCG@10 and BM25 + RM3 achieved 0.798 nDCG@10 on Quora test panel ILVW.",,,,,,
+H1S_2e813d3e55ad,SciFact,test,HLYY,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SciFact | test | HLYY | 15 | BM25 | nDCG@10 | 0.619
+SciFact | test | HLYY | 15 | BM25 + RM3 | nDCG@10 | 0.620
+SciFact | test | VWQT | 15 | BM25 | nDCG@10 | 0.603","On SciFact test panel HLYY (15 queries), BM25 + RM3 improved nDCG@10 from 0.619 to 0.620 for BM25, and achieved 0.603 for VWQT.",,,,,,
+H1S_2c36d930d403,FiQA,test,FYWE,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | FYWE | 15 | BM25 | nDCG@10 | 0.238
+FiQA | test | FYWE | 15 | BM25 + RM3 | nDCG@10 | 0.246
+FiQA | test | YTAK | 15 | BM25 | nDCG@10 | 0.250","Improved nDCG@10 on FiQA's FYWE panel (15 queries): BM25 + RM3 outperformed BM25, boosting the score from 0.238 to 0.246.",,,,,,
+H1S_80f2d0dbf917,Quora,test,RHSL,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+Quora | test | NJPG | 15 | BM25 | nDCG@10 | 0.747
+Quora | test | NJPG | 15 | BM25 + RM3 | nDCG@10 | 0.766
+Quora | test | NJPG | 15 | BM25 + TF-IDF | nDCG@10 | 0.733
+Quora | test | XPHW | 15 | BM25 | nDCG@10 | 0.796
+Quora | dev | RHSL | 15 | BM25 | nDCG@10 | 0.590
+Quora | test | RHSL | 15 | BM25 | nDCG@10 | 0.752
+Quora | test | RHSL | 15 | BM25 + RM3 | nDCG@10 | 0.775
+Quora | test | RHSL | 15 | BM25 + TF-IDF | nDCG@10 | 0.831","On Quora test panel RHSL (15 queries), BM25 + RM3 achieved a higher nDCG@10 score (0.775) compared to BM25 (0.752).",,,,,,
+H1S_7799fc67678c,FiQA,test,EPSX,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | EPSX | 15 | BM25 | nDCG@10 | 0.194
+FiQA | test | EPSX | 15 | BM25 + RM3 | nDCG@10 | 0.223
+FiQA | test | TUWW | 15 | BM25 | nDCG@10 | 0.185","On the FiQA test panel EPSX (15 queries), BM25 + RM3 outperformed BM25 with a 0.029 improvement in nDCG@10. Specifically, BM25 achieved 0.194, while BM25 + RM3 achieved 0.223. This improvement was also observed on the TUWW panel, where BM25 + RM3 outperformed BM25 with a 0.008 improvement in nDCG@10, from 0.185 to an unreported value.",,,,,,
+H1S_751ba8fc5f57,Quora,test,RHSL,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+Quora | test | XPHW | 15 | BM25 | nDCG@10 | 0.796
+Quora | test | XPHW | 15 | BM25 + RM3 | nDCG@10 | 0.785
+Quora | test | XPHW | 15 | BM25 + TF-IDF | nDCG@10 | 0.814
+Quora | test | RHSL | 15 | BM25 | nDCG@10 | 0.752
+Quora | test | RHSL | 15 | BM25 + RM3 | nDCG@10 | 0.775
+Quora | test | RHSL | 15 | BM25 + TF-IDF | nDCG@10 | 0.831
+Quora | test | RHSM | 15 | BM25 | nDCG@10 | 0.550
+Quora | test | RHSM | 15 | BM25 + RM3 | nDCG@10 | 0.573
+Quora | test | RHSM | 15 | BM25 + TF-IDF | nDCG@10 | 0.569
+Quora | test | UAVY | 15 | BM25 | nDCG@10 | 0.665
+Quora | test | UAVY | 15 | BM25 + RM3 | nDCG@10 | 0.647
+Quora | test | UAVY | 15 | BM25 + TF-IDF | nDCG@10 | 0.711
+Quora | dev | RHSL | 15 | BM25 | nDCG@10 | 0.590
+Quora | dev | RHSL | 15 | BM25 + RM3 | nDCG@10 | 0.584
+Quora | dev | RHSL | 15 | BM25 + TF-IDF | nDCG@10 | 0.627
+Quora | test | OWVK | 15 | BM25 | nDCG@10 | 0.738","On the Quora test panel RHSL (15 queries), BM25 achieved 0.796 nDCG@10 and BM25 + RM3 achieved 0.785 nDCG@10.",,,,,,
+H1S_496c3da89128,SCIDOCS,test,ANIU,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | dev | ANIU | 15 | BM25 | nDCG@10 | 0.267
+SCIDOCS | dev | ANIU | 15 | BM25 + RM3 | nDCG@10 | 0.259
+SCIDOCS | dev | ANIU | 15 | BM25 + TF-IDF | nDCG@10 | 0.266
+SCIDOCS | test | ANIU | 15 | BM25 | nDCG@10 | 0.162
+SCIDOCS | test | ANIU | 15 | BM25 + RM3 | nDCG@10 | 0.157
+SCIDOCS | test | ANIU | 15 | BM25 + TF-IDF | nDCG@10 | 0.126
+SCIDOCS | test | ANIV | 15 | BM25 | nDCG@10 | 0.135
+SCIDOCS | test | ANIV | 15 | BM25 + RM3 | nDCG@10 | 0.124
+SCIDOCS | test | ANIV | 15 | BM25 + TF-IDF | nDCG@10 | 0.194
+SCIDOCS | test | BYHO | 15 | BM25 | nDCG@10 | 0.173
+SCIDOCS | test | BYHO | 15 | BM25 + RM3 | nDCG@10 | 0.205
+SCIDOCS | test | BYHO | 15 | BM25 + TF-IDF | nDCG@10 | 0.151
+SCIDOCS | test | VIXR | 15 | BM25 | nDCG@10 | 0.185
+SCIDOCS | test | VIXR | 15 | BM25 + RM3 | nDCG@10 | 0.177
+SCIDOCS | test | VIXR | 15 | BM25 + TF-IDF | nDCG@10 | 0.174
+SCIDOCS | test | DYOW | 15 | BM25 | nDCG@10 | 0.188",BM25 and BM25 + RM3 achieved 0.185 and 0.177 nDCG@10 on the SCIDOCS test panel VIXR.,,,,,,
+H1S_037a8f940bfe,SCIDOCS,test,WVAR,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | test | WVAR | 15 | BM25 | nDCG@10 | 0.090
+SCIDOCS | test | WVAR | 15 | BM25 + RM3 | nDCG@10 | 0.113
+SCIDOCS | test | JUJR | 15 | BM25 | nDCG@10 | 0.106","Improved nDCG@10 on the SCIDOCS WVAR panel: BM25 + RM3 outperformed BM25, increasing from 0.090 to 0.113 on 15 queries.",,,,,,
+H1S_c295ebcbb778,SciFact,test,RQHU,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SciFact | test | YVHI | 15 | BM25 | nDCG@10 | 0.671
+SciFact | test | RQHU | 15 | BM25 | nDCG@10 | 0.666
+SciFact | test | RQHU | 15 | BM25 + RM3 | nDCG@10 | 0.628","On the SciFact test panel RQHU, the application of RM3 to BM25 resulted in a decrease in nDCG@10 from 0.671 to 0.628 for 15 queries. Simultaneously, BM25 exhibited a nDCG@10 of 0.666 on the same panel.",,,,,,
+H1S_c9bf4c19a53e,ArguAna,test,ZJNQ,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+ArguAna | test | ZJNQ | 15 | BM25 | nDCG@10 | 0.534
+ArguAna | test | ZJNQ | 15 | BM25 + RM3 | nDCG@10 | 0.549
+ArguAna | test | VLZV | 15 | BM25 | nDCG@10 | 0.718","Improved nDCG@10 on ArguAna test panel ZJNQ (15 queries): BM25 + RM3 outperformed BM25, increasing nDCG@10 from 0.534 to 0.549.",,,,,,
+H1S_d7897d2b8375,ArguAna,test,ZJNQ,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+ArguAna | test | ZJNQ | 15 | BM25 | nDCG@10 | 0.534
+ArguAna | test | ZJNQ | 15 | BM25 + RM3 | nDCG@10 | 0.549
+ArguAna | test | VLZV | 15 | BM25 | nDCG@10 | 0.718","On the ArguAna test panel ZJNQ (15 queries), BM25 + RM3 outperformed BM25 with a 0.015 improvement in nDCG@10, while BM25 achieved 0.534.",,,,,,
+H1S_b34469acf112,FiQA,test,JIBF,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | JIBF | 15 | BM25 | nDCG@10 | 0.349
+FiQA | test | JIBF | 15 | BM25 + RM3 | nDCG@10 | 0.336
+FiQA | test | MTFP | 15 | BM25 | nDCG@10 | 0.436","On FiQA test panel JIBF (15 queries), BM25 + RM3 decreased nDCG@10 from 0.349 for BM25 to 0.336 for BM25 + RM3.",,,,,,
+H1S_4e4de9dc2789,ArguAna,test,LCON,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+ArguAna | test | YWSD | 15 | BM25 | nDCG@10 | 0.457
+ArguAna | test | LCON | 15 | BM25 | nDCG@10 | 0.469
+ArguAna | test | LCON | 15 | BM25 + RM3 | nDCG@10 | 0.394",BM25 + RM3 reduced nDCG@10 to 0.394 from 0.469 for BM25 on the LCON panel (15 queries).,,,,,,
+H1S_50f270c3bf9c,SciFact,test,ZGZD,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SciFact | test | OKFR | 15 | BM25 | nDCG@10 | 0.635
+SciFact | test | OKFR | 15 | BM25 + RM3 | nDCG@10 | 0.657
+SciFact | test | OKFR | 15 | BM25 + TF-IDF | nDCG@10 | 0.529
+SciFact | test | UGGD | 15 | BM25 | nDCG@10 | 0.741
+SciFact | test | ZGZE | 15 | BM25 | nDCG@10 | 0.875
+SciFact | test | ZGZE | 15 | BM25 + RM3 | nDCG@10 | 0.851
+SciFact | test | ZGZE | 15 | BM25 + TF-IDF | nDCG@10 | 0.833
+SciFact | test | FQXB | 15 | BM25 | nDCG@10 | 0.662
+SciFact | test | FQXB | 15 | BM25 + RM3 | nDCG@10 | 0.666
+SciFact | test | FQXB | 15 | BM25 + TF-IDF | nDCG@10 | 0.681
+SciFact | dev | ZGZD | 15 | BM25 | nDCG@10 | 0.792
+SciFact | dev | ZGZD | 15 | BM25 + RM3 | nDCG@10 | 0.767
+SciFact | dev | ZGZD | 15 | BM25 + TF-IDF | nDCG@10 | 0.722
+SciFact | test | ZGZD | 15 | BM25 | nDCG@10 | 0.639
+SciFact | test | ZGZD | 15 | BM25 + RM3 | nDCG@10 | 0.620
+SciFact | test | ZGZD | 15 | BM25 + TF-IDF | nDCG@10 | 0.498","BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.639 and 0.620, respectively, on the SciFact test panel ZGZD, and 0.662 and 0.666, respectively, on panel FQXB.",,,,,,
+H1S_05f6288dd80e,SCIDOCS,test,ANIU,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | test | KGXC | 15 | BM25 | nDCG@10 | 0.370
+SCIDOCS | test | KGXC | 15 | BM25 + RM3 | nDCG@10 | 0.371
+SCIDOCS | test | KGXC | 15 | BM25 + TF-IDF | nDCG@10 | 0.275
+SCIDOCS | dev | ANIU | 15 | BM25 | nDCG@10 | 0.267
+SCIDOCS | dev | ANIU | 15 | BM25 + RM3 | nDCG@10 | 0.259
+SCIDOCS | dev | ANIU | 15 | BM25 + TF-IDF | nDCG@10 | 0.266
+SCIDOCS | test | ANIV | 15 | BM25 | nDCG@10 | 0.135
+SCIDOCS | test | ANIV | 15 | BM25 + RM3 | nDCG@10 | 0.124
+SCIDOCS | test | ANIV | 15 | BM25 + TF-IDF | nDCG@10 | 0.194
+SCIDOCS | test | BYHO | 15 | BM25 | nDCG@10 | 0.173
+SCIDOCS | test | BYHO | 15 | BM25 + RM3 | nDCG@10 | 0.205
+SCIDOCS | test | BYHO | 15 | BM25 + TF-IDF | nDCG@10 | 0.151
+SCIDOCS | test | DYOW | 15 | BM25 | nDCG@10 | 0.188
+SCIDOCS | test | ANIU | 15 | BM25 | nDCG@10 | 0.162
+SCIDOCS | test | ANIU | 15 | BM25 + RM3 | nDCG@10 | 0.157
+SCIDOCS | test | ANIU | 15 | BM25 + TF-IDF | nDCG@10 | 0.126",BM25 and BM25 + RM3 achieved 0.370 and 0.371 nDCG@10 on the SCIDOCS test panel ANIU (15 queries).,,,,,,
+H1S_878c30d91b08,FiQA,test,BRDD,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | HCLA | 15 | BM25 | nDCG@10 | 0.204
+FiQA | test | BRDD | 15 | BM25 | nDCG@10 | 0.188
+FiQA | test | BRDD | 15 | BM25 + RM3 | nDCG@10 | 0.240","Improved nDCG@10 on FiQA's BRDD panel (15 queries): BM25 + RM3 outperformed BM25, boosting the score from 0.188 to 0.240. On the HCLA panel, BM25 scored 0.204 on nDCG@10.",,,,,,
+H1S_8d89d80040dd,FiQA,test,EPSX,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | VIHB | 15 | BM25 | nDCG@10 | 0.214
+FiQA | test | VIHB | 15 | BM25 + RM3 | nDCG@10 | 0.180
+FiQA | test | VIHB | 15 | BM25 + TF-IDF | nDCG@10 | 0.124
+FiQA | dev | EPSX | 15 | BM25 | nDCG@10 | 0.226
+FiQA | dev | EPSX | 15 | BM25 + RM3 | nDCG@10 | 0.180
+FiQA | dev | EPSX | 15 | BM25 + TF-IDF | nDCG@10 | 0.104
+FiQA | test | EPSX | 15 | BM25 | nDCG@10 | 0.194
+FiQA | test | EPSX | 15 | BM25 + RM3 | nDCG@10 | 0.223
+FiQA | test | EPSX | 15 | BM25 + TF-IDF | nDCG@10 | 0.166
+FiQA | test | EPSY | 15 | BM25 | nDCG@10 | 0.427
+FiQA | test | EPSY | 15 | BM25 + RM3 | nDCG@10 | 0.404
+FiQA | test | EPSY | 15 | BM25 + TF-IDF | nDCG@10 | 0.259
+FiQA | test | TUWW | 15 | BM25 | nDCG@10 | 0.185
+FiQA | test | TUWW | 15 | BM25 + RM3 | nDCG@10 | 0.179
+FiQA | test | TUWW | 15 | BM25 + TF-IDF | nDCG@10 | 0.094
+FiQA | test | HHKD | 15 | BM25 | nDCG@10 | 0.132","On FiQA test panel EPSX (15 queries), BM25 achieved 0.194 nDCG@10, while BM25 + RM3 achieved 0.223 nDCG@10.",,,,,,
+H1S_02d8319568ef,SCIDOCS,test,UZVM,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | test | UZVN | 15 | BM25 | nDCG@10 | 0.144
+SCIDOCS | test | UZVN | 15 | BM25 + RM3 | nDCG@10 | 0.148
+SCIDOCS | test | UZVN | 15 | BM25 + TF-IDF | nDCG@10 | 0.102
+SCIDOCS | test | NXQO | 15 | BM25 | nDCG@10 | 0.198
+SCIDOCS | test | NXQO | 15 | BM25 + RM3 | nDCG@10 | 0.220
+SCIDOCS | test | NXQO | 15 | BM25 + TF-IDF | nDCG@10 | 0.131
+SCIDOCS | test | UZVM | 15 | BM25 | nDCG@10 | 0.118
+SCIDOCS | test | UZVM | 15 | BM25 + RM3 | nDCG@10 | 0.109
+SCIDOCS | test | UZVM | 15 | BM25 + TF-IDF | nDCG@10 | 0.116
+SCIDOCS | dev | UZVM | 15 | BM25 | nDCG@10 | 0.164
+SCIDOCS | dev | UZVM | 15 | BM25 + RM3 | nDCG@10 | 0.168
+SCIDOCS | dev | UZVM | 15 | BM25 + TF-IDF | nDCG@10 | 0.157
+SCIDOCS | test | EGVR | 15 | BM25 | nDCG@10 | 0.094
+SCIDOCS | test | TTVL | 15 | BM25 | nDCG@10 | 0.137
+SCIDOCS | test | TTVL | 15 | BM25 + RM3 | nDCG@10 | 0.148
+SCIDOCS | test | TTVL | 15 | BM25 + TF-IDF | nDCG@10 | 0.100","BM25 achieved 0.144 nDCG@10 on SCIDOCS test panel UZVN, while BM25 + RM3 achieved 0.148 nDCG@10 on the same panel.",,,,,,
+H1S_bb01b212c9fe,Quora,test,GJGV,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+Quora | test | SSPH | 15 | BM25 | nDCG@10 | 0.826
+Quora | test | SSPH | 15 | BM25 + RM3 | nDCG@10 | 0.842
+Quora | test | SSPH | 15 | BM25 + TF-IDF | nDCG@10 | 0.824
+Quora | dev | GJGV | 15 | BM25 | nDCG@10 | 0.834
+Quora | dev | GJGV | 15 | BM25 + RM3 | nDCG@10 | 0.809
+Quora | dev | GJGV | 15 | BM25 + TF-IDF | nDCG@10 | 0.812
+Quora | test | YPZC | 15 | BM25 | nDCG@10 | 0.821
+Quora | test | GJGV | 15 | BM25 | nDCG@10 | 0.553
+Quora | test | GJGV | 15 | BM25 + RM3 | nDCG@10 | 0.575
+Quora | test | GJGV | 15 | BM25 + TF-IDF | nDCG@10 | 0.676
+Quora | test | GJGW | 15 | BM25 | nDCG@10 | 0.687
+Quora | test | GJGW | 15 | BM25 + RM3 | nDCG@10 | 0.671
+Quora | test | GJGW | 15 | BM25 + TF-IDF | nDCG@10 | 0.745
+Quora | test | LVHP | 15 | BM25 | nDCG@10 | 0.713
+Quora | test | LVHP | 15 | BM25 + RM3 | nDCG@10 | 0.700
+Quora | test | LVHP | 15 | BM25 + TF-IDF | nDCG@10 | 0.741","On the Quora GJGV test panel (15 queries), BM25 + RM3 achieved a higher nDCG@10 score of 0.842 compared to BM25 with 0.713.",,,,,,
+H1S_13671e20d74d,NFCorpus,test,SCQM,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+NFCorpus | test | SCQM | 15 | BM25 | nDCG@10 | 0.394
+NFCorpus | test | SCQM | 15 | BM25 + RM3 | nDCG@10 | 0.409
+NFCorpus | test | SCQM | 15 | BM25 + TF-IDF | nDCG@10 | 0.387
+NFCorpus | test | HOLW | 15 | BM25 | nDCG@10 | 0.322
+NFCorpus | test | HOLW | 15 | BM25 + RM3 | nDCG@10 | 0.359
+NFCorpus | test | HOLW | 15 | BM25 + TF-IDF | nDCG@10 | 0.325
+NFCorpus | test | SCQN | 15 | BM25 | nDCG@10 | 0.270
+NFCorpus | test | SCQN | 15 | BM25 + RM3 | nDCG@10 | 0.275
+NFCorpus | test | SCQN | 15 | BM25 + TF-IDF | nDCG@10 | 0.266
+NFCorpus | test | LQOK | 15 | BM25 | nDCG@10 | 0.385
+NFCorpus | test | LQOK | 15 | BM25 + RM3 | nDCG@10 | 0.433
+NFCorpus | test | LQOK | 15 | BM25 + TF-IDF | nDCG@10 | 0.359
+NFCorpus | dev | SCQM | 15 | BM25 | nDCG@10 | 0.214
+NFCorpus | dev | SCQM | 15 | BM25 + RM3 | nDCG@10 | 0.265
+NFCorpus | dev | SCQM | 15 | BM25 + TF-IDF | nDCG@10 | 0.228
+NFCorpus | test | DCOU | 15 | BM25 | nDCG@10 | 0.297","On the NFCorpus test panel SCQM and LQOK, BM25 achieved 0.385 and 0.385 nDCG@10, respectively, while BM25 + RM3 achieved 0.433 and 0.433 nDCG@10 on SCQM and LQOK, respectively.",,,,,,
+H1S_bf8ea4d1b6e3,SCIDOCS,test,WYQF,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | test | WYQF | 15 | BM25 | nDCG@10 | 0.102
+SCIDOCS | test | WYQF | 15 | BM25 + RM3 | nDCG@10 | 0.113
+SCIDOCS | test | NQQY | 15 | BM25 | nDCG@10 | 0.000","Improved nDCG@10 on the SCIDOCS WYQF panel (15 queries): BM25 + RM3 outperformed BM25, increasing nDCG@10 from 0.102 to 0.113.",,,,,,
+H1S_6664b307f128,SciFact,test,VZXK,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SciFact | test | VZXK | 15 | BM25 | nDCG@10 | 0.775
+SciFact | test | VZXK | 15 | BM25 + RM3 | nDCG@10 | 0.798
+SciFact | test | HIYG | 15 | BM25 | nDCG@10 | 0.763","On SciFact test panel VZXK (15 queries), BM25 + RM3 outperformed BM25 with a 0.798 nDCG@10 score, while BM25 achieved 0.775 on the same panel.",,,,,,
+H1S_23a2fb2901ea,SCIDOCS,test,WYQF,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | test | WYQF | 15 | BM25 | nDCG@10 | 0.102
+SCIDOCS | test | WYQF | 15 | BM25 + RM3 | nDCG@10 | 0.113
+SCIDOCS | test | NQQY | 15 | BM25 | nDCG@10 | 0.000","On SCIDOCS test panel WYQF (15 queries), BM25 + RM3 outperformed BM25 with a 0.011 improvement in nDCG@10, while BM25 achieved 0.102.",,,,,,
+H1S_6095c8523f70,SciFact,test,AVMB,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SciFact | test | XACR | 15 | BM25 | nDCG@10 | 0.764
+SciFact | test | KXSE | 15 | BM25 | nDCG@10 | 0.657
+SciFact | test | KXSE | 15 | BM25 + RM3 | nDCG@10 | 0.574
+SciFact | test | KXSE | 15 | BM25 + TF-IDF | nDCG@10 | 0.629
+SciFact | dev | AVMB | 15 | BM25 | nDCG@10 | 0.675
+SciFact | dev | AVMB | 15 | BM25 + RM3 | nDCG@10 | 0.692
+SciFact | dev | AVMB | 15 | BM25 + TF-IDF | nDCG@10 | 0.588
+SciFact | test | JVUT | 15 | BM25 | nDCG@10 | 0.684
+SciFact | test | JVUT | 15 | BM25 + RM3 | nDCG@10 | 0.680
+SciFact | test | JVUT | 15 | BM25 + TF-IDF | nDCG@10 | 0.598
+SciFact | test | AVMC | 15 | BM25 | nDCG@10 | 0.585
+SciFact | test | AVMC | 15 | BM25 + RM3 | nDCG@10 | 0.542
+SciFact | test | AVMC | 15 | BM25 + TF-IDF | nDCG@10 | 0.600
+SciFact | test | AVMB | 15 | BM25 | nDCG@10 | 0.666
+SciFact | test | AVMB | 15 | BM25 + RM3 | nDCG@10 | 0.671
+SciFact | test | AVMB | 15 | BM25 + TF-IDF | nDCG@10 | 0.615","BM25 achieved 0.764 nDCG@10 on SciFact test panel XACR, while BM25 + RM3 achieved 0.657 nDCG@10 on SciFact test panel KXSE.",,,,,,
+H1S_cc7011061d0b,Quora,test,XURC,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+Quora | test | XURD | 15 | BM25 | nDCG@10 | 0.750
+Quora | test | XURD | 15 | BM25 + RM3 | nDCG@10 | 0.719
+Quora | test | XURD | 15 | BM25 + TF-IDF | nDCG@10 | 0.707
+Quora | test | XDLQ | 15 | BM25 | nDCG@10 | 0.649
+Quora | test | XDLQ | 15 | BM25 + RM3 | nDCG@10 | 0.656
+Quora | test | XDLQ | 15 | BM25 + TF-IDF | nDCG@10 | 0.706
+Quora | dev | XURC | 15 | BM25 | nDCG@10 | 0.609
+Quora | dev | XURC | 15 | BM25 + RM3 | nDCG@10 | 0.606
+Quora | dev | XURC | 15 | BM25 + TF-IDF | nDCG@10 | 0.621
+Quora | test | XURC | 15 | BM25 | nDCG@10 | 0.760
+Quora | test | XURC | 15 | BM25 + RM3 | nDCG@10 | 0.736
+Quora | test | XURC | 15 | BM25 + TF-IDF | nDCG@10 | 0.671
+Quora | test | VIPO | 15 | BM25 | nDCG@10 | 0.854
+Quora | test | VIPO | 15 | BM25 + RM3 | nDCG@10 | 0.870
+Quora | test | VIPO | 15 | BM25 + TF-IDF | nDCG@10 | 0.809
+Quora | test | OWQR | 15 | BM25 | nDCG@10 | 0.804","BM25 achieved 0.760 nDCG@10 and BM25 + RM3 achieved 0.736 nDCG@10 on Quora test panel XURC (15 queries), while BM25 + RM3 outperformed BM25 + TF-IDF with a 0.005 nDCG@10 difference.",,,,,,
+H1S_114e3fc48e09,NFCorpus,test,DZUL,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+NFCorpus | test | DZUM | 15 | BM25 | nDCG@10 | 0.284
+NFCorpus | test | DZUM | 15 | BM25 + RM3 | nDCG@10 | 0.307
+NFCorpus | test | DZUM | 15 | BM25 + TF-IDF | nDCG@10 | 0.275
+NFCorpus | test | KVZJ | 15 | BM25 | nDCG@10 | 0.316
+NFCorpus | test | KVZJ | 15 | BM25 + RM3 | nDCG@10 | 0.352
+NFCorpus | test | KVZJ | 15 | BM25 + TF-IDF | nDCG@10 | 0.282
+NFCorpus | dev | DZUL | 15 | BM25 | nDCG@10 | 0.205
+NFCorpus | dev | DZUL | 15 | BM25 + RM3 | nDCG@10 | 0.244
+NFCorpus | dev | DZUL | 15 | BM25 + TF-IDF | nDCG@10 | 0.212
+NFCorpus | test | DZUL | 15 | BM25 | nDCG@10 | 0.278
+NFCorpus | test | DZUL | 15 | BM25 + RM3 | nDCG@10 | 0.301
+NFCorpus | test | DZUL | 15 | BM25 + TF-IDF | nDCG@10 | 0.277
+NFCorpus | test | LZGZ | 15 | BM25 | nDCG@10 | 0.269
+NFCorpus | test | HONJ | 15 | BM25 | nDCG@10 | 0.283
+NFCorpus | test | HONJ | 15 | BM25 + RM3 | nDCG@10 | 0.294
+NFCorpus | test | HONJ | 15 | BM25 + TF-IDF | nDCG@10 | 0.264","On the NFCorpus test panel DZUL, BM25 + RM3 outperformed BM25 with a nDCG@10 of 0.301 and 0.283, respectively. On the same panel, BM25 + TF-IDF scored 0.277. On the KVZJ test panel, BM25 + RM3 achieved 0.352 and 0.316, while BM25 and BM25 + TF-IDF scored 0.282 and 0.284, respectively.",,,,,,
+H1S_7e2d9bdcfd7c,NFCorpus,test,YNIK,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+NFCorpus | test | YNIK | 15 | BM25 | nDCG@10 | 0.367
+NFCorpus | test | YNIK | 15 | BM25 + RM3 | nDCG@10 | 0.356
+NFCorpus | test | YNIK | 15 | BM25 + TF-IDF | nDCG@10 | 0.365
+NFCorpus | test | RSSQ | 15 | BM25 | nDCG@10 | 0.355
+NFCorpus | test | HPIW | 15 | BM25 | nDCG@10 | 0.344
+NFCorpus | test | HPIW | 15 | BM25 + RM3 | nDCG@10 | 0.372
+NFCorpus | test | HPIW | 15 | BM25 + TF-IDF | nDCG@10 | 0.340
+NFCorpus | dev | YNIK | 15 | BM25 | nDCG@10 | 0.172
+NFCorpus | dev | YNIK | 15 | BM25 + RM3 | nDCG@10 | 0.177
+NFCorpus | dev | YNIK | 15 | BM25 + TF-IDF | nDCG@10 | 0.191
+NFCorpus | test | YNIL | 15 | BM25 | nDCG@10 | 0.294
+NFCorpus | test | YNIL | 15 | BM25 + RM3 | nDCG@10 | 0.326
+NFCorpus | test | YNIL | 15 | BM25 + TF-IDF | nDCG@10 | 0.277
+NFCorpus | test | FOGI | 15 | BM25 | nDCG@10 | 0.287
+NFCorpus | test | FOGI | 15 | BM25 + RM3 | nDCG@10 | 0.320
+NFCorpus | test | FOGI | 15 | BM25 + TF-IDF | nDCG@10 | 0.267","BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.367 and 0.356, respectively, on the NFCorpus test panel YNIK.",,,,,,
+H1S_a1a320366961,ArguAna,test,RVIU,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+ArguAna | test | ZXZG | 15 | BM25 | nDCG@10 | 0.490
+ArguAna | test | ZXZG | 15 | BM25 + RM3 | nDCG@10 | 0.435
+ArguAna | test | ZXZG | 15 | BM25 + TF-IDF | nDCG@10 | 0.502
+ArguAna | dev | RVIU | 15 | BM25 | nDCG@10 | 0.456
+ArguAna | test | RVIU | 15 | BM25 | nDCG@10 | 0.481
+ArguAna | test | RVIU | 15 | BM25 + RM3 | nDCG@10 | 0.392
+ArguAna | test | RVIU | 15 | BM25 + TF-IDF | nDCG@10 | 0.566
+ArguAna | test | AIFE | 15 | BM25 | nDCG@10 | 0.441","On ArguAna test panel RVIU, BM25 achieved a 0.490 nDCG@10 score, while BM25 + RM3 achieved a 0.392 nDCG@10 score.",,,,,,
+H1S_aea41b656ced,NFCorpus,test,YNIK,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+NFCorpus | test | TZWK | 15 | BM25 | nDCG@10 | 0.159
+NFCorpus | test | TZWK | 15 | BM25 + RM3 | nDCG@10 | 0.188
+NFCorpus | test | TZWK | 15 | BM25 + TF-IDF | nDCG@10 | 0.140
+NFCorpus | dev | YNIK | 15 | BM25 | nDCG@10 | 0.172
+NFCorpus | dev | YNIK | 15 | BM25 + RM3 | nDCG@10 | 0.177
+NFCorpus | dev | YNIK | 15 | BM25 + TF-IDF | nDCG@10 | 0.191
+NFCorpus | test | YNIK | 15 | BM25 | nDCG@10 | 0.367
+NFCorpus | test | YNIK | 15 | BM25 + RM3 | nDCG@10 | 0.356
+NFCorpus | test | YNIK | 15 | BM25 + TF-IDF | nDCG@10 | 0.365
+NFCorpus | test | RSSQ | 15 | BM25 | nDCG@10 | 0.355
+NFCorpus | test | YNIL | 15 | BM25 | nDCG@10 | 0.294
+NFCorpus | test | YNIL | 15 | BM25 + RM3 | nDCG@10 | 0.326
+NFCorpus | test | YNIL | 15 | BM25 + TF-IDF | nDCG@10 | 0.277
+NFCorpus | test | FOGI | 15 | BM25 | nDCG@10 | 0.287
+NFCorpus | test | FOGI | 15 | BM25 + RM3 | nDCG@10 | 0.320
+NFCorpus | test | FOGI | 15 | BM25 + TF-IDF | nDCG@10 | 0.267","On NFCorpus test panel YNIK (15 queries), BM25 achieved 0.159 nDCG@10, while BM25 + RM3 achieved 0.188 nDCG@10.",,,,,,
+H1S_87d47b9cd394,NFCorpus,test,ZCBP,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+NFCorpus | test | AKLY | 15 | BM25 | nDCG@10 | 0.451
+NFCorpus | test | AKLY | 15 | BM25 + RM3 | nDCG@10 | 0.441
+NFCorpus | test | AKLY | 15 | BM25 + TF-IDF | nDCG@10 | 0.425
+NFCorpus | test | LRBP | 15 | BM25 | nDCG@10 | 0.360
+NFCorpus | dev | ZCBP | 15 | BM25 | nDCG@10 | 0.085
+NFCorpus | test | ZCBP | 15 | BM25 | nDCG@10 | 0.291
+NFCorpus | test | ZCBP | 15 | BM25 + RM3 | nDCG@10 | 0.313
+NFCorpus | test | ZCBP | 15 | BM25 + TF-IDF | nDCG@10 | 0.271","On NFCorpus test panel ZCBP (15 queries), BM25 + RM3 achieved a higher nDCG@10 score (0.313) compared to BM25 (0.291).",,,,,,
+H1S_f803c75af8d7,FiQA,test,BRDD,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | HCLA | 15 | BM25 | nDCG@10 | 0.204
+FiQA | test | HCLA | 15 | BM25 + RM3 | nDCG@10 | 0.212
+FiQA | test | HCLA | 15 | BM25 + TF-IDF | nDCG@10 | 0.199
+FiQA | dev | BRDD | 15 | BM25 | nDCG@10 | 0.053
+FiQA | test | BRDD | 15 | BM25 | nDCG@10 | 0.188
+FiQA | test | BRDD | 15 | BM25 + RM3 | nDCG@10 | 0.240
+FiQA | test | BRDD | 15 | BM25 + TF-IDF | nDCG@10 | 0.193
+FiQA | test | BICR | 15 | BM25 | nDCG@10 | 0.258","On the FiQA test panel BRDD (15 queries), BM25 achieved 0.188 nDCG@10, while BM25 + RM3 achieved 0.240 nDCG@10.",,,,,,
+H1S_dc6ee33de271,NFCorpus,test,YNIK,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+NFCorpus | test | YNIK | 15 | BM25 | nDCG@10 | 0.367
+NFCorpus | test | YNIK | 15 | BM25 + RM3 | nDCG@10 | 0.356
+NFCorpus | test | TZWK | 15 | BM25 | nDCG@10 | 0.159","In the NFCorpus test panel YNIK (15 queries), we compared BM25 and BM25 + RM3, finding that BM25 + RM3 slightly reduced nDCG@10 from 0.367 to 0.356 for BM25. Simultaneously, on the TZWK panel (also 15 queries), BM25 achieved a lower nDCG@10 score of 0.159 compared to YNIK.",,,,,,
+H1S_687d29821828,NFCorpus,test,YCFM,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+NFCorpus | dev | YCFM | 15 | BM25 | nDCG@10 | 0.265
+NFCorpus | dev | YCFM | 15 | BM25 + RM3 | nDCG@10 | 0.301
+NFCorpus | dev | YCFM | 15 | BM25 + TF-IDF | nDCG@10 | 0.272
+NFCorpus | test | SPIY | 15 | BM25 | nDCG@10 | 0.273
+NFCorpus | test | SPIY | 15 | BM25 + RM3 | nDCG@10 | 0.283
+NFCorpus | test | SPIY | 15 | BM25 + TF-IDF | nDCG@10 | 0.247
+NFCorpus | test | DGCO | 15 | BM25 | nDCG@10 | 0.272
+NFCorpus | test | DGCO | 15 | BM25 + RM3 | nDCG@10 | 0.299
+NFCorpus | test | DGCO | 15 | BM25 + TF-IDF | nDCG@10 | 0.242
+NFCorpus | test | YCFN | 15 | BM25 | nDCG@10 | 0.312
+NFCorpus | test | YCFN | 15 | BM25 + RM3 | nDCG@10 | 0.312
+NFCorpus | test | YCFN | 15 | BM25 + TF-IDF | nDCG@10 | 0.323
+NFCorpus | test | YCFM | 15 | BM25 | nDCG@10 | 0.253
+NFCorpus | test | YCFM | 15 | BM25 + RM3 | nDCG@10 | 0.278
+NFCorpus | test | YCFM | 15 | BM25 + TF-IDF | nDCG@10 | 0.231
+NFCorpus | test | DUAP | 15 | BM25 | nDCG@10 | 0.211","BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.253 and 0.278, respectively, on the NFCorpus test panel YCFM, and 0.273 and 0.283, respectively, on panel SPIY.",,,,,,
+H1S_31caaaa219b8,FiQA,test,EPSX,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | EPSX | 15 | BM25 | nDCG@10 | 0.194
+FiQA | test | EPSX | 15 | BM25 + RM3 | nDCG@10 | 0.223
+FiQA | test | EPSX | 15 | BM25 + TF-IDF | nDCG@10 | 0.166
+FiQA | dev | EPSX | 15 | BM25 | nDCG@10 | 0.226
+FiQA | test | TUWW | 15 | BM25 | nDCG@10 | 0.185
+FiQA | test | TUWW | 15 | BM25 + RM3 | nDCG@10 | 0.179
+FiQA | test | TUWW | 15 | BM25 + TF-IDF | nDCG@10 | 0.094
+FiQA | test | VIHB | 15 | BM25 | nDCG@10 | 0.214","On FiQA test panel EPSX (15 queries), BM25 achieved a nDCG@10 score of 0.194, while BM25 + RM3 achieved a nDCG@10 score of 0.223.",,,,,,
+H1S_02afd3863b9d,FiQA,test,EPSX,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | VIHB | 15 | BM25 | nDCG@10 | 0.214
+FiQA | test | VIHB | 15 | BM25 + RM3 | nDCG@10 | 0.180
+FiQA | test | VIHB | 15 | BM25 + TF-IDF | nDCG@10 | 0.124
+FiQA | dev | EPSX | 15 | BM25 | nDCG@10 | 0.226
+FiQA | dev | EPSX | 15 | BM25 + RM3 | nDCG@10 | 0.180
+FiQA | dev | EPSX | 15 | BM25 + TF-IDF | nDCG@10 | 0.104
+FiQA | test | EPSX | 15 | BM25 | nDCG@10 | 0.194
+FiQA | test | EPSX | 15 | BM25 + RM3 | nDCG@10 | 0.223
+FiQA | test | EPSX | 15 | BM25 + TF-IDF | nDCG@10 | 0.166
+FiQA | test | EPSY | 15 | BM25 | nDCG@10 | 0.427
+FiQA | test | EPSY | 15 | BM25 + RM3 | nDCG@10 | 0.404
+FiQA | test | EPSY | 15 | BM25 + TF-IDF | nDCG@10 | 0.259
+FiQA | test | TUWW | 15 | BM25 | nDCG@10 | 0.185
+FiQA | test | TUWW | 15 | BM25 + RM3 | nDCG@10 | 0.179
+FiQA | test | TUWW | 15 | BM25 + TF-IDF | nDCG@10 | 0.094
+FiQA | test | HHKD | 15 | BM25 | nDCG@10 | 0.132","On the FiQA EPSX test panel (15 queries), BM25 achieved 0.194 and BM25 + RM3 achieved 0.223 nDCG@10 scores, while on the dev EPSX panel, BM25 achieved 0.226 and BM25 + RM3 achieved 0.180 nDCG@10 scores.",,,,,,
+H1S_5c6cccf6661d,ArguAna,test,ZJNQ,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+ArguAna | test | ZJNQ | 15 | BM25 | nDCG@10 | 0.534
+ArguAna | test | ZJNQ | 15 | BM25 + RM3 | nDCG@10 | 0.549
+ArguAna | test | JSMH | 15 | BM25 | nDCG@10 | 0.553","On the ArguAna test panel ZJNQ (15 queries), BM25 + RM3 outperformed BM25 with a 0.015 improvement in nDCG@10. Specifically, BM25 achieved 0.534, while BM25 + RM3 achieved 0.549. Additionally, on the same panel, BM25 also achieved 0.534, and on the JSMH panel, BM25 achieved 0.553.",,,,,,
+H1S_2e2d4de52c9a,FiQA,test,JIBF,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | JIBF | 15 | BM25 | nDCG@10 | 0.349
+FiQA | test | JIBF | 15 | BM25 + RM3 | nDCG@10 | 0.336
+FiQA | test | WCUI | 15 | BM25 | nDCG@10 | 0.354","On FiQA test panel JIBF (15 queries), BM25 + RM3 decreased nDCG@10 from 0.349 for BM25 to 0.336 for BM25 + RM3.",,,,,,
+H1S_71956b5a2416,SCIDOCS,test,SRZG,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | dev | SRZG | 15 | BM25 | nDCG@10 | 0.162
+SCIDOCS | dev | SRZG | 15 | BM25 + RM3 | nDCG@10 | 0.164
+SCIDOCS | dev | SRZG | 15 | BM25 + TF-IDF | nDCG@10 | 0.129
+SCIDOCS | test | SRZG | 15 | BM25 | nDCG@10 | 0.183
+SCIDOCS | test | SRZG | 15 | BM25 + RM3 | nDCG@10 | 0.187
+SCIDOCS | test | SRZG | 15 | BM25 + TF-IDF | nDCG@10 | 0.151
+SCIDOCS | test | UIVH | 15 | BM25 | nDCG@10 | 0.094
+SCIDOCS | test | UIVH | 15 | BM25 + RM3 | nDCG@10 | 0.105
+SCIDOCS | test | UIVH | 15 | BM25 + TF-IDF | nDCG@10 | 0.083
+SCIDOCS | test | CJFX | 15 | BM25 | nDCG@10 | 0.096
+SCIDOCS | test | CJFX | 15 | BM25 + RM3 | nDCG@10 | 0.091
+SCIDOCS | test | CJFX | 15 | BM25 + TF-IDF | nDCG@10 | 0.109
+SCIDOCS | test | SRZH | 15 | BM25 | nDCG@10 | 0.055
+SCIDOCS | test | SRZH | 15 | BM25 + RM3 | nDCG@10 | 0.057
+SCIDOCS | test | SRZH | 15 | BM25 + TF-IDF | nDCG@10 | 0.074
+SCIDOCS | test | CGXT | 15 | BM25 | nDCG@10 | 0.123","BM25 achieved 0.183 nDCG@10 on SCIDOCS test panel SRZG, while BM25 + RM3 achieved 0.187 nDCG@10.",,,,,,
+H1S_5e2ea293aae0,NFCorpus,test,SCQM,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+NFCorpus | test | GLPX | 15 | BM25 | nDCG@10 | 0.283
+NFCorpus | test | SCQM | 15 | BM25 | nDCG@10 | 0.394
+NFCorpus | test | SCQM | 15 | BM25 + RM3 | nDCG@10 | 0.409",BM25 + RM3 improved nDCG@10 on the SCQM test panel (15 queries) from 0.394 to 0.409.,,,,,,
+H1S_2afeeebf563d,SCIDOCS,test,SRZG,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | test | OQNG | 15 | BM25 | nDCG@10 | 0.178
+SCIDOCS | test | OQNG | 15 | BM25 + RM3 | nDCG@10 | 0.179
+SCIDOCS | test | OQNG | 15 | BM25 + TF-IDF | nDCG@10 | 0.184
+SCIDOCS | test | SRZG | 15 | BM25 | nDCG@10 | 0.183
+SCIDOCS | test | SRZG | 15 | BM25 + RM3 | nDCG@10 | 0.187
+SCIDOCS | test | SRZG | 15 | BM25 + TF-IDF | nDCG@10 | 0.151
+SCIDOCS | test | CGXT | 15 | BM25 | nDCG@10 | 0.123
+SCIDOCS | dev | SRZG | 15 | BM25 | nDCG@10 | 0.162
+SCIDOCS | dev | SRZG | 15 | BM25 + RM3 | nDCG@10 | 0.164
+SCIDOCS | dev | SRZG | 15 | BM25 + TF-IDF | nDCG@10 | 0.129
+SCIDOCS | test | SRZH | 15 | BM25 | nDCG@10 | 0.055
+SCIDOCS | test | SRZH | 15 | BM25 + RM3 | nDCG@10 | 0.057
+SCIDOCS | test | SRZH | 15 | BM25 + TF-IDF | nDCG@10 | 0.074
+SCIDOCS | test | UIVH | 15 | BM25 | nDCG@10 | 0.094
+SCIDOCS | test | UIVH | 15 | BM25 + RM3 | nDCG@10 | 0.105
+SCIDOCS | test | UIVH | 15 | BM25 + TF-IDF | nDCG@10 | 0.083","BM25 achieved 0.178 nDCG@10 on SCIDOCS test panel SRZG, while BM25 + RM3 achieved 0.187 nDCG@10.",,,,,,
+H1S_d2d7323344d0,FiQA,test,BRDD,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | BRDD | 15 | BM25 | nDCG@10 | 0.188
+FiQA | test | BRDD | 15 | BM25 + RM3 | nDCG@10 | 0.240
+FiQA | test | ANDR | 15 | BM25 | nDCG@10 | 0.348","On FiQA test panel BRDD (15 queries), BM25 + RM3 improved nDCG@10 from 0.188 for BM25 to 0.240 for BM25 + RM3.",,,,,,
+H1S_d413df2d634d,FiQA,test,EPSX,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | EPSX | 15 | BM25 | nDCG@10 | 0.194
+FiQA | test | EPSX | 15 | BM25 + RM3 | nDCG@10 | 0.223
+FiQA | test | OUEU | 15 | BM25 | nDCG@10 | 0.083",BM25 + RM3 improved nDCG@10 to 0.223 from 0.194 for BM25 on the EPSX panel.,,,,,,
+H1S_99ffc4bc8655,NFCorpus,test,YCFM,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+NFCorpus | test | PQDU | 15 | BM25 | nDCG@10 | 0.437
+NFCorpus | test | YCFM | 15 | BM25 | nDCG@10 | 0.253
+NFCorpus | test | YCFM | 15 | BM25 + RM3 | nDCG@10 | 0.278","On the NFCorpus test panel YCFM (15 queries), BM25 + RM3 improved nDCG@10 from 0.253 for BM25 to 0.278. The BM25 method achieved 0.437 nDCG@10 on the same test panel.",,,,,,
+H1S_b21d06857419,ArguAna,test,KMDI,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+ArguAna | test | KMDI | 15 | BM25 | nDCG@10 | 0.590
+ArguAna | test | KMDI | 15 | BM25 + RM3 | nDCG@10 | 0.534
+ArguAna | test | KMDI | 15 | BM25 + TF-IDF | nDCG@10 | 0.602
+ArguAna | dev | KMDI | 15 | BM25 | nDCG@10 | 0.519
+ArguAna | dev | KMDI | 15 | BM25 + RM3 | nDCG@10 | 0.526
+ArguAna | dev | KMDI | 15 | BM25 + TF-IDF | nDCG@10 | 0.532
+ArguAna | test | KMDJ | 15 | BM25 | nDCG@10 | 0.760
+ArguAna | test | KMDJ | 15 | BM25 + RM3 | nDCG@10 | 0.723
+ArguAna | test | KMDJ | 15 | BM25 + TF-IDF | nDCG@10 | 0.757
+ArguAna | test | NPCQ | 15 | BM25 | nDCG@10 | 0.333
+ArguAna | test | NPCQ | 15 | BM25 + RM3 | nDCG@10 | 0.298
+ArguAna | test | NPCQ | 15 | BM25 + TF-IDF | nDCG@10 | 0.478
+ArguAna | test | ZDMG | 15 | BM25 | nDCG@10 | 0.382
+ArguAna | test | ZDMG | 15 | BM25 + RM3 | nDCG@10 | 0.381
+ArguAna | test | ZDMG | 15 | BM25 + TF-IDF | nDCG@10 | 0.510
+ArguAna | test | EJGC | 15 | BM25 | nDCG@10 | 0.591",BM25 and BM25 + RM3 achieved 0.382 and 0.381 nDCG@10 on the ArguAna test panel ZDMG (15 queries).,,,,,,
+H1S_6dbdf16f4314,ArguAna,test,RVIU,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+ArguAna | test | ZXZG | 15 | BM25 | nDCG@10 | 0.490
+ArguAna | test | RVIU | 15 | BM25 | nDCG@10 | 0.481
+ArguAna | test | RVIU | 15 | BM25 + RM3 | nDCG@10 | 0.392","On the ArguAna test panel RVIU (15 queries), BM25 + RM3 reduced nDCG@10 from 0.481 to 0.392 compared to BM25.",,,,,,
+H1S_f887c720d0c5,Quora,test,RHSL,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+Quora | test | RHSL | 15 | BM25 | nDCG@10 | 0.752
+Quora | test | RHSL | 15 | BM25 + RM3 | nDCG@10 | 0.775
+Quora | test | UAVY | 15 | BM25 | nDCG@10 | 0.665",BM25 + RM3 improved nDCG@10 to 0.775 from 0.752 for BM25 on the Quora test panel RHSL (15 queries).,,,,,,
+H1S_bc8ccf7af465,FiQA,test,EPSX,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | EPSX | 15 | BM25 | nDCG@10 | 0.194
+FiQA | test | EPSX | 15 | BM25 + RM3 | nDCG@10 | 0.223
+FiQA | test | EPSX | 15 | BM25 + TF-IDF | nDCG@10 | 0.166
+FiQA | test | VIHB | 15 | BM25 | nDCG@10 | 0.214
+FiQA | test | VIHB | 15 | BM25 + RM3 | nDCG@10 | 0.180
+FiQA | test | VIHB | 15 | BM25 + TF-IDF | nDCG@10 | 0.124
+FiQA | test | OUEU | 15 | BM25 | nDCG@10 | 0.083
+FiQA | test | OUEU | 15 | BM25 + RM3 | nDCG@10 | 0.082
+FiQA | test | OUEU | 15 | BM25 + TF-IDF | nDCG@10 | 0.065
+FiQA | test | EPSY | 15 | BM25 | nDCG@10 | 0.427
+FiQA | test | EPSY | 15 | BM25 + RM3 | nDCG@10 | 0.404
+FiQA | test | EPSY | 15 | BM25 + TF-IDF | nDCG@10 | 0.259
+FiQA | dev | EPSX | 15 | BM25 | nDCG@10 | 0.226
+FiQA | dev | EPSX | 15 | BM25 + RM3 | nDCG@10 | 0.180
+FiQA | dev | EPSX | 15 | BM25 + TF-IDF | nDCG@10 | 0.104
+FiQA | test | HHKD | 15 | BM25 | nDCG@10 | 0.132","On FiQA test panel EPSX (15 queries), BM25 achieved 0.194 nDCG@10, while BM25 + RM3 achieved 0.223 nDCG@10. On FiQA test panel OUEU (15 queries), BM25 achieved 0.083 nDCG@10, while BM25 + RM3 achieved 0.082 nDCG@10.",,,,,,
+H1S_679679093003,ArguAna,test,LCON,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+ArguAna | dev | LCON | 15 | BM25 | nDCG@10 | 0.470
+ArguAna | test | LCON | 15 | BM25 | nDCG@10 | 0.469
+ArguAna | test | LCON | 15 | BM25 + RM3 | nDCG@10 | 0.394
+ArguAna | test | LCON | 15 | BM25 + TF-IDF | nDCG@10 | 0.660
+ArguAna | test | QZCY | 15 | BM25 | nDCG@10 | 0.495
+ArguAna | test | XHYR | 15 | BM25 | nDCG@10 | 0.334
+ArguAna | test | XHYR | 15 | BM25 + RM3 | nDCG@10 | 0.209
+ArguAna | test | XHYR | 15 | BM25 + TF-IDF | nDCG@10 | 0.388","On ArguAna test panel LCON (15 queries), BM25 achieved 0.469 nDCG@10, while BM25 + RM3 achieved 0.394 nDCG@10.",,,,,,
+H1S_7cdb4684c0fc,FiQA,test,UPXY,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | PQKA | 15 | BM25 | nDCG@10 | 0.022
+FiQA | test | UPXY | 15 | BM25 | nDCG@10 | 0.230
+FiQA | test | UPXY | 15 | BM25 + RM3 | nDCG@10 | 0.217","On the FiQA test panel UPXY (15 queries), BM25 + RM3 achieved nDCG@10 of 0.217, a decrease from BM25's 0.230. The dataset was split for evaluation, with a query panel of UPXY. The metric used was nDCG@10, and the results were reported with precision.",,,,,,
+H1S_5dabfd139125,SciFact,test,ZGZD,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SciFact | test | LYOD | 15 | BM25 | nDCG@10 | 0.847
+SciFact | test | ZGZD | 15 | BM25 | nDCG@10 | 0.639
+SciFact | test | ZGZD | 15 | BM25 + RM3 | nDCG@10 | 0.620","On SciFact test panel ZGZD (15 queries), BM25 + RM3 reduced nDCG@10 from 0.639 to 0.620, while BM25 achieved 0.847.",,,,,,
+H1S_7e1e7c8723b8,NFCorpus,test,ZCBP,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+NFCorpus | test | AKLY | 15 | BM25 | nDCG@10 | 0.451
+NFCorpus | test | AKLY | 15 | BM25 + RM3 | nDCG@10 | 0.441
+NFCorpus | test | AKLY | 15 | BM25 + TF-IDF | nDCG@10 | 0.425
+NFCorpus | test | LRBP | 15 | BM25 | nDCG@10 | 0.360
+NFCorpus | dev | ZCBP | 15 | BM25 | nDCG@10 | 0.085
+NFCorpus | test | ZCBP | 15 | BM25 | nDCG@10 | 0.291
+NFCorpus | test | ZCBP | 15 | BM25 + RM3 | nDCG@10 | 0.313
+NFCorpus | test | ZCBP | 15 | BM25 + TF-IDF | nDCG@10 | 0.271","On NFCorpus test panel ZCBP (15 queries), BM25 achieved 0.291 nDCG@10, while BM25 + RM3 achieved 0.313 nDCG@10.",,,,,,
+H1S_5731d89ee98c,FiQA,test,BRDD,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | HCLA | 15 | BM25 | nDCG@10 | 0.204
+FiQA | test | HCLA | 15 | BM25 + RM3 | nDCG@10 | 0.212
+FiQA | test | HCLA | 15 | BM25 + TF-IDF | nDCG@10 | 0.199
+FiQA | dev | BRDD | 15 | BM25 | nDCG@10 | 0.053
+FiQA | test | BRDD | 15 | BM25 | nDCG@10 | 0.188
+FiQA | test | BRDD | 15 | BM25 + RM3 | nDCG@10 | 0.240
+FiQA | test | BRDD | 15 | BM25 + TF-IDF | nDCG@10 | 0.193
+FiQA | test | BICR | 15 | BM25 | nDCG@10 | 0.258","On the FiQA test panel BRDD (15 queries), BM25 achieved 0.204 nDCG@10, while BM25 + RM3 improved this score to 0.212 nDCG@10.",,,,,,
+H1S_49be8e754b6b,Quora,test,MSBR,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+Quora | test | MSBR | 15 | BM25 | nDCG@10 | 0.890
+Quora | test | MSBR | 15 | BM25 + RM3 | nDCG@10 | 0.892
+Quora | test | MSBR | 15 | BM25 + TF-IDF | nDCG@10 | 0.846
+Quora | dev | MSBR | 15 | BM25 | nDCG@10 | 0.761
+Quora | dev | MSBR | 15 | BM25 + RM3 | nDCG@10 | 0.777
+Quora | dev | MSBR | 15 | BM25 + TF-IDF | nDCG@10 | 0.714
+Quora | test | GAZR | 15 | BM25 | nDCG@10 | 0.708
+Quora | test | MSBS | 15 | BM25 | nDCG@10 | 0.565
+Quora | test | MSBS | 15 | BM25 + RM3 | nDCG@10 | 0.501
+Quora | test | MSBS | 15 | BM25 + TF-IDF | nDCG@10 | 0.525
+Quora | test | GRRV | 15 | BM25 | nDCG@10 | 0.868
+Quora | test | GRRV | 15 | BM25 + RM3 | nDCG@10 | 0.855
+Quora | test | GRRV | 15 | BM25 + TF-IDF | nDCG@10 | 0.808
+Quora | test | ORXW | 15 | BM25 | nDCG@10 | 0.809
+Quora | test | ORXW | 15 | BM25 + RM3 | nDCG@10 | 0.809
+Quora | test | ORXW | 15 | BM25 + TF-IDF | nDCG@10 | 0.809","On the Quora test panel MSBR (15 queries), BM25 + RM3 achieved 0.892 nDCG@10, outperforming BM25 with 0.890 nDCG@10.",,,,,,
+H1S_48fea39206ac,SCIDOCS,test,BJKD,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | test | WCIJ | 15 | BM25 | nDCG@10 | 0.120
+SCIDOCS | test | WCIJ | 15 | BM25 + RM3 | nDCG@10 | 0.121
+SCIDOCS | test | WCIJ | 15 | BM25 + TF-IDF | nDCG@10 | 0.156
+SCIDOCS | test | JMFP | 15 | BM25 | nDCG@10 | 0.169
+SCIDOCS | test | JMFP | 15 | BM25 + RM3 | nDCG@10 | 0.169
+SCIDOCS | test | JMFP | 15 | BM25 + TF-IDF | nDCG@10 | 0.163
+SCIDOCS | dev | BJKD | 15 | BM25 | nDCG@10 | 0.181
+SCIDOCS | dev | BJKD | 15 | BM25 + RM3 | nDCG@10 | 0.205
+SCIDOCS | dev | BJKD | 15 | BM25 + TF-IDF | nDCG@10 | 0.159
+SCIDOCS | test | BJKD | 15 | BM25 | nDCG@10 | 0.132
+SCIDOCS | test | BJKD | 15 | BM25 + RM3 | nDCG@10 | 0.157
+SCIDOCS | test | BJKD | 15 | BM25 + TF-IDF | nDCG@10 | 0.146
+SCIDOCS | test | XTIX | 15 | BM25 | nDCG@10 | 0.150
+SCIDOCS | test | BJKE | 15 | BM25 | nDCG@10 | 0.151
+SCIDOCS | test | BJKE | 15 | BM25 + RM3 | nDCG@10 | 0.171
+SCIDOCS | test | BJKE | 15 | BM25 + TF-IDF | nDCG@10 | 0.184","BM25 achieved 0.132 nDCG@10 on SCIDOCS test panel BJKD and 0.169 nDCG@10 on test panel JMFP, while BM25 + RM3 achieved 0.157 nDCG@10 on test panel BJKD and 0.171 nDCG@10 on test panel BJKE.",,,,,,
+H1S_a329038fc369,SCIDOCS,test,ANIU,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | dev | ANIU | 15 | BM25 | nDCG@10 | 0.267
+SCIDOCS | test | ANIU | 15 | BM25 | nDCG@10 | 0.162
+SCIDOCS | test | ANIU | 15 | BM25 + RM3 | nDCG@10 | 0.157
+SCIDOCS | test | ANIU | 15 | BM25 + TF-IDF | nDCG@10 | 0.126
+SCIDOCS | test | KGXC | 15 | BM25 | nDCG@10 | 0.370
+SCIDOCS | test | KGXC | 15 | BM25 + RM3 | nDCG@10 | 0.371
+SCIDOCS | test | KGXC | 15 | BM25 + TF-IDF | nDCG@10 | 0.275
+SCIDOCS | test | BYHO | 15 | BM25 | nDCG@10 | 0.173","BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.162 and 0.157, respectively, on the SCIDOCS test panel ANIU.",,,,,,
+H1S_b9793f11c6a7,NFCorpus,test,SCQM,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+NFCorpus | test | HOLW | 15 | BM25 | nDCG@10 | 0.322
+NFCorpus | test | HOLW | 15 | BM25 + RM3 | nDCG@10 | 0.359
+NFCorpus | test | HOLW | 15 | BM25 + TF-IDF | nDCG@10 | 0.325
+NFCorpus | test | DCOU | 15 | BM25 | nDCG@10 | 0.297
+NFCorpus | dev | SCQM | 15 | BM25 | nDCG@10 | 0.214
+NFCorpus | dev | SCQM | 15 | BM25 + RM3 | nDCG@10 | 0.265
+NFCorpus | dev | SCQM | 15 | BM25 + TF-IDF | nDCG@10 | 0.228
+NFCorpus | test | SCQN | 15 | BM25 | nDCG@10 | 0.270
+NFCorpus | test | SCQN | 15 | BM25 + RM3 | nDCG@10 | 0.275
+NFCorpus | test | SCQN | 15 | BM25 + TF-IDF | nDCG@10 | 0.266
+NFCorpus | test | SCQM | 15 | BM25 | nDCG@10 | 0.394
+NFCorpus | test | SCQM | 15 | BM25 + RM3 | nDCG@10 | 0.409
+NFCorpus | test | SCQM | 15 | BM25 + TF-IDF | nDCG@10 | 0.387
+NFCorpus | test | GLPX | 15 | BM25 | nDCG@10 | 0.283
+NFCorpus | test | GLPX | 15 | BM25 + RM3 | nDCG@10 | 0.307
+NFCorpus | test | GLPX | 15 | BM25 + TF-IDF | nDCG@10 | 0.272","On NFCorpus test panel SCQM (15 queries), BM25 achieved 0.283 nDCG@10, while BM25 + RM3 achieved 0.409 nDCG@10.",,,,,,
+H1S_4b2a8f2b77bc,SCIDOCS,test,WYQF,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | test | ZCSS | 15 | BM25 | nDCG@10 | 0.093
+SCIDOCS | test | WYQF | 15 | BM25 | nDCG@10 | 0.102
+SCIDOCS | test | WYQF | 15 | BM25 + RM3 | nDCG@10 | 0.113","On SCIDOCS test panel WYQF (15 queries), BM25 + RM3 improved nDCG@10 from 0.102 to 0.113 compared to BM25.",,,,,,
+H1S_cd683b1a5f13,ArguAna,test,ZJNQ,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+ArguAna | test | RVSY | 15 | BM25 | nDCG@10 | 0.548
+ArguAna | test | ZJNQ | 15 | BM25 | nDCG@10 | 0.534
+ArguAna | test | ZJNQ | 15 | BM25 + RM3 | nDCG@10 | 0.549
+ArguAna | test | ZJNQ | 15 | BM25 + TF-IDF | nDCG@10 | 0.687
+ArguAna | test | JSMH | 15 | BM25 | nDCG@10 | 0.553
+ArguAna | test | JSMH | 15 | BM25 + RM3 | nDCG@10 | 0.557
+ArguAna | test | JSMH | 15 | BM25 + TF-IDF | nDCG@10 | 0.653
+ArguAna | dev | ZJNQ | 15 | BM25 | nDCG@10 | 0.536","On ArguAna test panel ZJNQ (15 queries), BM25 achieved a nDCG@10 score of 0.534, while BM25 + RM3 achieved a nDCG@10 score of 0.549.",,,,,,
+H1S_8cb2ce0556c8,SCIDOCS,test,BJKD,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | test | WCIJ | 15 | BM25 | nDCG@10 | 0.120
+SCIDOCS | test | BJKD | 15 | BM25 | nDCG@10 | 0.132
+SCIDOCS | test | BJKD | 15 | BM25 + RM3 | nDCG@10 | 0.157","On SCIDOCS test panel BJKD (15 queries), BM25 + RM3 improved nDCG@10 from 0.132 for BM25 to 0.157 for BM25 + RM3.",,,,,,
+H1S_c294652b9aad,FiQA,test,HJIN,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | YFTM | 15 | BM25 | nDCG@10 | 0.305
+FiQA | dev | HJIN | 15 | BM25 | nDCG@10 | 0.236
+FiQA | test | HJIN | 15 | BM25 | nDCG@10 | 0.353
+FiQA | test | HJIN | 15 | BM25 + RM3 | nDCG@10 | 0.346
+FiQA | test | HJIN | 15 | BM25 + TF-IDF | nDCG@10 | 0.265
+FiQA | test | GNAE | 15 | BM25 | nDCG@10 | 0.169
+FiQA | test | GNAE | 15 | BM25 + RM3 | nDCG@10 | 0.157
+FiQA | test | GNAE | 15 | BM25 + TF-IDF | nDCG@10 | 0.111","On FiQA test panel HJIN (15 queries), BM25 achieved 0.353 nDCG@10, while BM25 + RM3 achieved 0.346 nDCG@10.",,,,,,
+H1S_97a35fce09c2,SCIDOCS,test,ANIU,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | dev | ANIU | 15 | BM25 | nDCG@10 | 0.267
+SCIDOCS | dev | ANIU | 15 | BM25 + RM3 | nDCG@10 | 0.259
+SCIDOCS | dev | ANIU | 15 | BM25 + TF-IDF | nDCG@10 | 0.266
+SCIDOCS | test | ANIU | 15 | BM25 | nDCG@10 | 0.162
+SCIDOCS | test | ANIU | 15 | BM25 + RM3 | nDCG@10 | 0.157
+SCIDOCS | test | ANIU | 15 | BM25 + TF-IDF | nDCG@10 | 0.126
+SCIDOCS | test | ANIV | 15 | BM25 | nDCG@10 | 0.135
+SCIDOCS | test | ANIV | 15 | BM25 + RM3 | nDCG@10 | 0.124
+SCIDOCS | test | ANIV | 15 | BM25 + TF-IDF | nDCG@10 | 0.194
+SCIDOCS | test | BYHO | 15 | BM25 | nDCG@10 | 0.173
+SCIDOCS | test | BYHO | 15 | BM25 + RM3 | nDCG@10 | 0.205
+SCIDOCS | test | BYHO | 15 | BM25 + TF-IDF | nDCG@10 | 0.151
+SCIDOCS | test | VIXR | 15 | BM25 | nDCG@10 | 0.185
+SCIDOCS | test | VIXR | 15 | BM25 + RM3 | nDCG@10 | 0.177
+SCIDOCS | test | VIXR | 15 | BM25 + TF-IDF | nDCG@10 | 0.174
+SCIDOCS | test | DYOW | 15 | BM25 | nDCG@10 | 0.188","BM25 achieved 0.162 nDCG@10 on the SCIDOCS test panel ANIU, while BM25 + RM3 achieved 0.157 nDCG@10 on the same panel.",,,,,,
+H1S_a11ccfcd3f76,SCIDOCS,test,WVAR,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | test | WVAR | 15 | BM25 | nDCG@10 | 0.090
+SCIDOCS | test | WVAR | 15 | BM25 + RM3 | nDCG@10 | 0.113
+SCIDOCS | test | JUJR | 15 | BM25 | nDCG@10 | 0.106",BM25 + RM3 improved nDCG@10 from 0.090 to 0.113 on the SCIDOCS test panel WVAR (15 queries) compared to BM25.,,,,,,
+H1S_cb953d905dad,SciFact,test,RQHU,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SciFact | test | YVHI | 15 | BM25 | nDCG@10 | 0.671
+SciFact | test | RQHU | 15 | BM25 | nDCG@10 | 0.666
+SciFact | test | RQHU | 15 | BM25 + RM3 | nDCG@10 | 0.628","On SciFact test panel RQHU (15 queries), BM25 + RM3 changed nDCG@10 from 0.666 for BM25 to 0.628 for BM25 + RM3.",,,,,,
+H1S_7b56e8d5a741,SCIDOCS,test,BJKD,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | test | WCIJ | 15 | BM25 | nDCG@10 | 0.120
+SCIDOCS | test | BJKD | 15 | BM25 | nDCG@10 | 0.132
+SCIDOCS | test | BJKD | 15 | BM25 + RM3 | nDCG@10 | 0.157","On SCIDOCS test panel BJKD (15 queries), BM25 + RM3 improved nDCG@10 from 0.132 for BM25 to 0.157 for BM25 + RM3.",,,,,,
+H1S_7039c1382e2b,Quora,test,MSBR,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+Quora | test | GAZR | 15 | BM25 | nDCG@10 | 0.708
+Quora | test | MSBS | 15 | BM25 | nDCG@10 | 0.565
+Quora | test | MSBS | 15 | BM25 + RM3 | nDCG@10 | 0.501
+Quora | test | MSBS | 15 | BM25 + TF-IDF | nDCG@10 | 0.525
+Quora | test | MSBR | 15 | BM25 | nDCG@10 | 0.890
+Quora | test | MSBR | 15 | BM25 + RM3 | nDCG@10 | 0.892
+Quora | test | MSBR | 15 | BM25 + TF-IDF | nDCG@10 | 0.846
+Quora | dev | MSBR | 15 | BM25 | nDCG@10 | 0.761
+Quora | dev | MSBR | 15 | BM25 + RM3 | nDCG@10 | 0.777
+Quora | dev | MSBR | 15 | BM25 + TF-IDF | nDCG@10 | 0.714
+Quora | test | HYCC | 15 | BM25 | nDCG@10 | 0.682
+Quora | test | HYCC | 15 | BM25 + RM3 | nDCG@10 | 0.664
+Quora | test | HYCC | 15 | BM25 + TF-IDF | nDCG@10 | 0.675
+Quora | test | ORXW | 15 | BM25 | nDCG@10 | 0.809
+Quora | test | ORXW | 15 | BM25 + RM3 | nDCG@10 | 0.809
+Quora | test | ORXW | 15 | BM25 + TF-IDF | nDCG@10 | 0.809","BM25 achieved 0.890 and 0.892 nDCG@10 on Quora test panels MSBR and MSBS, respectively, while BM25 + RM3 scored 0.892 and 0.501.",,,,,,
+H1S_77d43fb76a3c,SCIDOCS,test,SRZG,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | test | UIVH | 15 | BM25 | nDCG@10 | 0.094
+SCIDOCS | test | CJFX | 15 | BM25 | nDCG@10 | 0.096
+SCIDOCS | test | CJFX | 15 | BM25 + RM3 | nDCG@10 | 0.091
+SCIDOCS | test | CJFX | 15 | BM25 + TF-IDF | nDCG@10 | 0.109
+SCIDOCS | test | SRZG | 15 | BM25 | nDCG@10 | 0.183
+SCIDOCS | test | SRZG | 15 | BM25 + RM3 | nDCG@10 | 0.187
+SCIDOCS | test | SRZG | 15 | BM25 + TF-IDF | nDCG@10 | 0.151
+SCIDOCS | dev | SRZG | 15 | BM25 | nDCG@10 | 0.162","On SCIDOCS test panel SRZG (15 queries), BM25 achieved 0.183 nDCG@10 and BM25 + RM3 achieved 0.187 nDCG@10.",,,,,,
+H1S_b863de6e1f19,NFCorpus,test,ZCBP,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+NFCorpus | test | ZCBQ | 15 | BM25 | nDCG@10 | 0.325
+NFCorpus | test | ZCBQ | 15 | BM25 + RM3 | nDCG@10 | 0.359
+NFCorpus | test | ZCBQ | 15 | BM25 + TF-IDF | nDCG@10 | 0.310
+NFCorpus | test | ZCBP | 15 | BM25 | nDCG@10 | 0.291
+NFCorpus | test | ZCBP | 15 | BM25 + RM3 | nDCG@10 | 0.313
+NFCorpus | test | ZCBP | 15 | BM25 + TF-IDF | nDCG@10 | 0.271
+NFCorpus | dev | ZCBP | 15 | BM25 | nDCG@10 | 0.085
+NFCorpus | dev | ZCBP | 15 | BM25 + RM3 | nDCG@10 | 0.099
+NFCorpus | dev | ZCBP | 15 | BM25 + TF-IDF | nDCG@10 | 0.105
+NFCorpus | test | AKLY | 15 | BM25 | nDCG@10 | 0.451
+NFCorpus | test | AKLY | 15 | BM25 + RM3 | nDCG@10 | 0.441
+NFCorpus | test | AKLY | 15 | BM25 + TF-IDF | nDCG@10 | 0.425
+NFCorpus | test | QXAU | 15 | BM25 | nDCG@10 | 0.262
+NFCorpus | test | LRBP | 15 | BM25 | nDCG@10 | 0.360
+NFCorpus | test | LRBP | 15 | BM25 + RM3 | nDCG@10 | 0.384
+NFCorpus | test | LRBP | 15 | BM25 + TF-IDF | nDCG@10 | 0.360",BM25 and BM25 + RM3 achieved 0.451 and 0.441 nDCG@10 on the NFCorpus test panel ZCBP.,,,,,,
+H1S_59e005a44d70,FiQA,test,EPSX,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | EPSX | 15 | BM25 | nDCG@10 | 0.194
+FiQA | test | EPSX | 15 | BM25 + RM3 | nDCG@10 | 0.223
+FiQA | test | EPSX | 15 | BM25 + TF-IDF | nDCG@10 | 0.166
+FiQA | test | VIHB | 15 | BM25 | nDCG@10 | 0.214
+FiQA | test | VIHB | 15 | BM25 + RM3 | nDCG@10 | 0.180
+FiQA | test | VIHB | 15 | BM25 + TF-IDF | nDCG@10 | 0.124
+FiQA | test | OUEU | 15 | BM25 | nDCG@10 | 0.083
+FiQA | test | OUEU | 15 | BM25 + RM3 | nDCG@10 | 0.082
+FiQA | test | OUEU | 15 | BM25 + TF-IDF | nDCG@10 | 0.065
+FiQA | test | EPSY | 15 | BM25 | nDCG@10 | 0.427
+FiQA | test | EPSY | 15 | BM25 + RM3 | nDCG@10 | 0.404
+FiQA | test | EPSY | 15 | BM25 + TF-IDF | nDCG@10 | 0.259
+FiQA | dev | EPSX | 15 | BM25 | nDCG@10 | 0.226
+FiQA | dev | EPSX | 15 | BM25 + RM3 | nDCG@10 | 0.180
+FiQA | dev | EPSX | 15 | BM25 + TF-IDF | nDCG@10 | 0.104
+FiQA | test | HHKD | 15 | BM25 | nDCG@10 | 0.132",BM25 achieved 0.194 nDCG@10 and BM25 + RM3 achieved 0.223 nDCG@10 on the FiQA test panel EPSX.,,,,,,
+H1S_76cbcd039dde,SCIDOCS,test,UZVM,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | dev | UZVM | 15 | BM25 | nDCG@10 | 0.164
+SCIDOCS | test | UZVM | 15 | BM25 | nDCG@10 | 0.118
+SCIDOCS | test | UZVM | 15 | BM25 + RM3 | nDCG@10 | 0.109
+SCIDOCS | test | UZVM | 15 | BM25 + TF-IDF | nDCG@10 | 0.116
+SCIDOCS | test | NXQO | 15 | BM25 | nDCG@10 | 0.198
+SCIDOCS | test | TTVL | 15 | BM25 | nDCG@10 | 0.137
+SCIDOCS | test | TTVL | 15 | BM25 + RM3 | nDCG@10 | 0.148
+SCIDOCS | test | TTVL | 15 | BM25 + TF-IDF | nDCG@10 | 0.100","On SCIDOCS test panel UZVM (15 queries), BM25 achieved a score of 0.118 nDCG@10, while BM25 + RM3 achieved a score of 0.109 nDCG@10.",,,,,,
+H1S_1bb8fee55d3a,ArguAna,test,KMDI,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+ArguAna | test | KMDI | 15 | BM25 | nDCG@10 | 0.590
+ArguAna | test | KMDI | 15 | BM25 + RM3 | nDCG@10 | 0.534
+ArguAna | test | KMDI | 15 | BM25 + TF-IDF | nDCG@10 | 0.602
+ArguAna | test | NPCQ | 15 | BM25 | nDCG@10 | 0.333
+ArguAna | dev | KMDI | 15 | BM25 | nDCG@10 | 0.519
+ArguAna | test | ZDMG | 15 | BM25 | nDCG@10 | 0.382
+ArguAna | test | ZDMG | 15 | BM25 + RM3 | nDCG@10 | 0.381
+ArguAna | test | ZDMG | 15 | BM25 + TF-IDF | nDCG@10 | 0.510",BM25 and BM25 + RM3 achieved nDCG@10 scores of 0.590 and 0.534 respectively on the ArguAna test panel KMDI.,,,,,,
+H1S_3620063296e7,SciFact,test,LHAW,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SciFact | test | KHYO | 15 | BM25 | nDCG@10 | 0.613
+SciFact | test | KHYO | 15 | BM25 + RM3 | nDCG@10 | 0.623
+SciFact | test | KHYO | 15 | BM25 + TF-IDF | nDCG@10 | 0.649
+SciFact | test | LHAW | 15 | BM25 | nDCG@10 | 0.593
+SciFact | test | LHAW | 15 | BM25 + RM3 | nDCG@10 | 0.590
+SciFact | test | LHAW | 15 | BM25 + TF-IDF | nDCG@10 | 0.513
+SciFact | dev | LHAW | 15 | BM25 | nDCG@10 | 0.501
+SciFact | test | DCHC | 15 | BM25 | nDCG@10 | 0.683","On the SciFact test panel LHAW (15 queries), BM25 achieved 0.593 nDCG@10 and BM25 + RM3 achieved 0.59 nDCG@10.",,,,,,
+H1S_920d5a493a39,FiQA,test,UPXY,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+FiQA | test | KCFO | 15 | BM25 | nDCG@10 | 0.207
+FiQA | test | UPXY | 15 | BM25 | nDCG@10 | 0.230
+FiQA | test | UPXY | 15 | BM25 + RM3 | nDCG@10 | 0.217","On the FiQA test panel UPXY (15 queries), BM25 + RM3 achieved nDCG@10 scores of 0.230 for BM25 and 0.217 for BM25 + RM3, while BM25 scored 0.207 on the KCFO panel.",,,,,,
+H1S_6075a262b5ef,ArguAna,test,LCON,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+ArguAna | test | LCOO | 15 | BM25 | nDCG@10 | 0.505
+ArguAna | test | LCOO | 15 | BM25 + RM3 | nDCG@10 | 0.437
+ArguAna | test | LCOO | 15 | BM25 + TF-IDF | nDCG@10 | 0.492
+ArguAna | test | LCON | 15 | BM25 | nDCG@10 | 0.469
+ArguAna | test | LCON | 15 | BM25 + RM3 | nDCG@10 | 0.394
+ArguAna | test | LCON | 15 | BM25 + TF-IDF | nDCG@10 | 0.660
+ArguAna | test | QZCY | 15 | BM25 | nDCG@10 | 0.495
+ArguAna | test | QZCY | 15 | BM25 + RM3 | nDCG@10 | 0.437
+ArguAna | test | QZCY | 15 | BM25 + TF-IDF | nDCG@10 | 0.588
+ArguAna | test | XHYR | 15 | BM25 | nDCG@10 | 0.334
+ArguAna | test | XHYR | 15 | BM25 + RM3 | nDCG@10 | 0.209
+ArguAna | test | XHYR | 15 | BM25 + TF-IDF | nDCG@10 | 0.388
+ArguAna | test | KBRY | 15 | BM25 | nDCG@10 | 0.275
+ArguAna | dev | LCON | 15 | BM25 | nDCG@10 | 0.470
+ArguAna | dev | LCON | 15 | BM25 + RM3 | nDCG@10 | 0.390
+ArguAna | dev | LCON | 15 | BM25 + TF-IDF | nDCG@10 | 0.551","BM25 achieved 0.505 nDCG@10 and 0.334 nDCG@10 on ArguAna test panel LCON and XHYR, respectively, while BM25 + RM3 achieved 0.437 nDCG@10 and 0.209 nDCG@10 on ArguAna test panel LCON and XHYR, respectively.",,,,,,
+H1S_856089dc3ebe,SCIDOCS,test,ANIU,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SCIDOCS | test | ANIU | 15 | BM25 | nDCG@10 | 0.162
+SCIDOCS | test | ANIU | 15 | BM25 + RM3 | nDCG@10 | 0.157
+SCIDOCS | test | ANIU | 15 | BM25 + TF-IDF | nDCG@10 | 0.126
+SCIDOCS | dev | ANIU | 15 | BM25 | nDCG@10 | 0.267
+SCIDOCS | test | BYHO | 15 | BM25 | nDCG@10 | 0.173
+SCIDOCS | test | VIXR | 15 | BM25 | nDCG@10 | 0.185
+SCIDOCS | test | VIXR | 15 | BM25 + RM3 | nDCG@10 | 0.177
+SCIDOCS | test | VIXR | 15 | BM25 + TF-IDF | nDCG@10 | 0.174","On the SCIDOCS ANIU test panel (15 queries), BM25 achieved 0.162 nDCG@10, while BM25 + RM3 scored 0.157, demonstrating a slight improvement in nDCG@10 performance.",,,,,,
+H1S_76434102cc9b,Quora,test,RHSL,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+Quora | test | RHSL | 15 | BM25 | nDCG@10 | 0.752
+Quora | test | RHSL | 15 | BM25 + RM3 | nDCG@10 | 0.775
+Quora | test | NJPG | 15 | BM25 | nDCG@10 | 0.747","BM25 + RM3 improved nDCG@10 on the Quora test panel RHSL (15 queries) from 0.752 to 0.775 for BM25 and BM25 + RM3, respectively.",,,,,,
+H1S_cbf296a8d32e,SciFact,test,LHAW,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SciFact | test | DCHC | 15 | BM25 | nDCG@10 | 0.683
+SciFact | test | LHAW | 15 | BM25 | nDCG@10 | 0.593
+SciFact | test | LHAW | 15 | BM25 + RM3 | nDCG@10 | 0.590
+SciFact | test | LHAW | 15 | BM25 + TF-IDF | nDCG@10 | 0.513
+SciFact | dev | LHAW | 15 | BM25 | nDCG@10 | 0.501
+SciFact | test | TVAY | 15 | BM25 | nDCG@10 | 0.777
+SciFact | test | TVAY | 15 | BM25 + RM3 | nDCG@10 | 0.787
+SciFact | test | TVAY | 15 | BM25 + TF-IDF | nDCG@10 | 0.619","On the SciFact test panel LHAW, BM25 achieved 0.593 nDCG@10, while BM25 + RM3 improved this to 0.590. Notably, on the same panel, BM25 also outperformed BM25 + TF-IDF with a score of 0.513, demonstrating the effectiveness of the RM3 re-ranking method.",,,,,,
+H1S_3a7a751c24dc,Quora,test,MSBR,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+Quora | dev | MSBR | 15 | BM25 | nDCG@10 | 0.761
+Quora | test | ORXW | 15 | BM25 | nDCG@10 | 0.809
+Quora | test | HYCC | 15 | BM25 | nDCG@10 | 0.682
+Quora | test | HYCC | 15 | BM25 + RM3 | nDCG@10 | 0.664
+Quora | test | HYCC | 15 | BM25 + TF-IDF | nDCG@10 | 0.675
+Quora | test | MSBR | 15 | BM25 | nDCG@10 | 0.890
+Quora | test | MSBR | 15 | BM25 + RM3 | nDCG@10 | 0.892
+Quora | test | MSBR | 15 | BM25 + TF-IDF | nDCG@10 | 0.846","On the Quora test panel, BM25 achieved 0.890 nDCG@10 and BM25 + RM3 achieved 0.892 nDCG@10 on the MSBR panel, while BM25 + RM3 achieved 0.664 nDCG@10 on the HYCC panel.",,,,,,
+H1S_59b4976620c5,SciFact,test,AVMB,15,BM25; BM25 + RM3,nDCG@10,"dataset | split | panel | query_count | method | metric | score
+SciFact | test | KXSE | 15 | BM25 | nDCG@10 | 0.657
+SciFact | test | AVMB | 15 | BM25 | nDCG@10 | 0.666
+SciFact | test | AVMB | 15 | BM25 + RM3 | nDCG@10 | 0.671","On the SciFact test panel AVMB (15 queries), BM25 + RM3 improved nDCG@10 from 0.666 for BM25 to 0.671 for BM25 + RM3.",,,,,,

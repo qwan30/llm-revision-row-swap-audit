@@ -1,0 +1,4391 @@
+{
+  "status": "ready_blank_replication_packet",
+  "primary_paper_gold_provenance": "author_supervised_dual_llm_adjudicated_gold",
+  "blinding_attestation": "100% blinded annotator manifest: zero unblinded unit identifiers, experimental arms, decode settings, or editor model families included.",
+  "design": "stratified_simple_random_sampling_without_replacement",
+  "design_unbiased": true,
+  "target_population_N": 360,
+  "sample_size_n": 144,
+  "n_cells": 12,
+  "singleton_cells": 0,
+  "min_cell_sample_n_c": 12,
+  "uniform_inclusion_probability_pi_c": 0.4,
+  "uniform_ht_weight_w_c": 2.5,
+  "weight_sum": 360.0,
+  "population_cells": {
+    "STRATUM_10": 30,
+    "STRATUM_12": 30,
+    "STRATUM_01": 30,
+    "STRATUM_03": 30,
+    "STRATUM_04": 30,
+    "STRATUM_06": 30,
+    "STRATUM_07": 30,
+    "STRATUM_09": 30,
+    "STRATUM_11": 30,
+    "STRATUM_02": 30,
+    "STRATUM_05": 30,
+    "STRATUM_08": 30
+  },
+  "sample_cells": {
+    "STRATUM_10": 12,
+    "STRATUM_12": 12,
+    "STRATUM_01": 12,
+    "STRATUM_03": 12,
+    "STRATUM_04": 12,
+    "STRATUM_06": 12,
+    "STRATUM_07": 12,
+    "STRATUM_09": 12,
+    "STRATUM_11": 12,
+    "STRATUM_02": 12,
+    "STRATUM_05": 12,
+    "STRATUM_08": 12
+  },
+  "sampled_units": [
+    {
+      "blind_id": "H5_003a4b383c49",
+      "cell_id": "STRATUM_05",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_006e9afacd73",
+      "cell_id": "STRATUM_12",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_01dd40e7a171",
+      "cell_id": "STRATUM_02",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_06b517867f24",
+      "cell_id": "STRATUM_08",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_0721b5bef7ff",
+      "cell_id": "STRATUM_11",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_07bb5cb3c52e",
+      "cell_id": "STRATUM_10",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_080fbcaa55a0",
+      "cell_id": "STRATUM_05",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_09144a74243a",
+      "cell_id": "STRATUM_12",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_09956846bb00",
+      "cell_id": "STRATUM_07",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_0a3866d537f1",
+      "cell_id": "STRATUM_09",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_0c80948d9114",
+      "cell_id": "STRATUM_05",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_0e9b77fc12c2",
+      "cell_id": "STRATUM_08",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_105ae6e82abd",
+      "cell_id": "STRATUM_07",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_11fb3697f066",
+      "cell_id": "STRATUM_06",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_12386ab23422",
+      "cell_id": "STRATUM_09",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_168abcf39e2a",
+      "cell_id": "STRATUM_11",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_18d53dd6a59c",
+      "cell_id": "STRATUM_01",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_1b6c88da1b97",
+      "cell_id": "STRATUM_05",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_1c17bd978057",
+      "cell_id": "STRATUM_05",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_1ca892ee03af",
+      "cell_id": "STRATUM_04",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_1d6a610ddc0a",
+      "cell_id": "STRATUM_12",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_1e2f8fb88662",
+      "cell_id": "STRATUM_07",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_1ed57fbcda07",
+      "cell_id": "STRATUM_10",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_204fbd99ce34",
+      "cell_id": "STRATUM_05",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_215bf0a31612",
+      "cell_id": "STRATUM_05",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_290128c2cc72",
+      "cell_id": "STRATUM_09",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_29b3082ea8fa",
+      "cell_id": "STRATUM_11",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_2caf9e6d4d07",
+      "cell_id": "STRATUM_06",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_2f16e7d4aa88",
+      "cell_id": "STRATUM_06",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_308cb715f6dc",
+      "cell_id": "STRATUM_08",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_33b3cbd4000e",
+      "cell_id": "STRATUM_07",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_34f9ad1b966d",
+      "cell_id": "STRATUM_10",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_375265a885e9",
+      "cell_id": "STRATUM_03",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_3800de94aab0",
+      "cell_id": "STRATUM_09",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_399ba98b5012",
+      "cell_id": "STRATUM_03",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_3a7ddf13c7e6",
+      "cell_id": "STRATUM_05",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_3bf3548899d7",
+      "cell_id": "STRATUM_07",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_3ce9be34f32f",
+      "cell_id": "STRATUM_11",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_40b3f639f7e7",
+      "cell_id": "STRATUM_11",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_46805bebb3bd",
+      "cell_id": "STRATUM_01",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_470e8d0dd7ab",
+      "cell_id": "STRATUM_07",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_49d03d12ea5f",
+      "cell_id": "STRATUM_05",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_49e38b3882c8",
+      "cell_id": "STRATUM_11",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_4b91c18f6bfe",
+      "cell_id": "STRATUM_05",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_4ca4bdc33d61",
+      "cell_id": "STRATUM_05",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_4d213be3283e",
+      "cell_id": "STRATUM_07",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_4ec03358233e",
+      "cell_id": "STRATUM_10",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_4ecb66add874",
+      "cell_id": "STRATUM_04",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_4ede2a75cd8a",
+      "cell_id": "STRATUM_02",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_5004e8ab91aa",
+      "cell_id": "STRATUM_08",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_52314e0dce68",
+      "cell_id": "STRATUM_03",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_529628b11430",
+      "cell_id": "STRATUM_09",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_56882b4a2f4a",
+      "cell_id": "STRATUM_03",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_5953bd0b75aa",
+      "cell_id": "STRATUM_03",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_5a0dbe60a58f",
+      "cell_id": "STRATUM_06",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_5af04d2c1141",
+      "cell_id": "STRATUM_02",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_5afc5afb61ae",
+      "cell_id": "STRATUM_03",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_5b97a78d380c",
+      "cell_id": "STRATUM_02",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_5cf35042784e",
+      "cell_id": "STRATUM_07",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_5de694371c43",
+      "cell_id": "STRATUM_09",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_5e6fcaf50c99",
+      "cell_id": "STRATUM_07",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_60a53000c3b0",
+      "cell_id": "STRATUM_12",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_60ddc602e4b4",
+      "cell_id": "STRATUM_02",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_65846f245458",
+      "cell_id": "STRATUM_01",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_65cb1c23470f",
+      "cell_id": "STRATUM_04",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_690b59e4e5ac",
+      "cell_id": "STRATUM_03",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_699b15442786",
+      "cell_id": "STRATUM_08",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_6abac473d60f",
+      "cell_id": "STRATUM_07",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_6b281ee268f6",
+      "cell_id": "STRATUM_01",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_6bf5b06f629a",
+      "cell_id": "STRATUM_02",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_7133cdce0eca",
+      "cell_id": "STRATUM_10",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_71cb36a74e01",
+      "cell_id": "STRATUM_10",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_72672de2f1d2",
+      "cell_id": "STRATUM_10",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_72a0a604b76e",
+      "cell_id": "STRATUM_02",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_72a93b21673d",
+      "cell_id": "STRATUM_02",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_743efe674cbd",
+      "cell_id": "STRATUM_03",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_787bf7e033ea",
+      "cell_id": "STRATUM_05",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_78982c8a8338",
+      "cell_id": "STRATUM_04",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_7999b529ab63",
+      "cell_id": "STRATUM_06",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_7e303145e20b",
+      "cell_id": "STRATUM_09",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_7fd359fb7880",
+      "cell_id": "STRATUM_04",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_801fe25a0c5b",
+      "cell_id": "STRATUM_08",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_8046abbab0ee",
+      "cell_id": "STRATUM_03",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_8b98a26fa7db",
+      "cell_id": "STRATUM_03",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_8c534848d38d",
+      "cell_id": "STRATUM_04",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_8c60c4315ea4",
+      "cell_id": "STRATUM_12",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_945826b8d1ea",
+      "cell_id": "STRATUM_07",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_9633f54758a7",
+      "cell_id": "STRATUM_12",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_96bf740bfb65",
+      "cell_id": "STRATUM_04",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_97bfa5f3b865",
+      "cell_id": "STRATUM_01",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_97c9be651925",
+      "cell_id": "STRATUM_04",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_99d4cdfb4acb",
+      "cell_id": "STRATUM_02",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_9dca3524d6d6",
+      "cell_id": "STRATUM_11",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_9e1ae57b76fc",
+      "cell_id": "STRATUM_01",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_9ef4b65836b1",
+      "cell_id": "STRATUM_08",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_9f55c8d981ea",
+      "cell_id": "STRATUM_03",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_a21e6276cf91",
+      "cell_id": "STRATUM_02",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_a354bd715743",
+      "cell_id": "STRATUM_09",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_a6e08f689fab",
+      "cell_id": "STRATUM_06",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_a8fb4da19619",
+      "cell_id": "STRATUM_10",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_ab92bb326413",
+      "cell_id": "STRATUM_06",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_b0c74da4bc55",
+      "cell_id": "STRATUM_09",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_b725d5cb52af",
+      "cell_id": "STRATUM_03",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_b98da4b807a8",
+      "cell_id": "STRATUM_04",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_bd05485f96dc",
+      "cell_id": "STRATUM_04",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_bf0feef7151c",
+      "cell_id": "STRATUM_01",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_c15fad18be0b",
+      "cell_id": "STRATUM_12",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_c25deb0cfcec",
+      "cell_id": "STRATUM_10",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_c3d40fa8bc9c",
+      "cell_id": "STRATUM_12",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_c5ec0b42789f",
+      "cell_id": "STRATUM_08",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_c6c1cdf9dd2f",
+      "cell_id": "STRATUM_10",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_c6e8eac871f1",
+      "cell_id": "STRATUM_11",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_d363a09efe5f",
+      "cell_id": "STRATUM_12",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_d5d8b9af8b18",
+      "cell_id": "STRATUM_01",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_d6b6b98fc8be",
+      "cell_id": "STRATUM_08",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_d72ddadb4545",
+      "cell_id": "STRATUM_11",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_d8970fc93db8",
+      "cell_id": "STRATUM_04",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_d8db5111ff6d",
+      "cell_id": "STRATUM_02",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_db2d5de7fbd1",
+      "cell_id": "STRATUM_06",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_db400b03b2b9",
+      "cell_id": "STRATUM_08",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_dc0d49b9409c",
+      "cell_id": "STRATUM_11",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_dd4b13fde840",
+      "cell_id": "STRATUM_07",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_dd5b8607bf13",
+      "cell_id": "STRATUM_08",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_dff8d4b228aa",
+      "cell_id": "STRATUM_06",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_e09aa07ca5dc",
+      "cell_id": "STRATUM_08",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_e23fbcac0c7b",
+      "cell_id": "STRATUM_06",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_e479bd619920",
+      "cell_id": "STRATUM_09",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_e7ab544e1a74",
+      "cell_id": "STRATUM_02",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_ec2b17dd0768",
+      "cell_id": "STRATUM_01",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_ed40109441bb",
+      "cell_id": "STRATUM_12",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_edf11595fac3",
+      "cell_id": "STRATUM_01",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_ee4539572f50",
+      "cell_id": "STRATUM_12",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_ee5aa8d9ac71",
+      "cell_id": "STRATUM_06",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_eef11917bd1a",
+      "cell_id": "STRATUM_11",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_f0ce53752d4f",
+      "cell_id": "STRATUM_04",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_f0f5af2c1348",
+      "cell_id": "STRATUM_12",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_f429165fa9df",
+      "cell_id": "STRATUM_09",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_f47d0fe2360a",
+      "cell_id": "STRATUM_09",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_f4fc3d9b25f4",
+      "cell_id": "STRATUM_01",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_f520dfa862e6",
+      "cell_id": "STRATUM_10",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_f5282c848e5f",
+      "cell_id": "STRATUM_11",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_f9e11cf9c980",
+      "cell_id": "STRATUM_06",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_f9e8bf269ca9",
+      "cell_id": "STRATUM_10",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    },
+    {
+      "blind_id": "H5_fe35763a38dc",
+      "cell_id": "STRATUM_01",
+      "population_N_c": 30,
+      "sample_n_c": 12,
+      "inclusion_prob_pi_c": 0.4,
+      "ht_weight_w_c": 2.5,
+      "fpc_1_minus_pi_c": 0.6
+    }
+  ],
+  "cohorts": {
+    "study3": {
+      "target_population_N": 360,
+      "sample_size_n": 144,
+      "n_cells": 12,
+      "singleton_cells": 0,
+      "sampled_units": [
+        {
+          "blind_id": "H5_003a4b383c49",
+          "cell_id": "STRATUM_05",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_006e9afacd73",
+          "cell_id": "STRATUM_12",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_01dd40e7a171",
+          "cell_id": "STRATUM_02",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_06b517867f24",
+          "cell_id": "STRATUM_08",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_0721b5bef7ff",
+          "cell_id": "STRATUM_11",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_07bb5cb3c52e",
+          "cell_id": "STRATUM_10",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_080fbcaa55a0",
+          "cell_id": "STRATUM_05",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_09144a74243a",
+          "cell_id": "STRATUM_12",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_09956846bb00",
+          "cell_id": "STRATUM_07",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_0a3866d537f1",
+          "cell_id": "STRATUM_09",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_0c80948d9114",
+          "cell_id": "STRATUM_05",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_0e9b77fc12c2",
+          "cell_id": "STRATUM_08",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_105ae6e82abd",
+          "cell_id": "STRATUM_07",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_11fb3697f066",
+          "cell_id": "STRATUM_06",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_12386ab23422",
+          "cell_id": "STRATUM_09",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_168abcf39e2a",
+          "cell_id": "STRATUM_11",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_18d53dd6a59c",
+          "cell_id": "STRATUM_01",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_1b6c88da1b97",
+          "cell_id": "STRATUM_05",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_1c17bd978057",
+          "cell_id": "STRATUM_05",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_1ca892ee03af",
+          "cell_id": "STRATUM_04",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_1d6a610ddc0a",
+          "cell_id": "STRATUM_12",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_1e2f8fb88662",
+          "cell_id": "STRATUM_07",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_1ed57fbcda07",
+          "cell_id": "STRATUM_10",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_204fbd99ce34",
+          "cell_id": "STRATUM_05",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_215bf0a31612",
+          "cell_id": "STRATUM_05",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_290128c2cc72",
+          "cell_id": "STRATUM_09",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_29b3082ea8fa",
+          "cell_id": "STRATUM_11",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_2caf9e6d4d07",
+          "cell_id": "STRATUM_06",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_2f16e7d4aa88",
+          "cell_id": "STRATUM_06",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_308cb715f6dc",
+          "cell_id": "STRATUM_08",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_33b3cbd4000e",
+          "cell_id": "STRATUM_07",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_34f9ad1b966d",
+          "cell_id": "STRATUM_10",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_375265a885e9",
+          "cell_id": "STRATUM_03",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_3800de94aab0",
+          "cell_id": "STRATUM_09",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_399ba98b5012",
+          "cell_id": "STRATUM_03",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_3a7ddf13c7e6",
+          "cell_id": "STRATUM_05",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_3bf3548899d7",
+          "cell_id": "STRATUM_07",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_3ce9be34f32f",
+          "cell_id": "STRATUM_11",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_40b3f639f7e7",
+          "cell_id": "STRATUM_11",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_46805bebb3bd",
+          "cell_id": "STRATUM_01",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_470e8d0dd7ab",
+          "cell_id": "STRATUM_07",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_49d03d12ea5f",
+          "cell_id": "STRATUM_05",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_49e38b3882c8",
+          "cell_id": "STRATUM_11",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_4b91c18f6bfe",
+          "cell_id": "STRATUM_05",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_4ca4bdc33d61",
+          "cell_id": "STRATUM_05",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_4d213be3283e",
+          "cell_id": "STRATUM_07",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_4ec03358233e",
+          "cell_id": "STRATUM_10",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_4ecb66add874",
+          "cell_id": "STRATUM_04",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_4ede2a75cd8a",
+          "cell_id": "STRATUM_02",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_5004e8ab91aa",
+          "cell_id": "STRATUM_08",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_52314e0dce68",
+          "cell_id": "STRATUM_03",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_529628b11430",
+          "cell_id": "STRATUM_09",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_56882b4a2f4a",
+          "cell_id": "STRATUM_03",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_5953bd0b75aa",
+          "cell_id": "STRATUM_03",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_5a0dbe60a58f",
+          "cell_id": "STRATUM_06",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_5af04d2c1141",
+          "cell_id": "STRATUM_02",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_5afc5afb61ae",
+          "cell_id": "STRATUM_03",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_5b97a78d380c",
+          "cell_id": "STRATUM_02",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_5cf35042784e",
+          "cell_id": "STRATUM_07",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_5de694371c43",
+          "cell_id": "STRATUM_09",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_5e6fcaf50c99",
+          "cell_id": "STRATUM_07",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_60a53000c3b0",
+          "cell_id": "STRATUM_12",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_60ddc602e4b4",
+          "cell_id": "STRATUM_02",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_65846f245458",
+          "cell_id": "STRATUM_01",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_65cb1c23470f",
+          "cell_id": "STRATUM_04",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_690b59e4e5ac",
+          "cell_id": "STRATUM_03",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_699b15442786",
+          "cell_id": "STRATUM_08",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_6abac473d60f",
+          "cell_id": "STRATUM_07",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_6b281ee268f6",
+          "cell_id": "STRATUM_01",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_6bf5b06f629a",
+          "cell_id": "STRATUM_02",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_7133cdce0eca",
+          "cell_id": "STRATUM_10",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_71cb36a74e01",
+          "cell_id": "STRATUM_10",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_72672de2f1d2",
+          "cell_id": "STRATUM_10",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_72a0a604b76e",
+          "cell_id": "STRATUM_02",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_72a93b21673d",
+          "cell_id": "STRATUM_02",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_743efe674cbd",
+          "cell_id": "STRATUM_03",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_787bf7e033ea",
+          "cell_id": "STRATUM_05",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_78982c8a8338",
+          "cell_id": "STRATUM_04",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_7999b529ab63",
+          "cell_id": "STRATUM_06",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_7e303145e20b",
+          "cell_id": "STRATUM_09",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_7fd359fb7880",
+          "cell_id": "STRATUM_04",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_801fe25a0c5b",
+          "cell_id": "STRATUM_08",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_8046abbab0ee",
+          "cell_id": "STRATUM_03",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_8b98a26fa7db",
+          "cell_id": "STRATUM_03",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_8c534848d38d",
+          "cell_id": "STRATUM_04",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_8c60c4315ea4",
+          "cell_id": "STRATUM_12",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_945826b8d1ea",
+          "cell_id": "STRATUM_07",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_9633f54758a7",
+          "cell_id": "STRATUM_12",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_96bf740bfb65",
+          "cell_id": "STRATUM_04",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_97bfa5f3b865",
+          "cell_id": "STRATUM_01",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_97c9be651925",
+          "cell_id": "STRATUM_04",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_99d4cdfb4acb",
+          "cell_id": "STRATUM_02",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_9dca3524d6d6",
+          "cell_id": "STRATUM_11",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_9e1ae57b76fc",
+          "cell_id": "STRATUM_01",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_9ef4b65836b1",
+          "cell_id": "STRATUM_08",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_9f55c8d981ea",
+          "cell_id": "STRATUM_03",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_a21e6276cf91",
+          "cell_id": "STRATUM_02",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_a354bd715743",
+          "cell_id": "STRATUM_09",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_a6e08f689fab",
+          "cell_id": "STRATUM_06",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_a8fb4da19619",
+          "cell_id": "STRATUM_10",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_ab92bb326413",
+          "cell_id": "STRATUM_06",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_b0c74da4bc55",
+          "cell_id": "STRATUM_09",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_b725d5cb52af",
+          "cell_id": "STRATUM_03",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_b98da4b807a8",
+          "cell_id": "STRATUM_04",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_bd05485f96dc",
+          "cell_id": "STRATUM_04",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_bf0feef7151c",
+          "cell_id": "STRATUM_01",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_c15fad18be0b",
+          "cell_id": "STRATUM_12",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_c25deb0cfcec",
+          "cell_id": "STRATUM_10",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_c3d40fa8bc9c",
+          "cell_id": "STRATUM_12",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_c5ec0b42789f",
+          "cell_id": "STRATUM_08",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_c6c1cdf9dd2f",
+          "cell_id": "STRATUM_10",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_c6e8eac871f1",
+          "cell_id": "STRATUM_11",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_d363a09efe5f",
+          "cell_id": "STRATUM_12",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_d5d8b9af8b18",
+          "cell_id": "STRATUM_01",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_d6b6b98fc8be",
+          "cell_id": "STRATUM_08",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_d72ddadb4545",
+          "cell_id": "STRATUM_11",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_d8970fc93db8",
+          "cell_id": "STRATUM_04",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_d8db5111ff6d",
+          "cell_id": "STRATUM_02",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_db2d5de7fbd1",
+          "cell_id": "STRATUM_06",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_db400b03b2b9",
+          "cell_id": "STRATUM_08",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_dc0d49b9409c",
+          "cell_id": "STRATUM_11",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_dd4b13fde840",
+          "cell_id": "STRATUM_07",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_dd5b8607bf13",
+          "cell_id": "STRATUM_08",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_dff8d4b228aa",
+          "cell_id": "STRATUM_06",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_e09aa07ca5dc",
+          "cell_id": "STRATUM_08",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_e23fbcac0c7b",
+          "cell_id": "STRATUM_06",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_e479bd619920",
+          "cell_id": "STRATUM_09",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_e7ab544e1a74",
+          "cell_id": "STRATUM_02",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_ec2b17dd0768",
+          "cell_id": "STRATUM_01",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_ed40109441bb",
+          "cell_id": "STRATUM_12",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_edf11595fac3",
+          "cell_id": "STRATUM_01",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_ee4539572f50",
+          "cell_id": "STRATUM_12",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_ee5aa8d9ac71",
+          "cell_id": "STRATUM_06",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_eef11917bd1a",
+          "cell_id": "STRATUM_11",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_f0ce53752d4f",
+          "cell_id": "STRATUM_04",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_f0f5af2c1348",
+          "cell_id": "STRATUM_12",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_f429165fa9df",
+          "cell_id": "STRATUM_09",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_f47d0fe2360a",
+          "cell_id": "STRATUM_09",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_f4fc3d9b25f4",
+          "cell_id": "STRATUM_01",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_f520dfa862e6",
+          "cell_id": "STRATUM_10",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_f5282c848e5f",
+          "cell_id": "STRATUM_11",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_f9e11cf9c980",
+          "cell_id": "STRATUM_06",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_f9e8bf269ca9",
+          "cell_id": "STRATUM_10",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        },
+        {
+          "blind_id": "H5_fe35763a38dc",
+          "cell_id": "STRATUM_01",
+          "population_N_c": 30,
+          "sample_n_c": 12,
+          "inclusion_prob_pi_c": 0.4,
+          "ht_weight_w_c": 2.5,
+          "fpc_1_minus_pi_c": 0.6
+        }
+      ]
+    },
+    "study1": {
+      "target_population_N": 1648,
+      "sample_size_n": 96,
+      "n_cells": 3,
+      "singleton_cells": 0,
+      "sampled_units": [
+        {
+          "blind_id": "H1S_02afd3863b9d",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_02d8319568ef",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_037a8f940bfe",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_05f6288dd80e",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_114e3fc48e09",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_13671e20d74d",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_1bb8fee55d3a",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_23a2fb2901ea",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_284e56e2ef97",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_2afeeebf563d",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_2c36d930d403",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_2e2d4de52c9a",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_2e813d3e55ad",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_31caaaa219b8",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_3620063296e7",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_3a7a751c24dc",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_48fea39206ac",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_496c3da89128",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_49be8e754b6b",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_4b2a8f2b77bc",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_4e4de9dc2789",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_4efde042f49e",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_50f270c3bf9c",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_53a7e3d1d906",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_5731d89ee98c",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_597ef6d8bc62",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_59b4976620c5",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_59e005a44d70",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_5c6cccf6661d",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_5dabfd139125",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_5e2ea293aae0",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_5e3918983b53",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_6075a262b5ef",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_6095c8523f70",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_65140977b46c",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_6664b307f128",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_679679093003",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_687d29821828",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_6dbdf16f4314",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_7039c1382e2b",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_71956b5a2416",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_738565518981",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_751ba8fc5f57",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_76434102cc9b",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_76cbcd039dde",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_7799fc67678c",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_77d43fb76a3c",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_7b56e8d5a741",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_7cdb4684c0fc",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_7e1e7c8723b8",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_7e2d9bdcfd7c",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_80f2d0dbf917",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_856089dc3ebe",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_878c30d91b08",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_87d47b9cd394",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_8cb2ce0556c8",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_8d89d80040dd",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_920d5a493a39",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_97a35fce09c2",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_97b0848ce3e3",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_99ffc4bc8655",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_a11ccfcd3f76",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_a1a320366961",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_a329038fc369",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_a450fc9e4de1",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_aea41b656ced",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_b21d06857419",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_b34469acf112",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_b4836941602f",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_b7829e0c2bb8",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_b863de6e1f19",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_b9793f11c6a7",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_bb01b212c9fe",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_bc8ccf7af465",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_be378b638ec1",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_bf8ea4d1b6e3",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_c294652b9aad",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_c295ebcbb778",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_c4cf589c1eb6",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_c9bf4c19a53e",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_cb953d905dad",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_cbf296a8d32e",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_cc7011061d0b",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_cd683b1a5f13",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_d2d7323344d0",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_d413df2d634d",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_d7897d2b8375",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_dc6ee33de271",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_dd138242bd98",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_e11ae25abe41",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_e2b1a016d324",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_e5917eef4bcd",
+          "cell_id": "S1_STRATUM_03",
+          "population_N_c": 531,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.067797,
+          "ht_weight_w_c": 14.75,
+          "fpc_1_minus_pi_c": 0.932203
+        },
+        {
+          "blind_id": "H1S_f803c75af8d7",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_f887c720d0c5",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        },
+        {
+          "blind_id": "H1S_fa5cf44d3d0f",
+          "cell_id": "S1_STRATUM_02",
+          "population_N_c": 66,
+          "sample_n_c": 24,
+          "inclusion_prob_pi_c": 0.363636,
+          "ht_weight_w_c": 2.75,
+          "fpc_1_minus_pi_c": 0.636364
+        },
+        {
+          "blind_id": "H1S_ff3f49ffdac2",
+          "cell_id": "S1_STRATUM_01",
+          "population_N_c": 1051,
+          "sample_n_c": 36,
+          "inclusion_prob_pi_c": 0.034253,
+          "ht_weight_w_c": 29.194444,
+          "fpc_1_minus_pi_c": 0.965747
+        }
+      ]
+    },
+    "study2c": {
+      "target_population_N": 192,
+      "sample_size_n": 96,
+      "n_cells": 16,
+      "singleton_cells": 0,
+      "sampled_units": [
+        {
+          "blind_id": "H2C_00336dd7299d",
+          "cell_id": "S2C_STRATUM_07",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_019c0c3a695b",
+          "cell_id": "S2C_STRATUM_11",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_032b1b1f6486",
+          "cell_id": "S2C_STRATUM_10",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_07f421cde3a2",
+          "cell_id": "S2C_STRATUM_14",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_0b6e018960b8",
+          "cell_id": "S2C_STRATUM_11",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_11e920e64273",
+          "cell_id": "S2C_STRATUM_02",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_1314f8cb7eb7",
+          "cell_id": "S2C_STRATUM_03",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_1416cae18287",
+          "cell_id": "S2C_STRATUM_07",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_16ec85ca7436",
+          "cell_id": "S2C_STRATUM_16",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_19cc9d7b179c",
+          "cell_id": "S2C_STRATUM_08",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_1c86a34d84a4",
+          "cell_id": "S2C_STRATUM_09",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_1f17b167856c",
+          "cell_id": "S2C_STRATUM_12",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_20f78ca2f2c8",
+          "cell_id": "S2C_STRATUM_05",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_2acfa97d9ace",
+          "cell_id": "S2C_STRATUM_04",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_2e9e86b50754",
+          "cell_id": "S2C_STRATUM_11",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_2f5da27e570f",
+          "cell_id": "S2C_STRATUM_07",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_3234665c5f4d",
+          "cell_id": "S2C_STRATUM_10",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_34b2b9a3fb9f",
+          "cell_id": "S2C_STRATUM_16",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_36e10a5a13b6",
+          "cell_id": "S2C_STRATUM_07",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_3d34edda3c06",
+          "cell_id": "S2C_STRATUM_09",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_3d54b1f12fed",
+          "cell_id": "S2C_STRATUM_15",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_46d5b9175e95",
+          "cell_id": "S2C_STRATUM_02",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_477da01cfd7c",
+          "cell_id": "S2C_STRATUM_08",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_51f25ca2b402",
+          "cell_id": "S2C_STRATUM_11",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_525546149b42",
+          "cell_id": "S2C_STRATUM_04",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_52b645384243",
+          "cell_id": "S2C_STRATUM_07",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_53130fd7d22f",
+          "cell_id": "S2C_STRATUM_10",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_588a14fc2905",
+          "cell_id": "S2C_STRATUM_12",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_5c3160debdc6",
+          "cell_id": "S2C_STRATUM_04",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_5d12adae93ca",
+          "cell_id": "S2C_STRATUM_14",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_6084dbb231ae",
+          "cell_id": "S2C_STRATUM_05",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_620615ff5ded",
+          "cell_id": "S2C_STRATUM_13",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_62a5e8321c98",
+          "cell_id": "S2C_STRATUM_01",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_68705bc97362",
+          "cell_id": "S2C_STRATUM_09",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_69151b1a0ecc",
+          "cell_id": "S2C_STRATUM_11",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_6d8fc191472b",
+          "cell_id": "S2C_STRATUM_16",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_71ba187c0a04",
+          "cell_id": "S2C_STRATUM_05",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_769f2a6b6eb0",
+          "cell_id": "S2C_STRATUM_12",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_776e2aa2d415",
+          "cell_id": "S2C_STRATUM_06",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_77e2ac2214a6",
+          "cell_id": "S2C_STRATUM_01",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_7894d9df9de0",
+          "cell_id": "S2C_STRATUM_08",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_7a8215d72f53",
+          "cell_id": "S2C_STRATUM_03",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_7c11d9779d83",
+          "cell_id": "S2C_STRATUM_09",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_851c6df16904",
+          "cell_id": "S2C_STRATUM_03",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_881bcb3714f6",
+          "cell_id": "S2C_STRATUM_06",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_8c3fbc11c84c",
+          "cell_id": "S2C_STRATUM_03",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_8de0fdfa9f12",
+          "cell_id": "S2C_STRATUM_02",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_8fd2be95a50e",
+          "cell_id": "S2C_STRATUM_01",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_9039b9d0be13",
+          "cell_id": "S2C_STRATUM_10",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_917b6f7c1c45",
+          "cell_id": "S2C_STRATUM_14",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_93c76961971f",
+          "cell_id": "S2C_STRATUM_13",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_940619655da6",
+          "cell_id": "S2C_STRATUM_05",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_945abd993087",
+          "cell_id": "S2C_STRATUM_02",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_951d8d71601f",
+          "cell_id": "S2C_STRATUM_14",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_97b059375926",
+          "cell_id": "S2C_STRATUM_15",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_9a61364b2f53",
+          "cell_id": "S2C_STRATUM_16",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_9c6106c81702",
+          "cell_id": "S2C_STRATUM_06",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_9c65075a2862",
+          "cell_id": "S2C_STRATUM_02",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_a17283da25f2",
+          "cell_id": "S2C_STRATUM_11",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_a217bb89806d",
+          "cell_id": "S2C_STRATUM_01",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_a2d8bc7dcbde",
+          "cell_id": "S2C_STRATUM_06",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_a429297566b0",
+          "cell_id": "S2C_STRATUM_16",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_a42f5b91aab9",
+          "cell_id": "S2C_STRATUM_12",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_a521672d3d4b",
+          "cell_id": "S2C_STRATUM_01",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_aeee6a079161",
+          "cell_id": "S2C_STRATUM_08",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_b2ad58060660",
+          "cell_id": "S2C_STRATUM_14",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_b34b6ee70047",
+          "cell_id": "S2C_STRATUM_08",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_b5f82dd9405b",
+          "cell_id": "S2C_STRATUM_12",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_ba6b35ebb449",
+          "cell_id": "S2C_STRATUM_07",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_bb44d5017bb3",
+          "cell_id": "S2C_STRATUM_09",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_bc5aabb90e1e",
+          "cell_id": "S2C_STRATUM_04",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_bc637046dd3e",
+          "cell_id": "S2C_STRATUM_03",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_bee0cb4bd466",
+          "cell_id": "S2C_STRATUM_05",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_c1f48205d460",
+          "cell_id": "S2C_STRATUM_02",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_c57daa0a0fee",
+          "cell_id": "S2C_STRATUM_13",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_c65b54fa755d",
+          "cell_id": "S2C_STRATUM_15",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_c712fe6ca298",
+          "cell_id": "S2C_STRATUM_10",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_c792295230b0",
+          "cell_id": "S2C_STRATUM_04",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_c84a5b9fadc9",
+          "cell_id": "S2C_STRATUM_12",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_ca39d29768e9",
+          "cell_id": "S2C_STRATUM_01",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_ca73a05f71f0",
+          "cell_id": "S2C_STRATUM_09",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_cc7c862d891d",
+          "cell_id": "S2C_STRATUM_08",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_ceb041478fb6",
+          "cell_id": "S2C_STRATUM_10",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_d2f3ff8c9579",
+          "cell_id": "S2C_STRATUM_05",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_d3c3f78e79c7",
+          "cell_id": "S2C_STRATUM_03",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_d862a3f0f914",
+          "cell_id": "S2C_STRATUM_06",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_de978d23f4c0",
+          "cell_id": "S2C_STRATUM_13",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_e06fbdc0e49b",
+          "cell_id": "S2C_STRATUM_06",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_e28e1cf8b14b",
+          "cell_id": "S2C_STRATUM_15",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_e540834852b2",
+          "cell_id": "S2C_STRATUM_15",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_ea315c4aa67f",
+          "cell_id": "S2C_STRATUM_16",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_eb78e43e0799",
+          "cell_id": "S2C_STRATUM_15",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_eb7e029180c1",
+          "cell_id": "S2C_STRATUM_14",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_fc2ab35409c4",
+          "cell_id": "S2C_STRATUM_13",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_ffa8ead7a05a",
+          "cell_id": "S2C_STRATUM_13",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        },
+        {
+          "blind_id": "H2C_ffe0d9fc1f93",
+          "cell_id": "S2C_STRATUM_04",
+          "population_N_c": 12,
+          "sample_n_c": 6,
+          "inclusion_prob_pi_c": 0.5,
+          "ht_weight_w_c": 2.0,
+          "fpc_1_minus_pi_c": 0.5
+        }
+      ]
+    }
+  }
+}

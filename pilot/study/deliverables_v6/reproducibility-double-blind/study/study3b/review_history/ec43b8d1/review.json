@@ -1,0 +1,42 @@
+{
+  "run_id": "study3b-tex-20261130",
+  "manifest_sha256": "ec43b8d142a45cd1dc269cdfe97d35fc301b0ae02bed068e0cf0c40fde6d73ea",
+  "reviewer_session": "independent-methods-86354396-9229-4d63-9356-4e1c65b41c0d",
+  "reviewer_family": "OpenAI",
+  "review_independence": "separate session, same family",
+  "reviewed_utc": "2026-11-30T15:18:21.185735+00:00",
+  "verdict": "fail",
+  "restriction": "Pre-inference only. Reviewed frozen inputs and development controls. No held-out generations were present in the initial inventory or opened. No model execution by reviewer.",
+  "checks": [
+    "All 11 manifest file digests, 10 transitive Python digests and prior lineage digest matched. Official BeIR Hugging Face immutable LFS OIDs matched both local Parquet digests and the pinned official test.tsv bytes matched the local qrels digest. Pinned dataset card declares CC BY-SA 4.0.",
+    "Independent sampling reconstruction from official qrels and prior lineage: 900 excluded, 2006 eligible, 1920 unique sampled. Reconstructed all 32 panel sets and scores from query_scores.json and reproduced exact serialized cases. Source-derived IR retrieval was not recomputed exhaustively.",
+    "At all 32 blocks only one table row differs. Draft, target, instruction and aliases remain fixed. Held-out target slots 0,6,13 each have 10 blocks. Lineage verifier passed. Serialized scores, exact and two-place stale disjointness, fixed correct/copy controls and model-specific order checked. Four frozen development records reproduced retention 0,2,0,0. Those are archived controls with no reviewer model rerun.",
+    "Primary counts two specified text matches, permitting incidental mentions, at 2 opportunities x 4 models x 30 blocks per arm. Averaging the paired block differences gives the specified finite-block contrast. The t(29) interval requires a working model of block variation. No correctness, attribution, independent model population or within-block row-position effect follows.",
+    "The original backend hashes actual GGUF weights before loading each family; the server launcher digest matches. Existing replay verifies schedule plus family, checkpoint digest and prompt/output hashes. The CLI invokes the independent review gate."
+  ],
+  "findings": [
+    {
+      "severity": "blocking",
+      "location": "experiment.py verify_records; study3_runner.py invoke_family_batch",
+      "evidence": "Actual verifier accepted development records with model_id='unrelated', seed=-5 and temperature=0.9. No record-level run/freeze binding. Missing usage fields silently default to one.",
+      "action": "Enforce identity, decoding, attempts, usage, run and manifest/runtime binding on receipt, resume and replay. Preserve empty successful revisions."
+    },
+    {
+      "severity": "blocking",
+      "location": "experiment.py run; study3_runner.py invoke_family_batch",
+      "evidence": "Only the 60-response family file is committed after all jobs finish. If any job raises, previously completed records remain in memory and restarting regenerates them.",
+      "action": "Persist each completed job atomically before the next request; validate and resume missing jobs only. Demonstrate failure/restart on fixtures."
+    },
+    {
+      "severity": "blocking",
+      "location": "experiment.py runtime; study3_runner.py invoke_family_batch",
+      "evidence": "Only the 10240-byte server launcher is hashed. The 9830400-byte llama-server-impl.dll and runtime DLLs such as llama.dll and ggml-vulkan.dll can change without invalidating the freeze. Device is accepted via an unfrozen environment variable. The health check accepts any healthy localhost service on the fixed port.",
+      "action": "Bind the actual local runtime build files and selected device; establish that requests reach the newly launched backend, e.g. unique authenticated endpoint plus response model check."
+    }
+  ],
+  "source_urls": [
+    "https://huggingface.co/api/datasets/BeIR/cqadupstack/tree/e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c/tex/corpus",
+    "https://huggingface.co/api/datasets/BeIR/cqadupstack/tree/e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c/tex/queries",
+    "https://huggingface.co/datasets/BeIR/cqadupstack-qrels/resolve/13595a9f221256a9a21e91c8b0fed3563382b6a7/tex/test.tsv"
+  ]
+}

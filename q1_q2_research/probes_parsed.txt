@@ -1,0 +1,207 @@
+=== probe_A_code_version.json (ok=True, n=8) ===
+  * RustEvo2: An Evolving Benchmark for API Evolution in LLM-based Rust Code Generation
+    URL: https://arxiv.org/abs/2503.16922
+    Text: ###### Abstract.  Large Language Models (LLMs) have become pivotal tools for automating code generation in software development. However, these models face significant challenges in producing version-aware code for rapidly evolving languages like Rust, where frequent Application Programming Interfac
+  * LibEvoBench: Probing Temporal Knowledge Stratification in Code Generation Models
+    URL: https://arxiv.org/html/2606.25402v2
+    Text: ###### Abstract  Large software projects often depend on older versions of libraries, even as APIs continue to evolve across releases. This creates a challenge for LLMs: they must maintain knowledge of multiple API versions, not merely the latest or most common one. However, current LLMs are trained
+  * When LLMs Lag Behind: Knowledge Conflicts from Evolving APIs in Code Generation
+    URL: https://arxiv.org/html/2604.09515
+    Text: ###### Abstract.  The rapid evolution of software libraries creates a significant challenge for Large Language Models (LLMs), whose static parametric knowledge often becomes stale post-training. While retrieval-augmented generation (RAG) is commonly used to provide up-to-date API specifications, “co
+  * VersionRAG: Version-Aware Retrieval-Augmented Generation for Evolving Documents
+    URL: https://doi.org/10.48550/arxiv.2510.08109
+    Text: ## Abstract  Retrieval-Augmented Generation (RAG) systems fail when documents evolve through versioning-a ubiquitous characteristic of technical documentation. Existing approaches achieve only 58-64% accuracy on versionsensitive questions, retrieving semantically similar content without temporal val
+  * When Retrieval Hurts Code Completion: A Diagnostic Study of Stale Repository Context
+    URL: https://arxiv.org/html/2605.14478
+    Text: ###### Abstract  Context: Retrieval-augmented code generation relies on cross-file repository context, but retrieved snippets may come from obsolete project states. Objectives: We study whether temporally stale repository snippets act as harmless noise or actively induce current-state-incompatible c
+  * Still Fresh? Evaluating Temporal Drift in Retrieval Benchmarks
+    URL: https://arxiv.org/html/2603.04532
+    Text: ###### Abstract.  Information retrieval (IR) benchmarks typically follow the Cranfield paradigm, relying on static and predefined corpora. However, temporal changes in technical corpora, such as API deprecations and code reorganizations, can render existing benchmarks stale. In our work, we investig
+  * When LLMs Meet API Documentation: Can Retrieval Augmentation Aid Code Generation Just as It Helps Developers?
+    URL: https://arxiv.org/abs/2503.15231
+    Text: ###### Abstract.  Retrieval-augmented generation (RAG) has increasingly shown its power in extending large language models’ (LLMs’) capability beyond their pre-trained knowledge. Existing works have shown that RAG can help with software development tasks such as code generation, code update, and tes
+  * Which Code Changes Need Re-embedding? CIPBench and the Limits of Multi-Signal Index Maintenance
+    URL: https://arxiv.org/abs/2610.25108
+    Text: ###### Abstract.  Repository-level retrieval-augmented generation systems must keep vector indexes synchronized with continuously evolving code, yet there is no principled basis for deciding which changed code units actually need new embeddings. We ask whether the retrieval impact of a code change c
+
+=== probe_B_pdf_md_rag.json (ok=True, n=8) ===
+  * Silent Structured-Content Corruption in Document Parsing: A Span-Typed Diagnostic and a Released Cross-Parser Resource
+    URL: https://aclanthology.org/2026.docinsights-1.19.pdf
+    Text: The Proceedings of Workshop on Document Intelligence and Understanding, pages 273–281 October 24, 2026 ©2026 Association for Computational Linguistics  ...  ### Abstract  Document-AI pipelines increasingly begin by converting a PDF to text with a parser— classical extractors, OCR, layout models, or 
+  * Meet Your New Client: Writing Reports for AI – Benchmarking Information Loss in Market Research Deliverables
+    URL: https://arxiv.org/html/2508.15817
+    Text: In order of overall accuracy, the layout elements are:  1. 1.  Text is accurately converted by all libraries and with both file types, scoring above 90% accuracy. That makes text the most reliable layout element for question answering. 2. 2.  Tables are accurately converted in all but one configurat
+  * Benchmarking Vision-Language Models for French PDF-to-Markdown Conversion
+    URL: http://arxiv.org/abs/2602.11960
+    Text: ## Abstract  This report evaluates PDF-to-Markdown conversion using recent Vision-Language Models (VLMs) on challenging French documents. Document parsing is a critical step for Retrieval-Augmented Generation (RAG) pipelines, where transcription and layout errors propagate to downstream retrieval an
+  * READOC: A Unified Benchmark for Realistic Document Structured Extraction
+    URL: https://aclanthology.org/2025.findings-acl.1128.pdf
+    Text: Document Structured Extraction (DSE) aims to extract structured content from raw doc uments. Despite the emergence of numer ous DSE systems, their unified evaluation re mains inadequate, significantly hindering the field’s advancement. This problem is largely attributed to existing benchmark paradig
+  * Document Retrieval-Aware Chunking (D-RAC): Universal Retrieval-Aware Ingestion of Enterprise Documents via PDF Normalization and Multimodal Markdown Conversion
+    URL: https://arxiv.org/pdf/2609.24220.pdf
+    Text: Retrieval-Augmented Generation (RAG) systems over enterprise knowledge bases must ingest heterogeneous document formats—PDFs, Word documents, presentations, and scans—whose content is locked inside complex visual layouts, multi-column pages, and dense tables. Traditional ingestion pipelines rely on 
+  * Empirical Evaluation of PDF Parsing and Chunking for Financial Question Answering with RAG
+    URL: https://doi.org/10.1145/3786583.3786911
+    Text: PDF files are primarily intended for human reading rather than automated processing. In addition, the heterogeneous content of PDFs, such as text, tables, and images, poses significant challenges for parsing and information extraction. To address these difficulties, both practitioners and researcher
+  * PDF to Markdown for RAG: Preserve Tables and Structure — Ollagraph Blog
+    URL: https://ollagraph.com/blog/pdf-to-markdown-for-rag-preserve-tables-layout-and-document-structure/
+    Text: ### Sample results (averages across the 12 PDFs)  ...  - Context fidelity (captions/footnotes adjacency): Variant A 4.4/5 vs Variant B 2.0/5 - Citation  ...  - Retrieval impact (answer correctness on the 16 questions): Variant A 0.81 vs Variant B 0.46  ---
+  * switchfile/pdf-table-bench
+    URL: https://github.com/switchfile/pdf-table-bench
+    Text: An open, reproducible benchmark for PDF → Markdown on native (born-digital) business documents. It measures what page-level OCR benchmarks usually do not: whether every number lands in the right table cell, and whether the converter writes numbers that are not in the document as written there.  This
+
+=== probe_c2_grammar_faithfulness.json (ok=True, n=8) ===
+  * PhantomFill: When the Form Demands an Answer,Language Models Invent One
+    URL: https://arxiv.org/html/2607.20492
+    Text: ###### Abstract  Language models in production do not write prose. They fill forms: JSON fields, function arguments, extraction templates. We show that the form itself causes hallucination.  We ask thirteen models the same question about the same input and change only the answer format. The inputs a
+  * JSONSchemaBench: A Rigorous Benchmark of Structured Outputs for Language Models
+    URL: https://arxiv.org/html/2501.10868v3
+    Text: Reliably generating structured outputs has become a critical capability for modern language model (LM) applications. Constrained decoding has emerged as the dominant technology across sectors for enforcing structured outputs during generation. Despite its growing adoption, little has been done with 
+  * Grammar-Constrained Decoding: Why Valid JSON Gets Wrong Answers - DEV Community
+    URL: https://dev.to/ji_ai/grammar-constrained-decoding-why-valid-json-gets-wrong-answers-3kg4
+    Text: Take an extraction schema with a required `"price"` field of type `number`. The document doesn't mention a price. Unconstrained, the model would write "the document does not state a price." Constrained, the mask walks it to `"price":` and then permits only `[0-9-]`. There is no token in the allowed 
+  * E3-Guarded Generation: Provably Mitigating Hallucinations in Large Language Models
+    URL: http://www.conf-icnc.org/2026/papers/p446-wang.pdf
+    Text: KWIK-Calibrated Abstention (KCA) KWIK-Calibrated Abstention provides a principled mechanism for models to recognize and acknowledge their limitations, abstaining from generation when confidence is insufficient to ensure reliability. Building on the ”Knows What It Knows” (KWIK) framework and selectiv
+  * Flexible and Efficient Grammar-Constrained Decoding
+    URL: https://proceedings.mlr.press/v267/park25l.html
+    Text: Grammar-constrained decoding (GCD) can ... To guarantee soundness, GCD algorithms have to compute how a given LLM subword tokenizer can “align” with the tokens used by a given context-free grammar and compute token masks based on this information.  ---
+  * Grammar-Aligned Decoding
+    URL: https://arxiv.org/abs/2405.21047
+    Text: ###### Abstract  Large Language Models (LLMs) struggle with reliably generating highly structured outputs, such as program code, mathematical formulas, or well-formed markup. Constrained decoding approaches mitigate this problem by greedily restricting what tokens an LLM can output at each step to g
+  * Constrained Decoding Eliminates Structural Failures in Small LLMs but Reveals a Scale-Dependent Semantic Gap
+    URL: https://arxiv.org/abs/2609.23742
+    Text: Small open-source large language models (LLMs) in the 0.6B–4B parameter range are increasingly deployed for structured output generation (JSON, function calling, data extraction), yet little is known about how constrained decoding (CD) interacts with model scale in this regime. We benchmark five mod
+  * Future Validity is the Missing Statistic: From Impossibility to $Φ$-Estimation for Grammar-Faithful Speculative Decoding
+    URL: https://arxiv.org/abs/2605.07698
+    Text: ## Abstract  Grammar-constrained generation is often combined with local vocabulary masking and speculative decoding, but the resulting sampling law is not the grammar conditional distribution users usually intend. We show that any speculative decoder with local mask access, Leviathan rejection, and
+
+=== probe_c2_mask_mass.json (ok=True, n=8) ===
+  * Constrained Decoding Can Reverse Which Inputs Look Uncertain
+    URL: https://aclanthology.org/2026.uncertainlp-main.26.pdf
+    Text: The Proceedings of the Third Workshop on Uncertainty-Aware NLP, pages 420–426 October 29, 2026 ©2026 Association for Computational Linguistics  ...  ### Abstract  Systems that must return valid JSON or a well formed function call can request the format in the prompt or enforce it with constrained de
+  * Grammar-Aligned Decoding
+    URL: https://arxiv.org/html/2405.21047v3
+    Text: ###### Abstract  Large Language Models (LLMs) struggle with reliably generating highly structured outputs, such as program code, mathematical formulas, or well-formed markup. Constrained decoding approaches mitigate this problem by greedily restricting what tokens an LLM can output at each step to g
+  * (G)I-DLE: Generative Inference via Distribution-preserving Logit Exclusion with KL Divergence Minimization for Constrained Decoding
+    URL: https://arxiv.org/html/2503.18050
+    Text: 0,&\text{if }x_{t}\in B,\end{cases}$  (4)  ...  $Z=\sum_{j\notin B}P(j\mid x_{<t}).$  ...  This can lead to increased variance in the output quality, as small fluctuations in the original distribution are exaggerated after re-normalization. In contrast, our (G)I-DLE approach minimizes the KL diverge
+  * The Hidden Cost of Structured Generation in LLMs: Draft-Conditioned Constrained Decoding
+    URL: https://proceedings.mlr.press/v306/reddy26a.html
+    Text: #### Abstract   Large language models (LLMs) are increasingly used to generate executable outputs, JSON objects, and API calls, where a single syntax error can make the output unusable. Constrained decoding enforces validity token-by-token via masking and renormalization, but it can distort generati
+  * Constrained Decoding: Harmful or Beneficial? Revisiting Its Impact on LLM Performance
+    URL: https://arxiv.org/abs/2610.35328
+    Text: types: format constraints, which enforce output structure; validity constraints, which mask invalid answer; and reasoning ... We theoretically show that appropriate constraints can preserve or improve performance by eliminating invalid paths. ... invalid  ---
+  * The Parser Already Knows: Lightweight Bias Correction in Constrained Decoding
+    URL: https://arxiv.org/html/2608.10137v1
+    Text: ###### Abstract  Grammar Constrained Decoding (GCD) forces Language Models (LMs) to produce syntactically valid outputs by masking out non-conforming tokens at each step. However, rigid masking distorts the model’s underlying probability distribution, often biasing generation toward valid but subopt
+  * What Constrained Decoding Actually Guarantees | TMLS.NYC
+    URL: https://www.tmls.nyc/research/constrained-decoding-semantics
+    Text: ### 4.2 Expected future grammaticality  Define the expected future grammaticality of a prefix $u$ u as the base-model probability that a continuation sampled from $p$ p completes $u$ u into the language:  ...  (6)  This is the quantity the grammar-alignment work calls the expected future grammatical
+  * Efficient and Asymptotically Unbiased Constrained Decoding for Large Language Models
+    URL: https://arxiv.org/abs/2504.09135
+    Text: For arbitrary probability value $p_{b}$, there exists an autoregressive model $L$ and a candidate set $\mathcal{S}$  ...  The proof of Theorem˜2.1 is deferred to the appendix. It implies that the bias is universal, regardless of language models and tasks.
+
+=== probe_c2_schema_order.json (ok=True, n=8) ===
+  * 9. RAG with Structured Outputs - JSON Mode + Pydantic
+    URL: https://idir-mellaz.fr/structured-outputs-pydantic/
+    Text: Neither mechanism alone is sufficient. `format="json"` guarantees valid JSON - but ... Together they give you a strong contract at low latency cost.  Model capability matters. Smaller models (3B) follow schema instructions less reliably than larger ones (8B+). The fallback parser in `structured_rag.
+  * JSON schema field order: put reasoning before the answer | AI Tool Labs
+    URL: https://aitoollabs.dev/posts/json-schema-reasoning-field-order/
+    Text: ## How I tested  The first 50 problems of the GSM8K test set (MIT license), grade-school math word problems whose answer is one number. Qwen 3.5 0.8B ran all 50 in every condition; Qwen 3.5 2B ran the first 20, because at about 3 minutes per problem on this CPU the full 50 would not have fit in the 
+  * 07 — Generation and structured output - System Design Notes
+    URL: https://harut8.github.io/system-design/ai-rag/07-generation-and-structured-output/
+    Text: ## 9. Citation and attribution in generated output¶  > In plain words. A citation links each claim in the answer to the passage it came from. The best citations include an exact quote, because code can then check the quote really appears in that passage. Citations let users verify answers and let yo
+  * The Constraint Tax: Measuring Validity-Correctness Tradeoffs in Structured Outputs for Small Language Models
+    URL: https://arxiv.org/html/2605.26128
+    Text: ###### Abstract  Many deployed LLM applications pass model completions directly into software: JSON envelopes, typed traces, regex-limited fields, and tool-call arguments. We study that interface in on-device and low-cost small language model (SLM) deployments, where sub-3B checkpoints are attractiv
+  * Structure Tax: How Structured Output affects LLMs Performance
+    URL: https://arxiv.org/html/2610.12056
+    Text: ###### Abstract  Deploying large language models in production often requires constraining outputs to structured formats such as JSON or XML, and prior work treats the resulting accuracy loss as an inherent ‘structure tax’. We re-examine this claim by evaluating a battery of models, datasets and sch
+  * How Structured Outputs and Constrained Decoding Work | LDS
+    URL: https://letsdatascience.com/blog/structured-outputs-making-llms-return-reliable-json
+    Text: Constrained decoding guarantees syntactic validity but not  ...  Treat structured outputs as a format constraint, not a correctness guarantee. Add Pydantic validators for business logic and monitor semantic quality through sampling and human review.  ---
+  * StructuredRAG: JSON Response Formatting with Large Language Models
+    URL: https://arxiv.org/html/2408.11061
+    Text: However, evaluating and improving this capability remains challenging. In this work, we introduce StructuredRAG, a benchmark of six tasks designed to assess LLMs’ proficiency in following response format instructions. We evaluate two state-of-the-art LLMs,  ---
+  * weaviate/structured-rag
+    URL: https://github.com/weaviate/structured-rag/
+    Text: | Output Type | Task | Example |  ...  | `integer` | RateContext | `{"context_score": 5}` |  ...  | `List[composite]` | GenerateAnswersWithConfidence |  ...  | `composite` | RAGAS | `{"faithfulness_score": 2.5, "answer_relevance_score": 1.0, ...}` |
+
+=== probe_c3_tool_halluc.json (ok=True, n=8) ===
+  * siva-0104/toolcall-slm
+    URL: https://github.com/siva-0104/toolcall-slm
+    Text: > **TL;DR.** Three fine-tuned tool-calling models (Qwen2.5 0.5B, 1.5B, 3B) that call a tool, ask for missing information, or say that no tool applies, plus the pipeline around them: leak-checked training data, tool retrieval, an abstention gate, schema-constrained decoding and an MCP agent loop. > >
+  * Nayif7/opentune-phi3-mini-xlam-functioncalling · Hugging Face
+    URL: https://huggingface.co/Nayif7/opentune-phi3-mini-xlam-functioncalling
+    Text: A QLoRA adapter that teaches `microsoft/Phi-3-mini-4k-instruct` (3.8B) to emit valid, structured function calls instead of prose.  ## Results   Base model vs. adapter on a seeded 120-example held-out split, greedy decoding (`temperature=0`) so the numbers reproduce exactly.  | Metric | Base | Fine-t
+  * Don’t Adapt Small Language Models for Tools; Adapt Tool Schemas to the Models
+    URL: https://doi.org/10.18653/v1/2026.acl-long.948
+    Text: ## Abstract  Small language models (SLMs) offer significant computational advantages for toolaugmented AI systems, yet they struggle with tool-use tasks, particularly in selecting appropriate tools and identifying correct parameters. A common failure mode is schema misalignment: models hallucinate p
+  * Igriscodes/qwen3-1.7b-tool · Hugging Face
+    URL: https://huggingface.co/Igriscodes/qwen3-1.7b-tool
+    Text: It leverages execution-based feedback from an MCP server to drastically reduce tool hallucinations, adhere to strict JSON  ...  ### Hyperparameters & Efficiency Stack   - Quantization: 4-bit NormalFloat (NF4) via `bitsandbytes` (for base model loading).  ---
+  * MRaviteja/qwen2.5-3b-toolcalling · Hugging Face
+    URL: https://huggingface.co/MRaviteja/qwen2.5-3b-toolcalling
+    Text: ## Model Details   | Property | Value |  ...  ---  ...  | Base Model | Qwen2.5-3B-Instruct | | Fine-tuning | SFT + QLoRA |  ...  Transformers, PEFT, TRL | | Intended Use | Tool Calling, Business Analytics, KPI Reasoning | | Quantization | 4-bit inference  ---
+  * ganlin770/tool-smith
+    URL: https://github.com/ganlin770/tool-smith
+    Text: | exact args | 4.1% | **74.2%** | **+70.1** | | **fully correct** | 4.1% | **74.2%** | **+70.1** |  On the **hard** split (ambiguous wording, near-duplicate tools, distractors) the base model gets **0%** fully correct; the tuned model gets **76.7%**.  ---
+  * Tool Calling with Small Ollama Models: Which Follow Your Schema?
+    URL: https://ankurm.com/tool-calling-small-local-models-ollama-langchain4j/
+    Text: LangChain4j `langchain4j` and `langchain4j-ollama` 1.24.0 (GA; the artifacts carry a Maven Central date of 2026-11-18, read from `maven-metadata.xml` and the pom’s `Last-Modified`), `langchain4j-mcp` 1.24.0-beta34 (beta only, no GA exists), Ollama 0.40.18, JDK 25.0.5, Python `mcp` 2.3.0. Hardware: a
+  * vivekparikh-ideas/mcp-dispatch
+    URL: https://github.com/vivekparikh-ideas/mcp-dispatch
+    Text: The model learns the **grammar** of MCP schemas, not a fixed list of tools, so it generalizes to private and unseen tools (a compiler parses headers; it doesn't memorize every function).  ...  | | |  ...  | **Primary** | `Qwen3-1.7B` (Apache-2.0), in non-thinking mode so the first generated token is
+
+=== probe_C_iter_rag_drift.json (ok=True, n=8) ===
+  * ICR: Iterative Clarification and Rewriting for Conversational Search
+    URL: https://arxiv.org/html/2509.05100v2
+    Text: Most previous work on Conversational Query Rewriting employs an end-to-end rewriting paradigm. However, this approach is hindered by the issue of multiple fuzzy expressions within the query, which complicates the simultaneous identification and rewriting of multiple positions. To address this issue,
+  * FAIR-RAG: Faithful Adaptive Iterative Refinement for Retrieval-Augmented Generation
+    URL: https://arxiv.org/abs/2510.22344
+    Text: ## Abstract  While Retrieval-Augmented Generation (RAG) mitigates hallucination and knowledge staleness in Large Language Models (LLMs), existing frameworks often falter on complex, multi-hop queries that require synthesizing information from disparate sources. Current advanced RAG methods, employin
+  * Self-Correcting Agentic RAG via Memory-Grounded Failure Localization
+    URL: https://aclanthology.org/2026.emnlp-main.2183.pdf
+    Text: ### Abstract  Agentic RAG, which decomposes a complex question into dependency-aware sub-questions, has become the dominant paradigm for multi hop QA. Yet existing systems can only repair errors at the failed step or simply return to the previous step and retry, and thus fail to han dle two pervasiv
+  * BeliefRAG: Making Adaptive RAG State-Aware under Evolving Evidence
+    URL: https://arxiv.org/html/2609.39139
+    Text: ###### Abstract  Adaptive RAG uses signals such as confidence, relevance, support, and retrieval quality to decide when to search or correct evidence. In multi-step retrieval, however, these local signals must be combined into a persistent view of what the current evidence supports, what remains mis
+  * Test-time Corpus Feedback: From Retrieval to RAG
+    URL: https://doi.org/10.18653/v1/2026.findings-eacl.298
+    Text: A critical limitation of the above methods is that they treat all queries as equally complex and do not assess whether the ... However, it assumes retrieved context is relevant without verification, potentially propagating noisy or irrelevant information.  ---
+  * Corrective RAG with Iterative Evidence Verification and Query Reformulation for Scientific Fact Checking
+    URL: https://journal.jci.co.id/jisbt/article/download/813/477
+    Text: This study presents a corrective retrieval-augmented verification pipeline that couples stemmed BM25 retrieval, evidence sentence ranking, a calibrated verifier agent, training-fold evidence ... The corrective gate is calibrated inside each training fold.  ---
+  * Knowing You Don’t Know: Learning When to Continue Search in Multi-round RAG through Self-Practicing
+    URL: https://arxiv.org/html/2505.02811v2
+    Text: ###### Abstract.  Retrieval Augmented Generation (RAG) has shown strong capability in enhancing language models’ knowledge and reducing AI generative hallucinations, driving its widespread use. However, complex tasks requiring multi-round retrieval remain challenging, and early attempts tend to be o
+  * Corrective Retrieval Augmented Generation
+    URL: https://aclanthology.org/2026.findings-aacl.151.pdf
+    Text: It dynamically selects and orchestrates tools, including internal retrieval, web search, keyword evaluators, semantic evaluators, and LLM evaluators, to perform multi-dimensional contextual quality evaluation and knowledge supplementation, thereby
+
+=== probe_D_quant_embed_hybrid.json (ok=True, n=8) ===
+  * HAKARI-Bench: A Lightweight Benchmark for ComparingRetrieval Architectures and Efficiency Settings under Unified Conditions
+    URL: https://arxiv.org/html/2606.22778
+    Text: ###### Abstract  With the rapid spread of retrieval-augmented generation (RAG) and semantic search, choosing the right text embedding and retrieval configuration has become both important and difficult. Large-scale retrieval benchmarks are comprehensive but too heavy to run repeatedly during develop
+  * Projection and Quantisation: A Unifying View of Learning to Hash, from Random Projections to the RAG Era
+    URL: https://arxiv.org/html/2510.04127v3
+    Text: We test the lens with a reproducible measurement, released as the open BitBudget benchmark, and report three findings. ... Third, given class labels, an eight-byte ... We also recast the semantic identifiers of generative retrieval as quantisation codes.  ---
+  * Balancing hierarchical representation and quantization: A performance trade-off in text embeddings
+    URL: https://doi.org/10.1016/j.ins.2026.124271
+    Text: ## Abstract  Factorial benchmark of Matryoshka truncation and quantization on 38 MTEB tasks • 8-bit embeddings are statistically on par with float32 for several task types • One halving of embedding size is not significant; two successive halvings are • Eightfold truncation plus int8 keeps 94.4% eff
+  * Matryoshka Hash Representations for Model-Aware Compact Semantic Retrieval
+    URL: https://arxiv.org/abs/2609.07276
+    Text: ###### Abstract  Retrieval-augmented generation (RAG) depends on dense retrieval: each document is stored as a learned vector, and a query is answered by finding its nearest neighbors in that vector space. Keeping one full-precision vector per document is the dominant index cost at corpus scale, so 
+  * Hybrid Retrieval on One Box: Cheap and Better
+    URL: https://shamspias.com/posts/2026/08/many-retrievers-one-box/
+    Text: Fusion, and the constant nobody chose on purpose  ...  ```  Now, that `k = 60`. Elasticsearch, OpenSearch, Weaviate, Vespa, Milvus and Azure all ship it. Here is where it came from, in the words of the 2009 paper that introduced the method: “k = 60 was fixed during a pilot investigation and not alte
+  * Quantization Aware Matryoshka Adaptation: Leveraging Matryoshka Learning, Quantization, and Bitwise Operations for Reduced Storage and Improved Retrieval Speed | Proceedings of the 34th ACM International Conference on Information and Knowledge Management
+    URL: https://dl.acm.org/doi/10.1145/3746252.3761077
+    Text: ### Abstract  We introduce Quantization Aware Matryoshka Adaptation (QAMA), a unified framework for creating compact yet semantically rich embeddings through Matryoshka Representation Learning and multi-level quantization. Our approach learns nested embeddings that gracefully shrink to smaller dimen
+  * MRVQ: One Resident Index for Dimension- and Rate-Elastic Vector Search
+    URL: https://arxiv.org/html/2610.03651
+    Text: Tuning a ... Its maximum-rate code can be ... One resident artifact therefore serves every (dimension, rate) pair we evaluate. Across FiQA and NFCorpus, four embedding families, and $\{4,8,16\}$-byte codes, MRVQ is the lowest-RAM design we evaluate.  ---
+  * The Fusion Tax: A Diagnostic Analysis of When Hybrid Retrieval Hurts
+    URL: https://exa.ai/library/publication/h2k4p07zz4h
+    Text: ## Abstract  Hybrid retrieval, which fuses a sparse lexical retriever with a dense neural one, is widely recommended in the software documentation surveyed in September 2026, usually with reciprocal rank fusion (RRF), on the strength of aggregate gains. We ask what fusion costs on individual queries

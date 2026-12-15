@@ -1,0 +1,36 @@
+{
+  "control": "archived local Qwen only",
+  "prompts_matched": 120,
+  "results": [
+    {
+      "provider": "archived-control",
+      "study": "wave1",
+      "blocks": 30,
+      "arm_percent": {
+        "stale": 65.0,
+        "placeholder": 13.333333333333334
+      },
+      "difference_pp": 51.666666666666664,
+      "ci95_pp": [
+        34.34328244058352,
+        68.9900508927498
+      ]
+    },
+    {
+      "provider": "archived-control",
+      "study": "study3b",
+      "blocks": 30,
+      "arm_percent": {
+        "present": 53.333333333333336,
+        "absent": 0.0
+      },
+      "difference_pp": 53.333333333333336,
+      "ci95_pp": [
+        34.386098668706985,
+        72.28056799795968
+      ]
+    }
+  ],
+  "unauthorized_collect_exit": 1,
+  "external_requests": 0
+}

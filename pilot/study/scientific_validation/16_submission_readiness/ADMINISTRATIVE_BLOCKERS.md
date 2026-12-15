@@ -1,0 +1,3 @@
+# Administrative status: author action outstanding
+
+No account access, authorship approval, COI confirmation, expenditure consent, actual QSC registration, lottery outcome, commitment or submission receipt was established. A qualified author or non-author can nominate, serving up to two papers per cycle. A service contributor must vouch for readiness and register in time. Otherwise review depends on spare capacity via lottery; author inexperience or lack of human study annotators does not confer an exemption. Automated agents cannot perform this human service. The owner must determine eligibility using their record. [Sustainable reviewing](https://aclrollingreview.org/sustainable-reviewing-2026)

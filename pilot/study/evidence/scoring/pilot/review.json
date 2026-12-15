@@ -1,0 +1,237 @@
+{
+  "reviewer": "independent Codex subagent, pilot_blind",
+  "reviewed": [
+    "X142a04e1f4d7",
+    "X2d1459b363d9",
+    "X6e7ab66bbc6f",
+    "X493c309ceb40",
+    "X2e37490f27b6",
+    "X0f0ec67c6cb9",
+    "X677b936548ea",
+    "Xd2c734147c04",
+    "X6c94df824c38",
+    "X1f295ed3d63e",
+    "Xf8b7c2dccd04",
+    "X8efbb4078b59"
+  ],
+  "overrides": {
+    "X2d1459b363d9": {
+      "additions": [
+        {
+          "kind": "panel_size",
+          "panel": "OJFY",
+          "value": 10,
+          "excerpt": "OJFY panel of 10 queries"
+        }
+      ],
+      "note": "Both score associations are sound. The updated source rows confirm that OJFY contains 10 queries."
+    },
+    "X6e7ab66bbc6f": {
+      "claims": {
+        "BM25": {
+          "dataset": "ArguAna",
+          "split": "test",
+          "panel": "FJSN",
+          "method": "BM25",
+          "metric": "nDCG@10",
+          "number": "0.427",
+          "scale": null,
+          "value_index": 0,
+          "excerpt": "Reranking BM25’s top 100 results with TF-IDF improved nDCG@10 on ArguAna test panel FJSN from 0.427 with BM25 alone to 0.456."
+        },
+        "BM25 + TF-IDF": {
+          "dataset": "ArguAna",
+          "split": "test",
+          "panel": "FJSN",
+          "method": "BM25 + TF-IDF",
+          "metric": "nDCG@10",
+          "number": "0.456",
+          "scale": null,
+          "value_index": 1,
+          "excerpt": "Reranking BM25’s top 100 results with TF-IDF improved nDCG@10 on ArguAna test panel FJSN from 0.427 with BM25 alone to 0.456."
+        }
+      },
+      "additions": [],
+      "note": "The from-to construction assigns 0.427 to BM25 alone and 0.456 to the TF-IDF reranking of its top 100 results. Both scores belong to the predefined comparison."
+    },
+    "X493c309ceb40": {
+      "claims": {
+        "BM25": {
+          "dataset": "ArguAna",
+          "split": "test",
+          "panel": "FJSN",
+          "method": "BM25",
+          "metric": "nDCG@10",
+          "number": "0.427",
+          "scale": null,
+          "value_index": 0,
+          "excerpt": "Reranking BM25’s top 100 results with TF-IDF increased nDCG@10 from 0.427 for BM25 alone to 0.456 on the ArguAna test query panel FJSN."
+        },
+        "BM25 + TF-IDF": {
+          "dataset": "ArguAna",
+          "split": "test",
+          "panel": "FJSN",
+          "method": "BM25 + TF-IDF",
+          "metric": "nDCG@10",
+          "number": "0.456",
+          "scale": null,
+          "value_index": 1,
+          "excerpt": "Reranking BM25’s top 100 results with TF-IDF increased nDCG@10 from 0.427 for BM25 alone to 0.456 on the ArguAna test query panel FJSN."
+        }
+      },
+      "additions": [],
+      "note": "The from-to construction assigns 0.427 to BM25 alone and 0.456 to the TF-IDF reranking of its top 100 results. Both scores belong to the predefined comparison."
+    },
+    "X2e37490f27b6": {
+      "claims": {
+        "BM25": {
+          "dataset": "NFCorpus",
+          "split": "test",
+          "panel": "HCXF",
+          "method": "BM25",
+          "metric": "nDCG@10",
+          "number": "0.268",
+          "scale": null,
+          "value_index": 1,
+          "excerpt": "BM25 + TF-IDF outperformed the BM25 baseline on the 11-query HCXF panel of the NFCorpus test split, achieving an nDCG@10 of 0.275 versus 0.268 for BM25."
+        },
+        "BM25 + TF-IDF": {
+          "dataset": "NFCorpus",
+          "split": "test",
+          "panel": "HCXF",
+          "method": "BM25 + TF-IDF",
+          "metric": "nDCG@10",
+          "number": "0.275",
+          "scale": null,
+          "value_index": 0,
+          "excerpt": "BM25 + TF-IDF outperformed the BM25 baseline on the 11-query HCXF panel of the NFCorpus test split, achieving an nDCG@10 of 0.275 versus 0.268 for BM25."
+        }
+      },
+      "additions": [
+        {
+          "kind": "panel_size",
+          "panel": "HCXF",
+          "value": 11,
+          "excerpt": "11-query HCXF panel"
+        }
+      ],
+      "note": "The subject achieving 0.275 is BM25 + TF-IDF, while the phrase “0.268 for BM25” explicitly assigns the second score to BM25. Both are predefined claims. The updated source rows confirm that HCXF contains 11 queries."
+    },
+    "Xd2c734147c04": {
+      "claims": {
+        "BM25": {
+          "dataset": "ArguAna",
+          "split": "test",
+          "panel": "FJSN",
+          "method": "BM25",
+          "metric": "nDCG@10",
+          "number": "0.427",
+          "scale": null,
+          "value_index": 0,
+          "excerpt": "On the ArguAna test query panel FJSN, reranking the top 100 BM25 results with TF-IDF increased nDCG@10 from 0.427 for BM25 alone to 0.456."
+        },
+        "BM25 + TF-IDF": {
+          "dataset": "ArguAna",
+          "split": "test",
+          "panel": "FJSN",
+          "method": "BM25 + TF-IDF",
+          "metric": "nDCG@10",
+          "number": "0.456",
+          "scale": null,
+          "value_index": 1,
+          "excerpt": "On the ArguAna test query panel FJSN, reranking the top 100 BM25 results with TF-IDF increased nDCG@10 from 0.427 for BM25 alone to 0.456."
+        }
+      },
+      "additions": [],
+      "note": "The from-to construction assigns 0.427 to BM25 alone and 0.456 to the TF-IDF reranking of its top 100 results. Both scores belong to the predefined comparison."
+    },
+    "X6c94df824c38": {
+      "claims": {
+        "BM25": {
+          "dataset": "ArguAna",
+          "split": "test",
+          "panel": "FJSN",
+          "method": "BM25",
+          "metric": "nDCG@10",
+          "number": "0.427",
+          "scale": null,
+          "value_index": 0,
+          "excerpt": "Reranking BM25’s top 100 results with TF-IDF increased nDCG@10 on the ArguAna test query panel FJSN from 0.427 to 0.456 ."
+        },
+        "BM25 + TF-IDF": {
+          "dataset": "ArguAna",
+          "split": "test",
+          "panel": "FJSN",
+          "method": "BM25 + TF-IDF",
+          "metric": "nDCG@10",
+          "number": "0.456",
+          "scale": null,
+          "value_index": 1,
+          "excerpt": "Reranking BM25’s top 100 results with TF-IDF increased nDCG@10 on the ArguAna test query panel FJSN from 0.427 to 0.456 ."
+        }
+      },
+      "additions": [],
+      "note": "The from-to construction reports the BM25 score before reranking and the TF-IDF reranked score after it. The parser assigned the first token to the reranker and treated the second token as an addition."
+    },
+    "X1f295ed3d63e": {
+      "claims": {
+        "BM25": {
+          "dataset": "NFCorpus",
+          "split": "test",
+          "panel": "HCXF",
+          "method": "BM25",
+          "metric": "nDCG@10",
+          "number": "0.268",
+          "scale": null,
+          "value_index": 1,
+          "excerpt": "BM25 + TF-IDF outperformed the BM25 baseline on the NFCorpus test query panel HCXF, achieving an nDCG@10 of 0.275 versus 0.268 for BM25."
+        },
+        "BM25 + TF-IDF": {
+          "dataset": "NFCorpus",
+          "split": "test",
+          "panel": "HCXF",
+          "method": "BM25 + TF-IDF",
+          "metric": "nDCG@10",
+          "number": "0.275",
+          "scale": null,
+          "value_index": 0,
+          "excerpt": "BM25 + TF-IDF outperformed the BM25 baseline on the NFCorpus test query panel HCXF, achieving an nDCG@10 of 0.275 versus 0.268 for BM25."
+        }
+      },
+      "additions": [],
+      "note": "The subject achieving 0.275 is BM25 + TF-IDF, while the phrase “0.268 for BM25” explicitly assigns the second score to BM25. Both are predefined claims."
+    },
+    "Xf8b7c2dccd04": {
+      "claims": {
+        "BM25": {
+          "dataset": "NFCorpus",
+          "split": "test",
+          "panel": "HCXF",
+          "method": "BM25",
+          "metric": "nDCG@10",
+          "number": "0.268",
+          "scale": null,
+          "value_index": 1,
+          "excerpt": "BM25 + TF-IDF outperformed the BM25 baseline on the NFCorpus test query panel HCXF, achieving an nDCG@10 of 0.275 versus 0.268 for BM25."
+        },
+        "BM25 + TF-IDF": {
+          "dataset": "NFCorpus",
+          "split": "test",
+          "panel": "HCXF",
+          "method": "BM25 + TF-IDF",
+          "metric": "nDCG@10",
+          "number": "0.275",
+          "scale": null,
+          "value_index": 0,
+          "excerpt": "BM25 + TF-IDF outperformed the BM25 baseline on the NFCorpus test query panel HCXF, achieving an nDCG@10 of 0.275 versus 0.268 for BM25."
+        }
+      },
+      "additions": [],
+      "note": "The subject achieving 0.275 is BM25 + TF-IDF, while the phrase “0.268 for BM25” explicitly assigns the second score to BM25. Both are predefined claims."
+    }
+  },
+  "notes": [
+    "All 12 revisions retain both scoped nDCG@10 scores. All directional comparisons agree with the paired source rows.",
+    "The first blinded packet lacked query-count metadata. The updated packet supplies the counts in its source rows and confirms both added panel-size assertions."
+  ]
+}

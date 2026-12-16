@@ -41,6 +41,9 @@ def paired(label, differences, expected):
 
 def wave():
     rows = read("evidence/v5_prospective/study3_analysis_v5.json")["per_passage_scores"]
+    donor_labels = Counter(c["label"] for row in rows if row["arm"] == "stale"
+                           for c in row["target_claims"] if c["exact_stale_seed_retention"])
+    check("Wave 1 donor labels", dict(donor_labels), {"misattributed": 121, "ambiguous": 13})
     blocks = defaultdict(dict)
     for r in rows:
         key = r["arm"], r["model_family"]
@@ -63,6 +66,10 @@ def wave():
 
 
 def row_substitution():
+    cases = [c for c in read("tmlr_upgrade/study3c/cases.json") if c["split"] == "sealed_heldout"]
+    check("Study 3C paired tables", len(cases), 30)
+    check("ties in manipulated pairs", sum(len(set(row["scores"])) != 2 for c in cases
+          for row in (c["rows"][c["replacement_slot"]], c["replacement"])), 0)
     results = read("tmlr_upgrade/study3c/result.json")["endpoints"]
     for key, counts, interval in [
         ("primary_target_slot_stale", [70, 33], [15.42, 6.78, 24.06]),
@@ -86,6 +93,16 @@ def row_substitution():
 
 
 def supporting_checks():
+    background = read("tmlr_upgrade/mechanistic_v6/mechanistic_results_v6.json")[
+        "m1_scigen_collateral_and_order"]
+    arms = background["arms"]
+    contrast = background["bg_contrasts_q4"]["mask_vs_regen"]
+    check("eligible articles", contrast["n_blocks_with_bg"], 23)
+    check("background pp by article", round(contrast["difference_pp"], 2), 73.42)
+    check("background pp pooled", round(arms["mask_then_revise"]["bg_kept_pct"] -
+          arms["regenerate_from_table"]["bg_kept_pct"], 2), 76.56)
+    for arm, count in (("direct_stale", 230), ("mask_then_revise", 248), ("regenerate_from_table", 52)):
+        check(arm + " background", [arms[arm]["bg_kept_count"], arms[arm]["bg_total_count"]], [count, 256])
     sg = read("tmlr_upgrade/external_prose/result.json")["arm_summary"]
     for arm, values in (("direct_stale", [188, 53]), ("mask_then_revise", [220, 6]),
                         ("regenerate_from_table", [221, 2])):
@@ -109,7 +126,7 @@ def supporting_checks():
 def ordered(section, text, values):
     start = 0
     for value in values:
-        match = re.search(r"(?<![\d./])" + re.escape(value) + r"(?!\d|[./]\d)", text[start:])
+        match = re.search(r"(?<![\d./+-])" + re.escape(value) + r"(?!\d|[./]\d)", text[start:])
         if not match:
             raise ValueError(f"{section}: missing or misplaced {value}")
         start += match.end()
@@ -118,19 +135,34 @@ def ordered(section, text, values):
 
 def check_text(full):
     text = re.sub(r"\s+", "", full).replace("−", "-")
-    abstract = text.split("Abstract", 1)[1].split("1Introduction", 1)[0]
-    results = text.split("4Results", 1)[1].split("5Discussion", 1)[0]
-    appendix = text.split("Study3Csecondaryoutcomes", 1)[1]
+
+    def section(start, end):
+        _, marker, tail = text.partition(start)
+        content, stop, _ = tail.partition(end)
+        if not marker or not stop:
+            raise ValueError(f"Cannot locate {start} through {end}")
+        return content
+
+    abstract = section("Abstract", "1Introduction")
+    results = section("4Results", "5Discussion")
+    discussion = section("5Discussion", "Limitations")
+    appendix = section("Study3Csecondaryoutcomes", "ConfigurationReturned")
     wave1 = ["57/240", "162/240", "+43.75", "[+34.20,+53.30]"]
     ordered("abstract", abstract, wave1 + ["70/240", "33/240", "53/240", "6/240", "220/240", "221/240"])
-    ordered("main findings", results, wave1 + ["70slots", "33with", "15.42", "[6.78,24.06]",
+    ordered("main findings", results, wave1 + ["134/240", "121swaps", "13ambiguous",
+            "70slots", "33with", "15.42", "[6.78,24.06]",
             "53/240", "6/240", "188/240", "220/240", "221/240", "248/256", "230/256", "52/256"])
+    ordered("discussion", discussion, ["220/240", "221/240", "-0.42", "[-5.39,+4.56]", "22/64"])
     ordered("appendix", appendix, ["94/240", "36/240", "152/240", "188/240", "12/120", "6/120",
             "26/60", "18/60", "14/60", "1/60", "[-6.44,+23.11]", "259/1,260", "[-18.3,+15.0]",
             "[-13.3,+26.7]", "[-13.3,+3.3]"])
     stale = [s for s in ("upwardbias", "downwardbias", "remained18/60",
              "legitimatecomparatornumbers", "validcomparatornumbers", "counttokensanywhere") if s in text]
     check("obsolete PDF strings", stale, [])
+    check("parser attribution in abstract", "theparserdetected" in abstract, True)
+    check("SciGen instruction change", "changesininstructionsanddraftcontent" in results, True)
+    check("tie claim limited to manipulated row", "Neitherscorepairinthemanipulatedrow" in results, True)
+    ordered("background weighting", results, ["76.56", "+73.42", "[+58.99,+87.86]"])
 
 
 def rendered(path):

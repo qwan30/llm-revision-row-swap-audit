@@ -1,0 +1,16 @@
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllll@{}}
+\toprule
+Table~\ref{tab:verifiers} Comparator vs.\ \texttt{V5\_schema} & Calib.\ ($n{=}133$) & S1 $N{=}1{,}648$ IPW & S2C ($n{=}192$) & Study 3 ($n{=}360$)\\
+\midrule
+\texttt{V0}: Token set-membership & Dom.\ (both) & Trade-off ($-$FRR 1.70) & Trade-off ($-$FRR 5.26) & Trade-off ($-$FRR 0.65)\\
+\texttt{MiniCheck} (Linearized, $\tau{=}0.50$) & Dom.\ (both) & Dom.\ (both) & Trade-off ($-$FAR 2.56) & Dom.\ (both)\\
+\texttt{MiniCheck} (Scoped, $\tau{=}0.50$) & Dom.\ (both) & Dom.\ (both) & Dom.\ (FAR tie) & Dom.\ (both)\\
+\texttt{MiniCheck} (Scoped, Cal.\ $\tau{=}0.234$) & Dom.\ (both) & Dom.\ (both) & Dom.\ (both) & Dom.\ (both)\\
+\texttt{LLM-Verifier} (4-Fam Zero-CoT) & Dom.\ (both) & Dom.\ (both) & Trade-off ($-$FRR 2.63) & Dom.\ (both)\\
+\texttt{PoLL} 3-Family Jury (2/3 maj.) & Dom.\ (both) & Trade-off ($-$FRR 2.06) & Trade-off ($-$FRR 5.26) & Trade-off ($-$FRR 0.65)\\
+\texttt{LLM-Verifier} (4-Fam CoT) & Dom.\ (both) & Dom.\ (both) & Dom.\ (both) & Dom.\ (both)\\
+\texttt{PoT-Verifier} (4-Fam Python) & Dom.\ (both) & Dom.\ (both) & Dom.\ (both) & Dom.\ (both)\\
+\texttt{V4}: Pre-frozen scope gate & Dom.\ (both) & Trade-off ($-$FRR 1.50) & Dom.\ (both) & Dom.\ (FRR tie)\\
+\texttt{V4\_arth}: Post-hoc H2 patch$^\dagger$ & Dom.\ (both) & Trade-off ($-$FRR 0.43) & Dom.\ (both) & Dom.\ (FRR tie)\\
+\bottomrule
+\end{tabular*}

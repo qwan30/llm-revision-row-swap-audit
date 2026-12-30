@@ -1,0 +1,55 @@
+Under review as submission to TMLR
+E
+Research reporting checklist
+• Artifact & License Completeness: Root LICENSE (MIT for original code, with derived-table
+share-alike notices across Studies 1–3) and THIRD_PARTY_NOTICES.md document exact license terms,
+upstream checkpoints, bartowski/*-GGUF repositories, and pinned commits/SHA-256 digests across
+all 18 retrieval collections (6 BEIR benchmarks + 12 BeIR/cqadupstack subforums) and the
+five original neural models (including MiniCheck-DeBERTa-v3-Large commit 2f2d01a54fa0
+22a7ffadb76260e1ea8bc88c82bb and Meta Llama 3.1 Community License notices).
+• Compute Budget: Local GPU wall-clock estimates (summed from local run logs on one NVIDIA
+GeForce RTX 4050 Laptop GPU, 6 GB VRAM, llama-server b12602 with 4 parallel slots) com-
+prised ≈4.2 hours for Study 1 (4,608 revisions + 2,880 cross-family judge calls), ≈1.5 hours for
+Study 2 (1,008 revisions + 192 multi-metric audits), ≈0.9 hours for Study 3 (240 Wave 1 + 120
+Wave 2 held-out revisions + 72 development revisions [48 Wave 1 + 24 Wave 2] + pilot controls), and
+≈5.6 hours for non-truncated 512-token dual-family CoT gold rubric passes across 1,046 passages,
+scoped/decontextualized MiniCheck, uniform 384-token JSON 12-pair LLM-Verifier/PoLL, and 768-
+token CoT and PoT-Verifier evaluations (≈12.2 GPU hours for the original studies). Supplementary
+generations, Bespoke inference, and AI review are additional; their combined compute is unavailable.
+• Offline CPU replay.
+The companion README gives the Python 3.12 and TeX Live 2026
+commands. The local analysis rebuilds the five configuration summaries, four post-hoc diagnos-
+tics (mechanistic_audit_v6.py), and the eight-section evidence receipt. A separate check fills
+the known SciGen slots from frozen table cells. The hosted analysis scores the archived API re-
+sponses. The scripts render_v6.py and plot_v6.py generate the local tables and figures, and
+openrouter_results.py generates the archived hosted table. After compiling the manuscript and
+running package_release_v6.py, verify_replay_v6.py extracts the archive, repeats the analysis
+and build, and compares the regenerated PDF and ZIP byte for byte. The replay verifies the analysis
+and build from archived outputs.
+F
+Supplementary experiments and blinded AI assessment
+Study 3C secondary outcomes.
+The protocol specified three secondary measures. We report unadjusted
+paired intervals and exact two-sided block sign-flip tests. With the original distractor scores and with their
+replacements, respectively, exact stale values appeared anywhere in the revision on 94/240 and 36/240
+opportunities (+24.17 points, 95% interval [+15.68, +32.65], p < 0.00001). The parser found only the correct
+value for the target method and panel in 152/240 and 188/240 slots (original minus replacement −15.00
+points, paired 95% interval [−23.62, −6.38], p = 0.00101). An explicit mention of any other panel occurred
+in 12/120 and 6/120 passages. For this last contrast the paired t interval just excludes zero (+5.00 points,
+[+0.48, +9.52]), while the exact two-sided sign-flip test gives p = 0.0703. These secondary comparisons are
+descriptive.
+Study 3C spillover and variation.
+The frozen scorer also counted stale values assigned to any non-target
+panel. This diagnostic yielded 22/240 and 0/240 slots (+9.17 percentage points, 95% block interval [+3.98,
++14.36], sign-flip p = 0.00195). For the primary target-slot outcome, the observed differences were +20.00
+points in English and +10.83 in Gaming. All four local four-bit estimates were positive, but none individually
+cleared the 15-test Holm adjustment (adjusted p = 0.125 to 0.375).
+Leaving out one checkpoint at a
+time gave pooled differences of +13.89 to +17.78 points. The companion file study3c/result.json under
+tmlr_upgrade gives the checkpoint and leave-one-out results for each endpoint.
+Blinded AI-assisted validation of Study 3C (post hoc).
+Two fresh Codex sessions using the same
+model each read all 240 revisions in separately shuffled orders. Each item showed only the target panel ID
+and the revision. We withheld checkpoint names, condition labels, reference scores and parser outputs. The
+text itself could suggest the condition.
+44

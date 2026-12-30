@@ -1,0 +1,35 @@
+('lake', 'build') exit=1
+✔ [2/6] Built Spec.Claims
+✖ [3/6] Building Solution.Claims
+trace: .> LEAN_PATH=.\.\.lake\build\lib\lean d:\projects\research-paper\formal-verification\.work\lean-4.19.0-windows\bin\lean.exe .\.\.\.\Solution\Claims.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\Solution\Claims.olean -i .\.\.lake\build\lib\lean\Solution\Claims.ilean -c .\.\.lake\build\ir\Solution\Claims.c --json
+error: .\.\.\.\Solution\Claims.lean:3:33: failed to synthesize
+  Decidable Frozen.C001
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\Solution\Claims.lean:4:33: failed to synthesize
+  Decidable Frozen.C002
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\Solution\Claims.lean:5:33: failed to synthesize
+  Decidable Frozen.C003
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\Solution\Claims.lean:6:33: failed to synthesize
+  Decidable Frozen.C004
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\Solution\Claims.lean:7:33: failed to synthesize
+  Decidable Frozen.C005
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\Solution\Claims.lean:8:33: failed to synthesize
+  Decidable Frozen.C006
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: Lean exited with code 1
+✔ [4/6] Built Challenge
+Some required builds logged failures:
+- Solution.Claims
+
+STDERR
+error: build failed

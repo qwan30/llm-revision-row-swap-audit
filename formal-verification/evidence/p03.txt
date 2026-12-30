@@ -1,0 +1,67 @@
+Under review as submission to TMLR
+Table 1: Interpretation of the primary comparison and supporting analyses. Uncertainty for the paired
+studies is estimated over blocks or articles, with claims and checkpoints grouped within each unit.
+Study
+Contrast and endpoint
+Status
+3 Wave 1
+Stale scores versus placeholders. Non-correct
+target claims across 30 paired blocks.
+Prespecified primary test.
+Separate-session methods review.
+3C
+Original versus matched distractor scores.
+Explicit stale assignments to target slots across
+30 paired blocks.
+Prospective follow-up with a later
+breakdown by subforum.
+SciGen
+Direct editing, known-span masking, and
+table-only regeneration. Donor recurrence and
+recovery across 30 paired excerpts.
+Paired workflows. The planned
+oracle was implemented post hoc.
+1 and 2
+Composite stress test, pointer and decoy
+contrasts, and decoding checks.
+Earlier diagnostics and prespecified
+contrasts. Fixed-16 and
+crossed-model analyses are
+sensitivities.
+3 Wave 2
+Synthetic stale drafts in a later run. Non-correct
+target claims across the same 30 blocks.
+Separate extension. Draft scores and
+execution wave differ.
+Hosted probe
+Same prompts planned for seven configurations.
+Incomplete external probe
+(Appendix F).
+on provenance (Lu et al., 2024; Song et al., 2026; Alfaqeeh et al., 2026; Karamat, 2026; Chen, 2025; Kruthof,
+2026; Yang, 2026). Appendix A compares several of these settings. Our verification analyses compare exact
+row binding with value membership and learned entailment checks.
+3
+Experimental Design
+The principal results use four local four-bit checkpoints: Qwen2.5-7B, Llama-3.1-8B, Mistral-7B-v0.3, and
+Phi-4-Mini (Qwen et al., 2025; Grattafiori et al., 2024; Jiang et al., 2023; Microsoft et al., 2025). Table 1
+summarizes the endpoints and distinguishes prespecified analyses from follow-ups. Appendix A documents
+the locks and revisions.
+3.1
+Study 3 Wave 1
+The held-out set contains 30 blocks with disjoint queries from six CQADupStack subforums (Hoogeveen
+et al., 2015). In each pair we hold the 16-row log, target panel and slot, instructions, feedback, template,
+and checkpoint fixed. The two draft slots contain either placeholders or stale scores from two rows of one
+distractor panel, one per retrieval method. Each of four checkpoints produces a revision with two target
+claims per arm and block, yielding 240 claims per arm. Missing, ambiguous and otherwise non-correct target
+claims stay in the denominator. We estimate the stale-minus-placeholder contrast on paired block means
+using the prespecified paired t interval and sign-flip test. Appendix C reports sensitivity by domain, the
+power calculation and its erratum, and the distinct-block slot profile.
+3.2
+Supporting studies
+Study 1 varies log size and draft state together through a composite stress test, with separate contrasts for
+decoy proximity and requested row IDs (Appendix B). Study 2 varies draft and log configurations, decoy
+proximity, and decoding (Appendix C). The Study 2A fixed-16-row sensitivity showed an imprecise estimate
+under crossed block and model effects and motivated the paired Wave 1 design. In Wave 2, both the stale
+score construction and the date of the run change, so its comparison with Wave 1 is descriptive with respect
+to in-table presence.
+3

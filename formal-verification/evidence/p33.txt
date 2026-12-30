@@ -1,0 +1,31 @@
+Under review as submission to TMLR
+Evaluation and verifier
+FAR (%)
+FRR (%)
+AUROC
+IR: Structural
+1.2
+4.5
+—
+IR: + Scoped MiniCheck
+0.0
+21.4
+—
+IR: + Bespoke
+0.9
+18.7
+—
+TabFact: Bespoke
+7.2
+48.3
+0.830
+TabFact: MiniCheck DeBERTa
+17.1
+68.5
+0.591
+Table 18: Verifier results on distinct reference tasks. IR rates are weighted estimates for previously uninspected
+Study 1 passages under AI-assisted reference labels. Some underlying table blocks also appear in inspected
+passages. The TabFact rows apply the learned verifiers alone to public statements with human entailment
+labels (111 refuted, 89 entailed; 48 prior-probe and 152 additional tables). FAR denotes false acceptance
+among flawed or refuted items, and FRR denotes false rejection among clean or entailed items.
+33

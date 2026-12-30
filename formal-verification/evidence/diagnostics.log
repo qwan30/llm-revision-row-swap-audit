@@ -1,0 +1,4 @@
+On SciFact test panels HLYY and VWQT (15 queries each), BM25 achieved 0.619 nDCG@10, while BM25 + RM3 achieved 0.620 nDCG@10.
+408 259
+Counter({'correct': 126, 'other_error': 48, 'misattributed': 45, 'ambiguous': 15, 'omitted': 6}) Counter({'other_error': 46, 'ambiguous': 4}) Counter({13: 29, 6: 26, 0: 2}) Counter({'stale': 82, 'out_of_table_stale': 58, 'placeholder': 29})
+{'blocks': [50.0, 62.5, 25.0, 62.5, 62.5, 37.5], 'sd': 15.811388300841896, 'power': 91.73283310010889, 'rounded_sd_power': 91.73730580334912}

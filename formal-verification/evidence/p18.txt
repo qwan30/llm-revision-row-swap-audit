@@ -1,0 +1,120 @@
+Under review as submission to TMLR
+Table 4: Positioning against closest work on AI manuscript revision, tabular verification, and provenance
+binding.
+Work
+Venue
+Setting and failure
+Cue
+Verification method
+Alfaqeeh et al. (2026)
+arXiv 2026
+(preprint)
+Agent-authored paper
+audit + synthetic offsets
+None
+Offset-calibrated
+provenance scorer
+Karamat (2026)
+Preprints.org
+2026 (preprint)
+Agentic stat scripts;
+spoofable logs
+None
+Claim–computation
+AST/output binding
+Kruthof (2026)
+arXiv 2026
+(preprint)
+Fact-graph ripple edits
+None
+Edit-Ripple Adherence
+(ERA)
+Yang (2026)
+arXiv 2026
+(preprint)
+Line-scoped LaTeX locks
+(PatchWrite)
+Span
+Diff/compile lock +
+token set-membership
+Yang et al. (2026)
+ACL 2026
+Tabular QA data
+referencing errors
+(1.7B–20B)
+None
+4B learned DRE critic
+(78.2% F1)
+Bukkapatnam &
+Mehta (2026)
+SURGeLLM
+2026
+Structural errors in
+generated table
+summaries
+Cells
+Cell alignment and span
+repair
+Zou et al. (2026)
+EMNLP 2026
+Outdated spans in
+summaries of evolving
+context
+Spans
+Detection and localized
+diffusion repair
+Ho et al. (2026)
+LREC 2026
+Scientific claims paired
+with figures or tables
+Evidence
+Experts verify claims and
+modify evidence to
+construct refutations
+Liu et al. (2026)
+COLM 2026
+LLM verifier
+over-acceptance shortcuts
+None
+Salient-constraint
+shortcut diagnostic
+Aly & Vlachos (2024);
+Ho et al. (2025)
+TACL 24; Find.
+25
+Static table entailment &
+alignment
+None
+Natural logic (TabVer) /
+alignment
+This work
+Audits
+Matched stale-draft
+revision, distractor-row
+score substitution, and
+known-span repair in
+SciGen
+Mask / IDs Target-slot attribution,
+V5_schema gate, and
+TabFact-200 verifier
+transfer
+1,008 passages (audit_amendment_impact.py, Appendix Table 5). Study 3 separates Wave 1 pre-inference
+locking from Wave 2 automated integrity checking on its 30 zero-overlap held-out blocks under state-
+less greedy decoding (temperature=0.0, seed=42); note that study3_analyze.py preserves the archived
+Wave 1 base output study3_analysis_v5.json if present while regenerating study3_analysis_v5_ext.
+json (replaying Wave 1 via frozen_code/study3_analyze.py reproduces Wave 1 estimates identically
+apart from the historical status metadata documented in wave1_amendment_v5.json). Wave 1 (freeze_
+v5.json, verbatim original pre-inference SHA-256 a393b5ed33bbb3a5..., audited before held-out execution
+by separate-session review_v5.json) locked the 240-revision 2-arm contrast (Placeholder vs. In-Table Stale;
+preflighted with a model-generated positive pilot and static negative scorer check pilot-v5-neg-01). A
+post-inference R4 packaging pass temporarily replaced the status label in three Wave 1 files (study3_
+protocol.md, human_gold_sampling_manifest_v5.json, frozen_code/study3_analyze.py), yielding in-
+termediate digest 779cc4fb...; the release archive restores the verbatim original pre-inference Wave 1
+lock (a393b5ed...), review, and all three payloads while preserving the full R4 status-edit history and
+three frozen-protocol errata (planning prior σd=16.90 pp, baseline-dependent 10-claim risk, and executed
+Wave 1 ordering seed 2026112499 reconstructing 240/240 pair submission-order receipts vs. prose 20261124)
+separately in wave1_amendment_v5.json, with heldout_raw_generations_v5.json (32c1a766...) and
+receipts unchanged byte-for-byte. Wave 2 (freeze_v5_ext.json) added the 120-revision Out-of-Table Stale
+extension (preflighted with model-generated positive and negative pilot controls) gated by an automated
+runner integrity check emitted by study3_runner.py (write_freeze_ext; review_v5_ext.json, explicitly
+18

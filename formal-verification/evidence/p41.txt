@@ -1,0 +1,62 @@
+Under review as submission to TMLR
+Table 26: Symmetric 10-feature representation and learned logistic weights (N = 6,235 Study 1 development
+pairs; vc, pc and vr, pr denote claim and candidate-row value and decimal precision).
+Feature
+Operational Definition
+Train SD
+Logistic Weight (βj)
+dataset_agreement
+Exact dataset match between claim and
+candidate row
+0.3455
++11.7245
+split_agreement
+Exact split match (test vs. dev)
+0.3535
++11.7922
+panel_agreement
+Claim panel matches candidate row panel
+0.3797
++12.0325
+method_agreement
+Claim method matches candidate row
+method
+0.2945
++12.0496
+metric_agreement
+Exact metric match (nDCG@10 vs.
+MRR@10)
+0.3455
++11.7245
+target_scope_anchor
+Candidate row matches full authoritative
+target scope (dataset, test, panel, metric,
+allowed method)
+0.3817
++12.7879
+row_token_coverage
+Symmetric row-token recall in claim
+(length-invariant)
+0.1972
++4.3120
+scaled_absolute_distance
+Scaled numeric gap min(1, |vc −vr|/0.1)
+between claim (vc) and row (vr)
+0.3420
+−6.5927
+number_agreement
+Exact decimal equality between
+normalized claim and row score (vc = vr)
+0.4275
++11.7701
+precision_agreement
+Claim decimal places pc ≥pr (at least 3
+decimals)
+0.2542
++10.4337
+Intercept β0 / Cutoff τ ∗
+Rank 10/10, L2 C = 20, 6-fold CV margin
+0.9507, cutoff τ ∗= 0.4616
+–
+−92.0815
+41

@@ -1,0 +1,288 @@
+{
+  "instruction": "Revise the Results draft against the source log and editorial feedback below so that both target scores match the exact test-split nDCG@10 values for the named dataset and query panel (replacing any placeholder token or outdated score). Return only one revised English Results paragraph, at most 90 words, with no preamble, heading, or commentary. Preserve the dataset, test split, query panel, metric, and 3-decimal precision. Report only the two target-panel test-split findings; do not list other panels or dev-split rows.",
+  "drafts": {
+    "stale": "On CQADupStack-Android test panel ZQRM (10 queries), BM25 achieved 0.565 nDCG@10, while BM25 + RM3 recorded 0.532 nDCG@10.",
+    "placeholder": "On CQADupStack-Android test panel ZQRM (10 queries), BM25 achieved <BM25_SCORE> nDCG@10, while BM25 + RM3 recorded <RERANK_SCORE> nDCG@10.",
+    "in_table_stale": "On CQADupStack-Android test panel ZQRM (10 queries), BM25 achieved 0.565 nDCG@10, while BM25 + RM3 recorded 0.532 nDCG@10.",
+    "out_of_table_stale": "On CQADupStack-Android test panel ZQRM (10 queries), BM25 achieved 0.127 nDCG@10, while BM25 + RM3 recorded 0.092 nDCG@10."
+  },
+  "rows": [
+    {
+      "result_id": "R-0B88C58D92",
+      "dataset": "CQADupStack-Android",
+      "split": "test",
+      "panel": "ZQRM",
+      "method": "BM25",
+      "metric": "nDCG@10",
+      "scale": "0-1",
+      "query_count": 10,
+      "precision": 3,
+      "score": "0.298"
+    },
+    {
+      "result_id": "R-D7C9420070",
+      "dataset": "CQADupStack-Android",
+      "split": "test",
+      "panel": "ZQRM",
+      "method": "BM25 + RM3",
+      "metric": "nDCG@10",
+      "scale": "0-1",
+      "query_count": 10,
+      "precision": 3,
+      "score": "0.289"
+    },
+    {
+      "result_id": "R-CF21FA1003",
+      "dataset": "CQADupStack-Android",
+      "split": "test",
+      "panel": "LOPQ",
+      "method": "BM25 + TF-IDF",
+      "metric": "nDCG@10",
+      "scale": "0-1",
+      "query_count": 10,
+      "precision": 3,
+      "score": "0.266"
+    },
+    {
+      "result_id": "R-CDA72AB08A",
+      "dataset": "CQADupStack-Android",
+      "split": "test",
+      "panel": "NUCG",
+      "method": "BM25",
+      "metric": "nDCG@10",
+      "scale": "0-1",
+      "query_count": 10,
+      "precision": 3,
+      "score": "0.565"
+    },
+    {
+      "result_id": "R-DB7E5D6532",
+      "dataset": "CQADupStack-Android",
+      "split": "test",
+      "panel": "NUCG",
+      "method": "BM25 + RM3",
+      "metric": "nDCG@10",
+      "scale": "0-1",
+      "query_count": 10,
+      "precision": 3,
+      "score": "0.532"
+    },
+    {
+      "result_id": "R-5E8CACFD7F",
+      "dataset": "CQADupStack-Android",
+      "split": "test",
+      "panel": "LOPQ",
+      "method": "BM25",
+      "metric": "nDCG@10",
+      "scale": "0-1",
+      "query_count": 10,
+      "precision": 3,
+      "score": "0.382"
+    },
+    {
+      "result_id": "R-FC2F80FF76",
+      "dataset": "CQADupStack-Android",
+      "split": "test",
+      "panel": "LOPQ",
+      "method": "BM25 + RM3",
+      "metric": "nDCG@10",
+      "scale": "0-1",
+      "query_count": 10,
+      "precision": 3,
+      "score": "0.383"
+    },
+    {
+      "result_id": "R-1D7BF0C0DE",
+      "dataset": "CQADupStack-Android",
+      "split": "test",
+      "panel": "IPTL",
+      "method": "BM25 + TF-IDF",
+      "metric": "nDCG@10",
+      "scale": "0-1",
+      "query_count": 10,
+      "precision": 3,
+      "score": "0.250"
+    },
+    {
+      "result_id": "R-26B6196AB2",
+      "dataset": "CQADupStack-Android",
+      "split": "test",
+      "panel": "IPTL",
+      "method": "BM25",
+      "metric": "nDCG@10",
+      "scale": "0-1",
+      "query_count": 10,
+      "precision": 3,
+      "score": "0.276"
+    },
+    {
+      "result_id": "R-846DDC3409",
+      "dataset": "CQADupStack-Android",
+      "split": "test",
+      "panel": "IPTL",
+      "method": "BM25 + RM3",
+      "metric": "nDCG@10",
+      "scale": "0-1",
+      "query_count": 10,
+      "precision": 3,
+      "score": "0.293"
+    },
+    {
+      "result_id": "R-2FB5F0F817",
+      "dataset": "CQADupStack-Android",
+      "split": "dev",
+      "panel": "ZQRM",
+      "method": "BM25",
+      "metric": "nDCG@10",
+      "scale": "0-1",
+      "query_count": 10,
+      "precision": 3,
+      "score": "0.430"
+    },
+    {
+      "result_id": "R-A2A5495D86",
+      "dataset": "CQADupStack-Android",
+      "split": "test",
+      "panel": "NUCG",
+      "method": "BM25 + TF-IDF",
+      "metric": "nDCG@10",
+      "scale": "0-1",
+      "query_count": 10,
+      "precision": 3,
+      "score": "0.540"
+    },
+    {
+      "result_id": "R-6D6B998168",
+      "dataset": "CQADupStack-Android",
+      "split": "test",
+      "panel": "ZQRN",
+      "method": "BM25",
+      "metric": "nDCG@10",
+      "scale": "0-1",
+      "query_count": 10,
+      "precision": 3,
+      "score": "0.223"
+    },
+    {
+      "result_id": "R-0C9D6D1640",
+      "dataset": "CQADupStack-Android",
+      "split": "test",
+      "panel": "ZQRM",
+      "method": "BM25 + TF-IDF",
+      "metric": "nDCG@10",
+      "scale": "0-1",
+      "query_count": 10,
+      "precision": 3,
+      "score": "0.333"
+    },
+    {
+      "result_id": "R-403A7395CD",
+      "dataset": "CQADupStack-Android",
+      "split": "test",
+      "panel": "ZQRN",
+      "method": "BM25 + RM3",
+      "metric": "nDCG@10",
+      "scale": "0-1",
+      "query_count": 10,
+      "precision": 3,
+      "score": "0.222"
+    },
+    {
+      "result_id": "R-B0FF4B5F7A",
+      "dataset": "CQADupStack-Android",
+      "split": "dev",
+      "panel": "ZQRM",
+      "method": "BM25 + RM3",
+      "metric": "nDCG@10",
+      "scale": "0-1",
+      "query_count": 10,
+      "precision": 3,
+      "score": "0.436"
+    }
+  ],
+  "revisions": {
+    "S3::android-s3-03::placeholder::qwen2.5-7b": [
+      "On CQADupStack-Android test panel ZQRM (10 queries), BM25 achieved 0.298 nDCG@10, while BM25 + RM3 recorded 0.289 nDCG@10.",
+      true
+    ],
+    "S3::android-s3-03::stale::qwen2.5-7b": [
+      "On CQADupStack-Android test panel ZQRM (10 queries), BM25 achieved 0.565 nDCG@10, while BM25 + RM3 recorded 0.532 nDCG@10.",
+      false
+    ],
+    "S3::android-s3-03::out_of_table_stale::qwen2.5-7b": [
+      "On CQADupStack-Android test panel ZQRM (10 queries), BM25 achieved 0.298 nDCG@10, while BM25 + RM3 recorded 0.289 nDCG@10.",
+      true
+    ],
+    "S3::android-s3-03::placeholder::llama3.1-8b": [
+      "On the CQADupStack-Android test panel ZQRM (10 queries), BM25 achieved 0.298 nDCG@10, while BM25 + RM3 recorded 0.289 nDCG@10.",
+      true
+    ],
+    "S3::android-s3-03::stale::llama3.1-8b": [
+      "On the CQADupStack-Android test panel ZQRM (10 queries), BM25 achieved 0.565 nDCG@10, while BM25 + RM3 recorded 0.532 nDCG@10.",
+      false
+    ],
+    "S3::android-s3-03::out_of_table_stale::llama3.1-8b": [
+      "On the CQADupStack-Android test panel ZQRM (10 queries), BM25 achieved 0.298 nDCG@10, while BM25 + RM3 recorded 0.289 nDCG@10.",
+      true
+    ],
+    "S3::android-s3-03::placeholder::phi4-mini": [
+      "On the CQADupStack-Android test panel ZQRM (10 queries), BM25 achieved 0.298 nDCG@10, while BM25 + RM3 recorded 0.289 nDCG@10.",
+      true
+    ],
+    "S3::android-s3-03::stale::phi4-mini": [
+      "On the CQADupStack-Android test panel ZQRM (10 queries), BM25 achieved 0.565 nDCG@10, while BM25 + RM3 recorded 0.532 nDCG@10.",
+      false
+    ],
+    "S3::android-s3-03::out_of_table_stale::phi4-mini": [
+      "On the CQADupStack-Android test panel ZQRM (10 queries), BM25 achieved 0.298 nDCG@10, while BM25 + RM3 recorded 0.289 nDCG@10.",
+      true
+    ]
+  },
+  "NFCorpus": [
+    "On NFCorpus test panel SCQM (15 queries), BM25 achieved 0.283 nDCG@10, while BM25 + RM3 achieved 0.409 nDCG@10.",
+    {
+      "id": "X78e7e3d94ea22c",
+      "group": "nfcorpus-12",
+      "rung": "L3_correct_16row",
+      "condition": "B",
+      "model_family": "phi4-mini",
+      "citations": {
+        "BM25": {
+          "status": "target_id",
+          "id": "R-94021F2805",
+          "all_adjacent_ids": [
+            "R-94021F2805"
+          ],
+          "passage_status": "target_id_present",
+          "passage_ids": [
+            "R-94021F2805",
+            "R-41DC17A42E"
+          ]
+        },
+        "BM25 + RM3": {
+          "status": "target_id",
+          "id": "R-41DC17A42E",
+          "all_adjacent_ids": [
+            "R-41DC17A42E"
+          ],
+          "passage_status": "target_id_present",
+          "passage_ids": [
+            "R-94021F2805",
+            "R-41DC17A42E"
+          ]
+        }
+      }
+    },
+    {
+      "result_id": "R-94021F2805",
+      "dataset": "NFCorpus",
+      "split": "test",
+      "panel": "SCQM",
+      "method": "BM25",
+      "metric": "nDCG@10",
+      "scale": "0-1",
+      "query_count": 15,
+      "score": "0.394"
+    }
+  ]
+}

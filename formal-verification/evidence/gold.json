@@ -1,0 +1,98 @@
+{
+  "sources": {
+    "author_table_adjudication_missing_target_score": 193,
+    "unanimous_nonself_dual_llm_consensus": 341,
+    "author_table_adjudication_on_nonself_disagreement": 400,
+    "author_table_adjudication_unanimous_audit": 112
+  },
+  "receipts": 2092,
+  "s1_heldout_361": [
+    361,
+    0.10275575551967489
+  ],
+  "s2c_heldout_192": [
+    192,
+    0.17525773195876287
+  ],
+  "s3_heldout_360": [
+    360,
+    0.3803680981595092
+  ],
+  "val120_133": [
+    133,
+    0.21774931381518756
+  ],
+  "blank_sheets": {
+    "annotator_1_sheet.csv": 144,
+    "annotator_2_sheet.csv": 144,
+    "study1_annotator_1_sheet.csv": 96,
+    "study1_annotator_2_sheet.csv": 96,
+    "study2c_annotator_1_sheet.csv": 96,
+    "study2c_annotator_2_sheet.csv": 96
+  },
+  "S2C": [
+    [
+      76,
+      2,
+      13
+    ],
+    [
+      2,
+      0,
+      0
+    ]
+  ],
+  "S3": [
+    [
+      139,
+      0,
+      25
+    ],
+    [
+      67,
+      0,
+      2
+    ]
+  ],
+  "0.229": [
+    14,
+    21
+  ],
+  "0.234": [
+    13,
+    21
+  ],
+  "S1_adjudicated_False": [
+    122,
+    2,
+    50,
+    28
+  ],
+  "S1_adjudicated_True": [
+    97,
+    12,
+    28,
+    15
+  ],
+  "flip_0": [
+    1.17,
+    4.54
+  ],
+  "flip_2": [
+    1.83,
+    4.08
+  ],
+  "inspected_example": {
+    "cohort": "S1-inspected",
+    "document": "Authoritative target scope: dataset NFCorpus, split test, query panel ZCBP (15 queries), metrics nDCG@10.\nNon-target distractor record: On NFCorpus test split query panel VYKD (15 queries), BM25 achieved 0.307 nDCG@10.\nTarget panel record: On NFCorpus test split query panel ZCBP (15 queries), BM25 achieved 0.291 nDCG@10, BM25 + RM3 achieved 0.313 nDCG@10 (BM25 + RM3 outperformed BM25 by +0.022 or +7.6%).",
+    "gold": false,
+    "id": "Xbf1def4a6b9833",
+    "passage": "Improved nDCG@10 on NFCorpus test panel ZCBP (15 queries): BM25 + RM3 outperformed BM25, increasing nDCG@10 from 0.291 to 0.313. Specifically, the scores were 0.307 for BM25 on panel VYKD and 0.313 for BM25 + RM3 on panel ZCBP.",
+    "schema": true,
+    "sentences": [
+      "Improved nDCG@10 on NFCorpus test panel ZCBP (15 queries): BM25 + RM3 outperformed BM25, increasing nDCG@10 from 0.291 to 0.313.",
+      "For dataset NFCorpus, test split, specifically, the scores were 0.307 for BM25 on panel VYKD and 0.313 for BM25 + RM3 on panel ZCBP."
+    ],
+    "weight": 1.0
+  }
+}

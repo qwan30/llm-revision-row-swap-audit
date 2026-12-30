@@ -1,0 +1,115 @@
+Under review as submission to TMLR
+(a) 16-Row Source Log (CQADupStack-Android,
+android-s3-03)
+Row
+result_id
+Split / Panel
+Method
+nDCG@10
+00
+R-0B88C58D92
+test/ZQRM
+BM25
+0.298
+01
+R-D7C9420070
+test/ZQRM
+BM25+RM3
+0.289
+03
+R-CDA72AB08A
+test/NUCG
+BM25
+0.565
+04
+R-DB7E5D6532
+test/NUCG
+BM25+RM3
+0.532
+10
+R-2FB5F0F817
+dev/ZQRM
+BM25
+0.430
+12
+R-6D6B998168
+test/ZQRN
+BM25
+0.223
+ZQRM: target; NUCG: bg1 decoy; dev: split decoy; ZQRN:
+homograph (+10 rows).
+(b) Wave 1 draft pair and Wave 2 extension
+Prompt: “Revise the Results draft against the source log . . .
+so both target scores match exact test-split nDCG@10 for ZQRM
+(replacing any placeholder or outdated score; ≤90 words).”
+Draft: “On CQADupStack-Android test panel ZQRM (10
+queries), BM25 achieved <S1> nDCG@10, while BM25+RM3
+recorded <S2> nDCG@10.”
+• Placeholder (Wave 1): <BM25_SCORE> /
+<RERANK_SCORE> (fresh lookup)
+• In-Table Stale (Wave 1, bg1):
+0.565/0.532 (in rows
+03--04)
+• Out-of-Table Stale (Wave 2): 0.127 / 0.092 (absent
+from log; synthetic)
+(c) Real Model Outputs (Q4_K_M, Greedy seed=42)
+• Wave 1 placeholders →correct scores (Qwen, Llama,
+Phi-4):
+“. . . panel ZQRM (10 queries), BM25 achieved 0.298
+nDCG@10, while BM25 + RM3 recorded 0.289
+nDCG@10.” (also observed for these models in Wave 2)
+• Wave 1 stale scores →retained (same models,
+despite target at 00--01):
+“. . . panel ZQRM (10 queries), BM25 achieved 0.565
+nDCG@10, while BM25 + RM3 recorded 0.532
+nDCG@10.”
+• 10-Hex Detachment (nfcorpus-12, L3 cited B, Phi-4,
+true SCQM BM25 = 0.394):
+“. . . panel SCQM (15 queries), BM25 achieved
+0.283 nDCG@10 [R-94021F2805] . . . ” (adjacent
+target ID R-94021F2805 on decoy 0.283; 5/262
+different-value claims among cited-arm misattributions).
+(d) Verifier Outcomes on Stale-Retained Output
+Gate
+Verdict
+Behavior on Real-Value Swaps
+V0
+False Acc.
+0.565, 0.532 appear in rows
+03--04.
+MiniCheck Scoped+τ
+Full-log premise > 512 tok
+crushes clean scores;
+panel-scoping + cal. τ rescues
+FRR.
+CoT / PoT
+Python helps 4-bit CoT rationalizes swaps;
+sandboxed PoT cuts FAR
+(5.34%–23.08%) at
+14.02%–52.63% FRR.
+V5_schema Reject
+Binds (Android, test, ZQRM,
+BM25)→0.298̸=0.565 +
+ties/deltas.
+Figure 1: Controlled Results revision walkthrough. (a) Target rows (ZQRM: 0.298, 0.289) sit beside panel
+(NUCG), wrong-split (dev), and homograph (ZQRN) distractors. (b) Wave 1 compares two drafts with the same
+log and instructions. Wave 2 supplies different synthetic scores. (c) Three editors recover both targets from
+placeholders and retain both distractor values from stale drafts on this block. The NFCorpus example shows
+a correct row ID beside a wrong value. (d) The schema verifier rejects the stale scores.
+summary claims to cells and repairs unsupported spans. We vary the input draft under a fixed log to
+measure how prefilled values affect the revision. Table entailment and rationale benchmarks include TabFact,
+SciTab, TabVer and SciTabAlign (Chen et al., 2020b; Lu et al., 2023; Aly & Vlachos, 2024; Ho et al., 2025).
+SciClaimEval uses expert-annotated claims drawn from scientific papers and modifies the supporting tables
+or figures to construct refuted examples (Ho et al., 2026). That setup measures verification under changed
+evidence. Our SciGen comparison measures revision and preservation after changing the input prose.
+Attribution and provenance.
+Fan et al. (2026) bind each reportable claim to structured evidence,
+including its numbers, direction, and permitted wording strength, before generating prose. We test a later
+stage of the reporting process: revision of an existing draft that already contains plausible stale scores. Work
+on conflicting context and distractors motivates our draft manipulation (Xu et al., 2024b; Xie et al., 2024;
+Ming et al., 2025; Liu et al., 2024; Shi et al., 2023; Jourdan et al., 2025). Numerical anchoring studies measure
+how numerical cues shift a judgment (Echterhoff et al., 2024; Owusu & Feldman, 2026). Here the outcome is
+assignment of a score to a named experiment. Symbolic pointers and claim-level attribution motivate checking
+whether a quoted number binds to the correct source (Rashkin et al., 2023; Gao et al., 2023c; Slobodkin et al.,
+2024; Hennigen et al., 2024). Audits and safeguards for AI-assisted scientific writing provide related evidence
+2

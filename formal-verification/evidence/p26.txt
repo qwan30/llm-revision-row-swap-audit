@@ -1,0 +1,185 @@
+Under review as submission to TMLR
+Table 6: Study 1 2 × 2 factorial contrasts (B = 36 blocks, G = 6 BEIR benchmarks; Holm p adjusts the
+16-test parser-misattribution sign-flip family; any-error and judge 16-test families in Appendix Tables 9–10).
+Study 1 Contrast (B=36, G=6)
+Est.
+Crossed RE CI (p)
+Block t35 CI
+Holm p
+Exact 26p
+Swap: C−A (Prox. | Uncited)
+−4.86
+[−12.16, +2.43] (0.13)
+[−9.50, −0.22]
+0.79
+0.16
+Swap: D−B (Prox. | Cited)
+−2.20
+[−6.70, +2.30] (0.33)
+[−6.70, +2.30]
+–
+0.38
+Swap: D−C (10-Hex ID | Near)
++0.58
+[−6.29, +7.45] (0.81)
+[−1.61, +2.77]
+1.00
+0.81
+Swap: B−A (10-Hex ID | Far)
+−2.08
+[−9.36, +5.20] (0.43)
+[−5.36, +1.19]
+1.00
+0.44
+Swap: (D−C)−(B−A) (2×2)
++2.66
+[−1.75, +7.07] (0.23)
+[−1.26, +6.58]
+1.00
+–
+Any Error: D−C (Parser)
++5.09
+[+0.99, +9.19] (0.016)
+[+0.99, +9.19]
+0.26
+0.16
+Any Error: B−A (Parser)
++5.56
+[−3.55, +14.66] (0.15)
+[+1.24, +9.87]
+0.24
+0.031
+Any Error: D−C (Pure Judge)
++6.25
+[+2.28, +10.22] (0.0029)
+[+2.28, +10.22]
+0.066
+0.094
+Table 7: Study 1 held-out target claims. Columns compare each extracted three-decimal value with the target
+and source table. The last value category includes 41 omissions and one two-decimal value. Rows retain the
+original classifier labels.
+Classifier label
+Target value
+Other row
+Outside log
+Missing / other precision
+Total
+Correct
+2,454
+0
+0
+0
+2,454
+Misattributed
+13
+542
+0
+0
+555
+Other error
+0
+0
+4
+0
+4
+Ambiguous
+312
+88
+1
+1
+402
+Omitted
+0
+0
+0
+41
+41
+Total
+2,779
+630
+5
+42
+3,456
+Table 8: Study 1 retrieval substrate across six SHA-256-pinned BEIR benchmarks (mean nDCG@10 in rightmost
+columns; Lucene BM25 k1 = 1.2, b = 0.75, clone masking, trec_eval Top-100 tie-breaking).
+Dataset
+Docs
+Test Q
+Dev Q
+Qrels
+Masked
+BEIR T2
+BM25
++ RM3
++ TF–IDF
+SciFact
+5,183
+300
+sim.
+339
+0
+0.665
+0.666
+0.668
+0.631
+NFCorpus
+3,633
+323
+324
+12,334
+0
+0.325
+0.307
+0.325
+0.302
+ArguAna
+8,674
+1,406
+sim.
+1,406
+1,406
+0.315
+0.476
+0.424
+0.522
+FiQA
+57,638
+648
+500
+1,706
+0
+0.236
+0.238
+0.235
+0.177
+SCIDOCS
+25,657
+1,000
+sim.
+4,928
+0
+0.158
+0.152
+0.157
+0.150
+Quora
+522,931
+1,000
+500
+1,709
+15
+0.789
+0.705
+0.691
+0.681
+Total / Macro
+623,716
+4,677
+1,324
+22,422
+1,421
+0.415
+0.424
+0.417
+0.411
+26

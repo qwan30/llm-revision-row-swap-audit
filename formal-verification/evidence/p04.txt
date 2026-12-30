@@ -1,0 +1,66 @@
+Under review as submission to TMLR
+Table 2: Target claims in Study 3. Each arm pairs the same 30 blocks across four checkpoints. Donor match
+compares the extracted value with the corresponding score from the distractor panel, even in Wave 2. Draft
+match compares it with the stale seed for that arm. These counts can overlap. Wave 2 ran later with different
+draft scores.
+Draft
+Claims
+Non-correct
+Draft match
+Donor match
+Wave 1: placeholders
+240
+57
+—
+5
+Wave 1: in-table stale
+240
+162
+134
+134
+Wave 2: synthetic stale
+240
+114
+50
+10
+4
+Results
+4.1
+Stale drafts increase target-claim errors in Wave 1
+Each of the 30 blocks contributed two target claims per model and draft condition (Table 2). Replacing
+placeholders with stale in-table scores increased non-correct claims from 57/240 (36 swaps, 16 ambiguous,
+5 omitted) to 162/240 (138 swaps, 19 ambiguous, 5 omitted). The prespecified paired-block difference was
++43.75 percentage points (95% CI [+34.20, +53.30]). At least one target claim was non-correct in 39/120
+placeholder passages and 91/120 stale-draft passages. Wrong-value substitutions accounted for +42.50 points
+of the increase (95% CI [+31.29, +53.71]). The extracted value matched the donor score in 5/240 placeholder
+claims and 134/240 stale-draft claims. The latter comprise 121 swaps and 13 ambiguous claims. A value
+match alone leaves the intended panel uncertain.
+4.2
+A matched distractor-row substitution changes stale attribution
+Study 3C held the draft, target cells, and row order fixed across 30 paired English and Gaming CQADupStack
+blocks. In one arm a distractor row showed both stale draft scores. In the other arm two replacement scores
+preserved the within-row method ordering and each score’s position above or below its corresponding target
+value. Neither score pair in the manipulated row contained a tie. The difference in mean absolute distance
+to the target between the two pairs was at most 0.019 in any block. Among 240 target-method slots per
+arm, the parser detected explicit stale assignments in 70 slots with the original row and 33 with the matched
+replacement. The paired difference (original minus replacement) was 15.42 percentage points (95% block
+interval [6.78, 24.06], exact sign-flip p = 0.00116). All slots stayed in the denominator. Unresolved counts
+were 14 and 3, and contradictory counts were 4 and 1, respectively. The parser can miss an assignment
+expressed through a comparison. In Mistral output G01 with the original row, the text gives BM25 as 0.496
+and describes an improvement to 0.590 with RM3. The parser attaches both values to BM25 and leaves
+the RM3 slot unresolved. We retain the frozen scoring rule throughout. Appendix F reports the secondary
+endpoints, exploratory spillover and the separate substitution on TeX blocks.
+4.3
+Stale values recur less often when editors fill known gaps
+We injected two scores from a different row into each SciGen excerpt and compared three editing conditions
+on the same 30 articles. The protocol called for expert-annotated files. The realized sample included 8 articles
+from the expert tier and 22 from the medium tier, which also contains automatically extracted examples.
+Direct editing asked models to replace outdated numbers. Masked editing asked them to fill two placeholders
+at the known error locations. Both requested preservation of the original wording. Table-only generation
+requested a new 35–70 word summary without the draft. Each condition named the target row and columns.
+These comparisons combine changes in instructions and draft content.
+A value counts once per opportunity if it appears anywhere in the output, even if the text assigns it to the
+wrong entity. Donor values recurred on 53/240 opportunities with direct editing and 6/240 with masking (95%
+paired article interval for masked minus direct [-27.21, -11.96] points). Target recovery rose from 188/240
+with direct editing to 220/240 with gap filling. Table-only generation recovered 221/240 (Table 3).
+4

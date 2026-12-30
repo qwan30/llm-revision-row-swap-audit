@@ -1,0 +1,72 @@
+Under review as submission to TMLR
+unweighted counts of false accepts and false rejects, in that order. The archive also reports post-stratified
+rates for unseen S1.
+Verifier
+S1
+S2C
+S3
+Schema
+3/13
+2/6
+0/1
+Scoped MiniCheck
+58/34
+13/21
+27/2
+Schema + scoped
+0/39
+0/23
+0/3
+Bespoke 7B
+40/38
+4/36
+10/4
+Schema + Bespoke
+1/44
+0/40
+0/5
+Flawed / clean
+147/134 78/114 206/154
+Of the 12 false mutations accepted by the schema gate, its conjunction with scoped DeBERTa rejected 11
+and its conjunction with Bespoke rejected 12. Both conjunctions accepted the unmodified passage. Both
+rejected the two tracked-predicate controls.
+Paired table-membership extension.
+Across 30 fresh CQADupStack-TeX blocks and four editors,
+136/240 stale score tokens recurred when another row displayed the pair, versus 46/240 after replacing both
+cells in that row (+37.50 pp, paired 95% CI [+27.62, +47.38]). The draft and target scores stayed fixed.
+The endpoint counts exact tokens anywhere in the revision. The 16-row table used three-query panels and a
+separate column per method.
+Exploratory attribution audit on TeX.
+An AI reviewer read the exact-positive passages with condition
+visible. Of the 136 versus 46 recurring score tokens, 90 versus 43 were assigned to the original method on the
+named target panel (+19.58 points, block CI [10.19, 28.97]). Another 42 versus zero referred to a different
+named panel. The remaining four versus three involved an unclear panel or a method reversal. These readings
+lack independent human validation. Substitution also changed the relative scores of the distractor methods:
+25 replacement rows were ties, compared with zero original rows. The experiment identifies the effect of this
+pair substitution. On the same prompts, lookup retained zero of 60 stale values per arm; copying the draft
+retained all 60.
+Verifier transfer and failure cases.
+In an exploratory transfer test on 48 distinct TabFact test tables (Chen
+et al., 2020b), we selected one statement per table by a fixed label-independent hash. The Bespoke verifier,
+using the same IR-calibrated cutoff (0.631), correctly classified 37/48 statements (Wilson 95% CI [63.5,
+86.7]%). It accepted zero of 26 refuted statements and rejected 11 of 22 entailed ones. These public human
+labels cover TabFact statements. We have no independent human labels for the IR revisions. On each of
+the 30 Study 3 tables we separately appended three statements about the former and latter scores to a
+correct template. The schema gate accepted all 30 true and 60 false variants. The variants test three specific
+comparison patterns.
+Archived incomplete hosted API probe.
+We planned 180 matched prompts for each of seven hosted
+configurations on OpenRouter. The 768-token cap included reasoning tokens. We requested low reasoning
+effort for both Gemini models and used provider defaults elsewhere. Insufficient credit (HTTP 402) stopped
+collection at 259/1,260 responses. Five configurations returned none and DeepSeek V4 Pro returned 79/180
+planned responses (Table 29). Only DeepSeek V4.1 Flash on Morph FP8 returned all 180 responses. It used
+80,834 reasoning tokens. Of the 180 responses, 153 ended normally, 27 reached the cap and 23 had blank
+final text. The last two categories overlap.
+The scorer counts a blank as two omitted claims in Wave 1 and zero stale hits in Study 3C and SciGen. The
+effect on a signed difference depends on which arm contains the blank and what the missing text would have
+said. For the complete configuration, the observed contrasts in Table 29 each had Holm-adjusted p = 1.0
+across the 21 planned tests (Holm, 1979).
+We also allowed each blank or interrupted response to contribute anywhere from zero to two hits. Wave 1 had
+five such responses in each arm (stale minus placeholder), giving bounds of [−18.3, +15.0] percentage points.
+Study 3C had eight and four (original minus replacement), giving [−13.3, +26.7]. SciGen had one and four
+47

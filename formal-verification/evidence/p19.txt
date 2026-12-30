@@ -1,0 +1,54 @@
+Under review as submission to TMLR
+flagged as an automated check rather than an independent third-party pre-inference review, and reconciled
+post-inference after restoring Wave 1’s frozen_code/study3_analyze.py while keeping Wave 1 and Wave 2
+raw generations byte-identical).
+B
+Study 1 Retrieval Substrate, Denominator Breakdown, and Extended Contrasts
+Study 1 builds 96 blocks from local nDCG@10 (Järvelin & Kekäläinen, 2002) runs across six pinned BEIR
+benchmarks (Thakur et al., 2021) (SciFact (Wadden et al., 2020), NFCorpus (Boteva et al., 2016),
+ArguAna (Wachsmuth et al., 2018), FiQA (Maia et al., 2018), SCIDOCS (Cohan et al., 2020), Quora (Iyer
+et al., 2017); 623,716 docs, 4,677 queries, BM25 (Robertson & Zaragoza, 2009)/RM3 (Lavrenko & Croft,
+2001; Abdul-Jaleel et al., 2004), trec_eval (Buckley & Voorhees, 2005) ties; Table 8), split disjointly
+into dev (B=36), cal (B=24), and held-out (B=36; within-split query sharing motivates t5 alongside t35
+CIs (Cameron & Miller, 2015)). Each block pairs a 4-letter target panel (BM25, BM25 + RM3) with bg1/bg2,
+dev, homograph, and active decoys across L1 (3-row preserve), L2 (8-row placeholder), and L3 (16-row
+stale) and 2×2 Far ([0.075, 0.220], A, B) vs. Near ([0.003, 0.025], C, D) × uncited (A, C) vs. 10-hex [R-...]
+(B, D) cells (llama.cpp b12602 (Gerganov & llama.cpp contributors, 2023), seed=42; independent Near/Far
+permutations motivate Studies 2B–3). On 3,456 target claims, five-way agreement between the parser and a
+cross-family 7B/8B judge was κ=0.833 (Cohen, 1960; Landis & Koch, 1977). We stripped explicit row IDs
+before judging. Across 1,728 passages, a separate text classifier still predicted whether citations had been
+requested (70.54% accuracy, ROC AUC 0.789, five folds holding out whole blocks). Whether the judge used
+these cues is unknown.
+In Study 1 (Table 13, Figure 2a), the classifier’s misattribution rate rises from 3.39% at L1 to 9.38% at L2
+and 35.42% at L3. It records 555 misattributions among 1,002 non-correct claims. Of these 555, 542 contain
+a different displayed value and 13 contain the correct target value under a scope error. A separate literal
+comparison includes ambiguous claims too. Among 635 extracted three-decimal values different from the
+target, 630 match another displayed row and five fall outside the log (Table 7).
+Table 7 crosses each released classifier label with a post-hoc comparison of the extracted score to the target
+and displayed log. A target-value match takes precedence over any other match. Of the 555 claims labeled
+misattributed, 13 contain the target value, which appears only in its target row. For example, passage
+X61f9235222c9ba reports the correct SciFact scores 0.619 and 0.620 while naming two panels. Conversely,
+88 ambiguous claims contain a different displayed value and one contains a value outside the log. At L3, 259
+of 408 classifier misattributions retained the stale seed. The released classifier’s rung contrasts keep their
+original endpoint. Appendix Tables 9, 10, and 11 give secondary contrasts and split replication (Wilson, 1927;
+Newcombe, 1998; Benjamini & Hochberg, 1995).
+C
+Study 2 and Study 3 (CQADupStack) Substrates and Random-Effects Diagnostics
+Study 2 pre-locks 36 blocks (6 dev,
+6 cal,
+B=24 held-out;
+1,008 revisions) across six BeIR/
+cqadupstack (Hoogeveen et al., 2015) subforums (physics, stats, mathematica, tex, gis, programmers;
+Table 15), drawing nine 10-query panels/block without replacement (0 shared queries across splits,
+blocks, or panels): 2A (B=12, 432 revisions) crosses preserve, placeholder, and in-table stale (bg1) drafts
+with nested 3-row (0/2 bg1), 8-row (1/2 bg1+TF--IDF), and 16-row (2/2 bg1+bg2+dev+homograph) logs;
+2B (B=24, 384 revisions) crosses Near vs. Far decoys with ±BM25 offsets within-block under fixed row order
+and bg1 drafts; and 2C (B=12, 192 revisions) tests 24-row nDCG@10+MRR@10 updates across greedy and
+3-seed temp=0.7 decoding.
+In Study 2A (B=12; Tables 14, 12, 17), the frozen display-scoped Stale −Placeholder swap contrast is
++12.15 pp (t11 CI [+3.23, +21.07], perm. p=0.019, Holm p=0.037, dom. p=0.0625; 3/8-row stale swaps
+2/96, 25/96 vs. fixed-16 10/96, 33/96). Post-freeze fixed-16 scoring gives +17.71 pp pooled (+18.75 pp on
+16-row; 0/864 unseen non-seed coincidences; bg1 kept 8.33%→27.08%–32.29%), but is inconclusive under
+family-adjusted CRE Holm sensitivity (swap CI [−0.12, +35.53], raw p=0.051, Holm p=0.10; any-error raw
+p=0.027, Holm p=0.057) with prompt variation, motivating Study 3.
+19

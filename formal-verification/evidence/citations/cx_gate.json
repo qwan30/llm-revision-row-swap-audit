@@ -1,0 +1,1341 @@
+{
+  "gate": "cx_verify.py",
+  "deterministic": true,
+  "recomputed_from": "A+B",
+  "b_blind": false,
+  "counts": {
+    "MATCH": 0,
+    "MINOR": 0,
+    "ESCALATE": 94
+  },
+  "entries": [
+    {
+      "dedup_key": "R001",
+      "key": "abduljaleel2004rm3",
+      "verdict": "ESCALATE",
+      "reason": "flags: web_record_absent",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R002",
+      "key": "abouelenin2025phi4mini",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R003",
+      "key": "alfaqeeh2026",
+      "verdict": "ESCALATE",
+      "reason": "secondary field absent on one side: venue",
+      "fields": {
+        "arxiv": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "absent"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R004",
+      "key": "aly2021feverous",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search,web_record_absent",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R005",
+      "key": "aly2024tabver",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: cosmetic only: title",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "volume": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R006",
+      "key": "benjamini1995fdr",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R007",
+      "key": "boteva2016nfcorpus",
+      "verdict": "ESCALATE",
+      "reason": "flags: web_record_absent",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R008",
+      "key": "buckley2005treceval",
+      "verdict": "ESCALATE",
+      "reason": "secondary field absent on one side: editor,pages,publisher,url,venue",
+      "fields": {
+        "editor": "absent",
+        "pages": "absent",
+        "publisher": "absent",
+        "title": "same",
+        "url": "absent",
+        "year": "same",
+        "authors": "same",
+        "venue": "absent"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R009",
+      "key": "bukkapatnam2026tabfaith",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "same",
+        "isbn": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R010",
+      "key": "cameron2015cluster",
+      "verdict": "ESCALATE",
+      "reason": "identifying field differs: title,url,authors",
+      "fields": {
+        "doi": "same",
+        "issn": "absent",
+        "issue": "same",
+        "pages": "same",
+        "publisher": "absent",
+        "title": "differs",
+        "url": "differs",
+        "volume": "same",
+        "year": "same",
+        "authors": "differs",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R011",
+      "key": "cecchi2024reportgpt",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R012",
+      "key": "chen2020logicnlg",
+      "verdict": "ESCALATE",
+      "reason": "secondary field differs: editor",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "differs",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R013",
+      "key": "chen2020tabfact",
+      "verdict": "ESCALATE",
+      "reason": "flags: web_record_absent",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R014",
+      "key": "chen2023pot",
+      "verdict": "ESCALATE",
+      "reason": "flags: web_record_absent",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R015",
+      "key": "chen2025evibound",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R016",
+      "key": "cheng2023binder",
+      "verdict": "ESCALATE",
+      "reason": "flags: web_record_absent",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R017",
+      "key": "choi2021decontextualization",
+      "verdict": "ESCALATE",
+      "reason": "secondary field absent on one side: editor",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "absent",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "volume": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R018",
+      "key": "cohan2020scidocs",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R019",
+      "key": "cohen1960kappa",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R020",
+      "key": "darcy2024aries",
+      "verdict": "ESCALATE",
+      "reason": "secondary field differs: editor",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "differs",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R021",
+      "key": "du2022readreviserepeat",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R022",
+      "key": "dubey2024llama3",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R023",
+      "key": "echterhoff2024cognitive",
+      "verdict": "ESCALATE",
+      "reason": "secondary field differs: editor",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "differs",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R024",
+      "key": "gao2023alce",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R025",
+      "key": "gao2023pal",
+      "verdict": "ESCALATE",
+      "reason": "secondary field absent on one side: pages,publisher,series,url,volume,venue",
+      "fields": {
+        "pages": "absent",
+        "publisher": "absent",
+        "series": "absent",
+        "title": "same",
+        "url": "absent",
+        "volume": "absent",
+        "year": "same",
+        "authors": "same",
+        "venue": "absent"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R026",
+      "key": "gao2023rarr",
+      "verdict": "ESCALATE",
+      "reason": "secondary field differs: editor",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "differs",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R027",
+      "key": "gerganov2023llamacpp",
+      "verdict": "ESCALATE",
+      "reason": "flags: web_record_absent",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R028",
+      "key": "gunjal2024molecular",
+      "verdict": "ESCALATE",
+      "reason": "secondary field differs: editor",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "differs",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R029",
+      "key": "hennigen2024",
+      "verdict": "ESCALATE",
+      "reason": "flags: web_record_absent",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R030",
+      "key": "ho2025scitabalign",
+      "verdict": "ESCALATE",
+      "reason": "secondary field differs: editor",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "differs",
+        "isbn": "absent",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R031",
+      "key": "holm1979",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search,web_record_absent",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R032",
+      "key": "honovich2022true",
+      "verdict": "ESCALATE",
+      "reason": "identifying field differs: authors",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "differs",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R033",
+      "key": "hoogeveen2015cqadupstack",
+      "verdict": "ESCALATE",
+      "reason": "venue pair not resolvable from the declared alias table",
+      "fields": {
+        "collection": "absent",
+        "doi": "same",
+        "month": "absent",
+        "pages": "same",
+        "publisher": "same",
+        "series": "absent",
+        "title": "same",
+        "url": "differs",
+        "year": "same",
+        "authors": "same",
+        "venue": "differs_unknown_alias"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R034",
+      "key": "iyer2017quora",
+      "verdict": "ESCALATE",
+      "reason": "flags: web_record_absent",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R035",
+      "key": "jarvelin2002ndcg",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R036",
+      "key": "ji2023hallucination",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R037",
+      "key": "jiang2022arxivedits",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R038",
+      "key": "jiang2023mistral7b",
+      "verdict": "ESCALATE",
+      "reason": "identifying field differs: authors",
+      "fields": {
+        "arxiv": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "differs",
+        "venue": "absent"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R039",
+      "key": "jourdan-etal-2025-identifying",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "same",
+        "isbn": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R040",
+      "key": "karamat2026grounded",
+      "verdict": "ESCALATE",
+      "reason": "flags: web_record_absent",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R041",
+      "key": "kruthof2026",
+      "verdict": "ESCALATE",
+      "reason": "secondary field absent on one side: venue",
+      "fields": {
+        "arxiv": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "absent"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R042",
+      "key": "landis1977kappa",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R043",
+      "key": "lavrenko2001rm3",
+      "verdict": "ESCALATE",
+      "reason": "secondary field differs: url",
+      "fields": {
+        "collection": "absent",
+        "doi": "same",
+        "month": "absent",
+        "pages": "same",
+        "publisher": "same",
+        "series": "absent",
+        "title": "same",
+        "url": "differs",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R044",
+      "key": "liu2024lost",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "volume": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R045",
+      "key": "liu2026verificationfails",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R046",
+      "key": "logan2022fruit",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R047",
+      "key": "lu2023",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R048",
+      "key": "lu2024aiscientist",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R049",
+      "key": "maia2018fiqa",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R050",
+      "key": "metropolitansky2025claimify",
+      "verdict": "ESCALATE",
+      "reason": "secondary field differs: editor",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "differs",
+        "isbn": "absent",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R051",
+      "key": "min2023factscore",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R052",
+      "key": "ming2025faitheval",
+      "verdict": "ESCALATE",
+      "reason": "flags: web_record_absent",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R053",
+      "key": "mishra2024fava",
+      "verdict": "ESCALATE",
+      "reason": "flags: web_record_absent",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R054",
+      "key": "moosavi2021scigen",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R055",
+      "key": "nahid2024tabsqlify",
+      "verdict": "ESCALATE",
+      "reason": "secondary field differs: editor",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "differs",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R056",
+      "key": "nam2026vague",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R057",
+      "key": "newcombe1998paired",
+      "verdict": "ESCALATE",
+      "reason": "secondary field differs: url",
+      "fields": {
+        "doi": "same",
+        "issn": "absent",
+        "issue": "same",
+        "month": "absent",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "differs",
+        "volume": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R058",
+      "key": "owusu-feldman-2026-anchoring",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "same",
+        "isbn": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R059",
+      "key": "panickssery2024selfrecognition",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R060",
+      "key": "parikh2020totto",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R061",
+      "key": "pedregosa2011sklearn",
+      "verdict": "ESCALATE",
+      "reason": "secondary field absent on one side: pages,url,volume,venue",
+      "fields": {
+        "pages": "absent",
+        "title": "same",
+        "url": "absent",
+        "volume": "absent",
+        "year": "same",
+        "authors": "same",
+        "venue": "absent"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R062",
+      "key": "qwen2024qwen25",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R063",
+      "key": "raheja2023coedit",
+      "verdict": "ESCALATE",
+      "reason": "secondary field differs: editor",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "differs",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R064",
+      "key": "rashkin2023ais",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "issue": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "volume": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R065",
+      "key": "robertson2009bm25",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R066",
+      "key": "schick2023peer",
+      "verdict": "ESCALATE",
+      "reason": "flags: web_record_absent",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R067",
+      "key": "shi2023distracted",
+      "verdict": "ESCALATE",
+      "reason": "secondary field absent on one side: pages,publisher,series,url,volume,venue",
+      "fields": {
+        "pages": "absent",
+        "publisher": "absent",
+        "series": "absent",
+        "title": "same",
+        "url": "absent",
+        "volume": "absent",
+        "year": "same",
+        "authors": "same",
+        "venue": "absent"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R068",
+      "key": "slobodkin2024attributefirst",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R069",
+      "key": "song2024veriscore",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R070",
+      "key": "song2026",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R071",
+      "key": "suadaa2021scitables",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R072",
+      "key": "tang2024minicheck",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R073",
+      "key": "thakur2021",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R074",
+      "key": "verga2024poll",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R075",
+      "key": "voorhees2020treccovid",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R076",
+      "key": "wachsmuth2018arguana",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R077",
+      "key": "wadden2020scifact",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R078",
+      "key": "wang2021semtabfacts",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R079",
+      "key": "wang2024chainoftable",
+      "verdict": "ESCALATE",
+      "reason": "flags: web_record_absent",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R080",
+      "key": "wataoka2024selfpreference",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R081",
+      "key": "wilcoxon1945",
+      "verdict": "ESCALATE",
+      "reason": "secondary field differs: pages,url",
+      "fields": {
+        "doi": "same",
+        "issn": "absent",
+        "issue": "same",
+        "month": "absent",
+        "pages": "differs",
+        "publisher": "absent",
+        "title": "same",
+        "url": "differs",
+        "volume": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R082",
+      "key": "wilson1927",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R083",
+      "key": "wolter2007variance",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search,web_record_absent",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R084",
+      "key": "xie2024chameleon",
+      "verdict": "ESCALATE",
+      "reason": "flags: web_record_absent",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R085",
+      "key": "xu2024conflict",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R086",
+      "key": "xu2024kiwi",
+      "verdict": "ESCALATE",
+      "reason": "secondary field differs: editor",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "differs",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R087",
+      "key": "yang2026",
+      "verdict": "ESCALATE",
+      "reason": "secondary field absent on one side: venue",
+      "fields": {
+        "arxiv": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "absent"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R088",
+      "key": "yang2026carelessly",
+      "verdict": "ESCALATE",
+      "reason": "secondary field differs: editor",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "differs",
+        "isbn": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R089",
+      "key": "zhao2023loft",
+      "verdict": "ESCALATE",
+      "reason": "not blind-attested (B may have seen the .bib) \u2014 would be MATCH: all compared fields identical",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R090",
+      "key": "zheng2023mtbench",
+      "verdict": "ESCALATE",
+      "reason": "flags: degraded_search",
+      "fields": {},
+      "blind": false
+    },
+    {
+      "dedup_key": "R091",
+      "key": "lin-2004-rouge",
+      "verdict": "ESCALATE",
+      "reason": "no identifier evidence (neither doi nor arxiv)",
+      "fields": {
+        "address": "same",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R092",
+      "key": "zou2026detect",
+      "verdict": "ESCALATE",
+      "reason": "secondary field absent on one side: editor,isbn",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "absent",
+        "isbn": "absent",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R093",
+      "key": "ho2026sciclaimeval",
+      "verdict": "ESCALATE",
+      "reason": "secondary field absent on one side: editor",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "absent",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    },
+    {
+      "dedup_key": "R094",
+      "key": "fan2026claimlocked",
+      "verdict": "ESCALATE",
+      "reason": "secondary field differs: editor",
+      "fields": {
+        "address": "same",
+        "doi": "same",
+        "editor": "differs",
+        "isbn": "absent",
+        "month": "same",
+        "pages": "same",
+        "publisher": "same",
+        "title": "same",
+        "url": "same",
+        "year": "same",
+        "authors": "same",
+        "venue": "same"
+      },
+      "blind": false
+    }
+  ]
+}

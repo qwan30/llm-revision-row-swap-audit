@@ -1,0 +1,6 @@
+name = "Verification"
+version = "1.0.0"
+defaultTargets = ["Audit"]
+[[lean_lib]]
+name = "Audit"
+roots = ["Spec.Claims", "Solution.Claims", "Challenge", "Audit"]

@@ -1,0 +1,50 @@
+{
+  "changed": [
+    "protocol_v2.md",
+    "contracts.py",
+    "test_ir_baselines.py",
+    "grade.py",
+    "test_grade.py",
+    "run_v2.py",
+    "verifier_v2.py",
+    "test_verifier.py",
+    "analyze_v2.py",
+    "test_analyze_stats.py",
+    "evidence/verifier_fit_v2.json",
+    "evidence/verifier_eval_val_v2.json",
+    "evidence/runs_v2/train_dev/summary.json",
+    "evidence/runs_v2/calibration_val/summary.json",
+    "evidence/scoring_v2/calibration_val/cross_family_iaa.json"
+  ],
+  "hardware": "NVIDIA GeForce RTX 4050 Laptop GPU (Vulkan2, llama.cpp b12602)",
+  "review_digest": "a393b5ed33bbb3a545cabc2f460e62762a13b27613aa150d684c9ad5f40008e4",
+  "qwen2.5-7b": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+  "llama3.1-8b": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+  "mistral-7b": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+  "phi4-mini": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+  "qwen2.5-7b_effects": [
+    51.67,
+    13.33,
+    -15.0
+  ],
+  "llama3.1-8b_effects": [
+    38.33,
+    8.33,
+    -13.33
+  ],
+  "mistral-7b_effects": [
+    40.0,
+    20.0,
+    -36.67
+  ],
+  "phi4-mini_effects": [
+    45.0,
+    20.0,
+    -13.33
+  ],
+  "phi4-mini-q8_effects": [
+    20.0,
+    28.33,
+    -13.33
+  ]
+}

@@ -1,0 +1,53 @@
+Under review as submission to TMLR
+patterns; minimal-pair stress probing confirms 11/11 false acceptances on unmodeled anaphoric or idiomatic
+comparative summaries—including explicit-method ties/idioms (“BM25 and BM25 + RM3 tied.”, “BM25
+and BM25 + RM3 were indistinguishable.”, “BM25 + RM3 came out on top.”, “The reranker was the clear
+winner.”, “The second score exceeds the first.”; Appendix Table 23)—under both base and extended-grammar
+modes. The same checker also accepts a sentence that explicitly denies the BM25 score in the preceding
+clause. Head-to-head execution of Yang et al.’s (2026) 4B QA critic was precluded by gated weights (HTTP
+401). All study lock manifests are SHA-256-pinned locally rather than deposited in an external timestamped
+registry.
+Learned verification and attribution.
+Prior work uses atomic claims, decontextualization, and
+lightweight entailment models (Honovich et al., 2022; Min et al., 2023; Song et al., 2024; Mishra et al., 2024;
+Ji et al., 2023; Choi et al., 2021; Gunjal & Durrett, 2024; Metropolitansky & Larson, 2025; Tang et al., 2024).
+Work on self-preference and shortcuts motivates non-self label routes and tests of semantic failure (Zheng
+et al., 2023; Panickssery et al., 2024; Wataoka et al., 2024; Liu et al., 2026; Nam et al., 2026). Program-aided
+approaches provide precedents for executable evidence checks (Chen et al., 2023; Gao et al., 2023b; Cheng
+et al., 2023; Wang et al., 2024; Nahid & Rafiei, 2024).
+• V0 and MiniCheck joint rescue: V0 accepts 82.04%–98.72% of flawed passages. On 24-row S2C,
+linearized premises reach med. 759.5 tok (192/192 > 512), giving 100.00% (114/114) FRR at τ=0.50.
+Scoping+decontextualization alone at τ=0.50 (med. 400.0 tok) stays at 96.49% FRR (2.56% FAR),
+and τ=0.234 on linearized stays at 98.25% FRR (5.13% FAR); combining both cuts FRR to 18.42%
+(21/114) at 16.67% FAR (Table 22).
+• Judges, PoLL, CoT, and PoT: 12-pair 384-tok JSON LLM-Verifier hits 68.83%/12.66% on S1
+(PoLL: 78.24%/2.48%); 768-tok CoT (99.90% parse ok) still rationalizes swaps (42.31%–69.52% FAR).
+Fail-closed PoT-Verifier (94.74% exec ok; S2C 20.31% fail solely from Mistral-7B 81.25%) cuts
+FAR to 18.72%/14.02% (S1) and 5.34%/18.83% (S3; S2C 23.08%/52.63%; App. D).
+• H2 quarantine, dominance, uncertainty, and V5_schema: Quarantining 80 inspected H2 rows
+shows V4_arth rescued 11/20 inspected vs. 0/23 unseen clean rejects (+1 H1 FR; Table 24).
+Base V5_schema hits 1.17%/4.54% on unseen S1 (Manski [1.05, 2.57]%, all-361 1.21%/5.60%),
+2.56%/5.26% on S2C, and 0.00%/0.65% on S3. Descriptively (Table 20), V5_schema dominates
+scoped MiniCheck (τ=0.50 [S2C FAR tie], 0.234), CoT, and PoT, while trading off against V0/PoLL,
+S2C 0-shot LLM-Ver, S2C linearized MiniCheck, and weighted-S1 V4/V4_arth. Unweighted McNemar
+tests (Table 21) confirm large FAR drops vs. scoped calibrated MiniCheck, CoT, and PoT (p≤0.0074;
+block-clustered p<0.05), whereas vs. V4/V4_arth gaps are small on S2C (p≥0.34), S3 (1-item FAR,
+p=1.00), and S1 FAR (p≥0.11; unweighted S1 FRR p=0.052 vs. V4, p=0.027 vs. V4_arth, while
+Table 19’s S1 IPW favors V4/V4_arth FRR), showing little separation between the two gates on
+these IR tables. On Study 3, V5_schema falsely accepted 0/206 flawed passages and V4 accepted
+1/206. Both versions of the schema grammar accepted a sentence denying a score already stated
+correctly (Table 23).
+Study 1’s nested deterministic rule hierarchy (evaluated on 16-vector adversarial red-teaming in Appendix
+Table 28) progresses from V0 (any log-present number token) to V1 (any shown table-row score matched to a
+parsed numeric claim, hence accepting near-decoy swaps in Table 28), V2 (V1 + all five parsed claim fields
+[dataset, split, panel, method, metric] matched against some shown row), V3 (V2 + explicit target panel
+anchor and precision agreement), V4 (V3 upgraded from panel-only to full target-scope row anchoring across
+dataset, split, panel, metric, and allowed methods, plus the passage-level gate checking comparative direction,
+additions, and ambiguity flags), V5-Log (10-feature L2-regularized scikit-learn (Pedregosa et al., 2011) logistic
+classifier satisfying min P(valid | all 8 indicators = 1) = 0.9032 > τ ∗= 0.4616 > 0.0201 = max P(valid |
+any indicator = 0), algebraically equivalent to V4 on Study 1 claims; Appendix Table 26), and V5+Gate
+(V5-Log ∧V4 rule conjunction), whereas declarative V5_schema generalizes schema-parameterized tuple,
+tie/equality, clause-negated comparative, and signed-delta verification over structured lexical patterns across
+Studies 1–3 without hardcoded dataset regexes (evaluating base dev/cal mode pre_audit_locked=True—
+without a separate pre-audit frozen code snapshot—alongside post-audit grammar sensitivity V5_schema
+23

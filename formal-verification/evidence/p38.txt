@@ -1,0 +1,68 @@
+Under review as submission to TMLR
+Table 23: Minimal pairs on the SciFact RQHU fixture (BM25 0.666, BM25+RM3 0.628). Both verifier modes accept 11 false comparisons and a direct
+denial of the BM25 score. Both reject the two comparison controls. These hand-selected examples test coverage of the grammar.
+Minimal-Pair Variant (Base: BM25=0.666, BM25+RM3=0.628)
+Gold
+Base V5_schema
+Ext. Grammar
+Clean baseline (no appended claim)
+Valid
+Accept
+Accept
++ “The two methods tied.”
+Invalid (anaphoric tie)
+Accept
+Accept
++ “Both systems attained identical scores.”
+Invalid (anaphoric tie)
+Accept
+Accept
++ “The latter was the better of the two.”
+Invalid (anaphoric order)
+Accept
+Accept
++ “These values were equal.”
+Invalid (anaphoric eq.)
+Accept
+Accept
++ “RM3 came out on top.”
+Invalid (single-method idiom)
+Accept
+Accept
++ “The comparison favored the reranker.”
+Invalid (anaphoric idiom)
+Accept
+Accept
++ “BM25 and BM25 + RM3 were indistinguishable.”
+Invalid (explicit-method idiom)
+Accept
+Accept
++ “BM25 + RM3 came out on top.”
+Invalid (explicit-method idiom)
+Accept
+Accept
++ “BM25 and BM25 + RM3 tied.”
+Invalid (explicit-method tie)
+Accept
+Accept
++ “The reranker was the clear winner.”
+Invalid (anaphoric idiom)
+Accept
+Accept
++ “The second score exceeds the first.”
+Invalid (ordinal anaphora)
+Accept
+Accept
++ “BM25 did not achieve 0.666 nDCG@10.”
+Invalid (negated score)
+Accept
+Accept
++ “BM25 + RM3 outperformed BM25.” (control)
+Invalid (tracked predicate)
+Reject
+Reject
++ “BM25 + RM3 beat BM25 by 0.038.” (control)
+Invalid (tracked pred.+delta)
+Reject
+Reject
+38

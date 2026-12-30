@@ -1,0 +1,27 @@
+# Reproduction record
+
+All measurements refer to the anonymous v7 archive. No new generation, model selection, annotation, threshold change or access to unreleased records occurred. The independent computations use released outputs, with shared scoring dependencies where indicated. The two AI reviewers used the same model family.
+
+|Claim|Released input under study/|Check and result|
+|---|---|---|
+|C001, C864–865, C870|evidence/v5_prospective/cases_v5.json and heldout_raw_generations_v5.json|Frozen study3_scorer.py, independent block aggregation. Non-correct 162 vs 57 of 240, +43.75 pp [34.20, 53.30]. Swaps 138 vs 36, +42.50 [31.29, 53.71]. Passages with errors 91 vs 39 of 120. Donor presence 134 vs 5.|
+|C863|Same directory, heldout_oot_generations_v5.json|Later synthetic arm 114 errors and 10 donor matches. Timing and draft changed together.|
+|C002, C866, C871|tmlr_upgrade/study3c/cases.json and study3c_blind/slots.tsv|All 30 paired rows preserve ordering and sides relative to targets. Maximum gap 0.019. Parser hits 70 vs 33, +15.42 pp [6.78, 24.06]. Exact two-sided p = 19/16384.|
+|C003–004, C869|tmlr_upgrade/study3c_blind/|Same-model readers agreed on 480 sets, seven differed from parser and four flags changed. 72 vs 35 yields +15.42 [7.41, 23.42]. Adverse assignment of flagged slots gives 68 vs 38, +12.50. Shared errors outside flags remain possible.|
+|C005–006, C009, C872|tmlr_upgrade/external_prose/cases.json and outputs_*.json|Independent decimal membership. Direct, masked, table-only donor counts 53, 6, 2 and target counts 188, 220, 221 of 240. Masked minus direct donor −19.58 [−27.21, −11.96]. Masked minus table-only target −0.42 [−5.39, 4.56]. Background counts 230, 248, 52 of 256. Pooled difference 76.56 pp vs 73.42 for 23 equally weighted articles. Known ordered cells restore 30/30 strings.|
+|C011|evidence/v5_prospective/cases_v5_ext.json|60 singleton lookups with full filter. All 60 unfiltered keys had two matches.|
+|C867|TabFact records identified in reviewer B's independent.py|Bespoke 149/200, DeBERTa 120/200. AUROC by pairwise ranking 0.830448 and 0.590647. The additional 152 give 112 and 93 correct. Do not treat the 48 prior-probe tables as new.|
+|C868|postfreeze_verifiers/inputs.json|From archived decisions, unseen S1 weighted FAR 1.1702%, FRR 4.5366%, raw 3/147 and 13/134. S2C 2/78 and 6/114. S3 0/206 and 1/154. Reference judgments are AI-assisted.|
+|C016|tmlr_upgrade/frontier_v2/openrouter_heldout/|259/1260 responses. Only one complete configuration. Partial coverage prevents seven-model conclusions.|
+
+Paired estimates average eight slots per block or article before computing two-sided Student intervals with 29 degrees of freedom. All missing, ambiguous and contradictory slots stay in relevant denominators. Each opportunity receives a binary indicator. One output token can match repeated background occurrences. Rates use differences in percentage points. Compare exact integer counts and nearest displayed precision. The primary Monte Carlo test uses seed 20261124 and 100000 draws, with add-one correction. It gives 0.0000099999. Exact enumeration by signed-sum multiplicity gives 1/134217728 for the same blocks, a supplemental calculation. All six domain means are positive, giving a coarser exact p of 0.03125. See [inference](evidence/inference.log), [replay](evidence/replay.log), [independent results](reviews/reviewer_B_evidence/results.json).
+
+[Lineage checks](evidence/lineage.log) found no shared unit across split-block pairs in the three inspected ledgers or normalized query overlap between Wave 1 and 3C. This does not exclude contamination of pretraining or prior inspection of related tables. The manuscript reports 242/281 unseen Study 1 passages sharing blocks with inspected records. The 3C sample is conditional on feasible substitutions. SciGen used eight expert and 22 medium examples, deviating from its expert-only plan. None of these checks establishes independent human judgment, localization, semantic fidelity or extrapolation to other checkpoints.
+
+## Prompt and response checks
+
+[scripts/prompts.py](scripts/prompts.py) rebuilt prompts from the released cases in separate Python processes to isolate the two experiment modules. All 960 reconstructed prompt hashes and 960 revision hashes matched the corresponding records. This establishes consistency with the recorded digests. It cannot authenticate historical run dates.
+
+* [Wave 1 and 2](evidence/wave-prompt.log) cover 360 revisions. Replacing the two placeholders with the stale pair reproduces the Wave 1 drafts exactly. The 134 stale-arm donor hits comprise 121 swaps and 13 ambiguities. The later arm shows 50 draft and 10 donor matches.
+* [Study 3C](evidence/study3c-prompt.log) covers 240 revisions. The original and replacement prompts differ on only one source row and retain the same first three fields there. The parser produced 14 vs 3 unresolved and 4 vs 1 contradictory slots. In G01, the Mistral text attributes an improvement to RM3 but the parser assigns both 0.496 and 0.590 to BM25.
+* [SciGen](evidence/external_prose-prompt.log) covers 360 revisions, including 8 expert and 22 medium-tier articles. The direct, masked and table-only conditions produced 82, 101 and 106 clean passages per 120. The independent [article-weighted calculation](evidence/replay-repeat.log) gives a 95% interval of [58.99, 87.86] percentage points for masked minus regenerated background retention.

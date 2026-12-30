@@ -1,0 +1,46 @@
+Under review as submission to TMLR
+When Similar Results Get Swapped: Editing Stale Numerical
+Claims Against Tables
+Anonymous authors
+Paper under double-blind review
+Abstract
+An editor updating a results paragraph can retain a score that belongs to a different experi-
+ment in the same table. We tested four local four-bit models (3.84B–8.03B parameters) on
+30 paired information-retrieval blocks. In the prespecified comparison, replacing placeholders
+with stale scores increased non-correct target claims from 57/240 to 162/240 (+43.75 per-
+centage points, 95% paired-block interval [+34.20, +53.30]). In a separate test with the draft
+fixed, the parser detected stale scores assigned to the target in 70/240 slots when a distractor
+row contained those scores and 33/240 after a matched substitution. On 30 SciGen excerpts
+with planted errors, donor values recurred in 53/240 cases under direct editing and 6/240
+when editors filled two known gaps. Gap filling and table-only generation recovered 220/240
+and 221/240 target values, respectively. More background values reappeared with gap filling.
+When both spans and target cells were supplied, direct replacement restored all 30 excerpts.
+1
+Introduction
+When a results paragraph needs updating, an editor can keep an old score that is present in the new evidence
+but belongs to a different run.1 Figure 1 illustrates this failure with two retrieval methods and a log containing
+both the target and distractor scores. Direct lookup retrieves all 60 unique target cells in Study 3 when given
+the target panel and method. We study what happens when an editor revises a passage with that evidence
+and must also preserve valid surrounding content.
+We first hold the evidence and editing instruction fixed and vary whether the draft contains placeholders or
+stale scores. We then hold the stale draft fixed and replace the scores in a distractor row while preserving
+selected properties of that row. Finally, in scientific prose from SciGen (Moosavi et al., 2021), we compare
+direct editing, editing with the known stale spans masked, and regeneration from the table. These comparisons
+distinguish a prespecified effect of the initial draft from evidence on one row substitution and from a test of
+repair when the spans are already known.
+2
+Related Work
+Evidence-guided revision and localized repair.
+Revision benchmarks cover updating text from reviews,
+instructions, or new evidence (Jiang et al., 2022; Du et al., 2022; Schick et al., 2023; Raheja et al., 2023; Gao
+et al., 2023a; D’Arcy et al., 2024; Xu et al., 2024a; Logan IV et al., 2022). Zou et al. (2026) detect outdated
+spans in evolving summaries and use masked diffusion to repair them, evaluating faithfulness and preservation
+against regeneration. Our SciGen comparison supplies the error locations and includes exact replacement from
+the target cells. The paired IR comparisons isolate prefilled draft scores and a distractor-row substitution in
+two separate designs.
+Table references and verification.
+Yang et al. (2026) document table-referencing errors in question
+answering and train a critic to detect them. TabFaith (Bukkapatnam & Mehta, 2026) aligns generated
+1The authors used large language model assistants during study design, implementation, manuscript drafting, internal review,
+and exploratory annotation. The authors are responsible for the analyses, results, and claims.
+1

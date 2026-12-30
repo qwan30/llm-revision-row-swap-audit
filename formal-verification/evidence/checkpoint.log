@@ -1,0 +1,40 @@
+--- evidence/rebuild-final.log ---
+solution 85bb29148c05e8e6112363159ed15f2c4360486a1bf413254df58d8de10f6d47
+lean 0
+lake 0
+clean 0
+build 0
+audit 0
+type 1
+axiom 0
+Verified frozen types and permitted axiom subset. Three controls rejected.
+--- evidence/diagnostics.log ---
+On SciFact test panels HLYY and VWQT (15 queries each), BM25 achieved 0.619 nDCG@10, while BM25 + RM3 achieved 0.620 nDCG@10.
+408 259
+Counter({'correct': 126, 'other_error': 48, 'misattributed': 45, 'ambiguous': 15, 'omitted': 6}) Counter({'other_error': 46, 'ambiguous': 4}) Counter({13: 29, 6: 26, 0: 2}) Counter({'stale': 82, 'out_of_table_stale': 58, 'placeholder': 29})
+{'blocks': [50.0, 62.5, 25.0, 62.5, 62.5, 37.5], 'sd': 15.811388300841896, 'power': 91.73283310010889, 'rounded_sd_power': 91.73730580334912}
+--- evidence/figures.log ---
+15 point estimates, 30 interval endpoints and six SciGen bars agreed.
+--- evidence/registry-final.log ---
+Resolved 190 distinct manuscript macros. Accounted for all 37 TeX files.
+873 32
+--- evidence/study1-tables.log ---
+Traceback (most recent call last):
+69 rows checked 4 with discrepancies
+legacy_paper/generated_v4/secondary-contrasts-table.tex:21 {'printed': ['4.86', '-3.25', '12.97', '0.12', '0.27', '1.00', '0.45'], 'recomputed': [4.861111111111111, -3.2445658657479814, 12.966788087970203, 0.12059714943251354, 0.2742725727427257, 1.0, 0.4494096044940961], 'disagreements': [1], 'scope': 'full', 'double_rounding': {1: -3.25}}
+legacy_paper/generated_v4/secondary-contrasts-table.tex:22 {'printed': ['5.56', '-1.62', '12.74', '0.10', '0.15', '1.00', '0.34'], 'recomputed': [5.555555555555555, -1.6251238494365658, 12.736234960547677, 0.10312102498182887, 0.1504849515048495, 1.0, 0.343965603439656], 'disagreements': [1], 'scope': 'full', 'double_rounding': {1: -1.62}}
+legacy_paper/generated_v4/secondary-contrasts-table.tex:38 {'printed': ['-1.74', '-9.04', '5.56', '0.79', '0.70', '1.00', '0.70'], 'recomputed': [-1.7361111111111112, -9.037367310607745, 5.565145088385522, 0.7915493541376424, 0.6990300969903009, 1.0, 0.6990300969903009], 'disagreements': [2], 'scope': 'full', 'double_rounding': {2: 5.56}}
+legacy_paper/generated_v4/secondary-judge-table.tex:22 {'printed': ['-8.68', '-16.17', '-1.20', '0.030', '0.029', '0.39', '0.12'], 'recomputed': [-8.680555555555555, -16.16614804170479, -1.1949630694063194, 0.029824264461052893, 0.0287971202879712, 0.38636136386361364, 0.1151884811518848], 'disagreements': [2], 'scope': 'full', 'double_rounding': {2: -1.2}}
+  File "D:\projects\research-paper\formal-verification\scripts\study1_tables.py", line 145, in <module>
+    assert not bad
+           ^^^^^^^
+AssertionError
+exit=1
+--- evidence/receipts-final.log ---
+EMPIRICAL Counter({'REPRODUCED': 467, 'PARTIALLY_REPRODUCED': 292, 'NOT_APPLICABLE': 109, 'NOT_TESTABLE': 5})
+PROOF Counter({'NOT_APPLICABLE': 857, 'KERNEL_VERIFIED': 9, 'UNPROVED': 7})
+REVIEW Counter({'OPEN': 758, 'CLOSED': 103, 'BLOCKED': 12})
+162 rows linked, four strict rounding mismatches retained. Decision hashes match independent review.
+Linked evidence exists and recorded dependencies are acyclic.
+Expanded receipts passed for 672 hashes, 873 entries, 842 edges, 46 verifier rows, 36 paired cells and 94 citation flags.
+Five table differences retained. Whole-paper semantic coverage remains open.

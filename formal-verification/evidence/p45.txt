@@ -1,0 +1,54 @@
+Under review as submission to TMLR
+For each method, the sessions recorded all scores explicitly attributed to the named target, retaining conflicting
+values and leaving unresolved slots empty. They excluded score differences and values assigned to other
+panels. The readings agreed on all 480 sets of values (164 distinct revision texts). Seven sets differed from
+the frozen parser, all in four Mistral revisions. For example, in block E10 the parser assigned a test-split
+average to BM25 and missed both stale scores explicitly linked to the target panel.
+Four of the seven differences changed the stale indicator. The readings added two hits per arm, yielding
+72/240 with the original row and 35/240 with its replacement. The difference remained +15.42 percentage
+points. The affected blocks differed across arms, giving a paired 95% interval of [+7.41, +23.42] across 30
+blocks.
+As a stress test, we flagged slots where the readings differed from the parser, found no score or found
+conflicting scores. Counting all flagged slots as non-hits in the original arm and hits in the replacement arm
+gave 68/240 versus 38/240 (+12.50 points). Both sessions could share errors with each other and with the
+parser. No independent human annotations were collected for this check. We retain the frozen parser for
+the primary Study 3C result. The supplement includes the reading instructions, labels and replay under
+tmlr_upgrade/study3c_blind/.
+Additional SciGen diagnostics.
+Mean number-masked ROUGE-L was 0.988 for masking and 0.229
+for regeneration. Mistral showed the largest change from direct editing to gap filling, 0.669 versus 0.963,
+respectively. Excluding Mistral, the other three checkpoints changed donor recurrence by -13.89 points and
+target recovery by +7.78 points. The article-level background-retention difference for masking versus direct
+editing was +7.21 points (95% interval [+1.24, +13.18]). When both targets were recovered, their original
+order was preserved in 103/103 masked and 88/88 direct passages. Regeneration reversed their order in 4/106
+passages. Background numbers include model identifiers (SG04) and iteration counts (SG10). The rule audit
+masked draft numbers appearing in non-target rows and absent from the target row. It flagged 60/60 planted
+spans and 22/64 background number occurrences (34.4%) across 9/23 background-bearing articles.
+Transfer to human-labeled table statements.
+We evaluated two learned verifiers (Tang et al., 2024)
+on one public TabFact statement per table (Chen et al., 2020b). The 200 pairs include all 48 from the earlier
+probe. At the recorded support cutoffs of 0.631 and 0.234, Bespoke-MiniCheck-7B classified 149/200 correctly
+and MiniCheck-DeBERTa-v3-Large classified 120/200 correctly. Their respective AUROCs were 0.830 and
+0.591. On the 152 additional tables, the corresponding counts were 112/152 and 93/152. FAR uses the 111
+refuted statements as its denominator; FRR uses the 89 entailed statements. The human labels establish
+entailment for these TabFact statements. Five of the 200 DeBERTa premises exceeded its 1,024-token input
+limit. Passage-level judgments on the generated revisions remain AI-assisted.
+Sensitivity to Phi-4-Mini quantization.
+We compared the archived four-bit Phi-4-Mini (Microsoft et al.,
+2025) revisions with eight-bit revisions on 180 matching prompts. At eight bits, stale drafts increased the
+Wave 1 non-correct target-claim rate by 20.00 percentage points relative to placeholders (down from +45.00
+points at four bits). The eight-bit Study 3C contrast was +28.33 points and the SciGen contrast was −13.33
+points. Across the 15 checkpoint comparisons, Holm-adjusted sign-flip p values for the eight-bit configuration
+were 0.0483 (Wave 1), 0.0195 (Study 3C) and 0.375 (SciGen). In the post-hoc Study 3C comparison, stale
+assignments fell from 26/60 at four bits to 18/60 at eight bits with the original row, and from 14/60 to 1/60
+with the replacement. The original-minus-replacement difference grew from +20.00 to +28.33 points. The
+estimated change of +8.33 points is imprecise (paired 95% interval [−6.44, +23.11], exact sign-flip p = 0.375).
+The Wave 1 output caps differed across runs (200 tokens at four bits and 160 at eight bits). Among the
+eight-bit records, 120 reference an earlier manifest digest and 60 reference the current one. Every archived
+prompt hash matches its current counterpart. The four-bit Wave 1 records omit finish reasons. Three four-bit
+Mistral revisions reached their output limit, one in Study 3C and two in SciGen. All 180 eight-bit Phi
+revisions ended normally. We treat these results as comparisons of archived configurations. The Wave 1
+comparison combines a change in precision with a change in output cap.
+For the pooled SciGen estimates we averaged the two target opportunities within each revision and then the
+four checkpoints within each article. For SciGen the difference in donor recurrence (masked minus direct)
+45

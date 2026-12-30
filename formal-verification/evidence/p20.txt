@@ -1,0 +1,101 @@
+Under review as submission to TMLR
+0.00
+0.05
+0.10
+0.15
+0.20
+Absolute distance to target BM25 score (nDCG@10; + / − denotes signed decoy direction)
+SciFact (n=6, 3+/3−)
+NFCorpus (n=6, 3+/3−)
+ArguAna (n=6, 3+/3−)
+FiQA (n=6, 3+/3−)
+SCIDOCS (n=6, 3+/3−)
+Quora (n=6, 3+/3−)
++
+−
+−
+−
++
++
++
+−
+−
++
++
+−
++
++
+−
+−
++
+−
++
+−
++
++
+−
+−
+−
+−
+−
++
++
++
+−
+−
++
++
++
+−
+(a) Paired Near vs. Far BM25 Decoy Gaps Across 36 Study 1 Held-Out Blocks
+Near [0.003, 0.025]
+Far [0.075, 0.220]
+Paired block gap (18+ / 18−)
+L1
+(3-row pres.)
+L2
+(8-row ph.)
+L3
+(16-row stale)
+Study 1 composite ladder rung
+0
+20
+40
+60
+Misattributed claims (%)
+(b) Composite Escalation by Rung & Cell
+Far, no ID (A)
+Far + ID [R-...] (B)
+Near, no ID (C)
+Near + ID [R-...] (D)
+Qwen2.5
+7B
+Llama 3.1
+8B
+Mistral
+7B
+Phi-4
+3.8B
+Open-weight LLM family (Q4_K_M)
+0
+20
+40
+60
+Misattributed claims (%)
+(c) Escalation Across 4 LLM Families
+L1 (3.4%)
+L2 (9.4%)
+L3 (35.4%)
+Figure 3: Study 1 diagnostics: (a) paired Near vs. Far BM25 decoy gaps across 36 held-out blocks; (b, c)
+composite rung escalation by experimental cell and open-weight LLM family.
+C.1
+Decoy Proximity Non-Harm, Cue Sign, and Inline Row-ID Detachment
+In Study 1 (Tables 13, 6), independent Near/Far permutations co-vary target depth (at L3, C −A = −19.17 pp
+when Near is shallower on B=15 vs. −4.41 pp when deeper on B=17). Fixing row order and seeds within-block,
+Study 2B (B=24; Table 12) gives Near −Far = −2.08 pp (frozen paired t23 CI [−6.25, +2.08], upper-margin
++5 pp p=0.00093, ±5 pp TOST p=0.0806; CRE sensitivity CI [−6.83, +2.66], corresponding p=0.0019
+and 0.113), with no detectable sign effect (+0.52 pp, CI [−5.09, +6.13]; −4.69 pp on B=16 opposite-sign
+RM3); S3 Placeholder Near/Far shares are 3.33% vs. 3.33% across 23.75% non-correct claims (2.50% vs.
+2.92% of 15.00% fresh swaps; med. |∆BM25| = 0.127 vs. 0.121). In S1, 10-hex [R-XXXXXXXXXX] tags yield
+no detectable swap cut (D −C = +0.58 pp, B −A = −2.08 pp, Holm p=1.00), raise non-correctness
+20

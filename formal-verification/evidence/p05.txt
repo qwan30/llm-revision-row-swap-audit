@@ -1,0 +1,70 @@
+Under review as submission to TMLR
+Table 3: SciGen revisions of 30 articles by four checkpoints. The first four numeric columns are percentages.
+Target and Donor measure the presence of each expected value anywhere in the output (240 opportunities
+per arm). Both clean requires both targets, no donor value and no unfilled placeholder (120 passages per
+arm). Bg. kept measures value presence for 256 background occurrences. ROUGE-L (Lin, 2004) is the mean
+overlap score after masking numbers.
+Editing condition
+Target
+Donor
+Both clean
+Bg. kept
+ROUGE-L
+Direct edit
+78.3
+22.1
+68.3
+89.8
+0.908
+Mask then revise
+91.7
+2.5
+84.2
+96.9
+0.988
+Table only
+92.1
+0.8
+88.3
+20.3
+0.229
+The post-hoc preservation audit covered the 23 articles containing background numbers. Across checkpoints,
+the numeric values of 248/256 source occurrences appeared after masking, 230/256 after direct editing and
+52/256 after regeneration. One output token can match several source occurrences of the same value. Pooling
+occurrences gives a 76.56-point gap between masking and regeneration. Weighting each eligible article equally
+gives +73.42 percentage points (95% paired article interval [+58.99, +87.86]). Appendix F examines value
+order and rule-based masking.
+Exact replacement with known spans and target cells.
+The protocol named exact replacement as
+an oracle. We implemented this comparison after collection by filling the two existing placeholders with
+the indicated target-row cell values in the recorded column order. This restored the original text in 30/30
+excerpts, with 60/60 target values recovered, 0/60 donor tokens, and 64/64 background-number occurrences
+retained. Number-masked ROUGE-L was 1.000. We count one patch per article. Table 3 pools the four
+model outputs per article. The known cells and spans make exact patching sufficient for these planted edits.
+The comparison leaves localization and cases that also need changes to surrounding language open.
+5
+Discussion and Conclusion
+Study 3 Wave 1 shows that replacing placeholders with plausible stale scores substantially increases errors in
+a matched revision task. Study 3C shows that the particular scores in a distractor row also affect how often
+the parser detects the original values assigned to the target. These estimates cover the tables, instructions,
+and local checkpoints in the paired comparisons.
+Lookup and exact replacement suffice for the planted SciGen edits when the source cell and its destination
+span are supplied. In the model-based conditions, the values of more source background numbers appeared
+in masked outputs than in outputs regenerated from the table alone. The masked and table-only outputs
+recovered 220/240 and 221/240 target values, respectively (masked minus table-only -0.42 percentage points,
+95% paired article interval [-5.39, +4.56]). Finding the spans and binding them to cells remain open in
+free-form revisions. A rule based on non-target rows caught all 60 planted spans and also masked 22/64
+background number occurrences.
+Implications for verification.
+A membership check can accept a score taken from the wrong row. The
+schema verifier checks target binding and some comparative patterns. Its reported error rates on generated
+IR revisions describe agreement with a reference built from dual-LLM judgments and author adjudication.
+The independent human grading sheets for those revisions remain blank. The verifier analysis excludes
+previously inspected passages, with some underlying table blocks shared across passages. The separate
+TabFact evaluation uses human entailment labels on public table statements. Appendix D reports the verifier
+trade-offs, the reference-label provenance, and semantic failure cases.
+Limitations
+Tasks and checkpoints.
+The principal estimates are from four small, four-bit local checkpoints and short
+English IR revisions or scientific excerpts. The 30 eligible SciGen excerpts contain two planted errors with
+5

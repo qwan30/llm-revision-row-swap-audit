@@ -1,0 +1,54 @@
+Under review as submission to TMLR
+(any_error OR=1.36, p=0.0016, 455 →547/1,728: ambiguities 157 →245, omissions 11 →30; judge D −C
+Wilcoxon (Wilcoxon, 1945) p=0.0038), incur 42.76% (505/1,181) strict ID FR, and place a target ID beside
+a different numerical value in 5/262 (1.91%) of cited-arm misattributions with a different
+displayed score (4/165 passages). Counting a target ID anywhere in the passage gives 41/262 claims
+(Fig. 1c). Study 2C descriptively gives 5.73% (11/192) greedy vs. 4.17% (24/576; seeds 13, 8, 3/192) stochastic
+swaps at temp=0.7 (+1.56 pp, CI [−6.10, +9.22], TOST p=0.172; within-prompt SD 4.60/5.63 pp).
+Wave 2 (m=3). With synthetic out-of-table scores, 114/240 target claims were non-correct (47.50%). Of 45
+misattributions, 43 used a different table value and two reported the target value under the wrong scope.
+Another 48 claims gave an out-of-log value, 15 were ambiguous, and six omitted the score. Of the 50 exact
+synthetic-score matches, 46 were in the out-of-log group and four were in the ambiguous group. The match
+records which value was emitted even when the surrounding assignment is ambiguous. The non-correct rate
+was +23.75 pp above Placeholder and +20.00 pp below In-Table Stale (Table 2). Among 12 blocks with both
+synthetic values in range, the corresponding gaps were +30.21 and +25.00 pp (CRE p=0.030 and 0.066).
+Between-block slot profile. Across 10 distinct blocks/slot, placeholder non-correctness is descriptively
++33.75 pp higher at Row 13 (36.25%, 29/80) and +30.00 pp higher at Row 6 (32.50%, 26/80) than Row 0
+(2.50%, 2/80; 14.5×, Kruskal p = 0.0001), vs. 65.00% In-Table at Row 0 (causal depth needs within-table
+rotation).
+Appendix Table 15 (and Study 3’s companion six subforums in Appendix Table 16: android, english,
+gaming, unix, webmasters, and wordpress pinned at BeIR/cqadupstack corpus commit e84b7220ce5a and
+qrels commit 13595a9f2212) documents all twelve zero-overlap StackExchange subforums. Whereas the frozen
+Study 2 and Study 3 protocols specified paired-block t/permutation and G=6 domain inference, post-freeze
+sensitivity analysis adds fixed-16-row reference-universe scoring (Study 2) and constrained REML crossed
+Block × Model random effects (CRE). In Study 2A (B = 12), CRE captures substantial between-family het-
+erogeneity (Mistral-7B +34.72 pp vs. +8.33 to +15.28 pp on Qwen2.5-7B, Llama-3.1-8B, and Phi-4-Mini),
+widening the pooled 3/8/16-row Stale −Placeholder 95% CI to [−0.12, +35.53] (Satterthwaite df = 5.60,
+raw p = 0.051; on the 16-row slice alone, Stale −Placeholder = +18.75 pp, CRE p = 0.16, and
+Placeholder −Preserve = +18.75 pp, CRE p = 0.28). By contrast, Study 3 (B = 30) Wave 1’s frozen primary
+paired-t29/sign-flip test (m=1: +43.75 pp, t29 CI [+34.20, +53.30], t29 p=2.9×10−10, perm. p < 0.0001,
+domain 26 p = 0.031) matches CRE sensitivity identically because boundary ˆσ2
+m = 0 yields df = 29 (4-model
+t3 p = 0.0007); Wave 2’s m=3 extension family yields +23.75 pp for Out-of-Table −Placeholder (CRE
+p < 0.0001) and +20.00 pp for In-Table −Out-of-Table (CRE p = 0.022; 26 domain p=0.031, Holm
+p=0.094), while the B = 12 strictly in-range block subgroup shows +30.21 pp OOT−Ph (CRE p = 0.030,
+paired t11 p = 0.00080) and +25.00 pp In−OOT (CRE p = 0.066, t11 p < 0.0001). For Wave 1 sample-size
+planning (power_v5.json, protocol errata in wave1_amendment_v5.json), the reported 87.94% power is
+conditional on a hardcoded planning prior σd = 16.90 pp in study3_analyze.py for a two-sided paired-t29
+test (B = 30, α = 0.05, minimum effect = 10 pp; slightly above Study 2A’s original display-scoped SD of
+14.04 pp and Study 3’s 6-block train_dev pilot SD of 15.81 pp, which gives 91.74% power). Sensitivity
+recalculation for the original minimum effect of 10 pp yields 64.2% power at Study 2A’s fixed-16 any_error
+pooled SD (22.78 pp), 22.9% at its 16-row slice SD (43.63 pp), and 54.4% at Wave 1’s realized held-out
+paired-block SD (25.59 pp; power at the realized +43.75 pp effect is ≈100%).
+D
+Verifier Hierarchy Definitions, Disaggregation, Sampling Bounds, and Red-Team
+Suite
+Table generation and verification benchmarks.
+Table-to-text generation benchmarks cover controlled
+and free-form descriptions (Chen et al., 2020a; Parikh et al., 2020; Suadaa et al., 2021; Zhao et al., 2023;
+Cecchi & Babkin, 2024). Other entailment datasets include FEVEROUS and SEM-TAB-FACTS (Aly et al.,
+2021; Wang et al., 2021). Our IR verifier analyses use full generated revisions against the corresponding log.
+We separate frozen primary estimators from post-freeze sensitivity: cluster-robust paired contrasts
++ Holm (Holm, 1979) (S1), frozen paired-block t/sign-flip + G=6 domain sensitivity (S2–S3) paired with
+post-freeze fixed-16 scoring (S2) and constrained REML crossed Block×Model random effects (CRE)
+21

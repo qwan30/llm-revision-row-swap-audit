@@ -1,0 +1,36 @@
+Under review as submission to TMLR
+Table 5: Clean-room replay (audit_amendment_impact.py) comparing pre-amendment / pre-freeze scorers against active scorers across all 1,728
+Study 1 (N = 3,456 claims) and 1,008 Study 2 (N = 2,400 claims) raw GPU held-out revisions.
+Held-Out Metric (N=3,456 S1 / 2,400 S2 Claims)
+Pre-Amendment Frozen
+Post-Amendment Revised
+Difference
+Overall Misattributed (%)
+15.94%
+16.06%
++0.12
+Rung L1 / L2 / L3 Misattrib. (%)
+2.86 / 9.38 / 35.59
+3.39 / 9.38 / 35.42
++0.53/0.00/ −0.17
+Contrast C −A (pp, Holm p)
+−4.98 (0.64)
+−4.86 (0.79)
++0.12 pp
+Contrast D −C / B −A (pp)
++0.12 / −2.31
++0.58 / −2.08
++0.46/ + 0.23 pp
+Parser vs. 7B/8B Judge 5-way κ
+0.8206
+0.8328
++0.0123
+V5 Logistic Cutoff τ ∗
+0.4878
+0.4616
+Identical claim rule
+Study 2 Target Claims (N=2,400, 1,008 pass.)
+freeze_v4 scorer
+Active schema_gate_v5
+0/2,400 claim diffs
+25

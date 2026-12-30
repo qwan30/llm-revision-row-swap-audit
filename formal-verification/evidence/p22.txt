@@ -1,0 +1,54 @@
+Under review as submission to TMLR
+sensitivity (ˆσ2
+b, ˆσ2
+m ≥0, Satterthwaite df; App. A, C), and unseen IPW Factual Gold (n=281, N=1,648)
+with N=1,728 Manski bounds (S1). Study 1’s n=361 frame stratifies N=1,728 passages into H1 (V4-accepted,
+n=120; V1–V3 in App. D), H2 (V4-rejected, judge-clean, N=146), and H3 (V4-rejected, judge-flawed, n=95).
+Since 80 H2 rows (all passing V3) were prior-inspected for V4_arth, reweighting 66 unseen H2 rows violates
+MAR; we quarantine those 80 rows (n=281, N=1,648; Kish ESS for FAR = 46.79, ESS for FRR = 91.06)
+and report Manski + all-361 IPW in App. D. Across 1,046 passages (S1 cal. n=133 [κ=0.218], S1 n=361
+[κ=0.103], S2C n=192 [κ=0.175], S3 n=360 [κ=0.380]), our author-adjudicated dual-LLM reference
+labels (table-score, scope, and directional rubric) merges 2,092 receipted 512-tok non-self CoT passes with
+705 author reviews (400 disagreement + 193 missing-score + 112 unanimous-audit; 274 factual-label changes
+among unanimous LLM votes across all three routes) and 341 retained unanimous agreements (6 blank human
+sheets uncompleted). Cutoffs (τ) lock on calibration (n=133, App. D):
+• Deterministic Gates (V0, V4, V4_arth, V5_schema): Token set-membership (V0), frozen scope
+gate (V4), H2-tuned V4_arth, and declarative V5_schema via TableSchema without dataset regexes
+in base mode (pre_audit_locked=True; no pre-audit frozen snapshot; App. D).
+• Scoped MiniCheck: MiniCheck-DeBERTa-v3-Large (Tang et al., 2024) (rev. 2f2d01a54fa0, 512-
+tok) linearized (τ=0.50) and Scoped + Decontextualized (τ=0.234 locked on n=133).
+• Judges, PoLL, CoT, and PoT-Verifier: Non-self 384-tok JSON LLM-Verifier (12-pair), 3-family
+PoLL (Verga et al., 2024), cached LLM-Judge-A, 768-tok CoT, and fail-closed subprocess 768-tok
+PoT-Verifier (python -I -B, 2s).
+Table 19 and Figure 2c use author-adjudicated, AI-assisted reference labels on unseen S1 (n=281, N=1,648),
+S2C (n=192), and S3 (n=360).
+A value-membership test often accepts an incorrect passage because the quoted number belongs to a genuine
+row. The schema checker binds each number to a method and panel. It falsely accepted 0 of 206 flawed
+Study 3 passages under the AI-assisted reference labels. It nevertheless accepted a sentence denying a correctly
+stated score. Adding a learned check changes the trade-off between false acceptance and false rejection
+(Table 18). Appendix D gives per-verifier results, calibration cutoffs and minimal pairs.
+Reference rubric and prior inspection.
+Reference gold labels across all 1,046 audited items (Study 1
+calibration n = 133 [κ = 0.218], Study 1 n = 361 [κ = 0.103], Study 2C n = 192 [κ = 0.175], Study 3
+n = 360 [κ = 0.380]) combine 2,092 non-truncated (max_tokens=512), SHA-256-receipted blind non-self
+GGUF CoT rubric passes with 705 author item adjudications (400 disagreement + 193 missing-target-score +
+112 additional unanimous-audit reviews; 274 factual-label changes among unanimous LLM factual votes across
+all three routes) plus 341 retained unanimous non-self model agreements (129 involving 3.84B Phi-4-Mini).
+The ledger includes an AI-assisted strict-label reconciliation on panel NUBN; individual human sign-off is
+undocumented. Six blank blinded two-annotator human replication sheets (n = 96 S1, n = 96 S2C, n = 144
+S3) ship uncompleted, so fine-grained verifier rankings (e.g., 1-item S3 gap between V4 and V5_schema)
+await independent blind human validation. Moreover, the tested rubric evaluates table-score accuracy, target
+scope, comparative direction, and extra-number accuracy rather than statistical significance; in a 2-item
+sensitivity check flipping the two unseen Study 1 passages that describe unquantified gains as “significant”
+(X54a12781b55e74, X912f8dfde32f60; Appendix D), weighted unseen Study 1 V5_schema FAR shifts from
+1.17% to 1.83% and FRR from 4.54% to 4.08%. Because all 80 prior-inspected held-out H2 rows satisfy
+V3 panel anchoring vs. 0/66 unseen H2 rows, Study 1 verification targets the N = 1,648 strictly unseen
+subpopulation (ESS for FAR = 46.79, weights up to 27.0; 242/281 unseen passages share 32 blocks with
+the 80 inspected rows with 0 exact stripped-prose matches, i.e., new passages within a partly shared table
+population) paired with worst-case Manski bounds over the 80 quarantined H2 rows (Appendix D).
+Schema gate provenance and lexical coverage.
+Unlike Studies 1–3’s pre-inference editor locks, schema_
+gate_v5.py was not cryptographically frozen in a separate pre-audit snapshot prior to verifier evaluation, so
+base mode (pre_audit_locked=True) is a reconstructed dev/calibration baseline rather than a timestamped
+pre-audit freeze. Moreover, V5_schema requires a declarative TableSchema and tracked lexical comparative
+22

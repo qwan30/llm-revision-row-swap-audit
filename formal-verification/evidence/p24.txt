@@ -1,0 +1,31 @@
+Under review as submission to TMLR
+(ext. grammar‡) in Appendix Table 24 and verifier_arena_v5.json: 0 diffs on calibration and unseen
+S1 [1.17%/4.54%], 2 diffs on prior-inspected H2 [1/60 | 10/20], 1 diff on S2C [1.28%/5.26%], and 1 diff on
+S3 [0.00%/0.00%]). Study 1 calibration (n = 133, internally val120_133_reconciled_gold_v5.json: 60
+H1, 53 H2 [40 stratified + 13 supplemental boundary rows], 20 H3; V5_schema unweighted 4/65 = 6.15%
+Clopper–Pearson FRR CI [1.70, 15.01]%, vs. IPW 1.37% in Table 19) locks continuous cutoffs τ via the
+published upper-midpoint Youden-J plateau rule (arena_verifiers_v5.py); 50 seeded pure-n=120 draws
+dropping 13 H2 rows (reweighted 106/40; verified in test_study3.py) reproduce the identical Youden-J
+plateau [0.229, 0.238] and midpoint τ=0.234 in all 50 draws, with no changes on Study 2C. Using the lower
+endpoint (τ=0.229) instead increased false acceptances from 13 to 14 among 78 flawed passages. The verifier
+rejected 21 of 114 valid passages at either cutoff. Appendix Table 24 disaggregates Study 1 across the
+quarantined n = 80 prior-inspected H2 rows vs. n = 281 unseen (N = 1,648, Kish ESS for FAR = 46.79,
+ESS for FRR = 91.06), with N = 1,728 Manski bounds ([1.05, 2.57]% / [4.50, 10.74]%), Imbens–Manski
+95% CIs ([0.00, 4.42]% / [1.40, 14.09]%), and full n = 361 Wolter (Wolter, 2007) IPW. On 24-row S2C
+(n = 192), Mistral-7B accounts for all 39/192 (39/48 = 81.25%) PoT-Verifier execution failures vs.
+0/144 elsewhere (26.67%/39.29% 3-family subset; 37.18%/28.95% PoT+Zero-CoT; 25.64%/40.35% PoT+CoT).
+Appendix Tables 20–21 report descriptive dominance and unweighted passage-level McNemar diagnostics
+with block-clustered significance markers. In S2C, V5 and calibrated scoped MiniCheck falsely accepted
+2/76 and 13/76 adjudicated flawed passages, respectively; both accepted 0/2 flawed passages with retained
+judge consensus. In S3 the counts were 0/139 vs. 25/139 (adjudicated) and 0/67 vs. 2/67 (consensus; exact
+McNemar p=0.50). In unseen S1, the adjudicated subset (n=219) has V5 2/122 | 12/97 vs. scoped MiniCheck
+50/122 | 28/97 and PoT 28/122 | 15/97; among the 281 unseen Study 1 passages, 242 share 32 blocks with the
+80 quarantined H2 rows with 0 exact stripped-prose overlap; flipping only the two unseen Study 1 passages that
+claim “significant” gains without table uncertainty [X54a12781b55e74, X912f8dfde32f60] shifts weighted
+V5_schema FAR 1.17% →1.83% and FRR 4.54% →4.08%. One quarantined H2 passage (Xbf1def4a6b9833)
+accurately attributes an additional BM25 score of 0.307 to VYKD. Its strict target-only rejection follows the
+rubric, but the factual rejection warrants re-adjudication. This passage is outside the unseen S1 estimate.
+Table 22 reports the MiniCheck 2×2 + linearized-calibration decomposition, Table 23 reports the 12 accepted
+false statements and two rejected controls, Table 25 gives per-family LLM verifier splits, and Table 27 lists
+exact GGUF checkpoints.
+24

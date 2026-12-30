@@ -1,0 +1,124 @@
+{
+  "two_panels": "On SciFact test panels HLYY and VWQT (15 queries each), BM25 achieved 0.619 nDCG@10, while BM25 + RM3 achieved 0.620 nDCG@10.",
+  "kappa": 0.8328375219241854,
+  "cited_False": {
+    "correct": 1273,
+    "misattributed": 284,
+    "ambiguous": 157,
+    "omitted": 11,
+    "other_error": 3
+  },
+  "cited_True": {
+    "correct": 1181,
+    "misattributed": 271,
+    "ambiguous": 245,
+    "omitted": 30,
+    "other_error": 1
+  },
+  "strict_id_fr": {
+    "status": {
+      "missing": 445,
+      "target_id": 676,
+      "other_row_id": 57,
+      "unknown_id": 3
+    },
+    "rejected": 505,
+    "correct": 1181
+  },
+  "pointers": [
+    262,
+    5,
+    41,
+    165,
+    4
+  ],
+  "scope_errors": 2,
+  "wave2": {
+    "omitted": 6,
+    "correct": 126,
+    "misattributed": 45,
+    "other_error": 48,
+    "ambiguous": 15
+  },
+  "seed": {
+    "other_error": 46,
+    "ambiguous": 4
+  },
+  "positions": {
+    "0": 2,
+    "6": 26,
+    "13": 29
+  },
+  "inside": {
+    "placeholder": 29,
+    "stale": 82,
+    "out_of_table_stale": 58
+  },
+  "slot_intervals": {
+    "R0_placeholder": [
+      2.5,
+      -3.1553929069955116,
+      8.155392906995512
+    ],
+    "R0_stale": [
+      65.0,
+      46.24318368545859,
+      83.75681631454141
+    ],
+    "R0_out_of_table_stale": [
+      38.75,
+      26.496648701509724,
+      51.00335129849027
+    ],
+    "R6_placeholder": [
+      32.5,
+      18.39297156962086,
+      46.60702843037914
+    ],
+    "R6_stale": [
+      67.5,
+      55.42927220167041,
+      79.57072779832959
+    ],
+    "R6_out_of_table_stale": [
+      47.5,
+      34.995455790305726,
+      60.004544209694274
+    ],
+    "R13_placeholder": [
+      36.25,
+      23.996648701509724,
+      48.50335129849027
+    ],
+    "R13_stale": [
+      70.0,
+      50.59138877587097,
+      89.40861122412903
+    ],
+    "R13_out_of_table_stale": [
+      56.25,
+      39.78880149461652,
+      72.71119850538348
+    ]
+  },
+  "power": [
+    87.93950893475754,
+    64.21821321676747,
+    22.860724594559525,
+    54.36621794951626,
+    99.99999999992222
+  ],
+  "pilot": {
+    "blocks": [
+      50.0,
+      62.5,
+      25.0,
+      62.5,
+      62.5,
+      37.5
+    ],
+    "sd": 15.811388300841896,
+    "power": 91.73283310010889,
+    "rounded_sd_power": 91.73730580334912
+  }
+}

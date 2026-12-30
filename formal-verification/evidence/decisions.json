@@ -1,0 +1,44 @@
+{
+  "train_dev": {
+    "passages": 1728,
+    "passage_disagreement": 105,
+    "targets": 3456,
+    "unresolved": 453,
+    "stored_disagreement": 0,
+    "reparsed_disagreement": 0,
+    "decision_drift": 0,
+    "v4_accepted": 2486,
+    "candidate_pairs": 26959,
+    "all_on_min_observed": 0.903212082019199,
+    "any_off_max_observed": 0.005013334702551357,
+    "cutoff": 0.4616409712121634
+  },
+  "calibration_val": {
+    "passages": 1152,
+    "passage_disagreement": 63,
+    "targets": 2304,
+    "unresolved": 312,
+    "stored_disagreement": 0,
+    "reparsed_disagreement": 0,
+    "decision_drift": 0,
+    "v4_accepted": 1588,
+    "candidate_pairs": 18148,
+    "all_on_min_observed": 0.903212082019199,
+    "any_off_max_observed": 0.005013334702551357,
+    "cutoff": 0.4616409712121634
+  },
+  "sealed_heldout": {
+    "passages": 1728,
+    "passage_disagreement": 88,
+    "targets": 3456,
+    "unresolved": 442,
+    "stored_disagreement": 0,
+    "reparsed_disagreement": 0,
+    "decision_drift": 0,
+    "v4_accepted": 2454,
+    "candidate_pairs": 27420,
+    "all_on_min_observed": 0.9567202969463428,
+    "any_off_max_observed": 0.02006986040512903,
+    "cutoff": 0.4616409712121634
+  }
+}

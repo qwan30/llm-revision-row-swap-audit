@@ -1,0 +1,42 @@
+Under review as submission to TMLR
+−40
+−20
+0
+20
+40
+60
+Paired difference (percentage points)
+Qwen2.5-7B (Q4_K_M)
+Llama-3.1-8B (Q4_K_M)
+Mistral-7B (Q4_K_M)
+Phi-4-Mini (Q4_K_M)
+Phi-4-Mini (Q8_0)
+Wave 1 error
+3C target-slot stale
+SciGen donor
+Figure 4: Within-checkpoint paired differences in percentage points. Wave 1 measures non-correct target
+claims after substituting stale values for placeholders. Study 3C measures stale attribution with the donor
+row present versus replaced. SciGen measures the change in donor-token recurrence after masking. Each
+contrast uses 30 paired blocks or articles.
+has a 95% paired article interval of [-27.21, -11.96] points. The difference in target recovery is +13.33 points
+([+6.63, +20.04]). Table 3 shows why target recovery and wording overlap merit separate reporting. Figure 4
+reports the paired contrasts separately for the five local configurations. The checkpoint-level contrasts are
+exploratory; their percentile bootstrap intervals use 20,000 paired resamples and their sign-flip tests use a
+Holm adjustment over the 15 local contrasts. Study 3C and SciGen have recorded input digests, but neither
+has a documented independent pre-inference methods review.
+Passage-level ratings.
+Two Codex sessions using the same model family independently assessed the same
+144 blinded Study 3 passages sampled from 12 strata. They agreed on 144/144 factual labels (κ = 1.00)
+and 144/144 strict labels (κ = 1.00). Direction judgments agreed on 131/144 (κ = 0.44). An AI adjudicator
+resolved comparisons using the named table rows. Against the factual labels, the base schema gate falsely
+accepted 0/86 (95% interval 0.0–8.1%) and falsely rejected 0/58 (95% interval 0.0–12.1%). Against the
+strict labels, the strict gate falsely accepted 0/86 (95% interval 0.0–8.1%) and falsely rejected 0/58 (95%
+interval 0.0–12.1%). The sample has equal inclusion probabilities. Intervals at zero events use a conservative
+finite-population bound. This supplementary assessment uses AI judgments throughout.
+Post-freeze verifier extension.
+We evaluated a Q4_K_M conversion of Bespoke-MiniCheck-7B (Tang
+et al., 2024) on the same scoped documents and decontextualized sentences as MiniCheck-DeBERTa. Passage
+support was the lowest sentence score. Using only the 133 calibration passages gave thresholds of 0.631 for
+Bespoke and 0.234 for scoped DeBERTa. Each conjunction accepts when both the base schema gate and the
+corresponding learned verifier accept. The reference labels are the original AI-assisted labels. The table gives
+46

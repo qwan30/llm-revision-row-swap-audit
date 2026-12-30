@@ -1,0 +1,51 @@
+Under review as submission to TMLR
+known locations. Token recurrence and preservation scores measure numeric presence and wording overlap.
+Claim-level semantic validity and naturally occurring revision errors would require distinct evaluations. For
+Phi-4-Mini, the archived Wave 1 difference was +45.00 percentage points at Q4 and +20.00 at Q8, with
+different output caps. The incomplete hosted probe leaves model-scale transfer unresolved (Appendix F).
+Identification and scoring.
+Wave 2 combines a different stale-value construction with a later run.
+Study 3C estimates the effect of replacing two scores with one matched pair on selected blocks. The parser
+can count an explicit stale assignment even when a slot contains additional contradictory values, and its
+unresolved counts differ across arms. Appendix F checks the sensitivity of this contrast to score attribution.
+The two experiments quantify behavioral contrasts under distinct input manipulations. A factorial interaction
+or an internal anchoring mechanism would require a different design. Row position in Wave 1 is descriptive
+across distinct blocks. We report Study 1’s residual citation cues and the Study 2 sensitivity analyses in the
+appendix.
+Reference labels.
+The verifier reference for generated IR passages combines dual-LLM judgments with
+author adjudication. The independent human grading sheets for those passages remain uncompleted. The
+rubric checks numeric consistency and scope, including comparative direction and extra numbers. The verifier
+can still accept unsupported semantics such as a denial of an otherwise correctly stated score (Appendix D).
+Ethics Statement
+All six BEIR benchmarks and twelve BeIR/cqadupstack StackExchange subforums contain non-personal
+scientific abstracts, public arguments, financial forum posts, duplicate-question pairs, or technical QA threads:
+SciFact (CC BY 4.0 / ODC-By 1.0), ArguAna (CC BY 4.0), SCIDOCS (upstream AllenAI CC BY 4.0;
+BeIR/scidocs redistribution CC BY-SA 4.0), CQADupStack across all twelve subforums (physics, stats,
+mathematica, tex, gis, programmers, android, english, gaming, unix, webmasters, and wordpress; CC
+BY-SA 4.0), NFCorpus (Heidelberg StatNLP academic/non-commercial research terms), FiQA (WWW’18
+public academic research release via BEIR (Thakur et al., 2021)), and Quora (Quora public academic
+duplicate-question release via BEIR). The IR supplement contains derived scores and IDs. The separate
+TabFact probe redistributes public statements and tables under CC BY 4.0. All four bartowski/*-GGUF
+quantized checkpoints (Qwen2.5-7B-Instruct and Mistral-7B-Instruct-v0.3: Apache-2.0; Phi-4-Mini-
+Instruct and MiniCheck-DeBERTa-v3-Large [rev. 2f2d01a54fa0]: MIT; Meta-Llama-3.1-8B-Instruct:
+Meta Llama 3.1 Community License; “Built with Llama”) and the original non-self dual-family rubric passes
+were executed locally via llama.cpp b12602 and PyTorch for the original four-checkpoint experiments. The
+anonymous companion archive includes MIT-licensed code (LICENSE), complete dataset/quantizer attributions
+(THIRD_PARTY_NOTICES.md), pre-freeze snapshots, SHA-256 prompt-output receipts, blinded human audit
+sheets, and deterministic CPU replay scripts. AI assistants contributed to study design, implementation,
+manuscript drafting, internal review and exploratory annotation. Two separate Codex sessions also rated a
+blinded sample of Study 3 passages, and a third AI session adjudicated disagreements. These supplementary
+labels are identified separately in Appendix F.
+References
+Nasreen Abdul-Jaleel, James Allan, W. Bruce Croft, Fernando Diaz, Leah Larkey, Xiaoyan Li, Mark D.
+Smucker, and Courtney Wade. UMass at TREC 2004: Novelty and HARD. In Proceedings of the Thirteenth
+Text REtrieval Conference (TREC 2004), pp. 715–725. NIST, 2004. URL https://trec.nist.gov/pubs/
+trec13/papers/umass.novelty.hard.pdf.
+Mosab Alfaqeeh, Omar Mohammed Horani, Mou’th Hourani, and Hashem Alfaqeeh. Beyond fabrication:
+Misattributed numbers in papers written by AI research agents. arXiv preprint arXiv:2610.38691, 2026.
+URL https://arxiv.org/abs/2610.38691.
+Rami Aly and Andreas Vlachos. TabVer: Tabular fact verification with natural logic. Transactions of
+the Association for Computational Linguistics, 12:1648–1671, 2024. doi: 10.1162/tacl_a_00722. URL
+https://aclanthology.org/2024.tacl-1.89/.
+6

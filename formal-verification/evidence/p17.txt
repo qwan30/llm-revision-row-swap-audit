@@ -1,0 +1,87 @@
+Under review as submission to TMLR
+3
+8
+16
+Displayed rows
+0
+20
+40
+60
+80
+Claim rate (%)
+(a) S1 and S2A
+S2 bg1 kept
+S1 ladder
+S2 Preserve
+S2 Placeholder
+S2 Stale
+All
+R0 R6 R13
+Pooled (B=30) vs. slot (B=10)
+0
+20
+40
+60
+80
+100
+Non-correct claims (%)
+(b) S3 by row slot
+W1 Ph.
+W1 In
+W2 Out
+0
+20
+40
+Clean false rejection, FRR (%)
+0
+25
+50
+75
+100
+False acceptance, FAR (%)
+V0
+V5_schema
+(c) S1 Frontier (n=281)
+V0
+MC (Lin.)
+MC (Scoped, Cal. τ)
+LLM (0-shot)
+PoLL Jury
+LLM (CoT)
+PoT-Ver.
+V4
+V5_schema
+Figure 2: Three-study empirical overview. (a) Study 2A fixed-16-row reference-universe match rates (B=12;
+block-clustered 95% t11 intervals on the three S2A series; omitted on the S1 classifier misattribution series
+and dashed bg1 line) across displayed 3/8/16-row logs. (b) Study 3 non-correct target claims pooled (B=30,
+n=240/arm) and by descriptive distinct-block slot (R0, R6, R13; B=10, n=80/slot-arm; block-mean 95%
+t intervals clipped at 0%, Ph., In and Out denote placeholder, in-table stale and out-of-table stale drafts.
+Raw R0 placeholder [−3.16, 8.16]%). (c) Unseen Study 1 verifier frontier (n=281, N=1,648 IPW) vs. author-
+adjudicated reference gold.
+A
+Pre-Freeze Governance, Two-Wave Study 3 Locks, and Amendment Replay
+Across all three studies, raw GPU generations and SHA-256 prompt-to-output receipts are immutable and
+verified deterministically offline. Study 1’s lock manifest (evidence/heldout-v2-lock.json) records both
+the 24 post-amendment digests and the 24 original pre-inference digests locked at 2026-11-21T18:11:31Z
+prior to opening the held-out split (an earlier 2.6B–3.8B exploratory pilot including TREC-COVID (Voorhees
+et al., 2021) preceded the Study 1 freeze). All 15 amended Study 1 files (5 Python source modules, 4
+test suites including test_ir_baselines.py’s offline corpus skip guard, 1 protocol doc, and 5 pre-heldout
+JSON artifacts) are archived verbatim in evidence/pre_freeze_snapshots/, alongside 4,608 revision re-
+ceipts and 2,880 legacy extraction-judge receipts in evidence/receipts_v2/ (all 4,608 editor digests, all
+2,880 judge response digests, all 1,728 held-out judge prompt digests, and all 2,092 dual-LLM gold re-
+ceipts match byte-for-byte; on 5 older calibration-split judge receipts [X39481bdbaa2d38, Xb0182fe8144680,
+Xd571201be01f97, Xf97911af5dfccb, Xfbf9afb4aa1139], pre-lock dev blinding hardening in grade.py—
+already identical between pre-freeze and active snapshots—stripped trailing (result_id:...) or bracketed
+notes relative to raw revisions, so their legacy judge_prompt_sha256 hashes differ from the regenerated
+prompt builder). Running python audit_amendment_impact.py replays the archived pre-amendment code
+in a clean sandbox, confirming that all headline Study 1 escalation rates and factorial contrasts remain
+substantively invariant (Appendix Table 5). Study 2 enforced a strict pre-inference cryptographic freeze
+(freeze_v4.json, locking the 5 Study 2 modules and pre-inference substrate artifacts alongside shared
+base modules pinned in heldout-v2-lock.json, with original scorer/analyzer snapshots plus historical
+arena_external_v4.py [sha256:
+b6723eed...] archived in evidence/v4_deconfounded/frozen_code/
+for verbatim sandbox replay) verified via verify_freeze.py with real model-generated positive and nega-
+tive pilot controls; post-freeze refactoring of study2_scorer_v4.py and study2_analyze_v4.py (removing
+legacy Study 1 dataset string-aliasing, wiring multi-metric comparative contradictions, and adding con-
+strained REML crossed Block × Model random effects) produces 0/2,400 Study 2 target-claim diffs across all
+17

@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "D:\projects\research-paper\formal-verification\.work\tmpqxrlz2y0\study\render_v4.py", line 2561, in <module>
+    main()
+  File "D:\projects\research-paper\formal-verification\.work\tmpqxrlz2y0\study\render_v4.py", line 2556, in main
+    res = render_all_v4(args.out)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\projects\research-paper\formal-verification\.work\tmpqxrlz2y0\study\render_v4.py", line 616, in render_all_v4
+    fb_v5 = compute_fallback_v5_verifiers(ext_ver, s2_nc, s3_base)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\projects\research-paper\formal-verification\.work\tmpqxrlz2y0\study\render_v4.py", line 382, in compute_fallback_v5_verifiers
+    cases_all = json.loads((EVIDENCE / "cases_v2.json").read_text(encoding="utf-8"))["cases"]
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NITRO\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+MemoryError
+Traceback (most recent call last):
+  File "D:\projects\research-paper\formal-verification\scripts\legacy.py", line 10, in <module>
+    subprocess.run([sys.executable,'render_v4.py','--out','review-output'],cwd=study,check=True)
+  File "C:\Users\NITRO\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['D:\\projects\\research-paper\\paper-orchestra\\.venv\\Scripts\\python.exe', 'render_v4.py', '--out', 'review-output']' returned non-zero exit status 1.

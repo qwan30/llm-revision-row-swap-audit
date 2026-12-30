@@ -1,0 +1,71 @@
+['-m', 'unittest', '-v', 'test_reconciliation']  test_bad_inputs (test_reconciliation.Reconciliation.test_bad_inputs) ... ok
+test_disagreement_and_adjudication (test_reconciliation.Reconciliation.test_disagreement_and_adjudication) ... ok
+test_incomplete_or_invalid_verifier_map (test_reconciliation.Reconciliation.test_incomplete_or_invalid_verifier_map) ... ok
+test_zero_denominator_and_constant_labels (test_reconciliation.Reconciliation.test_zero_denominator_and_constant_labels) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.502s
+
+OK
+ 0
+['replay.py'] 144 items, 13 disagreements; wrote agreement.json
+144 items, 13 disagreements; wrote results.json
+  0
+{
+  "factual_full_passage_valid": {
+    "agree": 144,
+    "kappa": "1",
+    "cells": {
+      "00": 86,
+      "01": 0,
+      "10": 0,
+      "11": 58
+    }
+  },
+  "strict_target_only_valid": {
+    "agree": 144,
+    "kappa": "1",
+    "cells": {
+      "00": 86,
+      "01": 0,
+      "10": 0,
+      "11": 58
+    }
+  },
+  "qualitative_direction_ok": {
+    "agree": 131,
+    "kappa": "125/281",
+    "cells": {
+      "00": 6,
+      "01": 0,
+      "10": 13,
+      "11": 125
+    }
+  },
+  "disputes": 13,
+  "upper": 7,
+  "max_zero": {
+    "7": "2187/78125",
+    "8": "6561/390625"
+  },
+  "V5_schemaFA": [
+    0,
+    86,
+    8.13953488372093
+  ],
+  "V5_schemaFR": [
+    0,
+    58,
+    12.068965517241379
+  ],
+  "V5_schema_strictFA": [
+    0,
+    86,
+    8.13953488372093
+  ],
+  "V5_schema_strictFR": [
+    0,
+    58,
+    12.068965517241379
+  ]
+}
